@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="d_device_name">Device name</string>
+    <string name="d_bluetooth_name_settings">Bluetooth name (settings key)</string>
+    <string name="d_bluetooth_name_adapter">Bluetooth name (adapter)</string>
+    <string name="d_no_bluetooth">this device has no Bluetooth adapter</string>
+    <string name="d_marketing_name">Marketing name</string>
+    <string name="d_marketing_name_source">No bundled table</string>
+    <string name="d_marketing_name_reason">no model table with a confirmed free licence is bundled</string>
+
+    <string name="d_product">Product</string>
+    <string name="d_board">Board</string>
+    <string name="d_hardware">Hardware</string>
+    <string name="d_bootloader">Bootloader version</string>
+    <string name="d_display">Build display ID</string>
+    <string name="d_build_id">Build ID</string>
+    <string name="d_tags">Build tags</string>
+    <string name="d_type">Build type</string>
+    <string name="d_user">Build user</string>
+    <string name="d_host">Build host</string>
+    <string name="d_time">Build time</string>
+    <string name="d_radio_version">Radio firmware version</string>
+    <string name="d_abis_32">Supported 32-bit ABIs</string>
+    <string name="d_abis_64">Supported 64-bit ABIs</string>
+    <string name="d_soc_manufacturer">SoC manufacturer</string>
+    <string name="d_sku">Hardware SKU</string>
+    <string name="d_odm_sku">ODM SKU</string>
+    <string name="d_strongbox_manufacturer">StrongBox chip manufacturer</string>
+    <string name="d_strongbox_model">StrongBox chip model</string>
+    <string name="d_partitions">Partition fingerprints</string>
+    <string name="d_serial_field">Serial number (deprecated field)</string>
+
+    <string name="d_release_or_codename">Release or code name</string>
+    <string name="d_release_or_preview">Release or preview name</string>
+    <string name="d_sdk_int_full">API level with minor version</string>
+    <string name="d_base_os">Base OS build</string>
+    <string name="d_incremental">Incremental build number</string>
+    <string name="d_codename">Development code name</string>
+    <string name="d_preview_sdk">Preview SDK revision</string>
+    <string name="d_media_performance_class">Media performance class</string>
+
+    <string name="d_device_type">Device type</string>
+    <string name="d_ui_mode_type">UI mode type (UiModeManager)</string>
+    <string name="d_config_ui_mode">UI mode type (Configuration)</string>
+    <string name="d_smallest_width">Smallest screen width</string>
+    <string name="d_form_features">Form factor features</string>
+    <string name="d_emulator_signals">Emulator or VM signals</string>
+    <string name="d_none_found">none found</string>
+
+    <string name="p_getprop_count">Properties readable with getprop</string>
+    <string name="p_file_count">Properties in %1$s</string>
+    <string name="p_not_readable">not set, or not readable by an ordinary app</string>
+    <string name="p_first_api_level">API level the device shipped with</string>
+    <string name="p_board_platform">Board platform</string>
+    <string name="p_hardware">Hardware (property)</string>
+    <string name="p_treble">Treble enabled</string>
+    <string name="p_vndk">VNDK version</string>
+    <string name="p_ab_update">A/B updates</string>
+    <string name="p_slot_suffix">Active boot slot</string>
+    <string name="p_dynamic_partitions">Dynamic partitions</string>
+    <string name="p_virtual_ab">Virtual A/B</string>
+    <string name="p_verified_boot">Verified boot state</string>
+    <string name="p_flash_locked">Bootloader locked</string>
+    <string name="p_vbmeta_digest">vbmeta digest</string>
+    <string name="p_crypto_state">Encryption state</string>
+    <string name="p_crypto_type">Encryption type</string>
+    <string name="p_debuggable">Debuggable build</string>
+    <string name="p_secure">Secure build</string>
+    <string name="p_zygote">Zygote configuration</string>
+    <string name="p_opengles">OpenGL ES version (encoded)</string>
+    <string name="p_lcd_density">LCD density</string>
+    <string name="p_use_vulkan">HWUI uses Vulkan</string>
+    <string name="p_heapsize">Dalvik maximum heap</string>
+    <string name="p_heapgrowthlimit">Dalvik heap growth limit</string>
+    <string name="p_vendor_patch">Vendor security patch</string>
+    <string name="p_baseband">Baseband version</string>
+    <string name="p_timezone">Time zone (property)</string>
+    <string name="p_qemu">QEMU kernel flag</string>
+</resources>
