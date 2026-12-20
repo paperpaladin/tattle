@@ -94,6 +94,6 @@ private fun sensorRateCapFields(context: Context): List<Field> = listOf(
         val capped = SensorLogic.rateCapApplies(target, Build.VERSION.SDK_INT, granted)
         "Target SDK $target, device SDK ${Build.VERSION.SDK_INT}, HIGH_SAMPLING_RATE_SENSORS " +
             (if (granted) "granted" else "not granted") +
-            if (capped) ": motion and position sensors are held to 200 Hz" else ": no 200 Hz cap from these three inputs"
+            if (capped) ": motion and position sensors are held to 200 Hz, and asking for the fastest rate is refused with a SecurityException" else ": no 200 Hz cap from these three inputs"
     },
 )

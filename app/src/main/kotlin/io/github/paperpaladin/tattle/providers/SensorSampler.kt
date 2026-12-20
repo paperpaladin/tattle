@@ -28,9 +28,13 @@ private const val MAX_FRAMES_KEPT = 8
 /**
  * Registers one listener for every sensor in `sensors` (except those in `skip`) at
  * SENSOR_DELAY_FASTEST on a HandlerThread, waits `windowMs` in total, then unregisters and stops the
- * thread. SENSOR_DELAY_FASTEST is the constant 0, so no explicit rate is passed and no
- * SecurityException comes from the 200 Hz cap: the system lowers the rate itself.
+ * thread. Observed on the Android 16 emulator: for an app targeting 31 or later without
+ * HIGH_SAMPLING_RATE_SENSORS, SENSOR_DELAY_FASTEST is refused with a SecurityException, not
+ * quietly lowered. In that case the sensor is registered again at 200 Hz, the fastest allowed.
  */
+/** 200 Hz, the fastest rate an app without HIGH_SAMPLING_RATE_SENSORS may ask for. */
+private const val SENSOR_CAPPED_PERIOD_US = 5000
+
 internal fun sensorTakeSnapshot(
     manager: SensorManager,
     sensors: List<Sensor>,
@@ -70,6 +74,14 @@ internal fun sensorTakeSnapshot(
             try {
                 if (!manager.registerListener(callback, sensor, SensorManager.SENSOR_DELAY_FASTEST, handler)) {
                     refused[sensor] = "registerListener returned false"
+                }
+            } catch (fastestRefused: SecurityException) {
+                try {
+                    if (!manager.registerListener(callback, sensor, SENSOR_CAPPED_PERIOD_US, handler)) {
+                        refused[sensor] = "registerListener returned false"
+                    }
+                } catch (t: Throwable) {
+                    refused[sensor] = t.toString()
                 }
             } catch (t: Throwable) {
                 refused[sensor] = t.toString()

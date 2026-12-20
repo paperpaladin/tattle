@@ -85,7 +85,7 @@ internal fun sensorReadingFields(
         },
         field(id("requested_rate"), label(R.string.sensor_requested_rate), "SensorManager.SENSOR_DELAY_FASTEST, Sensor.getMinDelay()") {
             val max = SensorLogic.maxHz(s.minDelay)?.let { ", the sensor's minimum delay allows ${SensorLogic.oneDecimal(it)} Hz" } ?: ""
-            "SENSOR_DELAY_FASTEST (0 µs between events)$max"
+            "SENSOR_DELAY_FASTEST (0 µs between events), or 200 Hz where Android refuses that$max"
         },
         field(id("additional_info_frames"), label(R.string.sensor_additional_info_frames), "SensorEventCallback.onSensorAdditionalInfo(SensorAdditionalInfo)", access) {
             val snap = snapshot.getOrThrow()
