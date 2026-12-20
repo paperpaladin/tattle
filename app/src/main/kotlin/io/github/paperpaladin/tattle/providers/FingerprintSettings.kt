@@ -87,7 +87,7 @@ private val SETTINGS: List<Triple<String, String, String?>> = listOf(
     Triple(SYSTEM, Settings.System.TEXT_SHOW_PASSWORD, "TEXT_SHOW_PASSWORD"),
 )
 
-internal fun settingsFields(context: Context): List<Field> = settingRows(context)
+internal fun settingsFields(context: Context): List<Field> = localeFields(context) + settingRows(context)
 
 private fun settingRows(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
@@ -136,5 +136,31 @@ private fun settingRows(context: Context): List<Field> {
             "fp.settings.font_weight_adjustment", s(R.string.fp_setting_font_weight), "Configuration.fontWeightAdjustment",
             stability = Stability.USER_CHANGEABLE, sensitive = true, minSdk = 31,
         ) { context.resources.configuration.fontWeightAdjustment },
+    )
+}
+
+private fun localeFields(context: Context): List<Field> {
+    fun s(id: Int) = context.getString(id)
+    val config = context.resources.configuration
+    return listOf(
+        field("fp.locale.default", s(R.string.fp_locale_default), "Locale.getDefault()", stability = Stability.USER_CHANGEABLE, sensitive = true) {
+            Locale.getDefault().toLanguageTag()
+        },
+        // Every language the user has added, in order of preference.
+        field("fp.locale.list", s(R.string.fp_locale_list), "LocaleList.getDefault()", stability = Stability.USER_CHANGEABLE, sensitive = true) {
+            LocaleList.getDefault().toLanguageTags()
+        },
+        // The locales the system image ships resources for. The same on every unit with this build.
+        field("fp.locale.available", s(R.string.fp_locale_available), "Resources.getSystem().getAssets().getLocales()") {
+            FingerprintHash.listSummary(Resources.getSystem().assets.locales.toList())
+        },
+        field("fp.locale.currency", s(R.string.fp_locale_currency), "Currency.getInstance(Locale.getDefault())", stability = Stability.USER_CHANGEABLE) {
+            Currency.getInstance(Locale.getDefault()).currencyCode
+        },
+        // The country and network code of the SIM, with no permission. Zero when there is no SIM.
+        field(
+            "fp.locale.mcc_mnc", s(R.string.fp_locale_mcc_mnc), "Configuration.mcc, Configuration.mnc",
+            stability = Stability.USER_CHANGEABLE, sensitive = true,
+        ) { "mcc ${config.mcc}, mnc ${config.mnc}" },
     )
 }
