@@ -5,6 +5,86 @@
 
     <string name="cell_row">%1$s (%2$s)</string>
     <string name="cell_no_manager">the system returned no TelephonyManager</string>
+    <string name="cell_no_subscription_manager">the system returned no SubscriptionManager</string>
+    <string name="cell_no_euicc_manager">the system returned no EuiccManager</string>
     <string name="cell_unset">the modem gave no value</string>
     <string name="cell_none">none</string>
+    <string name="cell_slot">slot %1$d</string>
+
+    <!-- System features -->
+    <string name="cell_feat_telephony">Feature: telephony</string>
+    <string name="cell_feat_subscription">Feature: telephony subscriptions</string>
+    <string name="cell_feat_radio_access">Feature: telephony radio access</string>
+    <string name="cell_feat_calling">Feature: telephony calling</string>
+    <string name="cell_feat_data">Feature: telephony data</string>
+    <string name="cell_feat_messaging">Feature: telephony messaging</string>
+    <string name="cell_feat_ims">Feature: telephony IMS</string>
+    <string name="cell_feat_euicc">Feature: eSIM (eUICC)</string>
+    <string name="cell_feat_satellite">Feature: telephony satellite</string>
+    <string name="cell_feat_gsm">Feature: GSM</string>
+    <string name="cell_feat_cdma">Feature: CDMA</string>
+
+    <!-- Network, SIM, phone -->
+    <string name="cell_net_operator_name">Network operator name</string>
+    <string name="cell_net_operator">Network operator (MCC and MNC)</string>
+    <string name="cell_net_mcc_mnc">Network MCC and MNC</string>
+    <string name="cell_net_country">Network country</string>
+    <string name="cell_net_roaming">Roaming on the network</string>
+    <string name="cell_sim_operator_name">SIM operator name</string>
+    <string name="cell_sim_operator">SIM operator (MCC and MNC)</string>
+    <string name="cell_sim_mcc_mnc">SIM MCC and MNC</string>
+    <string name="cell_sim_country">SIM country</string>
+    <string name="cell_sim_state">SIM state</string>
+    <string name="cell_phone_type">Phone type</string>
+    <string name="cell_modem_active">Active modems</string>
+    <string name="cell_modem_supported">Supported modems</string>
+    <string name="cell_data_state">Mobile data state</string>
+    <string name="cell_data_activity">Mobile data activity</string>
+    <string name="cell_sms_capable">Can send SMS</string>
+    <string name="cell_voice_capable">Can make voice calls</string>
+    <string name="cell_device_voice_capable">Device is voice capable</string>
+    <string name="cell_data_capable">Can use mobile data</string>
+    <string name="cell_concurrent">Voice and data at the same time</string>
+    <string name="cell_world_phone">World phone</string>
+    <string name="cell_tty">TTY mode supported</string>
+    <string name="cell_hac">Hearing aid compatible</string>
+    <string name="cell_rtt">Real-time text supported</string>
+    <string name="cell_carrier_id">SIM carrier ID</string>
+    <string name="cell_carrier_name">SIM carrier name</string>
+    <string name="cell_carrier_specific_id">Specific carrier ID</string>
+    <string name="cell_carrier_specific_name">Specific carrier name</string>
+    <string name="cell_carrier_from_plmn">Carrier ID from the SIM MCC and MNC</string>
+    <string name="cell_mms_ua">MMS user agent</string>
+    <string name="cell_mms_uaprof">MMS user agent profile URL</string>
+
+    <!-- Mobile data switches -->
+    <string name="cell_data_enabled">Mobile data switched on</string>
+    <string name="cell_data_roaming">Data roaming switched on</string>
+    <string name="cell_data_allowed">Data connection allowed</string>
+    <string name="cell_data_enabled_for">Mobile data on, for the reason</string>
+    <string name="cell_explain_switches_label">What the mobile data switches show</string>
+    <string name="explain_cell_switches">Whether mobile data and data roaming are switched on are settings the user chose, and any app with the ordinary, install-time ACCESS_NETWORK_STATE permission can read them. An app can use them to guess whether the user is abroad or avoiding mobile data, and to decide when to hold back a large download. On Android 13 and later the normal permission READ_BASIC_PHONE_STATE also unlocks the roaming switch.</string>
+
+    <!-- Emergency, subscriptions, eSIM -->
+    <string name="cell_is_emergency">Is an emergency number</string>
+    <string name="cell_sub_default">Default subscription ID</string>
+    <string name="cell_sub_data">Default data subscription ID</string>
+    <string name="cell_sub_voice">Default voice subscription ID</string>
+    <string name="cell_sub_sms">Default SMS subscription ID</string>
+    <string name="cell_sub_active_data">Active data subscription ID</string>
+    <string name="cell_sub_max">Most subscriptions active at once</string>
+    <string name="cell_sub_telephony">Subscription ID of this TelephonyManager</string>
+    <string name="cell_euicc_enabled">eSIM (eUICC) enabled</string>
+    <string name="cell_euicc_os">eUICC operating system version</string>
+    <string name="cell_euicc_none">the system returned no eUICC information</string>
+
+    <!-- Signal -->
+    <string name="cell_signal_none">the modem has not reported a signal strength yet</string>
+    <string name="cell_signal_level">Overall signal level</string>
+    <string name="cell_signal_time">Signal strength measured at</string>
+    <string name="cell_signal_rats">Radio technologies reporting a signal</string>
+    <string name="cell_signal_dbm">Signal strength</string>
+    <string name="cell_signal_asu">Signal strength, ASU</string>
+    <string name="cell_explain_signal_label">What the signal strength shows</string>
+    <string name="explain_cell_signal">Any app can read the signal strength of every radio technology the modem is using, with no permission. Compared over time it shows whether the user is moving, indoors or underground, and several readings from one place can narrow down where a phone is. The values come from the serving cell, so they do not name it.</string>
 </resources>
