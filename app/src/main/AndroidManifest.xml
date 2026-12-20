@@ -29,6 +29,13 @@
     <uses-permission
         android:name="android.permission.READ_NEARBY_STREAMING_POLICY"
         tools:ignore="ProtectedPermissions" />
+    <!-- Hardware tests: Bluetooth discovery on Android 11 and earlier, asking for a Wi-Fi scan,
+         and routing the test tone to the earpiece. -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <!-- NFC state, and details of the default payment app. -->
     <uses-permission android:name="android.permission.NFC" />
     <uses-permission android:name="android.permission.NFC_PREFERRED_PAYMENT_INFO" />

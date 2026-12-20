@@ -56,6 +56,8 @@ Granted at install, without a prompt:
 | `REQUEST_PASSWORD_COMPLEXITY` | How strong the screen lock is (none, low, medium or high), which any app that declares this can ask. |
 | `QUERY_ADVANCED_PROTECTION_MODE` | Whether Advanced Protection is switched on (Android 16 and later). |
 | `READ_NEARBY_STREAMING_POLICY` | The device policy on streaming apps and notifications to nearby devices. |
+| `VIBRATE` | The vibration hardware test. |
+| `BLUETOOTH_ADMIN` (Android 11 and earlier only), `CHANGE_WIFI_STATE`, `MODIFY_AUDIO_SETTINGS` | Hardware tests only: starting a Bluetooth scan on older Android, asking for one Wi-Fi scan, and sending the test tone to the earpiece. Nothing uses them outside those tests. |
 | `NFC`, `NFC_PREFERRED_PAYMENT_INFO` | NFC state, and the description of the default payment app. |
 | `TRANSMIT_IR` | The carrier frequencies of an infrared emitter, where there is one. The app never transmits. |
 | `USE_BIOMETRIC`, `USE_FINGERPRINT` | Whether a fingerprint or face is enrolled, which any app that declares these can ask. The app never shows a biometric prompt for this. |
@@ -68,6 +70,7 @@ Asked for only when you tap "Grant to reveal" in the section that uses it, and n
 |---|---|
 | `BLUETOOTH_CONNECT` | The Bluetooth adapter name on Android 12 and later. |
 | `BLUETOOTH_SCAN` | The Bluetooth scan mode and discovery state. Declared with `neverForLocation`. The app never starts a scan. |
+| `RECORD_AUDIO` | The microphone hardware test, which records three seconds from each microphone, plays it back and discards it. Asked for only when you start that test. |
 | `READ_PHONE_NUMBERS` | The phone number of each SIM. |
 | `POST_NOTIFICATIONS` | Declared so the notification permission state can be granted and compared. The app posts no notifications at present. |
 | `READ_PHONE_STATE` | SIM subscriptions, service state, voicemail number and other carrier details. |
