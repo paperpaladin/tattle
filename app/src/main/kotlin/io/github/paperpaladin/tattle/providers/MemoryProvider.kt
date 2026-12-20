@@ -49,10 +49,11 @@ private fun ramFields(context: Context): List<Field> {
     val info = runCatching { ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) } }
     val src = "ActivityManager.getMemoryInfo(), MemoryInfo."
     return listOf(
-        // Total RAM is the same on every boot and differs between models and RAM variants, so
-        // it is a standard fingerprint input. It is a little under the size on the box, because
+        // Total RAM differs between models and RAM variants, so it is a standard fingerprint input. It is a little under the size on the box, because
         // the kernel does not count memory the firmware keeps for itself.
-        field("memory.total", s(R.string.mem_total), src + "totalMem", stability = Stability.PERMANENT_HARDWARE) {
+// Observed on the emulator: the exact byte count moved by one 4096-byte page between two boots.
+        // A tracker rounds it to the nearest gigabyte, which does not move. The exact figure is per boot.
+        field("memory.total", s(R.string.mem_total), src + "totalMem", stability = Stability.PER_BOOT) {
             bytesValue(info.getOrThrow().totalMem)
         },
         // Not in the inventory. API 34: the size as sold, which can differ from totalMem.

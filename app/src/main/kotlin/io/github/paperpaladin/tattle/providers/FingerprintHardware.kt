@@ -79,7 +79,9 @@ private fun fpMemoryFields(context: Context): List<Field> {
     return listOf(
         // The RAM the kernel sees. It is a little under the advertised size and differs between
         // RAM variants of one model.
-        field("fp.memory.total_ram", s(R.string.fp_memory_total), "ActivityManager.MemoryInfo.totalMem", stability = Stability.PERMANENT_HARDWARE) {
+// Observed on the emulator: the exact byte count moved by one 4096-byte page between two boots.
+        // A tracker rounds it to the nearest gigabyte, which does not move. The exact figure is per boot.
+        field("fp.memory.total_ram", s(R.string.fp_memory_total), "ActivityManager.MemoryInfo.totalMem", stability = Stability.PER_BOOT) {
             FieldValue.Ok(info.getOrThrow().totalMem.toString(), "bytes")
         },
         field(

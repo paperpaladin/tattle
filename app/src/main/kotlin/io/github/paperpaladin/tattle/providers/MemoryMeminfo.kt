@@ -19,7 +19,7 @@ internal fun meminfoFields(meminfo: Result<List<MemoryLogic.MeminfoEntry>>): Lis
     }
     return entries.map { entry ->
         // MemTotal is the same number as totalMem above.
-        val stability = if (entry.name == "MemTotal") Stability.PERMANENT_HARDWARE else null
+        val stability = if (entry.name == "MemTotal") Stability.PER_BOOT else null // exact bytes move by a page between boots
         field("memory.meminfo.${MemoryLogic.meminfoId(entry.name)}", entry.name, "/proc/meminfo", stability = stability) {
             if (entry.bytes) bytesValue(entry.value) else entry.value
         }

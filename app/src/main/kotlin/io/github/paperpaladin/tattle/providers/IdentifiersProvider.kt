@@ -188,8 +188,9 @@ fun identifierFields(context: Context): List<Field> {
             stability = Stability.PER_INSTALL, sensitive = true,
         ) { MediaStore.getVersion(context) },
         field(
+            // A counter that rises whenever a media file is added or changed, so it carries no stability.
             "id.other.mediastore_generation", s(R.string.id_mediastore_generation), "MediaStore.getGeneration(VOLUME_EXTERNAL)",
-            stability = Stability.USER_CHANGEABLE, sensitive = true, minSdk = 30,
+            sensitive = true, minSdk = 30,
         ) { MediaStore.getGeneration(context, MediaStore.VOLUME_EXTERNAL) },
         field(
             "id.other.input_device_descriptors", s(R.string.id_input_descriptors), "InputDevice.getDescriptor()",

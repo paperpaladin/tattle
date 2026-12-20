@@ -224,8 +224,9 @@ private fun uptimeFields(context: Context): List<Field> {
             "System.currentTimeMillis() - SystemClock.elapsedRealtime()", stability = Stability.PER_BOOT,
         ) { Instant.ofEpochMilli(SystemParsers.bootTimeMillis(System.currentTimeMillis(), elapsed)) },
         field(
+            // A counter that rises on every boot, so it is the same only within one boot.
             "uptime.boot_count", s(R.string.sys_boot_count), "Settings.Global.BOOT_COUNT",
-            stability = Stability.UNTIL_FACTORY_RESET,
+            stability = Stability.PER_BOOT,
         ) { Settings.Global.getString(context.contentResolver, Settings.Global.BOOT_COUNT) },
         field("uptime.proc_uptime", s(R.string.sys_proc_uptime), "/proc/uptime") {
             val text = File("/proc/uptime").readText().trim()

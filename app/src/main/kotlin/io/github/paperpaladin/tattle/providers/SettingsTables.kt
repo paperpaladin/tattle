@@ -123,7 +123,11 @@ private fun tableRows(context: Context, table: SettingsTable): List<Field> {
             ids[i], context.getString(R.string.settings_key_label, table.name, key),
             if (constant != null) "Settings.${table.name}.getString($constant), constant found by reflection"
             else "Settings.${table.name}.getString(\"$key\"), hidden key, an attempt",
-            stability = if (key == "android_id") Stability.PER_APP_SIGNING_KEY else Stability.USER_CHANGEABLE,
+            stability = when (key) {
+                "android_id" -> Stability.PER_APP_SIGNING_KEY
+                "boot_count" -> Stability.PER_BOOT // rises on every boot
+                else -> Stability.USER_CHANGEABLE
+            },
             sensitive = settingsIsSensitive(key),
         ) {
             table.read(resolver, key)?.ifEmpty { context.getString(R.string.settings_empty_value) }
