@@ -53,6 +53,7 @@ import io.github.paperpaladin.tattle.model.Access
 import io.github.paperpaladin.tattle.model.Field
 import io.github.paperpaladin.tattle.model.FieldValue
 import io.github.paperpaladin.tattle.model.Section
+import io.github.paperpaladin.tattle.model.groupFields
 import io.github.paperpaladin.tattle.model.search
 
 @Composable
@@ -96,7 +97,7 @@ fun TattleApp(sections: List<Section>, loading: Boolean, amoled: Boolean, onAmol
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
                 query.isNotBlank() -> FieldList(search(sections, query), showHeaders = true)
-                open != null -> FieldList(listOf(open), showHeaders = false)
+                open != null -> GroupedFieldList(open)
                 else -> SectionList(sections, loading, amoled, onAmoled) { openId = it }
             }
         }
@@ -153,6 +154,45 @@ private fun FieldList(sections: List<Section>, showHeaders: Boolean) {
                 }
             }
             items(section.fields, key = { "${section.id}:${it.id}" }) { FieldRow(it) }
+        }
+    }
+}
+
+/** One section. A long one is split into groups that start collapsed, so 2,000 rows stay navigable. */
+@Composable
+private fun GroupedFieldList(section: Section) {
+    val groups = groupFields(section.fields)
+    if (section.fields.size <= 40 || groups.size < 2) {
+        FieldList(listOf(section), showHeaders = false)
+        return
+    }
+    var expanded by rememberSaveable(section.id) { mutableStateOf(emptyList<String>()) }
+    LazyColumn(Modifier.fillMaxSize()) {
+        groups.forEach { (name, fields) ->
+            val open = name in expanded
+            item(key = "group:$name") {
+                Row(
+                    Modifier.fillMaxWidth()
+                        .clickable { expanded = if (open) expanded - name else expanded + name }
+                        .padding(horizontal = 16.dp, vertical = 9.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        name,
+                        Modifier.weight(1f),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontFamily = FontFamily.Monospace,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    Text(
+                        stringResource(if (open) R.string.group_open else R.string.group_closed, fields.size),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                HorizontalDivider()
+            }
+            if (open) items(fields, key = { "${section.id}:${it.id}" }) { FieldRow(it) }
         }
     }
 }
