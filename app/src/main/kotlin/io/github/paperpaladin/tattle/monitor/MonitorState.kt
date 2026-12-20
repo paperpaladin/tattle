@@ -3,6 +3,8 @@ package io.github.paperpaladin.tattle.monitor
 
 import android.content.Context
 import android.content.Intent
+import android.os.Handler
+import android.os.Looper
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -15,10 +17,13 @@ import kotlinx.coroutines.flow.asStateFlow
 internal object MonitorState {
     /** Ten seconds more than the longest window the screen offers. */
     const val CAPACITY = 300
+    private const val STOP_GRACE_MILLIS = 1500L
 
     private val lock = Any()
     private val ring = RingBuffer<Sample>(CAPACITY)
     private var holders = 0
+    private val main = Handler(Looper.getMainLooper())
+    private var pendingStop: Runnable? = null
 
     private val sampleFlow = MutableStateFlow<List<Sample>>(emptyList())
     private val runningFlow = MutableStateFlow(false)
@@ -46,7 +51,11 @@ internal object MonitorState {
 
     fun acquire(context: Context) {
         val first = synchronized(lock) { holders++ == 0 }
-        if (first) {
+        if (!first) return
+        // A release a moment ago (a screen rotation) is cancelled: the service keeps running and the window is kept.
+        val cancelled = pendingStop?.also(main::removeCallbacks) != null
+        pendingStop = null
+        if (!cancelled) {
             synchronized(lock) { ring.clear(); sampleFlow.value = emptyList() }
             start(context)
         }
@@ -58,9 +67,18 @@ internal object MonitorState {
             holders == 0
         }
         if (last) {
-            runCatching { context.applicationContext.stopService(Intent(context.applicationContext, MonitorService::class.java)) }
-            refusalFlow.value = null
-            stoppedFlow.value = false
+            val app = context.applicationContext
+            // Held for a moment so a rotation, which releases and acquires again, does not restart the service.
+            val stop = Runnable {
+                pendingStop = null
+                if (synchronized(lock) { holders == 0 }) {
+                    runCatching { app.stopService(Intent(app, MonitorService::class.java)) }
+                    refusalFlow.value = null
+                    stoppedFlow.value = false
+                }
+            }
+            pendingStop = stop
+            main.postDelayed(stop, STOP_GRACE_MILLIS)
         }
     }
 
