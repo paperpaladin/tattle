@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="section_radio">Bluetooth, NFC, GNSS and USB</string>
+
+    <string name="radio_group_failed">Group %1$s could not be built</string>
+    <string name="radio_none_in_window">nothing arrived in %1$d ms</string>
+    <string name="radio_no_service">the system has no such service</string>
+    <string name="radio_granted">granted</string>
+    <string name="radio_denied">not granted</string>
+</resources>

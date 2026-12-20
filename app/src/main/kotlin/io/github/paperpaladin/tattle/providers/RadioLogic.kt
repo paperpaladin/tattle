@@ -8,6 +8,8 @@ import android.bluetooth.BluetoothProfile
 import android.bluetooth.BluetoothStatusCodes
 import android.location.GnssStatus
 import android.nfc.cardemulation.CardEmulation
+import android.ranging.RangingCapabilities
+import android.ranging.RangingManager
 import java.util.Locale
 
 // Pure decoding for the radio tab (Bluetooth, NFC, GNSS, USB, dock). No Context and no system call: only number to
@@ -76,18 +78,20 @@ fun btAddressTypeName(type: Int): String = when (type) {
     else -> radioUnknown(type)
 }
 
-/** Public profile constants, with the name shown for each. */
-val btProfiles: List<Pair<Int, String>> = listOf(
-    BluetoothProfile.HEADSET to "headset (HFP)",
-    BluetoothProfile.A2DP to "A2DP (media audio)",
-    BluetoothProfile.GATT to "GATT client",
-    BluetoothProfile.GATT_SERVER to "GATT server",
-    BluetoothProfile.HID_DEVICE to "HID device",
-    BluetoothProfile.HEARING_AID to "hearing aid",
-    BluetoothProfile.SAP to "SIM access (SAP)",
-    BluetoothProfile.LE_AUDIO to "LE Audio",
-    BluetoothProfile.HAP_CLIENT to "hearing access (HAP client)",
-    BluetoothProfile.CSIP_SET_COORDINATOR to "coordinated set (CSIP)",
+/** A public profile constant, its name, and the Android release that added it. */
+class BtProfile(val id: Int, val name: String, val minSdk: Int)
+
+val btProfiles: List<BtProfile> = listOf(
+    BtProfile(BluetoothProfile.HEADSET, "headset (HFP)", 11),
+    BtProfile(BluetoothProfile.A2DP, "A2DP (media audio)", 11),
+    BtProfile(BluetoothProfile.GATT, "GATT client", 18),
+    BtProfile(BluetoothProfile.GATT_SERVER, "GATT server", 18),
+    BtProfile(BluetoothProfile.SAP, "SIM access (SAP)", 23),
+    BtProfile(BluetoothProfile.HID_DEVICE, "HID device", 28),
+    BtProfile(BluetoothProfile.HEARING_AID, "hearing aid", 29),
+    BtProfile(BluetoothProfile.LE_AUDIO, "LE Audio", 33),
+    BtProfile(BluetoothProfile.HAP_CLIENT, "hearing access (HAP client)", 33),
+    BtProfile(BluetoothProfile.CSIP_SET_COORDINATOR, "coordinated set (CSIP)", 33),
 )
 
 fun btMajorClassName(major: Int): String = when (major) {
@@ -201,6 +205,27 @@ fun btInferredVersion(f: BtFeatures): String = when {
     f.phy2m || f.phyCoded || f.extendedAdvertising || f.periodicAdvertising -> "at least 5.0"
     f.le -> "at least 4.0"
     else -> "classic only, the version cannot be told"
+}
+
+// ---- Ranging (API 36) ----
+
+fun radioRangingTechName(tech: Int): String = when (tech) {
+    RangingManager.BLE_CS -> "Bluetooth channel sounding"
+    RangingManager.BLE_RSSI -> "Bluetooth signal strength"
+    RangingManager.UWB -> "ultra-wideband"
+    RangingManager.WIFI_NAN_RTT -> "Wi-Fi Aware round trip time"
+    RangingManager.WIFI_PD -> "Wi-Fi proximity detection"
+    RangingManager.WIFI_STA_RTT -> "Wi-Fi station round trip time"
+    else -> radioUnknown(tech)
+}
+
+fun radioRangingAvailabilityName(state: Int): String = when (state) {
+    RangingCapabilities.NOT_SUPPORTED -> "not supported"
+    RangingCapabilities.DISABLED_USER -> "switched off by the user"
+    RangingCapabilities.DISABLED_REGULATORY -> "disabled by regulation"
+    RangingCapabilities.DISABLED_USER_RESTRICTIONS -> "disabled by a user restriction"
+    RangingCapabilities.ENABLED -> "enabled"
+    else -> radioUnknown(state)
 }
 
 // ---- NFC ----

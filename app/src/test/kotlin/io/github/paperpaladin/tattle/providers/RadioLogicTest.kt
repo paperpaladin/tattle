@@ -85,6 +85,13 @@ class RadioLogicTest {
         assertEquals(emptyList<String>(), usbFunctionsOn(emptyMap()))
     }
 
+    @Test fun rangingAndProfiles() {
+        assertEquals("ultra-wideband", radioRangingTechName(0))
+        assertEquals("enabled", radioRangingAvailabilityName(3))
+        assertEquals("not supported", radioRangingAvailabilityName(0))
+        assertEquals(33, btProfiles.first { it.id == BluetoothProfile.LE_AUDIO }.minSdk)
+    }
+
     @Test fun dockAndExtras() {
         assertEquals("car dock", radioDockStateName(2))
         assertEquals("a=1; b=[1,2]", radioDumpExtras(mapOf("b" to intArrayOf(1, 2), "a" to 1)))
