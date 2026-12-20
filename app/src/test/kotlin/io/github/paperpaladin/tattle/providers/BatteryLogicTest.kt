@@ -22,6 +22,15 @@ class BatteryLogicTest {
         assertEquals(0.0, BatteryLogic.currentMilliamps(0, MICROAMPS, false), 0.0)
     }
 
+    @Test fun userChoicesOverrideTheGuesses() {
+        // 450000 with status discharging (3): guessed as microamperes and inverted, so -450 mA.
+        assertEquals(-450.0, BatteryLogic.milliamps(450_000, 3, BatteryLogic.UnitChoice.AUTO, BatteryLogic.SignChoice.AUTO), 1e-9)
+        assertEquals(450.0, BatteryLogic.milliamps(450_000, 3, BatteryLogic.UnitChoice.AUTO, BatteryLogic.SignChoice.AS_REPORTED), 1e-9)
+        assertEquals(-450_000.0, BatteryLogic.milliamps(450_000, 3, BatteryLogic.UnitChoice.MILLIAMPS, BatteryLogic.SignChoice.INVERTED), 1e-9)
+        // 15000 is guessed as milliamperes; the user says it is microamperes.
+        assertEquals(15.0, BatteryLogic.milliamps(15_000, 2, BatteryLogic.UnitChoice.MICROAMPS, BatteryLogic.SignChoice.AS_REPORTED), 1e-9)
+    }
+
     @Test fun scaleGuessedFromMagnitude() {
         assertEquals(MICROAMPS, BatteryLogic.guessScale(-450_000))
         assertEquals(MICROAMPS, BatteryLogic.guessScale(20_000))

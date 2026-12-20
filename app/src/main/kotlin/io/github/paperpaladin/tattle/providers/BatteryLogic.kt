@@ -16,7 +16,7 @@ internal object BatteryLogic {
 
     /**
      * The one conversion every current row goes through: raw reading to milliamperes, positive
-     * while charging. The user's manual switch (not built yet) passes its own scale and invert.
+     * while charging. The user's choices in the app settings arrive here through scaleFor and invertFor.
      */
     fun currentMilliamps(raw: Int, scale: CurrentScale, invert: Boolean): Double =
         raw / scale.perMilliamp * if (invert) -1 else 1
@@ -40,6 +40,27 @@ internal object BatteryLogic {
     // negative current, and this guess then inverts it wrongly. The manual invert switch is the fix.
     fun guessInvert(raw: Int, status: Int): Boolean =
         (status == STATUS_DISCHARGING && raw > 0) || (status == STATUS_CHARGING && raw < 0)
+
+    /** What the user chose for the unit and the sign of the current. AUTO keeps the guess. */
+    enum class UnitChoice { AUTO, MICROAMPS, MILLIAMPS }
+
+    enum class SignChoice { AUTO, AS_REPORTED, INVERTED }
+
+    fun scaleFor(choice: UnitChoice, raw: Int): CurrentScale = when (choice) {
+        UnitChoice.AUTO -> guessScale(raw)
+        UnitChoice.MICROAMPS -> CurrentScale.MICROAMPS
+        UnitChoice.MILLIAMPS -> CurrentScale.MILLIAMPS
+    }
+
+    fun invertFor(choice: SignChoice, raw: Int, status: Int): Boolean = when (choice) {
+        SignChoice.AUTO -> guessInvert(raw, status)
+        SignChoice.AS_REPORTED -> false
+        SignChoice.INVERTED -> true
+    }
+
+    /** Raw reading to milliamperes, positive while charging, with the user's choices applied. */
+    fun milliamps(raw: Int, status: Int, unit: UnitChoice, sign: SignChoice): Double =
+        currentMilliamps(raw, scaleFor(unit, raw), invertFor(sign, raw, status))
 
     fun watts(milliamps: Double, millivolts: Int): Double = milliamps / 1000 * millivolts / 1000
 
