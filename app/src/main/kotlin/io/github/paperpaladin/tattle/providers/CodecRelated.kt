@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // InlinedApi: the MIME constants are plain strings and are safe to use on older releases.
 @file:Suppress("InlinedApi")
+
 package io.github.paperpaladin.tattle.providers
 
 import android.content.Context
