@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <!-- Settings, locale and time. Labels are settings_*, explanations are explain_<field id with dots as underscores>.
+         An explanation named after a group applies to every row whose id starts with that group. -->
+    <string name="section_settings">Settings, locale and time</string>
+
+    <!-- Settings tables -->
+    <string name="settings_key_label">%1$s setting %2$s</string>
+    <string name="settings_table_summary_label">%1$s table, summary</string>
+    <string name="settings_empty_value">empty string</string>
+    <string name="settings_null_value">null: the key is not set, or does not exist on this release</string>
+    <string name="settings_table_summary">%1$d keys read (%2$d public constants, %3$d hidden-key attempts): %4$d readable, %5$d null, %6$d refused, %7$d other errors. %8$d keys skipped because the fingerprint tab already shows them as fp.settings rows.</string>
+    <string name="settings_table_refused">Refused keys by the target SDK limit named in the refusal: %1$s.</string>
+    <string name="explain_settings_global">Android keeps device-wide switches in the Global settings table. Any app can read a key that has a public constant, with no permission. Many of these describe the person: whether developer options and USB debugging are on, whether the phone is roaming, the device name, proxy and animation speeds. A key that is not a public constant is refused to an app that targets a recent Android release, with a message that names the highest target SDK still allowed. The same key was readable on Android 12 and earlier, so the refusal depends on what this app targets and on the Android version. The summary row counts each outcome. Names that hold personal data are marked sensitive and are left out of an export by default.</string>
+    <string name="explain_settings_secure">The Secure table holds per-user choices such as the keyboard, the enabled accessibility services, the location mode and the Android ID. Any app can read a key that has a public constant, with no permission. The enabled accessibility services and the default keyboard can reveal a disability or the language a person writes in. Hidden keys are refused to an app that targets a recent Android release, and the refusal names the limit. Names that hold personal data are marked sensitive and are left out of an export by default.</string>
+    <string name="explain_settings_system">The System table holds the user\'s display and sound preferences: brightness, screen timeout, font scale, ringtones and the sound of the dial pad. Any app can read these with no permission. Reading is allowed, writing needs the Modify system settings permission, which this app does not request. Ringtone URIs name the sounds the person chose, so they are marked sensitive.</string>
+
+    <!-- Locale -->
+    <string name="settings_locale_app">Per-app language of this app</string>
+    <string name="settings_locale_app_none">none set: this app follows the system language</string>
+    <string name="settings_locale_system">System languages, as the locale manager reports them</string>
+    <string name="settings_locale_override">Locale list this app declared to the system</string>
+    <string name="settings_locale_override_none">no override: the system uses the languages listed in the app\'s own locale configuration</string>
+    <string name="settings_regional_mu">Regional preference: temperature unit</string>
+    <string name="settings_regional_fw">Regional preference: first day of the week</string>
+    <string name="settings_regional_ca">Regional preference: calendar</string>
+    <string name="settings_regional_nu">Regional preference: numbering system</string>
+    <string name="settings_regional_hc">Regional preference: hour cycle</string>
+    <string name="settings_regional_not_set">not set in the locale tag: the language\'s own default applies</string>
+    <string name="explain_locale_regional">Since Android 14 a person can override the temperature unit, first day of the week, calendar, numbering system and hour cycle for their region. The choice is stored as extension keys on the locale tag, so every app that reads the default locale can see it. A person who changed these has a rarer combination than one who did not, which makes the tag more identifying. A missing key means the person kept the default.</string>
+    <string name="settings_measurement">Measurement system</string>
+    <string name="settings_first_day">First day of the week</string>
+    <string name="settings_weekend">Weekend days</string>
+    <string name="settings_calendar_type">Calendar type</string>
+    <string name="settings_currency_details">Currency of the default locale, with symbol and fraction digits</string>
+    <string name="settings_pattern">Best date or time pattern for skeleton %1$s</string>
+    <string name="settings_number_decimal">1234567.891 formatted</string>
+    <string name="settings_number_percent">0.256 formatted as a percentage</string>
+    <string name="settings_number_currency">1234.5 formatted as currency</string>
+    <string name="settings_number_symbols">Number symbols of the default locale</string>
+    <string name="settings_grammatical_app">Grammatical gender for this app</string>
+    <string name="settings_grammatical_config">Grammatical gender in this app\'s configuration</string>
+    <string name="settings_grammatical_system">Grammatical gender, system-wide</string>
+    <string name="explain_locale_grammatical">Android 14 lets a person state how they want to be addressed in languages that inflect by gender. The value for this app needs no permission. The system-wide value is protected by a permission only the system holds, so an ordinary app is refused and the refusal is shown. The value is marked sensitive because it is a statement about the person.</string>
+    <string name="settings_text_direction">Text direction</string>
+
+    <!-- Time and alarms -->
+    <string name="settings_dst_next">Next daylight saving or zone transition</string>
+    <string name="settings_dst_none">no further transition is known for this zone</string>
+    <string name="settings_dst_state">Daylight saving state</string>
+    <string name="settings_network_time">Network time clock</string>
+    <string name="settings_network_skew">Network time minus the device clock</string>
+    <string name="settings_gnss_time">GNSS (satellite) time clock</string>
+    <string name="settings_gnss_skew">GNSS time minus the device clock</string>
+    <string name="settings_alarm_next">Next alarm</string>
+    <string name="settings_alarm_creator">App that set the next alarm</string>
+    <string name="settings_alarm_none">no alarm is set</string>
+    <string name="settings_alarm_no_intent">the alarm has no intent to show</string>
+    <string name="settings_alarm_exact">May schedule exact alarms</string>
+    <string name="explain_alarm_next">Any app can ask when the next alarm is due, with no permission. The answer covers every alarm that any app set as an alarm clock, so it shows when the person plans to wake up. The time and the app that owns the alarm are both shown. They are marked sensitive and are left out of an export by default. The same read tells a tracker whether someone is on a night shift or keeps a regular schedule.</string>
+
+    <!-- Notifications and Do Not Disturb -->
+    <string name="settings_notify_manager">Notification service</string>
+    <string name="settings_notify_no_manager">the system has no notification service</string>
+    <string name="settings_notify_filter">Do Not Disturb state</string>
+    <string name="settings_policy_categories">Do Not Disturb allows these categories</string>
+    <string name="settings_policy_calls">Do Not Disturb allows calls from</string>
+    <string name="settings_policy_messages">Do Not Disturb allows messages from</string>
+    <string name="settings_policy_conversations">Do Not Disturb allows conversations from</string>
+    <string name="settings_policy_suppressed">Visual effects Do Not Disturb suppresses</string>
+    <string name="settings_policy_access">This app has Do Not Disturb access</string>
+    <string name="settings_zen_rules">Automatic Do Not Disturb rules</string>
+    <string name="settings_app_enabled">Notifications enabled for this app</string>
+    <string name="settings_app_importance">Notification importance for this app</string>
+    <string name="settings_app_paused">Notifications paused</string>
+    <string name="settings_bubbles_allowed">Bubbles allowed for this app (before Android 12)</string>
+    <string name="settings_bubbles_enabled">Bubbles enabled on this device</string>
+    <string name="settings_bubbles_preference">Bubble preference for this app</string>
+    <string name="settings_full_screen">May use full-screen intents</string>
+    <string name="settings_listener_access">Notification listener access</string>
+    <string name="settings_listener_not_applicable">not applicable: the check asks about one listener service, and this app declares none, so it would always say no. Which apps the person gave listener access appears in the enabled_notification_listeners attempt in the Secure table.</string>
+    <string name="settings_post_permission">Permission to post notifications</string>
+    <string name="explain_notify_policy">The Do Not Disturb state needs no permission. The detailed policy (who may still ring through, which effects are hidden) is tied to Do Not Disturb access, which the person grants in settings. Whether it is refused without that access is not stated in the reference, so it is attempted and the result is shown. A schedule that silences the phone at night is personal, so these values are marked sensitive.</string>
+
+    <!-- Roles and defaults -->
+    <string name="settings_role">Role %1$s (since API %2$s)</string>
+    <string name="settings_role_unavailable">not available on this device</string>
+    <string name="settings_role_available">available; held by this app: %1$s</string>
+    <string name="settings_default_none">none found</string>
+    <string name="settings_default_chooser">none chosen: Android would ask each time</string>
+    <string name="settings_default_sms">Default SMS app</string>
+    <string name="settings_default_dialer">Default phone app</string>
+    <string name="settings_system_dialer">System phone app</string>
+    <string name="settings_default_browser">Default browser</string>
+    <string name="settings_default_launcher">Home screen app</string>
+    <string name="settings_default_assistant">Default assistant</string>
+    <string name="settings_default_spell">Spell checker setting</string>
+    <string name="settings_default_autofill">Autofill service setting</string>
+    <string name="settings_autofill_service">Autofill service, as the autofill manager reports it</string>
+    <string name="settings_speech_available">Speech recognition available</string>
+    <string name="settings_speech_on_device">On-device speech recognition available</string>
+    <string name="settings_speech_services">Speech recognition services</string>
+    <string name="explain_role_default">A role holder cannot be listed by an ordinary app, but the default apps can be found by asking what a standard action resolves to. Because this app may see every installed package, the answer names the app. The default browser, messaging app, phone app, home screen and assistant describe how the person uses the phone and which vendor they trust with it, so they are marked sensitive. The role rows say only whether a role exists on this device and whether this app holds it.</string>
+
+    <!-- Clipboard -->
+    <string name="settings_clipboard_has">Clipboard holds a clip</string>
+    <string name="settings_clipboard_label">Label of the clip</string>
+    <string name="settings_clipboard_mime">Types of the clip</string>
+    <string name="settings_clipboard_time">When the clip was copied</string>
+    <string name="settings_clipboard_styled">Clip contains styled text</string>
+    <string name="settings_clipboard_class">Text classification state</string>
+    <string name="settings_clipboard_scores">Text classification scores</string>
+    <string name="settings_clipboard_flags">Flags set by the copying app</string>
+    <string name="settings_clipboard_content">Content of the clip</string>
+    <string name="settings_clipboard_empty">no clip, or the clipboard is not readable now</string>
+    <string name="settings_clipboard_no_label">no label</string>
+    <string name="settings_clipboard_not_read">not read: this section never opens the clip itself</string>
+    <string name="explain_clipboard">This section reads the description of the clip, not the clip. The description tells an app what kind of thing was copied (plain text, an address, a link), when it was copied and how confident the text classifier is that it is a link, an email address or a phone number. Since Android 10 only the app in the foreground, or the default keyboard, may read the clipboard at all. Since Android 12 the system shows a paste notice when an app reads the content of a clip that came from another app. The documentation audit for this project says that reading only the description shows no such notice. That has been read in the documentation and has not been tried on a device. The content is never read here.</string>
+
+    <!-- Accounts and wallpaper -->
+    <string name="settings_account_type">Accounts of type %1$s visible to this app</string>
+    <string name="settings_account_none">none visible</string>
+    <string name="explain_account">Since Android 8 an app is shown only the accounts whose sign-in app shares its signing key, or which that app or the person made visible to it. For this app that is nothing, however many accounts the person has. The empty answer is the result, not a failure. The sign-in app types that the fingerprint tab lists show which account apps are installed, not which accounts the person holds.</string>
+    <string name="settings_wallpaper_supported">Wallpaper supported</string>
+    <string name="settings_wallpaper_allowed">Changing the wallpaper is allowed</string>
+    <string name="settings_wallpaper_width">Wallpaper width the system would like</string>
+    <string name="settings_wallpaper_height">Wallpaper height the system would like</string>
+</resources>
