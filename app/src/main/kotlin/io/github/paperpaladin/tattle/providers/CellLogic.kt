@@ -195,3 +195,7 @@ fun cellNetworkTypeMask(mask: Long): String {
     if (mask == 0L) return "none (0)"
     return (1..20).filter { mask and (1L shl (it - 1)) != 0L }.joinToString(", ") { cellNetworkTypeName(it) }
 }
+
+private val imsRegistrations = mapOf(0 to "not registered", 1 to "registering", 2 to "registered")
+
+fun cellImsRegistrationName(state: Int): String = cellName(imsRegistrations, state)

@@ -83,6 +83,7 @@ class CellLogicTest {
 
     @Test fun ims() {
         assertEquals("subscription inactive", cellImsReasonName(5))
+        assertEquals("registered", cellImsRegistrationName(2))
         assertEquals("Wi-Fi preferred", cellWifiCallingModeName(2))
         assertEquals("not supported by the carrier", cellMultiSimName(2))
     }
