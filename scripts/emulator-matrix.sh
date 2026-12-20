@@ -1,0 +1,76 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Boots a headless emulator per API level, runs the instrumented smoke test, takes a
+# screenshot and compares a sample of the app's values with `adb shell getprop`.
+# Usage: ANDROID_HOME=... scripts/emulator-matrix.sh [api ...]   (default: 26 29 31 33 37.2)
+set -u
+sdk=${ANDROID_HOME:?set ANDROID_HOME}
+adb="$sdk/platform-tools/adb -s emulator-5580"
+out=build/emulator-matrix
+# avdmanager and the emulator disagree on the default AVD directory when XDG_CONFIG_HOME is set.
+export ANDROID_AVD_HOME="${ANDROID_AVD_HOME:-$HOME/.android/avd}"
+mkdir -p "$ANDROID_AVD_HOME"
+mkdir -p "$out"
+[ $# -gt 0 ] || set -- 26 29 31 33 37.2
+status=0
+
+for api in "$@"; do
+    avd="tattle-$api"
+    "$sdk/emulator/emulator" -list-avds | grep -qx "$avd" ||
+        echo no | "$sdk/cmdline-tools/latest/bin/avdmanager" create avd -n "$avd" -d pixel_5 \
+            -k "system-images;android-$api;google_apis;x86_64" >"$out/$api.avd.log" 2>&1 ||
+        { echo "API $api: could not create AVD, see $out/$api.avd.log"; status=1; continue; }
+    "$sdk/emulator/emulator" -avd "$avd" -port 5580 -no-window -no-audio -no-boot-anim -no-metrics \
+        -no-snapshot -gpu swangle_indirect >"$out/$api.emulator.log" 2>&1 &
+    tries=0
+    until [ "$($adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; do
+        tries=$((tries + 1))
+        if [ $tries -gt 450 ]; then
+            echo "API $api: emulator did not boot in 15 minutes, see $out/$api.emulator.log"
+            status=1
+            break
+        fi
+        sleep 2
+    done
+    if [ $tries -gt 450 ]; then
+        kill $! 2>/dev/null
+        wait
+        continue
+    fi
+
+    ANDROID_SERIAL=emulator-5580 ./gradlew -q installDebug
+    $adb shell am start -W -n io.github.paperpaladin.tattle.debug/io.github.paperpaladin.tattle.MainActivity >/dev/null
+    sleep 4
+    $adb exec-out screencap -p >"$out/$api.png"
+
+    $adb logcat -c
+    if ANDROID_SERIAL=emulator-5580 ./gradlew -q connectedDebugAndroidTest; then
+        echo "API $api: smoke test passed"
+    else
+        echo "API $api: smoke test FAILED"
+        status=1
+    fi
+    $adb logcat -d -s TattleSmoke:I | sed -n 's/.*TattleSmoke: //p' >"$out/$api.fields.txt"
+
+    # Field id on the left, the system property it should equal on the right.
+    while read -r id prop; do
+        ours=$(sed -n "s/^$id=//p" "$out/$api.fields.txt")
+        theirs=$($adb shell getprop "$prop" | tr -d '\r')
+        if [ "$ours" = "$theirs" ]; then
+            echo "API $api: $id matches $prop"
+        else
+            echo "API $api: $id MISMATCH app='$ours' getprop='$theirs'"
+            status=1
+        fi
+    done <<EOF
+build.model ro.product.model
+build.fingerprint ro.build.fingerprint
+build.version.sdk ro.build.version.sdk
+build.version.security_patch ro.build.version.security_patch
+EOF
+    grep -E '^build\.(serial|soc_model)=' "$out/$api.fields.txt" | sed "s/^/API $api: /"
+
+    $adb emu kill >/dev/null
+    wait
+done
+exit $status

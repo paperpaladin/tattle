@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle
 
+import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.paperpaladin.tattle.providers.loadSections
@@ -18,7 +19,9 @@ class ProvidersSmokeTest {
         assertTrue(sections.isNotEmpty())
         val ids = HashSet<String>()
         for (section in sections) for (field in section.fields) {
-            assertTrue("blank value: ${field.id}", field.value.text(context.resources).isNotBlank())
+            val text = field.value.text(context.resources)
+            Log.i("TattleSmoke", "${field.id}=$text") // read back by scripts/emulator-matrix.sh
+            assertTrue("blank value: ${field.id}", text.isNotBlank())
             assertTrue("blank label: ${field.id}", field.label.isNotBlank())
             assertTrue("duplicate id: ${field.id}", ids.add(field.id))
         }
