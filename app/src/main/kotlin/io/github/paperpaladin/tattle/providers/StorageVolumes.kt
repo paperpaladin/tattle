@@ -61,8 +61,10 @@ internal fun volumeFields(context: Context): List<Field> {
         // media database changes substantially. Until then it is the same for every app, so it
         // is treated as an identifier. What the string contains was not checked.
         field(
-            "storage.mediastore.version", context.getString(R.string.sto_media_version), "MediaStore.getVersion(Context)",
-            stability = Stability.UNTIL_FACTORY_RESET, sensitive = true,
+            // Observed on the Android 16 emulator: the value changed across an uninstall and reinstall.
+            // For targetSdk 36 and later the platform gives each app its own, so it is per install.
+            "storage.mediastore.version", context.getString(R.string.sto_media_version), "MediaStore.getVersion(Context), per app for targetSdk 36+",
+            stability = Stability.PER_INSTALL, sensitive = true,
         ) { MediaStore.getVersion(context) },
     )
 }
