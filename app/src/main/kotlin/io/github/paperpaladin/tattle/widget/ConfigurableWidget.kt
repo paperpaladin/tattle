@@ -71,7 +71,7 @@ internal class ConfigurableWidget : GlanceAppWidget() {
                     rows.chunked(2).forEachIndexed { index, pair ->
                         if (index > 0) Spacer(GlanceModifier.height(TILE_GAP.dp))
                         Row(modifier = GlanceModifier.fillMaxWidth().defaultWeight()) {
-                            Tile(pair[0], GlanceModifier.defaultWeight().fillMaxHeight())
+                            Tile(pair[0], GlanceModifier.defaultWeight().fillMaxHeight(), wide = pair.size == 1)
                             // The last tile of an odd count takes the whole row.
                             if (pair.size > 1) {
                                 Spacer(GlanceModifier.width(TILE_GAP.dp))
@@ -93,15 +93,18 @@ internal class ConfigurableWidget : GlanceAppWidget() {
 
 private const val TILE_GAP = 8
 
-/** A tonal tile: the label over the value. A "part / whole" value shows its part, since the label says what it is. */
+/**
+ * A tonal tile: the label over the value. A half-width tile has no room for a "part / whole" value,
+ * so it shows the part, and the label says what it is. A tile with a row to itself shows both.
+ */
 @Composable
-private fun Tile(row: ValueRow, modifier: GlanceModifier) {
+private fun Tile(row: ValueRow, modifier: GlanceModifier, wide: Boolean = false) {
     Column(
         modifier = modifier.background(ImageProvider(R.drawable.widget_tile)).padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(row.label, style = WidgetStyle.tileLabel, maxLines = 1)
-        Text(row.value.substringBefore(" / "), style = WidgetStyle.tileValue, maxLines = 1)
+        Text(if (wide) row.value else row.value.substringBefore(" / "), style = WidgetStyle.tileValue, maxLines = 1)
     }
 }
 

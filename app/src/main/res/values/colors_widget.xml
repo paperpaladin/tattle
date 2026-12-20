@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
-    <!-- The widgets and their picker preview. Before Android 12 there are no wallpaper colours, so these are the Material 3 baseline roles the app itself uses: surface container, on surface, on surface variant, primary, secondary container, on secondary container, surface variant. values-v31 replaces them with the wallpaper colours. -->
+    <!-- The widgets and their picker preview. Before Android 12 there are no wallpaper colours, so these are the Material 3 baseline roles the app itself uses: surface container, on surface, on surface variant, primary, secondary container, on secondary container, surface variant. values-v31 replaces them with the wallpaper colours. The three text colours are repeated in WidgetUi.kt. -->
     <color name="widget_container">#FFF3EDF7</color>
     <color name="widget_on_surface">#FF1D1B20</color>
     <color name="widget_on_surface_variant">#FF49454F</color>
