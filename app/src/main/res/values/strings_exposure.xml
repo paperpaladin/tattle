@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="exposure_heading">Privacy exposure</string>
+    <string name="sections_heading">Everything, by subject</string>
+    <string name="exposure_about">About this group</string>
+    <string name="exposure_source">Built from the values in the other sections. Nothing extra is read.</string>
+
+    <string name="tier_none">Readable with no permission</string>
+    <string name="tier_normal">Granted at install without asking</string>
+    <string name="tier_runtime">Needs a permission you approve</string>
+    <string name="tier_special">Needs special access</string>
+    <string name="tier_elevated">Only through Shizuku or root</string>
+
+    <string name="tier_none_about">%1$d values, %2$d readable on this phone and %3$d refused or absent. Any app you install can read the readable ones the moment it starts, without asking you and without your being told.</string>
+    <string name="tier_normal_about">%1$d values, %2$d readable and %3$d refused or absent. These sit behind permissions that Android grants at install. You are never asked, and the permissions are listed only in the app\'s details.</string>
+    <string name="tier_runtime_about">%1$d values, %2$d readable now and %3$d not. An app has to ask for these in a system dialog, and you can refuse. This app asks only when you tap Grant to reveal.</string>
+    <string name="tier_special_about">%1$d values, %2$d readable now and %3$d not. These need a switch you turn on yourself in system settings, such as Usage access.</string>
+    <string name="tier_elevated_about">%1$d values, %2$d readable and %3$d not. An ordinary app cannot read these. They are shown as refused until the Shizuku or root option is added and switched on.</string>
+
+    <string name="lab_title">Fingerprint lab</string>
+    <string name="lab_how">How to use this</string>
+    <string name="lab_how_text">Each line below is one hash over many values that an app can read with no permission. Note a hash, uninstall this app, install it again and compare. A hash that comes back the same is a label for this phone that survives reinstalling, and any app could compute it. Nothing is stored: the hash is worked out again each time from what the phone reports.</string>
+    <string name="lab_hardware">Hardware only</string>
+    <string name="lab_reinstall">Survives reinstall</string>
+    <string name="lab_settings">Including your settings</string>
+    <string name="lab_value">%1$s, from %2$d values</string>
+    <string name="lab_source">SHA-256 over every value that needs no permission, is readable now, and is marked %1$s</string>
+    <string name="lab_makeup">Where the values come from</string>
+    <string name="lab_no_inputs">no value qualified</string>
+
+    <string name="explain_exposure_lab_hardware">Values fixed by the hardware and its drivers: sensor list, camera details, GPU limits, codec list and the like. Phones of the same model on the same firmware largely share them, so this hash narrows you to a model more than to one phone.</string>
+    <string name="explain_exposure_lab_reinstall">Adds values that stay the same until a factory reset or that are tied to the app\'s signing key. If this hash is unchanged after you reinstall, it identifies this phone to the app for as long as those values last.</string>
+    <string name="explain_exposure_lab_with_settings">Adds your own choices: languages, font size, keyboards, ringtone and other settings. These make the hash far more individual, and it changes whenever you change one of them.</string>
+</resources>
