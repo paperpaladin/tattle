@@ -517,6 +517,45 @@ signal("web.audio.max_channel_count", function () { return liveAudio().destinati
 signal("web.audio.channel_count", function () { return liveAudio().destination.channelCount; });
 signal("web.audio.state", function () { return liveAudio().state; });
 
+// ---- fonts ----
+
+// Families shipped with Android, added by phone makers, or common on desktop systems.
+var FONT_CANDIDATES = [
+  "Roboto", "Roboto Condensed", "Roboto Mono", "Roboto Flex", "Roboto Serif", "Noto Sans", "Noto Serif",
+  "Noto Sans CJK JP", "Noto Sans CJK SC", "Noto Sans Arabic", "Noto Sans Devanagari", "Noto Color Emoji",
+  "Droid Sans", "Droid Sans Mono", "Droid Serif", "Cutive Mono", "Coming Soon", "Dancing Script",
+  "Carrois Gothic SC", "Source Sans Pro", "Google Sans", "Google Sans Text", "Product Sans",
+  "SamsungOne", "Samsung Sans", "SEC Roboto Light", "One UI Sans", "OnePlus Sans", "OnePlus Slate",
+  "MiSans", "Mi Lan Pro", "HarmonyOS Sans", "OPPO Sans", "Nothing Font",
+  "Arial", "Helvetica", "Helvetica Neue", "Times New Roman", "Courier New", "Verdana", "Georgia",
+  "Tahoma", "Trebuchet MS", "Comic Sans MS", "Segoe UI", "Calibri", "San Francisco", "Menlo",
+  "Ubuntu", "DejaVu Sans", "Liberation Sans", "Open Sans", "Lato", "Fira Sans"
+];
+
+// A family is present if text set in it, with a generic fallback, is not the width of the
+// same text in the fallback alone. Three fallbacks, so a family that is itself one of the
+// defaults is still found through the other two.
+var detectedFonts = once(function () {
+  var g = need(document.createElement("canvas").getContext("2d"), "canvas.getContext('2d')");
+  var sample = "mmMwWLliI0O&1 The five boxing wizards jump";
+  var fallbacks = ["monospace", "sans-serif", "serif"];
+  function width(family) {
+    g.font = "72px " + family;
+    return g.measureText(sample).width;
+  }
+  var fallbackWidths = fallbacks.map(width);
+  return FONT_CANDIDATES.filter(function (name) {
+    return fallbacks.some(function (fallback, i) {
+      return width("'" + name + "', " + fallback) !== fallbackWidths[i];
+    });
+  });
+});
+
+signal("web.fonts.detected", function () { return detectedFonts(); });
+// The same list again. Kotlin hashes this copy.
+signal("web.fonts.hash", function () { return detectedFonts(); });
+signal("web.fonts.candidates", function () { return FONT_CANDIDATES; });
+
 // ---- report ----
 
 Promise.all(pending).then(function () {

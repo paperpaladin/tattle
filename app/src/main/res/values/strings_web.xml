@@ -116,4 +116,9 @@
     <string name="web_audio_channel_count">Output channels in use</string>
     <string name="web_audio_state">Audio context state</string>
     <string name="explain_web_audio">The page generates a short tone, passes it through an audio compressor and reads the resulting numbers. Nothing is played and the microphone is not used. The arithmetic differs slightly between browser versions and processor types, so the result is the same on each visit and can differ between devices. The other rows describe the audio output. No permission is needed.</string>
+
+    <string name="web_fonts_detected">Fonts detected</string>
+    <string name="web_fonts_hash">Fonts detected, SHA-256</string>
+    <string name="web_fonts_candidates">Fonts tested for</string>
+    <string name="explain_web_fonts">A page cannot list your fonts, but it can test for each one: it measures a line of text in a named font and compares the width with the same text in a default font. No permission is needed. Phone makers ship their own fonts, so the set that is present points to the brand and sometimes the Android version. Tattle tests a fixed list. A real script may test several hundred.</string>
 </resources>

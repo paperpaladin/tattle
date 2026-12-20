@@ -187,6 +187,10 @@ internal val webSignals: List<WebSignal> = listOf(
     WebSignal("web.audio.max_channel_count", R.string.web_audio_max_channel_count, "new AudioContext().destination.maxChannelCount", changeable),
     WebSignal("web.audio.channel_count", R.string.web_audio_channel_count, "new AudioContext().destination.channelCount"),
     WebSignal("web.audio.state", R.string.web_audio_state, "new AudioContext().state"),
+
+    WebSignal("web.fonts.detected", R.string.web_fonts_detected, "context.measureText(sample).width for each candidate family, compared with monospace, sans-serif and serif", changeable),
+    WebSignal("web.fonts.hash", R.string.web_fonts_hash, "SHA-256 of the detected font families joined with \", \"", changeable, sensitive = true, hash = true),
+    WebSignal("web.fonts.candidates", R.string.web_fonts_candidates, "the fixed list in fingerprint.js"),
 )
 
 fun webFingerprintFields(context: Context): List<Field> {
