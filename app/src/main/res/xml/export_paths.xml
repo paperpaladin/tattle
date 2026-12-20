@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Only cache/exports can be shared. Nothing else the app stores is reachable through the provider. -->
+<paths>
+    <cache-path name="exports" path="exports/" />
+</paths>
