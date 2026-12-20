@@ -20,6 +20,8 @@ private val providers: List<Triple<String, Int, (Context) -> List<Field>>> = lis
     Triple("audio", R.string.section_audio, ::audioFields),
     Triple("codec", R.string.section_codec, ::codecFields),
     Triple("sensor", R.string.section_sensor, ::sensorFields),
+    Triple("network", R.string.section_network, ::networkFields),
+    Triple("cellular", R.string.section_cellular, ::cellularFields),
     Triple("identifiers", R.string.section_identifiers, ::identifierFields),
     Triple("fingerprint", R.string.section_fingerprint, ::fingerprintFields),
     Triple("web", R.string.section_web, ::webFingerprintFields),
