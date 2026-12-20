@@ -25,7 +25,7 @@ fun elevatedFields(context: Context): List<Field> {
     val status = run.row("elevated.status", context.getString(R.string.elevated_status), "ElevatedSettings.mode") {
         context.getString(R.string.elevated_status_on, via)
     }
-    return listOf(status) + getpropRows(run)
+    return listOf(status) + getpropRows(run) + cpuLoadRows(run) + thermalRows(run) + gpuSysfsRows(run)
 }
 
 /** One section's worth of elevated commands: the access to tag rows with and what is left of the time budget. */
