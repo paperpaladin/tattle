@@ -26,35 +26,31 @@ private fun keyNamesOf(keys: List<*>?): List<String> = keys.orEmpty().mapNotNull
  * The request, result and session lists are counted, and their vendor keys are named.
  */
 internal fun CameraRows.keyRows(): List<Field> {
-    fun listRow(name: String, label: Int, source: String, minSdk: Int = 0, keys: () -> List<String>) =
-        row(name, label, source, minSdk) { keys().takeIf { it.isNotEmpty() }?.let { "${it.size} keys: ${it.joinToString(", ")}" } }
-
-    fun vendorRow(name: String, label: Int, source: String, minSdk: Int = 0, keys: () -> List<String>) =
-        row(name, label, source, minSdk) {
-            val all = keys()
-            if (all.isEmpty()) null else "${all.size} keys, ${all.count(::cameraIsVendorKey)} vendor: " +
-                (all.filter(::cameraIsVendorKey).joinToString(", ").ifEmpty { "none" })
-        }
+    fun vendorText(all: List<String>): String? =
+        if (all.isEmpty()) null else "${all.size} keys, ${all.count(::cameraIsVendorKey)} vendor: " +
+            (all.filter(::cameraIsVendorKey).joinToString(", ").ifEmpty { "none" })
 
     return listOf(
-        listRow("keys.available", R.string.cam_keys_available, "CameraCharacteristics.getKeys()") { keyNames(chars.keys) },
+        row("keys.available", R.string.cam_keys_available, "CameraCharacteristics.getKeys()") {
+            keyNames(chars.keys).takeIf { it.isNotEmpty() }?.let { "${it.size} keys: ${it.joinToString(", ")}" }
+        },
         row("keys.vendor", R.string.cam_keys_vendor, "CameraCharacteristics.getKeys(), names not starting with \"android.\"") {
             keyNames(chars.keys).filter(::cameraIsVendorKey).takeIf { it.isNotEmpty() }
         },
-        vendorRow("keys.request", R.string.cam_keys_request, "CameraCharacteristics.getAvailableCaptureRequestKeys()") {
-            keyNamesOf(chars.availableCaptureRequestKeys)
+        row("keys.request", R.string.cam_keys_request, "CameraCharacteristics.getAvailableCaptureRequestKeys()") {
+            vendorText(keyNamesOf(chars.availableCaptureRequestKeys))
         },
-        vendorRow("keys.result", R.string.cam_keys_result, "CameraCharacteristics.getAvailableCaptureResultKeys()") {
-            keyNamesOf(chars.availableCaptureResultKeys)
+        row("keys.result", R.string.cam_keys_result, "CameraCharacteristics.getAvailableCaptureResultKeys()") {
+            vendorText(keyNamesOf(chars.availableCaptureResultKeys))
         },
-        vendorRow("keys.session", R.string.cam_keys_session, "CameraCharacteristics.getAvailableSessionKeys()", 28) {
-            keyNamesOf(chars.availableSessionKeys)
+        row("keys.session", R.string.cam_keys_session, "CameraCharacteristics.getAvailableSessionKeys()", 28) {
+            vendorText(keyNamesOf(chars.availableSessionKeys))
         },
-        vendorRow("keys.physical_request", R.string.cam_keys_physical_request, "CameraCharacteristics.getAvailablePhysicalCameraRequestKeys()", 28) {
-            keyNamesOf(chars.availablePhysicalCameraRequestKeys)
+        row("keys.physical_request", R.string.cam_keys_physical_request, "CameraCharacteristics.getAvailablePhysicalCameraRequestKeys()", 28) {
+            vendorText(keyNamesOf(chars.availablePhysicalCameraRequestKeys))
         },
-        vendorRow("keys.session_characteristics", R.string.cam_keys_session_characteristics, "CameraCharacteristics.getAvailableSessionCharacteristicsKeys()", 35) {
-            keyNamesOf(chars.availableSessionCharacteristicsKeys)
+        row("keys.session_characteristics", R.string.cam_keys_session_characteristics, "CameraCharacteristics.getAvailableSessionCharacteristicsKeys()", 35) {
+            vendorText(keyNamesOf(chars.availableSessionCharacteristicsKeys))
         },
     )
 }

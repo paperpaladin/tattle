@@ -29,7 +29,7 @@ internal fun CameraRows.lensRows(): List<Field> = listOf(
         if (size == null || focal == null) {
             null
         } else {
-            focal.mapNotNull { cameraEquivalentFocal35(it, size.first, size.second) }.takeIf { it.isNotEmpty() }
+            focal.toList().mapNotNull { cameraEquivalentFocal35(it, size.first, size.second) }.takeIf { it.isNotEmpty() }
                 ?.joinToString(", ") { trimNumber(it, 1) }?.let { cameraOk(it, "mm") }
         }
     },
@@ -39,7 +39,7 @@ internal fun CameraRows.lensRows(): List<Field> = listOf(
         if (size == null || focal == null) {
             null
         } else {
-            focal.mapNotNull { f -> cameraFieldOfViewText(f, size.first, size.second)?.let { "${trimNumber(f, 2)} mm: $it" } }
+            focal.toList().mapNotNull { f -> cameraFieldOfViewText(f, size.first, size.second)?.let { "${trimNumber(f, 2)} mm: $it" } }
                 .takeIf { it.isNotEmpty() }?.joinToString("; ")?.let { cameraOk(it, "degrees, horizontal x vertical") }
         }
     },
