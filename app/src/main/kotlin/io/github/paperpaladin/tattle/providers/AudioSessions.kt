@@ -4,8 +4,6 @@ package io.github.paperpaladin.tattle.providers
 import android.content.Context
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
-import android.os.Build
-import androidx.annotation.RequiresApi
 import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.model.Field
 import io.github.paperpaladin.tattle.model.FieldValue
@@ -30,16 +28,11 @@ internal fun audioSessionFields(context: Context, audio: AudioManager): List<Fie
     rows += field("audio.sessions.explanation", context.getString(R.string.audio_sessions_explanation_label), "AudioManager.registerAudioPlaybackCallback(), registerAudioRecordingCallback()") {
         context.getString(R.string.explain_audio_sessions)
     }
-    rows += if (Build.VERSION.SDK_INT >= 26) {
-        audioPlaybackRows(context, audio)
-    } else {
-        listOf(field("audio.playback.count", context.getString(R.string.audio_playback_count), PLAYBACK_SOURCE, minSdk = 26) { null })
-    }
+    rows += audioPlaybackRows(context, audio)
     rows += audioRecordingRows(context, audio)
     return rows
 }
 
-@RequiresApi(26)
 private fun audioPlaybackRows(context: Context, audio: AudioManager): List<Field> {
     fun s(id: Int, vararg a: Any) = context.getString(id, *a)
     val configs = try {
