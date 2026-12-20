@@ -1,0 +1,256 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.paperpaladin.tattle.ui
+
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.content.Intent
+import android.content.res.Resources
+import android.os.Build
+import android.os.PersistableBundle
+import android.widget.Toast
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.dp
+import io.github.paperpaladin.tattle.R
+import io.github.paperpaladin.tattle.model.Access
+import io.github.paperpaladin.tattle.model.Field
+import io.github.paperpaladin.tattle.model.FieldValue
+import io.github.paperpaladin.tattle.model.Section
+import io.github.paperpaladin.tattle.model.search
+
+@Composable
+fun TattleApp(sections: List<Section>?, amoled: Boolean, onAmoled: (Boolean) -> Unit) {
+    var query by rememberSaveable { mutableStateOf("") }
+    var openId by rememberSaveable { mutableStateOf<String?>(null) }
+    val open = sections?.firstOrNull { it.id == openId }
+    val resources = LocalResources.current
+    val context = LocalContext.current
+    BackHandler(enabled = open != null || query.isNotEmpty()) {
+        if (query.isNotEmpty()) query = "" else openId = null
+    }
+
+    Scaffold(
+        topBar = {
+            Column(Modifier.statusBarsPadding().padding(horizontal = 12.dp, vertical = 4.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (open != null) TextButton(onClick = { openId = null }) { Text(stringResource(R.string.back)) }
+                    Text(
+                        open?.title ?: stringResource(R.string.app_name),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.weight(1f).padding(horizontal = 4.dp),
+                    )
+                    if (open != null) {
+                        TextButton(onClick = { copy(context, open.title, open.asText(resources), false) }) {
+                            Text(stringResource(R.string.copy))
+                        }
+                        TextButton(onClick = { share(context, open) }) { Text(stringResource(R.string.share)) }
+                    }
+                }
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    placeholder = { Text(stringResource(R.string.search_hint)) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        },
+    ) { padding ->
+        Box(Modifier.fillMaxSize().padding(padding)) {
+            when {
+                sections == null -> CircularProgressIndicator(Modifier.align(Alignment.Center))
+                query.isNotBlank() -> FieldList(search(sections, query), showHeaders = true)
+                open != null -> FieldList(listOf(open), showHeaders = false)
+                else -> SectionList(sections, amoled, onAmoled) { openId = it }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SectionList(sections: List<Section>, amoled: Boolean, onAmoled: (Boolean) -> Unit, onOpen: (String) -> Unit) {
+    LazyColumn(Modifier.fillMaxSize()) {
+        items(sections, key = { it.id }) { section ->
+            Row(
+                Modifier.fillMaxWidth().clickable { onOpen(section.id) }.padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(section.title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    section.fields.size.toString(),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            HorizontalDivider()
+        }
+        item {
+            Row(
+                Modifier.fillMaxWidth().clickable { onAmoled(!amoled) }.padding(horizontal = 16.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(stringResource(R.string.amoled), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                Switch(checked = amoled, onCheckedChange = onAmoled)
+            }
+        }
+    }
+}
+
+@Composable
+private fun FieldList(sections: List<Section>, showHeaders: Boolean) {
+    if (sections.isEmpty()) {
+        Text(stringResource(R.string.no_matches), Modifier.padding(16.dp))
+        return
+    }
+    LazyColumn(Modifier.fillMaxSize()) {
+        sections.forEach { section ->
+            if (showHeaders) {
+                item(key = "header:${section.id}") {
+                    Text(
+                        section.title,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 2.dp),
+                    )
+                }
+            }
+            items(section.fields, key = { "${section.id}:${it.id}" }) { FieldRow(it) }
+        }
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun FieldRow(field: Field) {
+    val context = LocalContext.current
+    val haptics = LocalHapticFeedback.current
+    var expanded by rememberSaveable(field.id) { mutableStateOf(false) }
+    val value = field.value.text(LocalResources.current)
+    val small = MaterialTheme.typography.labelSmall
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    Column(
+        Modifier.fillMaxWidth()
+            .combinedClickable(
+                onClick = { expanded = !expanded },
+                onLongClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                    copy(context, field.label, value, field.sensitive)
+                },
+                onLongClickLabel = stringResource(R.string.copy),
+            )
+            .padding(horizontal = 16.dp, vertical = 5.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(field.label, Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = muted)
+            AccessChip(field.access)
+        }
+        Text(
+            value,
+            style = MaterialTheme.typography.bodyMedium,
+            fontFamily = FontFamily.Monospace,
+            color = if (field.value is FieldValue.Ok) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error,
+        )
+        if (expanded) {
+            Text(stringResource(R.string.detail_source, field.source), style = small, color = muted)
+            Text(stringResource(R.string.detail_id, field.id), style = small, color = muted)
+            (field.access.permission())?.let { Text(stringResource(R.string.detail_needs, it), style = small, color = muted) }
+            field.stability?.let { Text(stringResource(R.string.detail_stability, it.name), style = small, color = muted) }
+            if (field.sensitive) Text(stringResource(R.string.detail_sensitive), style = small, color = muted)
+        }
+    }
+}
+
+@Composable
+private fun AccessChip(access: Access) {
+    val colours = MaterialTheme.colorScheme
+    val (bg, fg) = when (access) {
+        Access.None -> colours.tertiaryContainer to colours.onTertiaryContainer
+        is Access.NormalPermission -> colours.secondaryContainer to colours.onSecondaryContainer
+        is Access.RuntimePermission -> colours.primaryContainer to colours.onPrimaryContainer
+        is Access.SpecialAccess, Access.Shizuku, Access.Root -> colours.surfaceVariant to colours.onSurfaceVariant
+    }
+    Text(
+        stringResource(access.labelRes()),
+        style = MaterialTheme.typography.labelSmall,
+        color = fg,
+        modifier = Modifier.background(bg, RoundedCornerShape(4.dp)).padding(horizontal = 5.dp, vertical = 1.dp),
+    )
+}
+
+private fun Access.labelRes(): Int = when (this) {
+    Access.None -> R.string.access_none
+    is Access.NormalPermission -> R.string.access_normal
+    is Access.RuntimePermission -> R.string.access_runtime
+    is Access.SpecialAccess -> R.string.access_special
+    Access.Shizuku -> R.string.access_shizuku
+    Access.Root -> R.string.access_root
+}
+
+private fun Access.permission(): String? = when (this) {
+    is Access.NormalPermission -> name
+    is Access.RuntimePermission -> name
+    is Access.SpecialAccess -> name
+    else -> null
+}
+
+fun FieldValue.text(res: Resources): String = when (this) {
+    is FieldValue.Ok -> if (unit == null) text else "$text $unit"
+    is FieldValue.Unavailable -> res.getString(R.string.value_unavailable, reason)
+    is FieldValue.Blocked -> res.getString(R.string.value_blocked, exceptionText)
+    is FieldValue.NeedsPermission -> res.getString(R.string.value_needs_permission, permission)
+    is FieldValue.Unsupported -> res.getString(R.string.value_unsupported, minSdk)
+}
+
+fun Section.asText(res: Resources): String =
+    fields.joinToString("\n", prefix = "$title\n") { "${it.label}: ${it.value.text(res)}" }
+
+private fun copy(context: Context, label: String, text: String, sensitive: Boolean) {
+    val clip = ClipData.newPlainText(label, text)
+    // Keeps identifiers out of the clipboard preview on Android 13 and later.
+    if (sensitive) clip.description.extras = PersistableBundle().apply { putBoolean("android.content.extra.IS_SENSITIVE", true) }
+    context.getSystemService(ClipboardManager::class.java).setPrimaryClip(clip)
+    // Android 13 and later show their own confirmation.
+    if (Build.VERSION.SDK_INT < 33) Toast.makeText(context, R.string.copied, Toast.LENGTH_SHORT).show()
+}
+
+private fun share(context: Context, section: Section) {
+    val send = Intent(Intent.ACTION_SEND).setType("text/plain")
+        .putExtra(Intent.EXTRA_SUBJECT, section.title)
+        .putExtra(Intent.EXTRA_TEXT, section.asText(context.resources))
+    context.startActivity(Intent.createChooser(send, null))
+}

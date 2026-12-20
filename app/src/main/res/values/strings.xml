@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="app_name" translatable="false">Tattle</string>
+
+    <string name="back">Back</string>
+    <string name="copy">Copy</string>
+    <string name="share">Share</string>
+    <string name="copied">Copied</string>
+    <string name="search_hint">Search every field</string>
+    <string name="no_matches">No field matches.</string>
+    <string name="amoled">Black background in dark mode</string>
+    <string name="provider_failed">Section failed to load</string>
+
+    <string name="access_none">No permission</string>
+    <string name="access_normal">Normal permission</string>
+    <string name="access_runtime">Runtime permission</string>
+    <string name="access_special">Special access</string>
+    <string name="access_shizuku">via Shizuku</string>
+    <string name="access_root">via root</string>
+
+    <string name="value_unavailable">Unavailable: %1$s</string>
+    <string name="value_blocked">Blocked: %1$s</string>
+    <string name="value_needs_permission">Needs permission: %1$s</string>
+    <string name="value_unsupported">Needs Android API %1$d or later</string>
+
+    <string name="detail_source">Source: %1$s</string>
+    <string name="detail_id">Field: %1$s</string>
+    <string name="detail_needs">Needs: %1$s</string>
+    <string name="detail_stability">Stability: %1$s</string>
+    <string name="detail_sensitive">Identifier or personal data. Redacted on export by default.</string>
+
+    <string name="section_device">Device and build</string>
+    <string name="f_manufacturer">Manufacturer</string>
+    <string name="f_brand">Brand</string>
+    <string name="f_model">Model</string>
+    <string name="f_device">Device code name</string>
+    <string name="f_fingerprint">Build fingerprint</string>
+    <string name="f_android_version">Android version</string>
+    <string name="f_api_level">API level</string>
+    <string name="f_security_patch">Security patch</string>
+    <string name="f_abis">Supported ABIs</string>
+    <string name="f_soc_model">SoC model</string>
+    <string name="f_serial">Serial number</string>
+</resources>
