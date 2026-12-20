@@ -37,7 +37,8 @@ import java.net.NetworkInterface
 // on the same model, which is why fingerprinting code collects them. All are tagged sensitive.
 
 internal fun personalFields(context: Context): List<Field> =
-    ringtoneFields(context) + appFields(context) + imeFields(context) + fontFields(context)
+    ringtoneFields(context) + appFields(context) + imeFields(context) + fontFields(context) +
+        accessibilityFields(context)
 
 private fun ringtoneFields(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
@@ -152,5 +153,28 @@ private fun fontFields(context: Context): List<Field> = listRows(
         val styles = fonts.map { "${it.style.weight}${if (it.style.slant == 0) "" else " italic"}" }.distinct().sorted()
         val locales = fonts.map { it.localeList.toLanguageTags() }.filter { it.isNotEmpty() }.distinct().sorted()
         file to "weights ${styles.joinToString("/")}" + if (locales.isEmpty()) "" else ", locales ${locales.joinToString("/")}"
+    }
+}
+
+// These can reveal a disability. The reference states no permission for any of them.
+private fun accessibilityFields(context: Context): List<Field> {
+    fun s(id: Int) = context.getString(id)
+    val manager = context.getSystemService(AccessibilityManager::class.java)
+    return listOf(
+        field(
+            "fp.accessibility.enabled", s(R.string.fp_accessibility_enabled),
+            "AccessibilityManager.isEnabled(), isTouchExplorationEnabled()", stability = Stability.USER_CHANGEABLE, sensitive = true,
+        ) { "enabled ${manager.isEnabled}, touch exploration ${manager.isTouchExplorationEnabled}" },
+        field(
+            "fp.accessibility.installed_services", s(R.string.fp_accessibility_installed),
+            "AccessibilityManager.getInstalledAccessibilityServiceList()", stability = Stability.USER_CHANGEABLE, sensitive = true,
+        ) { FingerprintHash.listSummary(manager.installedAccessibilityServiceList.map { it.id }) },
+    ) + listRows(
+        "fp.accessibility.enabled_services", s(R.string.fp_accessibility_services),
+        "AccessibilityManager.getEnabledAccessibilityServiceList(FEEDBACK_ALL_MASK)", Stability.USER_CHANGEABLE, sensitive = true,
+    ) {
+        manager.getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK).map {
+            it.id to "feedback ${AccessibilityServiceInfo.feedbackTypeToString(it.feedbackType)}"
+        }
     }
 }
