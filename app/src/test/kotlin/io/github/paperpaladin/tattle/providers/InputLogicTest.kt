@@ -74,6 +74,9 @@ class InputLogicTest {
         assertEquals("unknown to the system", hapticSupportName(0))
         assertEquals(4, hapticEffects.size)
         assertEquals(8, hapticPrimitives.size)
+        // The names become id segments, so no two may reduce to the same slug.
+        assertEquals(hapticEffects.size, hapticEffects.map { inputTabSlug(it.second) }.toSet().size)
+        assertEquals(hapticPrimitives.size, hapticPrimitives.map { inputTabSlug(it.second) }.toSet().size)
     }
 
     @Test fun batteryAndLights() {

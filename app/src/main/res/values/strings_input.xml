@@ -149,4 +149,26 @@
     <string name="ime_spell_list">Enabled spell checkers and their languages</string>
     <string name="explain_ime">The keyboards installed on a phone are a list of apps, and the one in use is a personal choice. Any app can read these lists with no permission, but on Android 11 and later the lists show only the keyboards the app is allowed to see. The package visibility rules apply, so an app without the all-packages permission may see fewer. Rows about keyboards are marked sensitive and are left out of an export by default.</string>
     <string name="explain_ime_subtypes">Each enabled keyboard lists its subtypes, which are the languages and layouts the user has switched on, such as French AZERTY or Arabic. The languages someone types in say a lot about them, and the set is a strong fingerprint signal. The language tag and mode of each subtype are in the fingerprint tab. This group adds the rest. The spell checker languages say the same thing.</string>
+
+    <!-- Vibrators -->
+    <string name="haptic_ids">Vibrator ids</string>
+    <string name="haptic_default">Default vibrator</string>
+    <string name="haptic_numbered">Vibrator %1$d</string>
+    <string name="haptic_has">Has a vibrator</string>
+    <string name="haptic_amplitude">Amplitude control</string>
+    <string name="haptic_id">Vibrator id</string>
+    <string name="haptic_all_effects">All the public predefined effects</string>
+    <string name="haptic_all_primitives">All the public primitives</string>
+    <string name="haptic_effect">Effect: %1$s</string>
+    <string name="haptic_primitive">Primitive: %1$s</string>
+    <string name="haptic_primitive_duration">Duration of primitive: %1$s</string>
+    <string name="haptic_q">Q factor</string>
+    <string name="haptic_resonant">Resonant frequency</string>
+    <string name="haptic_freq_min">Lowest frequency in the frequency profile</string>
+    <string name="haptic_freq_max">Highest frequency in the frequency profile</string>
+    <string name="haptic_freq_accel">Peak output acceleration</string>
+    <string name="haptic_envelope">Envelope effects supported</string>
+    <string name="haptic_envelope_info">Envelope effect limits</string>
+    <string name="haptic_not_known">the vibrator does not report it</string>
+    <string name="explain_haptic">Which vibration effects a phone supports, how long its haptic primitives last, and its resonant frequency and Q factor, are properties of the vibration motor. They differ between motor models, so together they narrow down the hardware. Reading them needs no permission. Only making the phone vibrate needs the Vibrate permission, and this app never does. These rows only ask what is supported.</string>
 </resources>
