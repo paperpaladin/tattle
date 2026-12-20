@@ -385,3 +385,75 @@ Sources: https://developer.android.com/about/versions/17/behavior-changes-all , 
 | `setContentCaptureEnabled(false)` no longer disables content capture | Target 37 | `ContentCaptureManager` |
 | Contacts picker gives access to selected contacts only, without a permission | All apps on 37 | system contacts picker |
 | Implicit URI permission grants continue in 17 and are announced to end in 18 | All apps | share and capture intents |
+
+## 4. Normal permissions an app gets silently
+
+The permissions overview defines normal permissions as install-time permissions that "the system automatically grants" and that present "very little risk" (https://developer.android.com/guide/topics/permissions/overview). The user is not asked and, on stock Android, cannot revoke them.
+
+The list below is every public `Manifest.permission` constant whose protection level in the framework manifest of platform 37.2 is `normal`: 105 constants. The level comes from the framework manifest for all of them. For 14 of them the level was also read on the reference page https://developer.android.com/reference/android/Manifest.permission : `ACCESS_HIDDEN_PROFILES`, `HIGH_SAMPLING_RATE_SENSORS`, `DETECT_SCREEN_CAPTURE`, `DETECT_SCREEN_RECORDING`, `NFC_PREFERRED_PAYMENT_INFO`, `REQUEST_PASSWORD_COMPLEXITY`, `USE_LOCATION_BUTTON`, `READ_COLOR_ZONES`, `QUERY_ALL_PACKAGES`, `GET_PACKAGE_SIZE`, `READ_SYNC_SETTINGS`, `READ_SYNC_STATS`, `USE_BIOMETRIC`, `ACCESS_NOTIFICATION_POLICY` agree with the manifest; `READ_BASIC_PHONE_STATE`, `QUERY_ADVANCED_PROTECTION_MODE` and `READ_NEARBY_STREAMING_POLICY` have no protection level line on that page, so for those three the manifest is the only source.
+
+The "API" column is the level at which the constant was added (`api-versions.xml`). The "basis" column says where the statement about what the permission unlocks comes from.
+
+### 4.1 Normal permissions that unlock reads of device or user state
+
+| Permission | API | What it unlocks for reading | Basis |
+|---|---|---|---|
+| `ACCESS_NETWORK_STATE` | 1 | Every `ConnectivityManager` read: active and all networks, `NetworkCapabilities` (transports including VPN, metered, roaming), `LinkProperties` (addresses, routes, DNS servers, private DNS, proxy), metered state, multipath preference. Also `TelephonyManager.isDataEnabled()`, `isDataRoamingEnabled()`, `isDataConnectionAllowed()` | `annotations.zip`; https://developer.android.com/about/versions/oreo/android-8.0-changes for DNS servers |
+| `ACCESS_WIFI_STATE` | 1 | Wi-Fi state and capability reads; `WifiInfo` with SSID and BSSID redacted unless location is also held; own network suggestions; scan throttle, auto wake-up and Passpoint settings; Wi-Fi Aware characteristics and paired devices; RTT characteristics | `annotations.zip`; https://developer.android.com/about/versions/pie/android-9.0-changes-all |
+| `BLUETOOTH` | 1 | For apps targeting 30 or lower: all classic and LE communication, including adapter name and bonded device list. No effect for apps targeting 31 or higher on Android 12 and later | https://developer.android.com/develop/connectivity/bluetooth/bt-permissions |
+| `BLUETOOTH_ADMIN` | 1 | For apps targeting 30 or lower: device discovery (with a location permission) | https://developer.android.com/develop/connectivity/bluetooth/bt-permissions |
+| `READ_BASIC_PHONE_STATE` | 33 | Data and voice network type, IMEI software version, multi-SIM support, SIM card information (`getUiccCardsInfo()`), modem enabled per slot, data roaming switch, carrier restriction status (allowlisted callers only), premium capability availability | https://developer.android.com/reference/android/telephony/TelephonyManager ; `annotations.zip` |
+| `QUERY_ALL_PACKAGES` | 30 | Every installed package and its components; the owning package of media files on Android 14 and later; the live wallpaper component | https://developer.android.com/training/package-visibility/declaring ; https://developer.android.com/about/versions/14/behavior-changes-all ; `annotations.zip` |
+| `REQUEST_PASSWORD_COMPLEXITY` | 29 | `DevicePolicyManager.getPasswordComplexity()`: how strong the user's screen lock is (none, low, medium, high) | `annotations.zip` |
+| `USE_BIOMETRIC` | 28 | `BiometricManager.canAuthenticate()` (whether biometrics or a credential are enrolled, per strength class), `getStrings()`, `getLastAuthenticationTime()` | https://developer.android.com/reference/android/hardware/biometrics/BiometricManager |
+| `USE_FINGERPRINT` | 23 (deprecated 28) | The older fingerprint checks (`FingerprintManager`, removed from the SDK in 37.0) | `api-versions.xml`; behaviour unverified, from memory |
+| `NFC` | 9 | NFC adapter use, tag reading, card emulation queries | unverified, from memory |
+| `NFC_PREFERRED_PAYMENT_INFO` | 30 | The user's preferred payment service: its registered AIDs, description and route | `annotations.zip` |
+| `NFC_TRANSACTION_EVENT` | 28 | Receiving off-host NFC transaction events | unverified, from memory |
+| `HIGH_SAMPLING_RATE_SENSORS` | 31 | Motion and position sensor data above 200 Hz, unless the microphone toggle is off | https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview |
+| `DETECT_SCREEN_CAPTURE` | 34 | Callback when the user takes a screenshot of the app | https://developer.android.com/reference/android/Manifest.permission ; mechanism unverified, from memory |
+| `DETECT_SCREEN_RECORDING` | 35 | Callback when the app's windows are being recorded | https://developer.android.com/about/versions/15/behavior-changes-all |
+| `ACCESS_HIDDEN_PROFILES` | 35 | Private space profile and its apps through `LauncherApps`, effective only for the default launcher | https://developer.android.com/about/versions/15/behavior-changes-all ; `annotations.zip` |
+| `QUERY_ADVANCED_PROTECTION_MODE` | 36 | Whether Advanced Protection is enabled | https://developer.android.com/reference/android/security/advancedprotection/AdvancedProtectionManager |
+| `READ_NEARBY_STREAMING_POLICY` | 33 | `DevicePolicyManager.getNearbyAppStreamingPolicy()` and `getNearbyNotificationStreamingPolicy()` | `annotations.zip` |
+| `READ_SYNC_SETTINGS` | 1 | Whether account sync is enabled globally and per account authority | unverified, from memory |
+| `READ_SYNC_STATS` | 1 | Whether a sync is active or pending, and for which account authority | unverified, from memory |
+| `ACCESS_NOTIFICATION_POLICY` | 23 | Declares that the app may ask for Do Not Disturb access; the policy read itself needs the user to grant that access | unverified, from memory |
+| `GET_PACKAGE_SIZE` | 1 | The older package size query; superseded by `StorageStatsManager` | unverified, from memory |
+| `CREDENTIAL_MANAGER_QUERY_CANDIDATE_CREDENTIALS` | 34 | `PrepareGetCredentialResponse.hasCredentialResults()`, `hasAuthenticationResults()`, `hasRemoteResults()`: whether the user has saved credentials that match a request, before any prompt | `annotations.zip` |
+| `MANAGE_OWN_CALLS` | 26 | `TelecomManager.getOwnSelfManagedPhoneAccounts()`; lets a calling app place calls through Telecom | `annotations.zip` |
+| `TRANSMIT_IR` | 19 | `ConsumerIrManager` carrier frequencies and transmission | unverified, from memory (already in the inventory) |
+| `READ_COLOR_ZONES` | 36 | Not established in this audit | not checked |
+| `READ_ASSIST_STRUCTURE_SCREEN_CONTENT` | 37.0 | Not established in this audit. The name suggests screen content delivered to an assistant; if so it is conditional on holding the assistant role | not checked |
+| `INTERNET` | 1 | Not a read of device state, but it is what makes every other read exportable. For apps targeting 36 or lower it also implies local network access, so the app can reach and enumerate devices on the user's LAN | https://developer.android.com/privacy-and-security/local-network-permission |
+| `RECEIVE_BOOT_COMPLETED` | 1 | The app is started at every boot, so it learns when the device restarts and can collect from then on | unverified, from memory |
+| `FOREGROUND_SERVICE` and the typed `FOREGROUND_SERVICE_CAMERA`, `_CONNECTED_DEVICE`, `_DATA_SYNC`, `_HEALTH`, `_LOCATION`, `_MEDIA_PLAYBACK`, `_MEDIA_PROCESSING`, `_MEDIA_PROJECTION`, `_MICROPHONE`, `_PHONE_CALL`, `_REMOTE_MESSAGING`, `_SPECIAL_USE`, `_SYSTEM_EXEMPTED` | 28; typed ones 34, `_MEDIA_PROCESSING` 35 | No read by themselves. They allow collection to continue while the app is not visible; camera, microphone and location still need their runtime permission | https://developer.android.com/about/versions/pie/android-9.0-changes-28 ; https://developer.android.com/about/versions/14/behavior-changes-14 |
+
+### 4.2 Normal permissions that permit actions and unlock no reads
+
+Basis for this group: the names and levels are from the framework manifest and `api-versions.xml`; that they unlock no read of device or user state is unverified, from memory, except where a source is given.
+
+`ACCESS_LOCATION_EXTRA_COMMANDS`, `BROADCAST_STICKY`, `CALL_COMPANION_APP` (29), `CAPTURE_KEYBOARD` (36.1), `CHANGE_NETWORK_STATE`, `CHANGE_WIFI_MULTICAST_STATE`, `CHANGE_WIFI_STATE` (on Android 8.x it is one of the permissions that satisfies `getScanResults()`, https://developer.android.com/develop/connectivity/wifi/wifi-scan), `CREDENTIAL_MANAGER_SET_ALLOWED_PROVIDERS` (34), `CREDENTIAL_MANAGER_SET_ORIGIN` (34), `DELIVER_COMPANION_MESSAGES` (33), `DISABLE_KEYGUARD`, `ENFORCE_UPDATE_OWNERSHIP` (34), `EXECUTE_APP_FUNCTIONS` (36), `EXPAND_STATUS_BAR`, `HIDE_OVERLAY_WINDOWS` (31), `INSTALL_SHORTCUT`, `KILL_BACKGROUND_PROCESSES`, `MODIFY_AUDIO_SETTINGS`, `POST_PROMOTED_NOTIFICATIONS` (36.1), `REORDER_TASKS`, `REQUEST_COMPANION_PROFILE_GLASSES` (34), `REQUEST_COMPANION_PROFILE_MEDICAL` (37.0), `REQUEST_COMPANION_PROFILE_WATCH` (31), `REQUEST_COMPANION_RUN_IN_BACKGROUND` (26), `REQUEST_COMPANION_START_FOREGROUND_SERVICES_FROM_BACKGROUND` (31), `REQUEST_COMPANION_USE_DATA_IN_BACKGROUND` (26), `REQUEST_DELETE_PACKAGES` (26), `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` (23), `REQUEST_OBSERVE_COMPANION_DEVICE_PRESENCE` (31), `RUN_USER_INITIATED_JOBS` (34), `SET_ALARM`, `SET_WALLPAPER`, `SET_WALLPAPER_HINTS`, `APPLY_PICTURE_PROFILE` (36), `TV_IMPLICIT_ENTER_PIP` (36), `UNINSTALL_SHORTCUT`, `UPDATE_PACKAGES_WITHOUT_USER_ACTION` (31), `USE_EXACT_ALARM` (33), `USE_FULL_SCREEN_INTENT` (29), `USE_LOCATION_BUTTON` (37.0), `USE_PINNED_WINDOWING_LAYER` (37.0), `VIBRATE`, `WAKE_LOCK`, `WRITE_SYNC_SETTINGS`.
+
+Two of these deserve a note in the exposure tab. The companion-device permissions lead to a system pairing dialog that, once accepted, lets an app find and bond a nearby device without a location permission (https://developer.android.com/develop/connectivity/bluetooth/bt-permissions). `USE_LOCATION_BUTTON` is the Android 17 route to one-off precise location through a system-drawn button (https://developer.android.com/develop/sensors-and-location/location/permissions).
+
+### 4.3 Normal permissions kept only for compatibility
+
+Still declared as `normal` in the framework manifest. `annotations.zip` restricts the three account permissions to API 22 and lower; for the rest, that they no longer unlock anything is unverified, from memory.
+
+`AUTHENTICATE_ACCOUNTS`, `MANAGE_ACCOUNTS`, `USE_CREDENTIALS` (all API 22 and lower), `FLASHLIGHT`, `GET_TASKS` (deprecated 21), `PERSISTENT_ACTIVITY` (deprecated 15), `RESTART_PACKAGES` (deprecated 15), `READ_PROFILE`, `WRITE_PROFILE`, `READ_SOCIAL_STREAM` and `WRITE_SOCIAL_STREAM` (deprecated 21), `READ_USER_DICTIONARY`, `WRITE_USER_DICTIONARY`, `READ_HISTORY_BOOKMARKS`, `WRITE_HISTORY_BOOKMARKS`, `SUBSCRIBED_FEEDS_READ`, `SUBSCRIBED_FEEDS_WRITE`, `WRITE_SMS`.
+
+### 4.4 Normal permissions outside the public constant list
+
+| Permission | Where it is defined | What it unlocks | Basis |
+|---|---|---|---|
+| `com.google.android.gms.permission.AD_ID` | Google Play services | The advertising ID for apps targeting 33 or higher; without it the ID is zeros. Play's help page calls it a normal permission | https://support.google.com/googleplay/android-developer/answer/6048248 ; https://developer.android.com/about/versions/13/behavior-changes-13 |
+| `android.permission.READ_INSTALL_SESSIONS` | Framework manifest (`normal`), not a public constant | Not established; the name points at `PackageInstaller` session lists (part 1 row 78) | framework manifest; effect not checked |
+| `android.permission.USE_LOOPBACK_INTERFACE` | Framework manifest (`normal`), not a public constant | Not established | framework manifest; effect not checked |
+| `android.permission.FOREGROUND_SERVICE_FILE_MANAGEMENT` | Framework manifest (`normal`), not a public constant | No read | framework manifest |
+| `android.permission.ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_TOPICS`, `ACCESS_ADSERVICES_ATTRIBUTION`, `ACCESS_ADSERVICES_CUSTOM_AUDIENCE` | AdServices module, not the framework manifest | The platform advertising ID, Topics and attribution APIs (part 1 rows 1 and 4). Protection level not found in any source read | https://developer.android.com/reference/android/adservices/common/AdServicesPermissions ; level not checked |
+| `com.google.android.providers.gsf.permission.READ_GSERVICES` | Google Services Framework | The GSF ID read the app already attempts. Protection level not found in any source read | not checked |
+
+### 4.5 What needs no permission at all
+
+For contrast, the documentation read in this audit confirms that these need nothing: `ANDROID_ID`, the next alarm, camera availability callbacks, enabled and installed accessibility services, audio description and high-contrast preferences, the security state bundle, factory reset protection state, virtual devices, the MMS user agent, own-UID health statistics, own-package storage and network statistics, network country and SIM carrier ID (https://developer.android.com/reference/android/telephony/TelephonyManager). Sources for the others are in part 1.
