@@ -54,7 +54,7 @@ internal fun batteryManagerFields(context: Context, sticky: Result<Intent>): Lis
             val millis = manager.getOrThrow().computeChargeTimeRemaining()
             if (millis < 0) FieldValue.Unavailable("-1: discharging, or not enough data yet") else SystemParsers.formatDuration(millis)
         },
-    ) + currentFields(context, manager, sticky)
+    ) + currentFields(context, manager, sticky) + privilegedFields(context, manager)
 }
 
 /**
@@ -115,4 +115,63 @@ private fun currentFields(context: Context, manager: Result<BatteryManager>, sti
         // Negative while the battery is draining, positive while it is being charged.
         FieldValue.Ok(BatteryLogic.threeDecimals(BatteryLogic.watts(milliamps(raw), millivolts)), "W")
     }
+}
+
+// Property ids that are system API in AOSP's BatteryManager and absent from the public
+// reference and from api-versions.xml. The inventory lists the first four as "on 34+"; they
+// exist from API 34 but are not public. The numbers are AOSP's and could not be checked
+// against the SDK, which does not carry them. AOSP guards them with BATTERY_STATS, which is
+// a signature, privileged or development permission: adb or Shizuku can grant it, a normal
+// install cannot. An ordinary app is expected to get a SecurityException here, and that
+// refusal is the finding.
+private const val PROPERTY_MANUFACTURING_DATE = 7
+private const val PROPERTY_FIRST_USAGE_DATE = 8
+private const val PROPERTY_CHARGING_POLICY = 9
+private const val PROPERTY_STATE_OF_HEALTH = 10
+private const val PROPERTY_SERIAL_NUMBER = 11
+private const val PROPERTY_PART_STATUS = 12
+
+private fun privilegedFields(context: Context, manager: Result<BatteryManager>): List<Field> {
+    fun s(id: Int) = context.getString(id)
+
+    // Dates are seconds since 1970 in AOSP. The raw number is kept beside the date.
+    fun date(id: String, label: Int, name: String, property: Int): Field = field(
+        id, s(label), "BatteryManager.getLongProperty($property), hidden $name",
+        Access.Shizuku, Stability.PERMANENT_HARDWARE, sensitive = true, minSdk = 34,
+    ) {
+        manager.getOrThrow().longOrNull(property)?.let { "${Instant.ofEpochSecond(it)} (raw $it)" } ?: FieldValue.Unavailable(UNSUPPORTED)
+    }
+
+    fun int(id: String, label: Int, name: String, property: Int, minSdk: Int, show: (Int) -> Any?): Field = field(
+        id, s(label), "BatteryManager.getIntProperty($property), hidden $name", Access.Shizuku, minSdk = minSdk,
+    ) {
+        manager.getOrThrow().intOrNull(property)?.let(show) ?: FieldValue.Unavailable(UNSUPPORTED)
+    }
+
+    return listOf(
+        date("battery.manufacturing_date", R.string.bat_manufacturing_date, "BATTERY_PROPERTY_MANUFACTURING_DATE", PROPERTY_MANUFACTURING_DATE),
+        date("battery.first_usage_date", R.string.bat_first_usage_date, "BATTERY_PROPERTY_FIRST_USAGE_DATE", PROPERTY_FIRST_USAGE_DATE),
+        int("battery.charging_policy", R.string.bat_charging_policy, "BATTERY_PROPERTY_CHARGING_POLICY", PROPERTY_CHARGING_POLICY, 34) {
+            BatteryLogic.chargingPolicyName(it)
+        },
+        int("battery.state_of_health", R.string.bat_state_of_health, "BATTERY_PROPERTY_STATE_OF_HEALTH", PROPERTY_STATE_OF_HEALTH, 34) {
+            FieldValue.Ok(it.toString(), "%")
+        },
+        // Not in the inventory. getStringProperty() is public from API 35, but the reference
+        // names no id an app may pass. The serial number is the only string id in AOSP.
+        field(
+            "battery.serial_number", s(R.string.bat_serial_number),
+            "BatteryManager.getStringProperty($PROPERTY_SERIAL_NUMBER), hidden BATTERY_PROPERTY_SERIAL_NUMBER",
+            Access.Shizuku, Stability.PERMANENT_HARDWARE, sensitive = true, minSdk = 35,
+        ) { manager.getOrThrow().getStringProperty(PROPERTY_SERIAL_NUMBER) ?: FieldValue.Unavailable("null: not supported on this device") },
+        // Not in the inventory. Says whether the battery is the original part or a replacement.
+        int("battery.part_status", R.string.bat_part_status, "BATTERY_PROPERTY_PART_STATUS", PROPERTY_PART_STATUS, 35) {
+            when (it) {
+                0 -> "unsupported (0)"
+                1 -> "original (1)"
+                2 -> "replaced (2)"
+                else -> "unrecognised ($it)"
+            }
+        },
+    )
 }
