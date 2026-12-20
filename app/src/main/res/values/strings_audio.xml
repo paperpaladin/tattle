@@ -58,4 +58,24 @@
     <string name="audio_mic_max_spl">Maximum sound pressure level</string>
     <string name="audio_mic_min_spl">Minimum sound pressure level</string>
     <string name="audio_mic_directionality">Directionality</string>
+
+    <!-- Properties and features -->
+    <string name="audio_prop_rate">Output sample rate</string>
+    <string name="audio_prop_frames">Output frames per buffer</string>
+    <string name="audio_prop_mic_ultrasound">Microphone near-ultrasound support</string>
+    <string name="audio_prop_speaker_ultrasound">Speaker near-ultrasound support</string>
+    <string name="audio_prop_unprocessed">Unprocessed audio source support</string>
+    <string name="audio_feat_low_latency">Low-latency audio feature</string>
+    <string name="audio_feat_pro">Professional audio feature</string>
+    <string name="audio_feat_midi">MIDI feature</string>
+    <string name="audio_feat_output">Audio output feature</string>
+    <string name="audio_feat_microphone">Microphone feature</string>
+    <string name="audio_feat_telephony">Telephony feature</string>
+    <string name="audio_feat_calling">Telephony calling feature</string>
+    <string name="audio_feat_headtracking">Low-latency head tracking feature</string>
+    <string name="audio_native_rate">Native output sample rate</string>
+    <string name="audio_track_buffer">Minimum playback buffer</string>
+    <string name="audio_record_buffer">Minimum recording buffer</string>
+    <string name="audio_buffer_bad">the configuration is not supported</string>
+    <string name="audio_buffer_error">the system returned error %1$d</string>
 </resources>
