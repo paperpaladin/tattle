@@ -83,4 +83,24 @@
     <string name="dp_product_video_input">Video input type</string>
     <string name="dp_product_edid_version">EDID structure version</string>
     <string name="dp_no_product_info">the display reports no product information</string>
+
+    <string name="dp_window_current">Current window bounds</string>
+    <string name="dp_window_maximum">Maximum window bounds</string>
+    <string name="dp_window_density">Window density scale</string>
+    <string name="dp_insets_status_bars">Status bar insets</string>
+    <string name="dp_insets_navigation_bars">Navigation bar insets</string>
+    <string name="dp_insets_caption_bar">Caption bar insets</string>
+    <string name="dp_insets_system_gestures">System gesture insets</string>
+    <string name="dp_insets_mandatory_gestures">Mandatory system gesture insets</string>
+    <string name="dp_insets_tappable_element">Tappable element insets</string>
+    <string name="dp_insets_display_cutout">Display cutout insets</string>
+    <string name="dp_window_privacy_indicator">Privacy indicator bounds</string>
+    <string name="dp_window_round">Round window</string>
+    <string name="dp_window_blur">Cross-window blur enabled</string>
+    <string name="dp_status_bar_height">Status bar height (resource)</string>
+    <string name="dp_navigation_bar_height">Navigation bar height (resource)</string>
+    <string name="dp_nav_mode_resource">Navigation mode (resource)</string>
+    <string name="dp_resource_missing">this release has no such framework resource</string>
+    <string name="dp_window_activity">Bounds and insets of this app\'s own window</string>
+    <string name="dp_needs_activity">needs the activity\'s window, and this section is read without one</string>
 </resources>
