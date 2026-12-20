@@ -98,10 +98,10 @@ internal fun VibrationTest(finish: Finish) {
             Text(stringResource(R.string.hwtest_vibration_no_amplitude), style = MaterialTheme.typography.bodySmall)
         }
         effects.forEach { (name, id) ->
-            TextButton(onClick = { play { VibrationEffect.createPredefined(id) } }) { Text(name) }
+            TextButton(onClick = { if (Build.VERSION.SDK_INT >= 29) play { VibrationEffect.createPredefined(id) } }) { Text(name) }
         }
         primitives.forEach { (name, id) ->
-            TextButton(onClick = { play { VibrationEffect.startComposition().addPrimitive(id).compose() } }) { Text(name) }
+            TextButton(onClick = { if (Build.VERSION.SDK_INT >= 30) play { VibrationEffect.startComposition().addPrimitive(id).compose() } }) { Text(name) }
         }
         if (Build.VERSION.SDK_INT < 30) Text(stringResource(R.string.hwtest_vibration_old), style = MaterialTheme.typography.bodySmall)
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
