@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <!-- Input and haptics. Labels are input_*, ime_*, haptic_* and viewconfig_*. Explanations are explain_<id with dots as
+         underscores>, or that of the nearest parent id. -->
+    <string name="section_input">Input and haptics</string>
+    <string name="input_group_failed">Group %1$s could not be built</string>
+    <string name="input_no_service">the system has no such service</string>
+
+    <string name="explain_input">Every input device the system knows about, built in or connected: the touchscreen, buttons, a keyboard, a mouse or a game controller. Reading the list needs no permission. A device descriptor is a stable identifier the system derives from the device, so it names the same hardware in every app and survives reinstalling apps. A connected keyboard, controller or stylus says something about you, and its name often includes the product. Descriptors are marked sensitive and are left out of an export by default.</string>
+</resources>
