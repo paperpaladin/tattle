@@ -3,9 +3,11 @@ package io.github.paperpaladin.tattle.providers
 
 import android.content.Context
 import android.content.pm.PackageManager
+import android.os.Build
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyInfo
 import android.security.keystore.KeyProperties
+import androidx.annotation.RequiresApi
 import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.model.Field
 import io.github.paperpaladin.tattle.model.FieldValue
@@ -167,6 +169,7 @@ private val deviceProperties = listOf(
  * only loses these rows and not the ones above. The tags are read from the raw extension, since the
  * parser above keeps only the values this app showed first.
  */
+@RequiresApi(31)
 private fun attestDeviceProperties(): Map<Int, String> {
     val keyStore = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
     try {
@@ -196,12 +199,12 @@ private fun attestDeviceProperties(): Map<Int, String> {
 }
 
 private fun attestationDevicePropertyRows(context: Context): List<Field> {
-    val result = runCatching { attestDeviceProperties() }
+    val result = if (Build.VERSION.SDK_INT >= 31) runCatching { attestDeviceProperties() } else null
     return deviceProperties.map { (name, tag, label) ->
         field(
             "id.attestation.device_$name", context.getString(label),
             "KeyGenParameterSpec.Builder.setDevicePropertiesAttestationIncluded(true), AuthorizationList tag $tag",
             stability = Stability.PERMANENT_HARDWARE, minSdk = 31,
-        ) { result.getOrThrow()[tag] ?: FieldValue.Unavailable(context.getString(R.string.audit_att_device_absent)) }
+        ) { result!!.getOrThrow()[tag] ?: FieldValue.Unavailable(context.getString(R.string.audit_att_device_absent)) }
     }
 }

@@ -6,6 +6,8 @@ import android.app.UiModeManager
 import android.app.time.TimeManager
 import android.content.ContentResolver
 import android.content.Context
+import android.os.Build
+import androidx.annotation.ChecksSdkIntAtLeast
 import android.view.translation.TranslationManager
 import android.view.translation.TranslationSpec
 import io.github.paperpaladin.tattle.R
@@ -27,6 +29,10 @@ import io.github.paperpaladin.tattle.model.field
 private const val READ_SYNC_SETTINGS = "android.permission.READ_SYNC_SETTINGS"
 private const val READ_SYNC_STATS = "android.permission.READ_SYNC_STATS"
 
+// TimeManager is API 37.2. SDK_INT alone does not tell 37.0 from 37.2, so the full version is checked.
+@ChecksSdkIntAtLeast(api = Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
+private fun auditAtLeast372(): Boolean = Build.VERSION.SDK_INT >= 37 && Build.VERSION.SDK_INT_FULL >= Build.VERSION_CODES_FULL.CINNAMON_BUN_2
+
 internal fun settingsAuditRows(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
     val user = Stability.USER_CHANGEABLE
@@ -38,6 +44,7 @@ internal fun settingsAuditRows(context: Context): List<Field> {
             context.getSystemService(UiModeManager::class.java).customNightModeEnd.toString()
         },
         field("time.home_zone", s(R.string.audit_home_zone), "TimeManager.getHomeTimeZone(), API 37.2", stability = user, sensitive = true, minSdk = 37) {
+            if (!auditAtLeast372()) return@field FieldValue.Unavailable(s(R.string.audit_needs_372))
             (context.getSystemService(TimeManager::class.java) ?: error(s(R.string.audit_no_service))).homeTimeZone?.id ?: FieldValue.Unavailable(s(R.string.audit_none))
         },
         field("sync.adapter_types", s(R.string.audit_sync_adapters), "ContentResolver.getSyncAdapterTypes()", stability = user, sensitive = true) {

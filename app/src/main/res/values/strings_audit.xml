@@ -96,6 +96,7 @@
     <string name="explain_codec_drm_client">Older Android versions had their own DRM framework. The engines it lists are chosen by the maker and add to the fingerprint.</string>
 
     <!-- Input -->
+    <string name="audit_needs_371">needs Android 17 QPR1 (API 37.1) or later</string>
     <string name="audit_hid_can">The app may list HID devices</string>
     <string name="audit_hid_devices">HID devices</string>
     <string name="audit_serial_ports">Serial ports</string>
@@ -138,6 +139,7 @@
     <string name="explain_health_connect">A single app that holds the right permission can read another app\'s health history, so each permission is a separate decision. The count shows how many kinds of health data Android distinguishes.</string>
 
     <!-- Settings -->
+    <string name="audit_needs_372">needs Android 17 QPR2 (API 37.2) or later</string>
     <string name="audit_night_start">Dark theme starts at</string>
     <string name="audit_night_end">Dark theme ends at</string>
     <string name="audit_home_zone">Home time zone</string>

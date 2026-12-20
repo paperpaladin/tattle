@@ -40,6 +40,7 @@ private class PowerAnswers {
     val readings = AtomicReference<Result<String>?>(null)
 }
 
+@RequiresApi(35)
 private fun powerMonitorText(list: List<PowerMonitor>, readings: PowerMonitorReadings?): String =
     list.joinToString("; ") { m ->
         val kind = if (m.type == PowerMonitor.POWER_MONITOR_TYPE_CONSUMER) "consumer" else "measurement"

@@ -49,7 +49,7 @@ internal fun appsAuditRows(context: Context): List<Field> {
 
     rows += field("apps.audit.start_reasons", s(R.string.audit_start_reasons), "ActivityManager.getHistoricalProcessStartReasons(5), API 35", sensitive = true, minSdk = 35) {
         context.getSystemService(ActivityManager::class.java).getHistoricalProcessStartReasons(5).map {
-            "reason ${it.reason}, start type ${it.startType}, component ${it.startComponent}, force stopped ${it.wasForceStopped()}"
+            "reason ${it.reason}, start type ${it.startType}, force stopped ${it.wasForceStopped()}"
         }.ifEmpty { FieldValue.Unavailable(s(R.string.audit_none)) }
     }
     rows += field("apps.audit.usage_configurations", s(R.string.audit_usage_configs), "UsageStatsManager.queryConfigurations(INTERVAL_DAILY, now - 7 days, now)", usage, sensitive = true) {

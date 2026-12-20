@@ -51,12 +51,11 @@ internal fun audioAuditRows(context: Context): List<Field> {
     rows += field("audio.tv.blocked_ratings", s(R.string.audit_tv_blocked), "TvInputManager.getBlockedRatings(), API 28", stability = Stability.USER_CHANGEABLE, sensitive = true, minSdk = 28) {
         tv.getOrThrow().blockedRatings.map { it.flattenToString() }.ifEmpty { FieldValue.Unavailable(s(R.string.audit_none)) }
     }
-    val quality = runCatching { context.getSystemService(MediaQualityManager::class.java) ?: error(s(R.string.audit_no_service)) }
     rows += field("audio.tv.auto_picture_quality", s(R.string.audit_tv_auto_picture), "MediaQualityManager.isAutoPictureQualityEnabled(), API 36", stability = Stability.USER_CHANGEABLE, minSdk = 36) {
-        quality.getOrThrow().isAutoPictureQualityEnabled
+        (context.getSystemService(MediaQualityManager::class.java) ?: error(s(R.string.audit_no_service))).isAutoPictureQualityEnabled
     }
     rows += field("audio.tv.super_resolution", s(R.string.audit_tv_super_resolution), "MediaQualityManager.isSuperResolutionEnabled(), API 36", stability = Stability.USER_CHANGEABLE, minSdk = 36) {
-        quality.getOrThrow().isSuperResolutionEnabled
+        (context.getSystemService(MediaQualityManager::class.java) ?: error(s(R.string.audit_no_service))).isSuperResolutionEnabled
     }
     return rows
 }
