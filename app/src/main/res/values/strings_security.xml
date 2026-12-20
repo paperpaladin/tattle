@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="section_security">Users, security and accessibility</string>
+
+    <string name="security_group_failed">Group %1$s could not be built</string>
+    <string name="security_not_set">not set</string>
+
+    <!-- Users and profiles -->
+    <string name="user_explain_label">What this group shows</string>
+    <string name="explain_user_profiles">Any app can count the profiles on the phone and read their serial numbers, with no permission. A second profile means something has been set up beside the personal one: a work profile run by an employer, a clone of an app, or a private space. Quiet mode means that profile is paused. The numbers are small and change only when a profile is created or removed, but together they say how the phone is used. Private space properties are a system API, so an ordinary app learns only what the launcher interface reports.</string>
+    <string name="user_profiles_count">Profiles (count)</string>
+    <string name="user_profile_serial">Profile %1$d serial number</string>
+    <string name="user_profile_quiet">Profile %1$d quiet mode</string>
+    <string name="user_profile_own">this app\'s profile</string>
+    <string name="user_profile_other">another profile</string>
+    <string name="user_is_managed">This profile is a managed profile</string>
+    <string name="user_is_profile">This user is a profile</string>
+    <string name="user_cross_targets">Profiles this app could switch to (count)</string>
+    <string name="user_cross_managed">Which of those is a managed profile</string>
+    <string name="user_no_other_profile">there is no other profile</string>
+    <string name="user_ps_launcher_profiles">Profiles the launcher interface lists (count)</string>
+    <string name="user_ps_user_types">User type of each other profile</string>
+    <string name="user_ps_properties">Private space properties</string>
+    <string name="user_ps_properties_reason">UserManager.getUserProperties() is a system API and is not in the public SDK, so no ordinary app can read whether a private space exists or is locked. A hidden private space is also left out of the launcher list unless the caller is the default launcher with ACCESS_HIDDEN_PROFILES.</string>
+
+    <!-- User state and process -->
+    <string name="user_serial">Serial number of this user</string>
+    <string name="user_is_system">This user is the system user</string>
+    <string name="user_is_admin">This user is an administrator</string>
+    <string name="user_is_demo">This user is a demo user</string>
+    <string name="user_is_unlocked">This user\'s storage is unlocked</string>
+    <string name="user_is_running">This user is running</string>
+    <string name="user_is_foreground">This user is in the foreground</string>
+    <string name="user_is_goat">User is a goat</string>
+    <string name="user_headless">Headless system user mode</string>
+    <string name="user_multi">The device supports multiple users</string>
+    <string name="user_name">User name</string>
+    <string name="user_count">Number of users</string>
+    <string name="user_monkey">Run by the UI exerciser monkey</string>
+    <string name="user_test_harness">Running in a test harness</string>
+    <string name="user_user_test_harness">Running in a user-level test harness</string>
+    <string name="user_lock_task">Lock task mode</string>
+    <string name="user_bg_restricted">Background use of this app is restricted</string>
+
+    <!-- User restrictions -->
+    <string name="explain_user_restrictions">A user restriction is a switch someone else has turned on for this user: an administrator, a parent using a supervision app, or a company policy. The list is readable by any app without a permission, and it shows what the device\'s manager has decided, for example that apps may not be installed or the camera toggle is locked. An ordinary personal phone has none set. The list is marked sensitive and is left out of an export by default.</string>
+    <string name="user_restrictions_set">Restrictions set on this user</string>
+    <string name="user_restrictions_checked">Documented restrictions, each checked</string>
+
+    <!-- Device policy -->
+    <string name="policy_explain_label">What this group shows</string>
+    <string name="explain_policy_admin">Device policy is the part of Android that lets an organisation manage a phone. This app is not an administrator, so most of these answers are refused or empty, and the refusal is shown. What an ordinary app can still learn is whether any administrator is active, whether the phone has a work profile owned by an organisation, whether it is financed, and how strong a screen lock is required. Each of those says who has a say over the phone.</string>
+    <string name="policy_admins_active">Active device administrators</string>
+    <string name="policy_device_owner_app">This app is the device owner</string>
+    <string name="policy_profile_owner_app">This app is a profile owner</string>
+    <string name="policy_device_owner">Device owner</string>
+    <string name="policy_hidden_reason">getDeviceOwner() is a hidden method. It is not called by reflection here, because that would use a restricted API; the facts it reveals are in the rows around this one.</string>
+    <string name="policy_is_managed">Device is managed</string>
+    <string name="policy_system_reason">isDeviceManaged() is a system API and is not in the public SDK.</string>
+    <string name="policy_org_owned">Organisation-owned device with a managed profile</string>
+    <string name="policy_role_holder">Device policy management role holder</string>
+    <string name="policy_none">none</string>
+    <string name="policy_complexity">Screen lock complexity</string>
+    <string name="policy_sufficient">Screen lock meets the policy</string>
+    <string name="policy_sufficient_device">Screen lock meets the device-wide requirement</string>
+    <string name="policy_usb_enabled">USB data signalling is enabled</string>
+    <string name="policy_usb_can_disable">USB data signalling can be turned off</string>
+    <string name="policy_financed">Device is financed</string>
+    <string name="policy_id_attestation">Device ID attestation is supported</string>
+    <string name="policy_unique_attestation">Unique device attestation is supported</string>
+    <string name="policy_wifi_min">Minimum Wi-Fi security level required</string>
+    <string name="policy_wifi_ssid">Wi-Fi network policy</string>
+    <string name="policy_auto_time">Automatic time is required</string>
+    <string name="policy_max_lock">Maximum time to lock (strictest of all admins)</string>
+    <string name="policy_camera_disabled">Camera disabled by policy</string>
+    <string name="policy_capture_disabled">Screen capture disabled by policy</string>
+    <string name="policy_common_criteria">Common Criteria mode</string>
+    <string name="policy_mte">Memory tagging policy enforced</string>
+    <string name="policy_keyguard_features">Lock screen features disabled by policy</string>
+    <string name="policy_lock_task_permitted">This app may use lock task mode</string>
+    <string name="policy_safe_driving">Operation is safe while driving</string>
+    <string name="policy_status_bar">Status bar disabled by policy</string>
+    <string name="policy_nearby_apps">Nearby app streaming policy</string>
+    <string name="policy_nearby_notifications">Nearby notification streaming policy</string>
+    <string name="policy_resources">Device policy resources are available</string>
+    <string name="policy_device_lock">Device lock (financing) feature present</string>
+    <string name="policy_security_state">Global security state</string>
+
+    <!-- Lock screen -->
+    <string name="keyguard_locked">Lock screen is showing</string>
+    <string name="keyguard_device_locked">Device is locked</string>
+    <string name="keyguard_lockdown">Lockdown mode</string>
+    <string name="keyguard_lockdown_reason">Android has no public query for lockdown mode. The setting behind the power-menu lockdown button is attempted in the next row.</string>
+    <string name="keyguard_lockdown_setting">Lockdown shown in the power menu</string>
+
+    <!-- Biometrics -->
+    <string name="biometric_explain_label">What this group shows</string>
+    <string name="explain_biometric_strings">Android supplies the words an app should put on a sign-in button and prompt, and they change with what the user has set up. A phone with a fingerprint or face enrolled gives wording for that method, and a phone with only a PIN gives wording for the PIN. So these strings reveal whether fingerprint, face or both are enrolled, which the hardware feature rows do not. Reading them needs the USE_BIOMETRIC permission, which is granted at install with no prompt.</string>
+    <string name="explain_biometric_last_auth">The time of the last successful unlock tells an app how recently the phone was in use, and whether the person is likely to be holding it now. It needs the USE_BIOMETRIC permission only. Android accepts only the strong biometric and device credential classes for this call, so the weak class is expected to be refused. Times are counted from boot, so none is reported until the first unlock after a restart.</string>
+    <string name="biometric_feature_fingerprint">Fingerprint sensor feature</string>
+    <string name="biometric_feature_face">Face authentication feature</string>
+    <string name="biometric_feature_iris">Iris authentication feature</string>
+    <string name="biometric_legacy">Can authenticate (legacy call with no class)</string>
+    <string name="biometric_can_authenticate">Can authenticate with %1$s</string>
+    <string name="biometric_identity_check">Can authenticate with Identity Check</string>
+    <string name="biometric_sensor_strengths">Sensor strength of each modality</string>
+    <string name="biometric_class_strong">strong biometric</string>
+    <string name="biometric_class_weak">weak biometric</string>
+    <string name="biometric_class_credential">device credential</string>
+    <string name="biometric_class_strong_credential">strong biometric or device credential</string>
+    <string name="biometric_class_weak_credential">weak biometric or device credential</string>
+    <string name="biometric_string_button">Button label for %1$s</string>
+    <string name="biometric_string_prompt">Prompt message for %1$s</string>
+    <string name="biometric_string_setting">Setting name for %1$s</string>
+    <string name="biometric_last_auth">Last authentication with %1$s</string>
+
+    <!-- Credentials and protection -->
+    <string name="credential_confirmation">Protected confirmation is supported</string>
+    <string name="credential_identity_store">Identity credential store is available</string>
+    <string name="credential_identity_direct">Direct access identity credential store is available</string>
+    <string name="credential_identity_doc_types">Document types the credential store supports</string>
+    <string name="credential_identity_feature">Identity credential hardware feature</string>
+    <string name="credential_identity_feature_direct">Identity credential direct access feature</string>
+    <string name="credential_no_store">no credential store on this device</string>
+    <string name="credential_manager_feature">Credential Manager feature</string>
+    <string name="credential_manager_available">Credential Manager service is available</string>
+    <string name="credential_keychain_rsa">KeyChain supports RSA</string>
+    <string name="credential_keychain_ec">KeyChain supports EC</string>
+    <string name="credential_keychain_rsa_bound">KeyChain RSA keys are bound to hardware</string>
+    <string name="credential_keychain_ec_bound">KeyChain EC keys are bound to hardware</string>
+    <string name="credential_adv_protection">Advanced Protection is on</string>
+    <string name="credential_frp">Factory reset protection is active</string>
+    <string name="credential_frp_secure">Factory reset protection mode (Settings.Secure)</string>
+    <string name="credential_frp_global">Factory reset protection mode (Settings.Global)</string>
+    <string name="credential_no_service">the system has no such service for apps</string>
+    <string name="credential_virtual_devices">Virtual devices (streaming to another device)</string>
+
+    <!-- Accessibility -->
+    <string name="a11y_explain_label">What this group shows</string>
+    <string name="explain_a11y">Accessibility settings are personal choices, and together they can show that someone has a disability or a difficulty, for example a screen reader, high contrast, captions, colour correction or a longer time to act. Any app can read many of them without a permission, and so can a tracker inside an app. Every row in this group is marked sensitive and is left out of an export by default. On recent Android releases the settings stored under hidden keys are refused to an app with this target level, and the refusal is shown.</string>
+    <string name="a11y_audio_description">Audio description requested</string>
+    <string name="a11y_high_contrast_manager">High contrast text is on</string>
+    <string name="a11y_request_from_tool">This app is treated as an accessibility tool</string>
+    <string name="a11y_button_supported">Accessibility button is supported</string>
+    <string name="a11y_focus_colour">Accessibility focus colour</string>
+    <string name="a11y_shortcut_targets">Accessibility shortcut targets</string>
+    <string name="a11y_system_api_reason">getAccessibilityShortcutTargets() is a system API and is not in the public SDK. The hidden settings that store the shortcut are attempted below.</string>
+    <string name="a11y_timeout_icons">Recommended timeout for icons (from %1$d ms)</string>
+    <string name="a11y_timeout_text">Recommended timeout for text (from %1$d ms)</string>
+    <string name="a11y_timeout_controls">Recommended timeout for controls (from %1$d ms)</string>
+    <string name="a11y_timeout_all">Recommended timeout for icons, text and controls (from %1$d ms)</string>
+    <string name="a11y_contrast">Contrast level</string>
+    <string name="a11y_keyboard_keys">Sticky, slow and bounce keys</string>
+    <string name="a11y_hidden_input_reason">The input settings class that holds these switches is not in the public SDK. The hidden settings behind them are attempted below.</string>
+    <string name="a11y_services_feedback">Services giving %1$s feedback (counts)</string>
+    <string name="a11y_captions_enabled">Captions are on</string>
+    <string name="a11y_captions_locale">Caption language</string>
+    <string name="a11y_captions_locale_default">the device language</string>
+    <string name="a11y_captions_font_scale">Caption text scale</string>
+    <string name="a11y_style_foreground">Caption text colour</string>
+    <string name="a11y_style_background">Caption background colour</string>
+    <string name="a11y_style_window">Caption window colour</string>
+    <string name="a11y_style_edge">Caption edge type</string>
+    <string name="a11y_style_edge_colour">Caption edge colour</string>
+    <string name="a11y_style_typeface">Caption typeface</string>
+    <string name="a11y_captions_system_audio">Live captions for system audio are on</string>
+    <string name="a11y_captions_system_audio_ui">Live captions control is shown</string>
+    <string name="a11y_captions_call">Call captions are on</string>
+
+    <!-- Hidden accessibility settings -->
+    <string name="a11y_set_daltonizer_enabled">Colour correction is on</string>
+    <string name="a11y_set_daltonizer_mode">Colour correction mode</string>
+    <string name="a11y_set_magnification_enabled">Magnification is on</string>
+    <string name="a11y_set_magnification_scale">Magnification scale</string>
+    <string name="a11y_set_high_contrast_text">High contrast text</string>
+    <string name="a11y_set_mono_audio">Mono audio</string>
+    <string name="a11y_set_audio_balance">Audio balance</string>
+    <string name="a11y_set_extra_dim">Extra dim is on</string>
+    <string name="a11y_set_extra_dim_level">Extra dim level</string>
+    <string name="a11y_set_long_press">Touch and hold delay</string>
+    <string name="a11y_set_interactive_timeout">Time to take action (with controls)</string>
+    <string name="a11y_set_non_interactive_timeout">Time to read (without controls)</string>
+    <string name="a11y_set_autoclick">Autoclick is on</string>
+    <string name="a11y_set_autoclick_delay">Autoclick delay</string>
+    <string name="a11y_set_button_targets">Accessibility button targets</string>
+    <string name="a11y_set_button_mode">Accessibility button mode</string>
+    <string name="a11y_set_shortcut_service">Accessibility shortcut service</string>
+    <string name="a11y_set_shortcut_enabled">Accessibility shortcut is on</string>
+    <string name="a11y_set_sticky_keys">Sticky keys</string>
+    <string name="a11y_set_slow_keys">Slow keys</string>
+    <string name="a11y_set_bounce_keys">Bounce keys</string>
+    <string name="a11y_set_haptic_intensity">Touch feedback vibration strength</string>
+    <string name="a11y_set_notification_vibration">Notification vibration strength</string>
+    <string name="a11y_set_ring_vibration">Ring vibration strength</string>
+    <string name="a11y_set_alarm_vibration">Alarm vibration strength</string>
+    <string name="a11y_set_media_vibration">Media vibration strength</string>
+    <string name="a11y_set_hardware_haptic">Hardware haptic strength</string>
+</resources>
