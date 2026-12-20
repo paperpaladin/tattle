@@ -22,5 +22,7 @@ object ElevatedSettings {
 
     fun setMode(context: Context, mode: ElevatedMode) {
         context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putString(KEY, mode.name).apply()
+        // Leaving Shizuku closes its service connection, so nothing stays bound while the mode is not Shizuku.
+        if (mode != ElevatedMode.SHIZUKU) releaseShizukuService()
     }
 }

@@ -43,7 +43,3 @@ private fun runAsRoot(command: String, timeoutMs: Long): ElevatedResult {
     classifySuFailure(result.exitCode, result.stderr)?.let { return result.copy(failure = it) }
     return result
 }
-
-// Replaced by the Shizuku user service in the next change.
-private fun runViaShizuku(context: Context, command: String, timeoutMs: Long): ElevatedResult =
-    ElevatedResult.failed("the Shizuku route is not built yet")
