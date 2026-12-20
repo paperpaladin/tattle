@@ -240,4 +240,39 @@
     <string name="wifi_feature_aware">System feature: Wi-Fi Aware</string>
     <string name="wifi_feature_rtt">System feature: Wi-Fi RTT</string>
     <string name="wifi_feature_passpoint">System feature: Passpoint</string>
+
+    <!-- Wi-Fi: scan results, saved networks, Aware and RTT -->
+    <string name="explain_wifi_scan">The names and addresses of the Wi-Fi networks around you are other people\'s routers, and the set of them is a good fix on where you are. Android keeps the last scan and gives it to an app that holds fine location, with location switched on. The permissions guide says this still holds on Android 13 and later, where the newer nearby devices permission does not replace it for scans. This app never starts a scan; it only reads what the system already has. Every row here is marked sensitive. Saved networks are not readable at all: from Android 10 the system returns an empty list to an app.</string>
+    <string name="wifi_scan_explain_label">About nearby Wi-Fi networks</string>
+    <string name="wifi_scan_count">Networks in the last scan</string>
+    <string name="wifi_scan_results">Scan results</string>
+    <string name="wifi_scan_summary">Nearby network</string>
+    <string name="wifi_scan_hidden">(hidden name)</string>
+    <string name="wifi_scan_truncated">Networks found: %1$d. The first %2$d by signal are listed below</string>
+    <string name="wifi_configured_count">Saved networks readable by this app</string>
+    <string name="wifi_configured_empty">none: the system returns an empty list to an app, whatever is saved</string>
+    <string name="wifi_configured_null">the system returned no list</string>
+    <string name="wifi_suggestions_count">Network suggestions made by this app</string>
+    <string name="wifi_caller_configured_count">Networks configured by this app</string>
+    <string name="wifi_no_aware">this device has no Wi-Fi Aware service</string>
+    <string name="wifi_aware_no_characteristics">Wi-Fi Aware reports no characteristics, which it does when it is not available now</string>
+    <string name="wifi_aware_available">Wi-Fi Aware available now</string>
+    <string name="wifi_aware_instant">Wi-Fi Aware instant communication mode on</string>
+    <string name="wifi_aware_max_name">Longest Aware service name</string>
+    <string name="wifi_aware_max_info">Longest Aware service-specific info</string>
+    <string name="wifi_aware_max_filter">Longest Aware match filter</string>
+    <string name="wifi_aware_ciphers">Aware cipher suites (bit mask)</string>
+    <string name="wifi_aware_data_paths">Aware data paths</string>
+    <string name="wifi_aware_publish">Aware publish sessions</string>
+    <string name="wifi_aware_subscribe">Aware subscribe sessions</string>
+    <string name="wifi_aware_pairing">Aware pairing supported</string>
+    <string name="wifi_aware_suspension">Aware suspension supported</string>
+    <string name="wifi_no_rtt">this device has no Wi-Fi RTT service</string>
+    <string name="wifi_rtt_available">Wi-Fi RTT available now</string>
+    <string name="wifi_rtt_characteristics">Wi-Fi RTT characteristics</string>
+    <string name="wifi_channels_24">Usable 2.4 GHz channels</string>
+    <string name="wifi_channels_5">Usable 5 GHz channels</string>
+    <string name="wifi_channels_6">Usable 6 GHz channels</string>
+    <string name="wifi_aware_free">Aware resources free now</string>
+    <string name="wifi_aware_free_value">Data paths: %1$d. Publish sessions: %2$d. Subscribe sessions: %3$d</string>
 </resources>

@@ -47,7 +47,7 @@ internal fun wifiFields(context: Context): List<Field> {
             },
         )
     return wifiConnectionFields(context, wm) + wifiDhcpFields(context, wm) + wifiSupportFields(context, wm) +
-        wifiSettingFields(context, wm)
+        wifiSettingFields(context, wm) + wifiScanFields(context, wm) + wifiPeerFields(context, wm)
 }
 
 internal const val NET_STATE = "android.permission.ACCESS_NETWORK_STATE"
