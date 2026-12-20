@@ -15,7 +15,7 @@ import io.github.paperpaladin.tattle.model.Stability
 // and raw source mask are fp.input.devices (fingerprint tab) and are not repeated.
 
 // The sources shown by the "supports" row, as asked by InputDevice.supportsSource().
-private val mainSources = listOf(
+private val inputTabMainSources = listOf(
     InputDevice.SOURCE_TOUCHSCREEN, InputDevice.SOURCE_KEYBOARD, InputDevice.SOURCE_DPAD, InputDevice.SOURCE_GAMEPAD,
     InputDevice.SOURCE_JOYSTICK, InputDevice.SOURCE_MOUSE, InputDevice.SOURCE_STYLUS, InputDevice.SOURCE_TOUCHPAD,
     InputDevice.SOURCE_TRACKBALL, InputDevice.SOURCE_ROTARY_ENCODER, InputDevice.SOURCE_SENSOR,
@@ -59,7 +59,7 @@ private fun inputTabOneDevice(context: Context, deviceId: Int, d: InputDevice): 
             inputTabSourceNames(d.sources).joinToString(", ") + " (0x" + Integer.toHexString(d.sources) + ")"
         },
         inputTabField("$p.supports", label(R.string.input_dev_supports), "InputDevice.supportsSource(int)", hw, minSdk = 21) {
-            mainSources.filter { d.supportsSource(it) }.flatMap { inputTabSourceNames(it) }.ifEmpty { listOf("none") }
+            inputTabMainSources.filter { d.supportsSource(it) }.flatMap { inputTabSourceNames(it) }.ifEmpty { listOf("none") }
         },
         inputTabField("$p.keyboard_type", label(R.string.input_dev_kbtype), "InputDevice.getKeyboardType()", hw) {
             inputTabKeyboardTypeName(d.keyboardType)

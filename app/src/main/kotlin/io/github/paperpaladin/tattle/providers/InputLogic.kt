@@ -20,7 +20,7 @@ internal fun inputTabSlug(name: String): String =
 internal fun inputTabKey(number: Int, name: String): String = "$number.${inputTabSlug(name)}"
 
 // More specific sources come first. A stylus that is also a Bluetooth stylus is named once, as the more specific one.
-private val sourceTable = listOf(
+private val inputTabSourceTable = listOf(
     InputDevice.SOURCE_BLUETOOTH_STYLUS to "Bluetooth stylus",
     InputDevice.SOURCE_STYLUS to "stylus",
     InputDevice.SOURCE_TOUCHSCREEN to "touchscreen",
@@ -42,7 +42,7 @@ private val sourceTable = listOf(
 internal fun inputTabSourceNames(sources: Int): List<String> {
     var left = sources
     val names = ArrayList<String>()
-    for ((mask, name) in sourceTable) {
+    for ((mask, name) in inputTabSourceTable) {
         if (sources and mask == mask && left and mask != 0) {
             names += name
             left = left and mask.inv()
@@ -70,7 +70,7 @@ internal fun inputTabKeyMapName(type: Int): String = when (type) {
     else -> "unknown ($type)"
 }
 
-private val axisTable = mapOf(
+private val inputTabAxisTable = mapOf(
     0 to "X", 1 to "Y", 2 to "pressure", 3 to "size", 4 to "touch major", 5 to "touch minor", 6 to "tool major",
     7 to "tool minor", 8 to "orientation", 9 to "vertical scroll", 10 to "horizontal scroll", 11 to "Z", 12 to "RX",
     13 to "RY", 14 to "RZ", 15 to "hat X", 16 to "hat Y", 17 to "left trigger", 18 to "right trigger", 19 to "throttle",
@@ -79,7 +79,7 @@ private val axisTable = mapOf(
 )
 
 /** The name of a MotionEvent axis: the named axes 0 to 28 and the generic ones 32 to 47. */
-internal fun inputTabAxisName(axis: Int): String = axisTable[axis]
+internal fun inputTabAxisName(axis: Int): String = inputTabAxisTable[axis]
     ?: if (axis in 32..47) "generic ${axis - 31}" else "axis $axis"
 
 /** The axes the specification names (x, y, pressure, size, touch major and minor) first, then the rest by number. */

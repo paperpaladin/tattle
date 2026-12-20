@@ -41,6 +41,7 @@ import io.github.paperpaladin.tattle.model.field
 fun inputTabFields(context: Context): List<Field> =
     inputTabGroup(context, "touch") { inputTabTouchFields(context) } +
         inputTabGroup(context, "keys") { inputTabKeyFields(context) } +
+        inputTabGroup(context, "viewconfig") { inputTabViewConfigFields(context) } +
         inputTabGroup(context, "devices") { inputTabDeviceFields(context) }
 
 /** A group that throws while its rows are built becomes one Blocked row instead of losing the whole section. */
