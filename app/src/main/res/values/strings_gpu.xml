@@ -21,4 +21,50 @@
     <string name="gpu_egl_extensions">EGL extensions</string>
     <string name="gpu_egl_configs">EGL configs</string>
     <string name="gpu_egl_config_n">EGL config %1$d (id %2$d)</string>
+
+    <!-- Vulkan, through libtattle_gpu -->
+    <string name="gpu_vk_status">Vulkan loader</string>
+    <string name="gpu_vk_instance_version">Vulkan instance version</string>
+    <string name="gpu_vk_instance_ext">Vulkan instance extensions</string>
+    <string name="gpu_vk_instance_layers">Vulkan instance layers</string>
+    <string name="gpu_vk_devices">Vulkan physical devices</string>
+    <string name="gpu_vk_dev_name">Vulkan device %1$d: name</string>
+    <string name="gpu_vk_dev_type">Vulkan device %1$d: type</string>
+    <string name="gpu_vk_dev_vendor">Vulkan device %1$d: vendor ID</string>
+    <string name="gpu_vk_dev_device_id">Vulkan device %1$d: device ID</string>
+    <string name="gpu_vk_dev_api">Vulkan device %1$d: API version</string>
+    <string name="gpu_vk_dev_driver_version">Vulkan device %1$d: driver version</string>
+    <string name="gpu_vk_dev_uuid">Vulkan device %1$d: pipeline cache UUID (identifies the driver build)</string>
+    <string name="gpu_vk_dev_driver_id">Vulkan device %1$d: driver ID</string>
+    <string name="gpu_vk_dev_driver_name">Vulkan device %1$d: driver name</string>
+    <string name="gpu_vk_dev_driver_info">Vulkan device %1$d: driver info</string>
+    <string name="gpu_vk_dev_conformance">Vulkan device %1$d: conformance version</string>
+    <string name="gpu_vk_dev_feature_n">Vulkan device %1$d: feature %2$s</string>
+    <string name="gpu_vk_dev_limit_n">Vulkan device %1$d: limit %2$s</string>
+    <string name="gpu_vk_dev_ext">Vulkan device %1$d: device extensions</string>
+    <string name="gpu_vk_dev_heap_n">Vulkan device %1$d: memory heap %2$d</string>
+    <string name="gpu_vk_dev_type_n">Vulkan device %1$d: memory type %2$d</string>
+    <string name="gpu_vk_dev_queue_n">Vulkan device %1$d: queue family %2$d</string>
+
+    <!-- System features -->
+    <string name="gpu_feat_vk_level">Vulkan hardware level (android.hardware.vulkan.level)</string>
+    <string name="gpu_feat_vk_version">Vulkan hardware version (android.hardware.vulkan.version)</string>
+    <string name="gpu_feat_vk_compute">Vulkan hardware compute (android.hardware.vulkan.compute)</string>
+    <string name="gpu_feat_vk_deqp">Vulkan dEQP level (android.software.vulkan.deqp.level)</string>
+    <string name="gpu_feat_gl_deqp">OpenGL ES dEQP level (android.software.opengles.deqp.level)</string>
+    <string name="gpu_gl_required">OpenGL ES version required by the device (ConfigurationInfo.reqGlEsVersion)</string>
+
+    <!-- ANGLE -->
+    <string name="gpu_angle_renderer">OpenGL ES renderer is ANGLE</string>
+    <string name="gpu_angle_prop_n">System property %1$s</string>
+    <string name="gpu_angle_setting_n">Global setting %1$s</string>
+    <string name="gpu_not_set_or_hidden">Not set, or not readable by this app</string>
+    <string name="gpu_angle_package">Installed packages with ANGLE in the name</string>
+    <string name="gpu_angle_package_system">ANGLE package com.android.angle</string>
+    <string name="gpu_angle_libraries">ANGLE libraries found in the system and vendor partitions</string>
+
+    <!-- Clock and load from sysfs -->
+    <string name="gpu_sysfs_n">%1$s</string>
+    <string name="gpu_devfreq_list">GPU entries in /sys/class/devfreq</string>
+    <string name="gpu_mali_list">Mali entries in /sys/devices/platform</string>
 </resources>
