@@ -1,0 +1,7 @@
+Tattle reports what an Android phone reveals about itself: hardware, sensors, software, settings and identifiers.
+
+Every value is labelled with what an ordinary installed app needs in order to read it: nothing at all, a permission granted at install, a permission you must approve, special access, or Shizuku or root. A value the system refuses to give is shown as blocked, with the exact error.
+
+The app has no INTERNET permission. It cannot send anything anywhere.
+
+This is an early version. It shows a small set of build values with search, copy and share. More sections follow.
