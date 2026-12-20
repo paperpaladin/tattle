@@ -38,7 +38,7 @@ What has not been checked:
 
 - Android 17. Its emulator images do not start on the development machine.
 - A Pixel, or GrapheneOS.
-- The home-screen widgets on a launcher, the root route, and nine of the hardware tests. They build and their logic is unit-tested.
+- The root route and nine of the hardware tests. They build and their logic is unit-tested. The widgets were placed on the Galaxy Note9 and on the Android 16 emulator, and on no Pixel.
 
 Two documents record what was checked against the Android documentation and against published fingerprinting code: `docs/android-docs-audit.md` and `docs/fingerprint-coverage.md`.
 

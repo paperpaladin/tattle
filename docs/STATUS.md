@@ -48,7 +48,9 @@ One phone, on 20 December 2026: a Samsung Galaxy Note9 (SM-N960W, Snapdragon 845
 - Fingerprint lab: all three hashes were identical across several uninstalls and reinstalls, once the estimated battery capacity was taken out (see below). The phone was not rebooted.
 - Driven on screen: the live monitors and their service starting and stopping, the floating overlay over the launcher and dragged, Grant to reveal with the CAMERA permission, and export in all three formats at the default redaction, with the files pulled from the app's cache and inspected.
 - Hardware tests: 19 of 28 were opened and showed what they should. The accelerometer and gyroscope tests passed by themselves. The proximity, light, compass and charging tests showed live readings. Nobody judged pass or fail on the display, touch, button, vibration and torch tests. The speaker, earpiece, microphone, camera, GNSS, biometric, NFC, Bluetooth scan and Wi-Fi scan tests were not opened.
-- Both widget providers are registered with the system. Neither widget was placed on the launcher.
+- Both widgets were placed on the phone's launcher (One UI, Android 10) by its owner, and on the Android 16 emulator's launcher from its widget picker, in light and dark. They were then redrawn to Material 3: one rounded container, the wallpaper colours from Android 12, the app's baseline palette before it, a 32 sp headline with a bar on the small widget, tonal tiles or a list on the configurable one, by the size the launcher gives.
+- Placing them found two faults, both fixed. A tap did not refresh a widget drawn in the last 45 seconds or so, and a saved choice of values did not show until a later tap: Glance keeps the composition alive and only redraws what reads the widget's state. On the emulator the battery was set to 73 % and then 55 %, and each tap now shows it. The small widget's last bar was missing, because Glance keeps only the first ten children of a container.
+- On the phone the bars' filled part reads about 6 % short, because that launcher reports a narrower widget than it gives. From Android 12 the reported size is the real one.
 
 What the phone showed that the emulators could not, each fixed:
 
@@ -73,7 +75,7 @@ Things seen and left alone:
 - Android 17.
 - A Pixel, and GrapheneOS. Many of the app's users are expected to run GrapheneOS, so this is the largest gap. See the next section.
 - Hardware-backed values other than those of the one phone above: StrongBox, remotely provisioned attestation keys, a Mali GPU, telephony with a real SIM.
-- The two home-screen widgets on a launcher. They build, their logic is unit-tested and the phone registers them.
+- The widgets on a Pixel or on GrapheneOS, on a tablet, and in a launcher other than One UI's and the emulator's. The picker has no preview image before Android 12.
 - The root route with real root.
 - The nine hardware tests listed above, and a pass or fail judgement on most of the others.
 - The HTML export's search box in a real browser.
@@ -114,7 +116,7 @@ To check on a Pixel with GrapheneOS, starting with `scripts/device-check.sh`:
 ## What is left
 
 - Run everything on a Pixel with GrapheneOS, and on Android 17.
-- Place the two widgets on a launcher, and judge the hardware tests by eye and ear.
+- Judge the hardware tests by eye and ear.
 - A release signing key, then a signed release and the F-Droid metadata file. The repository has no public URL yet, which that file needs.
 - Foldable posture needs `androidx.window` and an Activity context.
 - A clipboard "read on tap" button. The provider deliberately reads only clipboard metadata.
