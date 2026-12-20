@@ -145,9 +145,9 @@ internal fun gmsFields(context: Context): List<Field> {
         ) {
             val cursor = context.contentResolver.query(
                 Uri.parse("content://com.google.android.gsf.gservices"), null, null, arrayOf("android_id"), null,
-            ) ?: return@field notPresent
+            ) ?: return@field FieldValue.Unavailable(s(R.string.id_gsf_no_provider))
             cursor.use {
-                if (!it.moveToFirst() || it.columnCount < 2) return@use notPresent
+                if (!it.moveToFirst() || it.columnCount < 2) return@use FieldValue.Unavailable(s(R.string.id_gsf_no_row))
                 // The provider returns the ID as a decimal number. It is usually written in hex.
                 val raw = it.getString(1) ?: return@use notPresent
                 raw.toLongOrNull()?.let { n -> "${java.lang.Long.toHexString(n)} (decimal $raw)" } ?: raw

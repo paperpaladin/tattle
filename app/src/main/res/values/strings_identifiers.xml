@@ -138,4 +138,6 @@
     <string name="explain_id_other_battery_design_capacity">The battery capacity the manufacturer declared for this model. It is the same on every phone of the model.</string>
     <string name="explain_id_other_battery_charge_full_design">The design capacity as the kernel reports it. Most phones do not let ordinary apps read this file.</string>
     <string name="explain_id_other_installed_packages">The apps this app is allowed to see. The exact set of installed apps is close to unique for each person. Apps that target Android 11 or later see only a filtered list unless they hold the permission to query all packages.</string>
+    <string name="id_gsf_no_provider">no provider answered at this address</string>
+    <string name="id_gsf_no_row">the provider answered but returned no ID</string>
 </resources>
