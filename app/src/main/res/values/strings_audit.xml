@@ -102,5 +102,10 @@
     <string name="explain_input_hid">Android 17 added calls that list the raw input devices and serial ports attached to the phone, such as a keyboard, a game controller or a USB serial adapter, with their vendor and product numbers. The HID call needs a permission an ordinary app cannot hold, so the refusal is the answer. The serial call states no permission, so its result is shown as it comes.</string>
     <string name="explain_input_serial">The serial port list names adapters and boards plugged into the phone, with their vendor and product numbers. Those numbers identify the hardware a person connects.</string>
 
+    <!-- Network -->
+    <string name="audit_connection_owner">Owner of a connection</string>
+    <string name="audit_connection_owner_invalid">no owner found for the test connection</string>
+    <string name="explain_net_connection_owner_uid">Android can say which app owns a given network connection, but only to a VPN app. An ordinary app is refused. The row asks about a connection that does not exist, so that nothing real is looked up. The refusal is the point: other apps\' connections are closed to this one.</string>
+
     <!-- END -->
 </resources>

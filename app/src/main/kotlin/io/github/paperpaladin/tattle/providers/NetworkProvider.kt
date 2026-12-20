@@ -36,7 +36,7 @@ import io.github.paperpaladin.tattle.model.field
  * need them show "Grant to reveal".
  */
 fun networkFields(context: Context): List<Field> =
-    netConnectivityFields(context) + netInterfaceFields(context) + netTrafficFields(context) + wifiFields(context)
+    netConnectivityFields(context) + netInterfaceFields(context) + netTrafficFields(context) + wifiFields(context) + networkAuditRows(context)
 
 /** Every Wi-Fi group. The application context is used because WifiManager leaks an Activity context before Android 7. */
 internal fun wifiFields(context: Context): List<Field> {
