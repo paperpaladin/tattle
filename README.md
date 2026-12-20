@@ -86,6 +86,8 @@ Special access, which you switch on yourself in system settings and which is off
 
 Until you grant one, its rows show what is hidden. After you grant it the section reloads, so you can compare before and after. Revoke it again in the system settings for the app.
 
+`FOREGROUND_SERVICE` and `FOREGROUND_SERVICE_SPECIAL_USE` are declared for the live monitors. The service samples load, battery and temperature once a second, runs only while a monitor is on screen, and stops when you leave it or tap Stop in its notification.
+
 The app does not declare `HIGH_SAMPLING_RATE_SENSORS`, on purpose. Without it Android limits motion sensors to 200 Hz for apps built for Android 12 or later, and the sensor rows show that limit next to the rate that was asked for.
 
 The Google-tied values are read with plain Binder and ContentResolver calls. The app contains no Google library. On a phone without Google services they show as not present.
