@@ -194,4 +194,17 @@ internal object GpuLogic {
     /** Splits a space-separated extension string and drops empty entries and duplicates, keeping order. */
     fun splitExtensions(text: String?): List<String> =
         text.orEmpty().split(' ', '\n').filter { it.isNotEmpty() }.distinct()
+
+    fun surfaceTypes(mask: Int): String {
+        val names = listOf(0x4 to "window", 0x1 to "pbuffer", 0x2 to "pixmap")
+        return names.filter { mask and it.first != 0 }.joinToString("+") { it.second }.ifEmpty { "none" }
+    }
+
+    /** The one-line shape of an EGL config from the attribute map the reader builds. */
+    fun eglConfigText(a: Map<String, Int>): String {
+        fun n(key: String) = a[key] ?: 0
+        return "RGBA ${n("RED_SIZE")}-${n("GREEN_SIZE")}-${n("BLUE_SIZE")}-${n("ALPHA_SIZE")}, depth ${n("DEPTH_SIZE")}, " +
+            "stencil ${n("STENCIL_SIZE")}, samples ${n("SAMPLES")} (${n("SAMPLE_BUFFERS")} buffers), " +
+            "renderable ${renderableTypes(n("RENDERABLE_TYPE"))}, surfaces ${surfaceTypes(n("SURFACE_TYPE"))}"
+    }
 }

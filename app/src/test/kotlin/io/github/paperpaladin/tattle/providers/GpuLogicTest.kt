@@ -57,6 +57,18 @@ class GpuLogicTest {
         assertEquals("2.00 GiB", GpuLogic.bytesText(2L shl 30))
     }
 
+    @Test fun eglConfigs() {
+        val a = mapOf(
+            "RED_SIZE" to 8, "GREEN_SIZE" to 8, "BLUE_SIZE" to 8, "ALPHA_SIZE" to 8, "DEPTH_SIZE" to 24,
+            "STENCIL_SIZE" to 8, "SAMPLES" to 4, "SAMPLE_BUFFERS" to 1, "RENDERABLE_TYPE" to 0x44, "SURFACE_TYPE" to 5,
+        )
+        assertEquals(
+            "RGBA 8-8-8-8, depth 24, stencil 8, samples 4 (1 buffers), renderable ES2+ES3, surfaces window+pbuffer",
+            GpuLogic.eglConfigText(a),
+        )
+        assertEquals("none", GpuLogic.surfaceTypes(0))
+    }
+
     @Test fun androidFeatureLevels() {
         assertEquals("3.2", GpuLogic.glEsVersionText(0x30002))
         assertEquals("2020-03-01", GpuLogic.deqpLevelText(0x07E40301))

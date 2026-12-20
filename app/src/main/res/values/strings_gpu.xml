@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="section_gpu">GPU</string>
+
+    <!-- OpenGL ES and EGL, read through an off-screen context -->
+    <string name="gpu_gl_obtained">OpenGL ES context obtained</string>
+    <string name="gpu_gl_vendor">OpenGL ES vendor</string>
+    <string name="gpu_gl_renderer">OpenGL ES renderer</string>
+    <string name="gpu_gl_version">OpenGL ES version</string>
+    <string name="gpu_gl_glsl">Shading language version</string>
+    <string name="gpu_gl_extensions">OpenGL ES extensions</string>
+    <string name="gpu_gl_limits">OpenGL ES limits</string>
+    <string name="gpu_gl_limit_n">Limit %1$s</string>
+    <string name="gpu_gl_precision_all">Shader precision formats</string>
+    <string name="gpu_gl_precision_n">Shader precision, %1$s</string>
+    <string name="gpu_gl_compressed">Compressed texture formats (format codes)</string>
+    <string name="gpu_egl_vendor">EGL vendor</string>
+    <string name="gpu_egl_version">EGL version</string>
+    <string name="gpu_egl_apis">EGL client APIs</string>
+    <string name="gpu_egl_extensions">EGL extensions</string>
+    <string name="gpu_egl_configs">EGL configs</string>
+    <string name="gpu_egl_config_n">EGL config %1$d (id %2$d)</string>
+</resources>
