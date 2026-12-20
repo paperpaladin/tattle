@@ -47,7 +47,7 @@ Asked for only when you tap "Grant to reveal" in the section that uses it, and n
 | `ACCESS_MEDIA_LOCATION` | Whether the location stored in your photos is readable. |
 | `READ_CONTACTS`, `READ_CALENDAR`, `READ_CALL_LOG`, `READ_SMS` | How many contacts, calendars, call log entries and text messages there are. The app counts them and reads no entry. |
 
-The "Grant to reveal" button is not built yet, so for now these two stay ungranted and their rows show what is hidden.
+The "Grant to reveal" button is not built yet, so for now these stay ungranted and their rows show what is hidden.
 
 The Google-tied values are read with plain Binder and ContentResolver calls. The app contains no Google library. On a phone without Google services they show as not present.
 
