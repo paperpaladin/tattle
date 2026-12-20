@@ -1,0 +1,70 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+@file:Suppress("DEPRECATION") // Display.getRealMetrics() is deprecated in API 31 and still works without a window.
+
+package io.github.paperpaladin.tattle.providers
+
+import android.app.ActivityManager
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.hardware.Sensor
+import android.hardware.SensorManager
+import android.hardware.camera2.CameraCharacteristics
+import android.hardware.camera2.CameraManager
+import android.hardware.display.DisplayManager
+import android.media.AudioDeviceInfo
+import android.media.AudioManager
+import android.media.MediaCodecList
+import android.os.BatteryManager
+import android.os.storage.StorageManager
+import android.util.DisplayMetrics
+import android.view.Display
+import android.view.InputDevice
+import io.github.paperpaladin.tattle.R
+import io.github.paperpaladin.tattle.model.Field
+import io.github.paperpaladin.tattle.model.FieldValue
+import io.github.paperpaladin.tattle.model.Stability
+import io.github.paperpaladin.tattle.model.field
+import java.io.File
+import java.util.Locale
+import kotlin.math.hypot
+import kotlin.math.max
+import kotlin.math.min
+
+// Hardware values. They are the same on every unit of a model, so one of them says little,
+// but together they name the model and its storage and memory variant. None needs a permission.
+
+internal fun hardwareFields(context: Context): List<Field> = displayFields(context)
+
+private fun displayFields(context: Context): List<Field> {
+    fun s(id: Int) = context.getString(id)
+    val display = runCatching { context.getSystemService(DisplayManager::class.java).getDisplay(Display.DEFAULT_DISPLAY) }
+    // Real metrics ignore the system bars. Width and height swap with rotation, so the
+    // smaller one is always given first to keep the value the same in both orientations.
+    val metrics = runCatching { DisplayMetrics().also { display.getOrThrow().getRealMetrics(it) } }
+    val source = "DisplayManager.getDisplay(DEFAULT_DISPLAY).getRealMetrics()"
+    return listOf(
+        field("fp.display.resolution", s(R.string.fp_display_resolution), source, stability = Stability.PERMANENT_HARDWARE) {
+            val m = metrics.getOrThrow()
+            FieldValue.Ok("${min(m.widthPixels, m.heightPixels)}x${max(m.widthPixels, m.heightPixels)}", "px")
+        },
+        // Changes when the user changes "Display size" in the settings.
+        field("fp.display.density_dpi", s(R.string.fp_display_density), "$source.densityDpi", stability = Stability.USER_CHANGEABLE) {
+            FieldValue.Ok(metrics.getOrThrow().densityDpi.toString(), "dpi")
+        },
+        field("fp.display.xdpi_ydpi", s(R.string.fp_display_xdpi), "$source.xdpi, ydpi", stability = Stability.PERMANENT_HARDWARE) {
+            val m = metrics.getOrThrow()
+            "${min(m.xdpi, m.ydpi)} x ${max(m.xdpi, m.ydpi)}"
+        },
+        field("fp.display.diagonal", s(R.string.fp_display_diagonal), "$source: pixels / xdpi, ydpi", stability = Stability.PERMANENT_HARDWARE) {
+            val m = metrics.getOrThrow()
+            FieldValue.Ok(String.format(Locale.ROOT, "%.2f", hypot(m.widthPixels / m.xdpi, m.heightPixels / m.ydpi)), "in")
+        },
+        field("fp.display.refresh_rate", s(R.string.fp_display_refresh), "Display.getRefreshRate()", stability = Stability.USER_CHANGEABLE) {
+            FieldValue.Ok(display.getOrThrow().refreshRate.toString(), "Hz")
+        },
+        field("fp.display.modes", s(R.string.fp_display_modes), "Display.getSupportedModes()", stability = Stability.PERMANENT_HARDWARE) {
+            display.getOrThrow().supportedModes.map { "${it.physicalWidth}x${it.physicalHeight}@${it.refreshRate}" }.distinct().sorted()
+        },
+    )
+}
