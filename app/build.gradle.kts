@@ -45,7 +45,8 @@ android {
         debug {
             // A second applicationId signed with the debug key. Installing it next to the
             // release build shows which identifiers differ per app and per signing key.
-            applicationIdSuffix = ".debug"
+            // -Ptattle.idSuffix=.alt gives a third applicationId for that comparison.
+            applicationIdSuffix = ".debug" + (providers.gradleProperty("tattle.idSuffix").orNull ?: "")
         }
     }
 
