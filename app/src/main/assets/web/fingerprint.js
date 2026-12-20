@@ -676,6 +676,56 @@ signal("web.permissions.states", function () {
   }));
 });
 
+// ---- JavaScript engine ----
+
+// The last digits of these results depend on the maths library the engine was built with.
+signal("web.engine.math", function () {
+  return [
+    "Math.tan(-1e300)=" + Math.tan(-1e300),
+    "Math.sin(1e22)=" + Math.sin(1e22),
+    "Math.cosh(10)=" + Math.cosh(10),
+    "Math.sinh(1)=" + Math.sinh(1),
+    "Math.expm1(1)=" + Math.expm1(1),
+    "Math.atanh(0.5)=" + Math.atanh(0.5),
+    "Math.log1p(10)=" + Math.log1p(10),
+    "Math.pow(Math.PI, -100)=" + Math.pow(Math.PI, -100),
+    "Math.exp(1) - Math.E=" + (Math.exp(1) - Math.E)
+  ];
+});
+signal("web.engine.error_stack", function () {
+  return String(new Error("probe").stack).split("\n").slice(0, 3).join(" | ");
+});
+// Each engine words this TypeError differently.
+signal("web.engine.error_message", function () {
+  var nothing = null;
+  try {
+    return nothing.probe;
+  } catch (err) {
+    return err.message;
+  }
+});
+signal("web.engine.eval_length", function () { return eval.toString().length; });
+signal("web.engine.js_heap_limit", function () {
+  return need(performance.memory, "performance.memory").jsHeapSizeLimit;
+});
+// Which of a fixed list of globals exist. The set differs between browsers, between a
+// browser and a WebView, and between versions.
+signal("web.engine.features", function () {
+  var inWindow = [
+    "chrome", "WebAssembly", "SharedArrayBuffer", "OffscreenCanvas", "Notification", "PushManager",
+    "PaymentRequest", "RTCPeerConnection", "SpeechRecognition", "webkitSpeechRecognition",
+    "BarcodeDetector", "NDEFReader", "showOpenFilePicker", "Sensor", "DeviceOrientationEvent",
+    "TouchEvent", "PointerEvent", "ontouchstart", "BroadcastChannel", "IdleDetector", "WebTransport"
+  ];
+  var inNavigator = [
+    "serviceWorker", "bluetooth", "usb", "serial", "hid", "share", "vibrate", "credentials",
+    "geolocation", "clipboard", "wakeLock", "xr", "locks", "contacts", "getInstalledRelatedApps"
+  ];
+  return inWindow.filter(function (name) { return name in window; })
+    .concat(inNavigator.filter(function (name) { return name in navigator; })
+      .map(function (name) { return "navigator." + name; }));
+});
+
 // ---- report ----
 
 Promise.all(pending).then(function () {

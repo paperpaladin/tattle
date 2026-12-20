@@ -155,4 +155,12 @@
 
     <string name="web_permissions_states">Permission states</string>
     <string name="explain_web_permissions">A page can ask whether each permission is granted, denied or would prompt, without causing a prompt. The pattern of answers, and which permission names the browser recognises at all, differ between browsers and between users. A name the browser does not know is shown with the error it returned.</string>
+
+    <string name="web_engine_math">Results of maths functions</string>
+    <string name="web_engine_error_stack">Format of an error stack</string>
+    <string name="web_engine_error_message">Wording of an error message</string>
+    <string name="web_engine_eval_length">Length of eval.toString()</string>
+    <string name="web_engine_js_heap_limit">JavaScript memory limit (bytes)</string>
+    <string name="web_engine_features">Features present</string>
+    <string name="explain_web_engine">Small differences between JavaScript engines: the last digits of some maths results, the wording of error messages, and which features exist. No permission is needed. They show which browser engine and roughly which version is really in use, even if the user agent text has been changed.</string>
 </resources>

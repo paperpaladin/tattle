@@ -214,6 +214,13 @@ internal val webSignals: List<WebSignal> = listOf(
     WebSignal("web.storage.apis", R.string.web_storage_apis, "window.localStorage, sessionStorage, indexedDB, caches, openDatabase", changeable),
 
     WebSignal("web.permissions.states", R.string.web_permissions_states, "(await navigator.permissions.query({name})).state", changeable),
+
+    WebSignal("web.engine.math", R.string.web_engine_math, "Math.tan(-1e300), Math.sin(1e22), Math.cosh(10) and six more", changeable),
+    WebSignal("web.engine.error_stack", R.string.web_engine_error_stack, "new Error(\"probe\").stack, first three lines", changeable),
+    WebSignal("web.engine.error_message", R.string.web_engine_error_message, "the message of the TypeError thrown by null.probe", changeable),
+    WebSignal("web.engine.eval_length", R.string.web_engine_eval_length, "eval.toString().length", changeable),
+    WebSignal("web.engine.js_heap_limit", R.string.web_engine_js_heap_limit, "performance.memory.jsHeapSizeLimit", hardware),
+    WebSignal("web.engine.features", R.string.web_engine_features, "name in window, name in navigator, for a fixed list of names", changeable),
 )
 
 fun webFingerprintFields(context: Context): List<Field> {
