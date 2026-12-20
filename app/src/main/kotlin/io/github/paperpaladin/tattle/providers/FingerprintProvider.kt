@@ -27,6 +27,44 @@ import java.util.concurrent.TimeoutException
 // Two normal permissions are used: USE_BIOMETRIC and USE_FINGERPRINT, for the enrolment state.
 // Restrictions that depend on targetSdk (this app targets 37) are noted next to each read.
 
+fun fingerprintFields(context: Context): List<Field> {
+    val rows = hardwareFields(context) + glFields(context) + personalFields(context) +
+        settingsFields(context) + instanceFields(context)
+    return combinedFields(context, rows) + rows
+}
+
+/**
+ * The combined hashes. Their inputs are Field ids. Most are rows of this tab. A few belong to
+ * other tabs, and are read again here so that this provider does not have to run those tabs.
+ */
+private fun combinedFields(context: Context, rows: List<Field>): List<Field> {
+    val borrowed = listOf(
+        field("build.manufacturer", "", "") { Build.MANUFACTURER },
+        field("build.model", "", "") { Build.MODEL },
+        field("build.abis", "", "") { Build.SUPPORTED_ABIS },
+        field("build.fingerprint", "", "") { Build.FINGERPRINT },
+        field("build.version.release", "", "") { Build.VERSION.RELEASE },
+        field("build.version.sdk", "", "") { Build.VERSION.SDK_INT },
+        field("build.version.security_patch", "", "") { Build.VERSION.SECURITY_PATCH },
+        field("kernel.os_version", "", "") { System.getProperty("os.version") },
+        field("id.other.total_storage_bytes", "", "") { StatFs(Environment.getDataDirectory().path).totalBytes },
+    )
+    val all = rows + borrowed
+    fun hash(id: String, label: Int, inputs: List<String>, stability: Stability) = field(
+        id, context.getString(label), "SHA-256 over one \"id=value\" line for each of: ${inputs.joinToString(", ")}",
+        stability = stability, sensitive = true,
+    ) {
+        context.getString(
+            R.string.fp_hash_value, FingerprintHash.fingerprint(inputs, all), FingerprintHash.present(inputs, all), inputs.size,
+        )
+    }
+    return listOf(
+        hash("fp.hash.hardware", R.string.fp_hash_hardware, FingerprintHash.HARDWARE, Stability.PERMANENT_HARDWARE),
+        hash("fp.hash.reinstall", R.string.fp_hash_reinstall, FingerprintHash.REINSTALL, Stability.USER_CHANGEABLE),
+        hash("fp.hash.everything", R.string.fp_hash_everything, FingerprintHash.EVERYTHING, Stability.USER_CHANGEABLE),
+    )
+}
+
 /** Runs a call that may hang on a worker thread and gives up after the limit. */
 internal fun <T> withTimeout(seconds: Long = 3, block: () -> T): T {
     val worker = Executors.newSingleThreadExecutor()
