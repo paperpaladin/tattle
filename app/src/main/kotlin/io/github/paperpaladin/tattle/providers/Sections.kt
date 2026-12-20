@@ -12,6 +12,7 @@ private val providers: List<Triple<String, Int, (Context) -> List<Field>>> = lis
     Triple("device", R.string.section_device, ::deviceFields),
     Triple("system", R.string.section_system, ::systemFields),
     Triple("battery", R.string.section_battery, ::batteryFields),
+    Triple("display", R.string.section_display, ::displayFields),
     Triple("identifiers", R.string.section_identifiers, ::identifierFields),
     Triple("web", R.string.section_web, ::webFingerprintFields),
 )
