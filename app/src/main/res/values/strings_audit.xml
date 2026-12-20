@@ -95,5 +95,12 @@
     <string name="explain_codec_cas">A television conditional access plugin decodes scrambled broadcasts. The list depends on the maker and the hardware, so it adds to the fingerprint beside the DRM systems.</string>
     <string name="explain_codec_drm_client">Older Android versions had their own DRM framework. The engines it lists are chosen by the maker and add to the fingerprint.</string>
 
+    <!-- Input -->
+    <string name="audit_hid_can">The app may list HID devices</string>
+    <string name="audit_hid_devices">HID devices</string>
+    <string name="audit_serial_ports">Serial ports</string>
+    <string name="explain_input_hid">Android 17 added calls that list the raw input devices and serial ports attached to the phone, such as a keyboard, a game controller or a USB serial adapter, with their vendor and product numbers. The HID call needs a permission an ordinary app cannot hold, so the refusal is the answer. The serial call states no permission, so its result is shown as it comes.</string>
+    <string name="explain_input_serial">The serial port list names adapters and boards plugged into the phone, with their vendor and product numbers. Those numbers identify the hardware a person connects.</string>
+
     <!-- END -->
 </resources>

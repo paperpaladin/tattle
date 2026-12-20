@@ -44,7 +44,7 @@ fun inputTabFields(context: Context): List<Field> =
         inputTabGroup(context, "viewconfig") { inputTabViewConfigFields(context) } +
         inputTabGroup(context, "ime") { imeKeyboardFields(context) } +
         inputTabGroup(context, "haptic") { hapticFields(context) } +
-        inputTabGroup(context, "devices") { inputTabDeviceFields(context) }
+        inputTabGroup(context, "devices") { inputTabDeviceFields(context) } + inputTabGroup(context, "audit") { inputAuditRows(context) }
 
 /** A group that throws while its rows are built becomes one Blocked row instead of losing the whole section. */
 internal fun inputTabGroup(context: Context, id: String, build: () -> List<Field>): List<Field> = try {
