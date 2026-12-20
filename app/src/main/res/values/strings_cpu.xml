@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="section_cpu">CPU and SoC</string>
+
+    <!-- /proc/cpuinfo, parsed -->
+    <string name="cpu_hardware">Hardware line (/proc/cpuinfo)</string>
+    <string name="cpu_core_n">CPU %1$d: core</string>
+    <string name="cpu_midr_n">CPU %1$d: implementer, variant, part, revision</string>
+    <string name="cpu_bogomips_n">CPU %1$d: BogoMIPS</string>
+    <string name="cpu_x86_n">CPU %1$d: model</string>
+    <string name="cpu_cpuinfo_features">Feature flags (/proc/cpuinfo)</string>
+    <string name="cpu_clusters">Clusters, grouped by maximum frequency and cluster id</string>
+    <string name="cpu_clusters_unknown">No core had a readable maximum frequency or cluster id</string>
+
+    <!-- Counts and platform -->
+    <string name="cpu_count_available">Processors available to this app</string>
+    <string name="cpu_count_conf">Processors configured</string>
+    <string name="cpu_count_online">Processors online now</string>
+    <string name="cpu_sustained">Sustained performance mode supported</string>
+    <string name="cpu_hint_rate">Preferred performance hint update interval</string>
+
+    <!-- SoC -->
+    <string name="soc_summary">SoC as the system reports it</string>
+    <string name="soc_name">SoC name</string>
+    <string name="soc_vendor">SoC vendor</string>
+    <string name="soc_process">Process node</string>
+    <string name="soc_gpu">GPU of the SoC</string>
+    <string name="soc_no_table">No SoC table is bundled. No table with a confirmed free licence has been found, and the facts cannot be read from the device. The row above shows what the system reports.</string>
+
+    <!-- Load -->
+    <string name="cpu_load_proc_stat">/proc/stat, system-wide load</string>
+    <string name="cpu_load_self">CPU load of this app, one core is 100 %</string>
+    <string name="cpu_load_system">Per-core load of the whole system</string>
+    <string name="cpu_load_system_reason">/proc/stat is closed to apps, so the load of each core cannot be read here. It needs a privileged helper (Shizuku or root), which is a later milestone and not part of this build.</string>
+    <string name="cpu_clk_tck">Clock tick rate</string>
+
+    <!-- Native detection -->
+    <string name="cpu_native_info">cpu_features: %1$s</string>
+    <string name="cpu_feature_n">Feature: %1$s</string>
+    <string name="cpu_feature_cpuinfo_only">Flags in /proc/cpuinfo that cpu_features does not report</string>
+</resources>
