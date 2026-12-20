@@ -4,6 +4,8 @@ package io.github.paperpaladin.tattle.providers
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import android.os.Build
+import androidx.annotation.ChecksSdkIntAtLeast
 import android.telephony.TelephonyManager
 import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.model.Access
@@ -50,3 +52,8 @@ internal fun cellValue(text: String?, unit: String? = null): Any? = text?.let { 
 /** The number of SIM slots to probe one by one: the supported modem count, at least 1 and at most 4. */
 internal fun cellSlotCount(tm: TelephonyManager): Int =
     (if (android.os.Build.VERSION.SDK_INT >= 30) tm.supportedModemCount else 1).coerceIn(1, 4)
+
+/** A read that only runs at minSdk or later; earlier it is Unsupported. For rows built in a loop with one shared id. */
+@ChecksSdkIntAtLeast(parameter = 0, lambda = 1)
+internal inline fun cellApi(minSdk: Int, read: () -> Any?): Any? =
+    if (Build.VERSION.SDK_INT >= minSdk) read() else FieldValue.Unsupported(minSdk)
