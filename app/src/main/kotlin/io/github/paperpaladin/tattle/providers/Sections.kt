@@ -5,6 +5,7 @@ import android.content.Context
 import android.os.SystemClock
 import android.util.Log
 import io.github.paperpaladin.tattle.R
+import io.github.paperpaladin.tattle.elevated.elevatedFields
 import io.github.paperpaladin.tattle.model.Field
 import io.github.paperpaladin.tattle.model.FieldValue
 import io.github.paperpaladin.tattle.model.Section
@@ -33,6 +34,7 @@ private val providers: List<Triple<String, Int, (Context) -> List<Field>>> = lis
     Triple("identifiers", R.string.section_identifiers, ::identifierFields),
     Triple("fingerprint", R.string.section_fingerprint, ::fingerprintFields),
     Triple("web", R.string.section_web, ::webFingerprintFields),
+    Triple("elevated", R.string.section_elevated, ::elevatedFields),
 )
 
 /**
