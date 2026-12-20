@@ -165,6 +165,11 @@ internal val webSignals: List<WebSignal> = listOf(
     WebSignal("web.webgl2.max_3d_texture_size", R.string.web_webgl2_max_3d_texture_size, "gl2.getParameter(gl2.MAX_3D_TEXTURE_SIZE)", hardware),
     WebSignal("web.webgl2.max_samples", R.string.web_webgl2_max_samples, "gl2.getParameter(gl2.MAX_SAMPLES)", hardware),
     WebSignal("web.webgl2.extensions", R.string.web_webgl2_extensions, "gl2.getSupportedExtensions()", changeable),
+
+    WebSignal("web.webgpu.available", R.string.web_webgpu_available, "\"gpu\" in navigator", changeable),
+    WebSignal("web.webgpu.adapter_info", R.string.web_webgpu_adapter_info, "(await navigator.gpu.requestAdapter()).info", hardware),
+    WebSignal("web.webgpu.features", R.string.web_webgpu_features, "(await navigator.gpu.requestAdapter()).features", hardware),
+    WebSignal("web.webgpu.preferred_format", R.string.web_webgpu_preferred_format, "navigator.gpu.getPreferredCanvasFormat()", hardware),
 )
 
 fun webFingerprintFields(context: Context): List<Field> {

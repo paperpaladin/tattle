@@ -433,6 +433,39 @@ parameterSignal("web.webgl2.max_3d_texture_size", gl2, "MAX_3D_TEXTURE_SIZE");
 parameterSignal("web.webgl2.max_samples", gl2, "MAX_SAMPLES");
 signal("web.webgl2.extensions", function () { return gl2().getSupportedExtensions(); });
 
+// ---- WebGPU ----
+
+var gpuAdapter = once(function () {
+  return need(navigator.gpu, "navigator.gpu").requestAdapter().then(function (adapter) {
+    if (!adapter) throw new Absent("navigator.gpu.requestAdapter() resolved to null");
+    return adapter;
+  });
+});
+
+signal("web.webgpu.available", function () { return "gpu" in navigator; });
+signal("web.webgpu.adapter_info", function () {
+  return gpuAdapter().then(function (adapter) {
+    // Newer engines have adapter.info. Older ones had the method requestAdapterInfo().
+    if (adapter.info) return adapter.info;
+    if (adapter.requestAdapterInfo) return adapter.requestAdapterInfo();
+    throw new Absent("the adapter has neither info nor requestAdapterInfo()");
+  }).then(function (info) {
+    return ["vendor", "architecture", "device", "description"].map(function (key) {
+      return key + "=" + (info[key] || "(empty)");
+    });
+  });
+});
+signal("web.webgpu.features", function () {
+  return gpuAdapter().then(function (adapter) {
+    var names = [];
+    adapter.features.forEach(function (name) { names.push(name); });
+    return names.sort();
+  });
+});
+signal("web.webgpu.preferred_format", function () {
+  return need(navigator.gpu, "navigator.gpu").getPreferredCanvasFormat();
+});
+
 // ---- report ----
 
 Promise.all(pending).then(function () {

@@ -100,4 +100,10 @@
     <string name="web_webgl2_max_samples">Maximum anti-aliasing samples</string>
     <string name="web_webgl2_extensions">WebGL 2 extensions</string>
     <string name="explain_web_webgl2">The newer version of WebGL. Whether it exists, and its limits and extensions, depend on the graphics chip and driver. No permission is needed.</string>
+
+    <string name="web_webgpu_available">WebGPU available</string>
+    <string name="web_webgpu_adapter_info">WebGPU adapter</string>
+    <string name="web_webgpu_features">WebGPU features</string>
+    <string name="web_webgpu_preferred_format">Preferred canvas format</string>
+    <string name="explain_web_webgpu">WebGPU is the successor to WebGL. Where the browser has it, a page can ask for the vendor and family of the graphics chip and the list of optional features it supports. No permission is needed. Not every Android browser or WebView has it, and whether it is there is itself a small signal.</string>
 </resources>
