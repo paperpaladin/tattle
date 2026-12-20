@@ -19,3 +19,12 @@ foreach(target tattle_cpu cpu_features utils unix_based_hardware_detection)
   endif()
 endforeach()
 target_link_options(tattle_cpu PRIVATE -Wl,--build-id=none)
+
+# Vulkan report. A second small library, so that a failure to load it cannot affect the CPU
+# rows. It uses only the Vulkan headers from the NDK and opens libvulkan.so with dlopen, so
+# there is nothing to link against and a device without Vulkan loads it fine.
+add_library(tattle_gpu SHARED vulkan_report_jni.c)
+target_compile_options(tattle_gpu PRIVATE
+  "-ffile-prefix-map=${CMAKE_CURRENT_SOURCE_DIR}=/native"
+  "-ffile-prefix-map=${CMAKE_BINARY_DIR}=/native-build")
+target_link_options(tattle_gpu PRIVATE -Wl,--build-id=none)
