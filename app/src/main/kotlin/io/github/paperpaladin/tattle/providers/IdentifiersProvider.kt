@@ -142,7 +142,8 @@ fun identifierFields(context: Context): List<Field> {
         privileged(
             "id.mac.network_interfaces", R.string.id_mac_interfaces, "NetworkInterface.getHardwareAddress()", Stability.PERMANENT_HARDWARE,
         ) {
-            NetworkInterface.getNetworkInterfaces().toList().map { nic ->
+            // Null on every emulator from API 26 to 36: without INTERNET the platform cannot list interfaces.
+            NetworkInterface.getNetworkInterfaces()?.toList()?.map { nic ->
                 // Each interface is its own attempt, so one refusal does not hide the others.
                 val mac = try {
                     nic.hardwareAddress?.joinToString(":") { "%02x".format(it) }
@@ -150,7 +151,7 @@ fun identifierFields(context: Context): List<Field> {
                     t.toString()
                 }
                 "${nic.name}=$mac"
-            }
+            } ?: FieldValue.Unavailable(context.getString(R.string.no_interfaces_without_internet))
         },
         privileged("id.mac.bluetooth", R.string.id_mac_bluetooth, "BluetoothAdapter.getAddress()", Stability.PERMANENT_HARDWARE) {
             context.getSystemService(BluetoothManager::class.java)?.adapter?.address

@@ -11,6 +11,7 @@
     <string name="no_matches">No field matches.</string>
     <string name="amoled">Black background in dark mode</string>
     <string name="provider_failed">Section failed to load</string>
+    <string name="no_interfaces_without_internet">the system returned no interface list. This app has no INTERNET permission, and Android needs it to list network interfaces. An app that has INTERNET can read them.</string>
 
     <string name="access_none">No permission</string>
     <string name="access_normal">Normal permission</string>

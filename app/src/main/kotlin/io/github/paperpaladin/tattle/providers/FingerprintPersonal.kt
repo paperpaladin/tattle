@@ -296,9 +296,10 @@ private fun addressFields(context: Context): List<Field> = listOf(
         "fp.net.addresses", context.getString(R.string.fp_net_addresses), "NetworkInterface.getNetworkInterfaces(), getInetAddresses()",
         stability = Stability.USER_CHANGEABLE, sensitive = true,
     ) {
-        NetworkInterface.getNetworkInterfaces().toList().filter { it.isUp }.map { nic ->
+        // Null on every emulator from API 26 to 36: without INTERNET the platform cannot list interfaces.
+        NetworkInterface.getNetworkInterfaces()?.toList()?.filter { it.isUp }?.map { nic ->
             "${nic.name}=${nic.inetAddresses.toList().joinToString(" ") { it.hostAddress.orEmpty() }}"
-        }.sorted()
+        }?.sorted() ?: FieldValue.Unavailable(context.getString(R.string.no_interfaces_without_internet))
     },
 )
 
