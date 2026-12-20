@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="widget_small_name">Battery, RAM and storage</string>
+    <string name="widget_small_description">Battery level and state, RAM used and storage free. Tap to refresh.</string>
+    <string name="widget_config_name">Live values</string>
+    <string name="widget_config_description">Up to four values you choose: battery, temperature, power, RAM, storage, thermal status, uptime, network or refresh rate. Tap to refresh.</string>
+
+    <string name="widget_refresh_description">Tap to refresh</string>
+    <string name="widget_unavailable">unavailable</string>
+    <string name="widget_nothing_chosen">No values chosen. Remove the widget and add it again.</string>
+
+    <string name="widget_label_battery">Battery</string>
+    <string name="widget_label_ram">RAM used</string>
+    <string name="widget_label_storage">Storage free</string>
+
+    <string name="widget_value_battery_level">Battery level</string>
+    <string name="widget_value_battery_temp">Battery temperature</string>
+    <string name="widget_value_battery_power">Battery power</string>
+    <string name="widget_value_ram_used">RAM used</string>
+    <string name="widget_value_storage_free">Storage free</string>
+    <string name="widget_value_thermal_status">Thermal status</string>
+    <string name="widget_value_uptime">Uptime</string>
+    <string name="widget_value_network_type">Network type</string>
+    <string name="widget_value_refresh_rate">Refresh rate</string>
+
+    <string name="widget_state_charging">charging</string>
+    <string name="widget_state_discharging">discharging</string>
+    <string name="widget_state_not_charging">not charging</string>
+    <string name="widget_state_full">full</string>
+    <string name="widget_state_unknown">state unknown</string>
+
+    <string name="widget_net_wifi">Wi-Fi</string>
+    <string name="widget_net_mobile">Mobile data</string>
+    <string name="widget_net_ethernet">Ethernet</string>
+    <string name="widget_net_bluetooth">Bluetooth</string>
+    <string name="widget_net_vpn">VPN</string>
+    <string name="widget_net_other">Other</string>
+    <string name="widget_net_none">Not connected</string>
+
+    <string name="widget_config_title">Choose up to four values</string>
+    <string name="widget_config_update_note">Values update when tapped and about every 30 minutes. The widget starts no background service of its own.</string>
+    <string name="widget_config_count">%1$d of %2$d chosen</string>
+    <string name="widget_config_limit">Four values are chosen. Turn one off to pick another.</string>
+    <string name="widget_config_save">Save</string>
+    <string name="widget_config_cancel">Cancel</string>
+
+    <string name="widget_preview_battery">87%</string>
+    <string name="widget_preview_detail">discharging</string>
+</resources>
