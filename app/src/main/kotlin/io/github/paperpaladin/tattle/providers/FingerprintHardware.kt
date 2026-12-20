@@ -34,7 +34,7 @@ import kotlin.math.min
 // Hardware values. They are the same on every unit of a model, so one of them says little,
 // but together they name the model and its storage and memory variant. None needs a permission.
 
-internal fun hardwareFields(context: Context): List<Field> = displayFields(context)
+internal fun hardwareFields(context: Context): List<Field> = displayFields(context) + memoryFields(context)
 
 private fun displayFields(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
@@ -65,6 +65,38 @@ private fun displayFields(context: Context): List<Field> {
         },
         field("fp.display.modes", s(R.string.fp_display_modes), "Display.getSupportedModes()", stability = Stability.PERMANENT_HARDWARE) {
             display.getOrThrow().supportedModes.map { "${it.physicalWidth}x${it.physicalHeight}@${it.refreshRate}" }.distinct().sorted()
+        },
+    )
+}
+
+private fun memoryFields(context: Context): List<Field> {
+    fun s(id: Int) = context.getString(id)
+    val activity = context.getSystemService(ActivityManager::class.java)
+    val info = runCatching { ActivityManager.MemoryInfo().also { activity.getMemoryInfo(it) } }
+    val cores = Runtime.getRuntime().availableProcessors()
+    return listOf(
+        // The RAM the kernel sees. It is a little under the advertised size and differs between
+        // RAM variants of one model.
+        field("fp.memory.total_ram", s(R.string.fp_memory_total), "ActivityManager.MemoryInfo.totalMem", stability = Stability.PERMANENT_HARDWARE) {
+            FieldValue.Ok(info.getOrThrow().totalMem.toString(), "bytes")
+        },
+        field(
+            "fp.memory.advertised_ram", s(R.string.fp_memory_advertised), "ActivityManager.MemoryInfo.advertisedMem",
+            stability = Stability.PERMANENT_HARDWARE, minSdk = 34,
+        ) { FieldValue.Ok(info.getOrThrow().advertisedMem.toString(), "bytes") },
+        field("fp.memory.class", s(R.string.fp_memory_class), "ActivityManager.getMemoryClass(), getLargeMemoryClass(), isLowRamDevice()") {
+            "${activity.memoryClass} MB, large ${activity.largeMemoryClass} MB, low RAM device ${activity.isLowRamDevice}"
+        },
+        field("fp.cpu.cores", s(R.string.fp_cpu_cores), "Runtime.availableProcessors()", stability = Stability.PERMANENT_HARDWARE) { cores },
+        // One value per core. The set of maximum frequencies names the SoC quite precisely.
+        field(
+            "fp.cpu.max_freqs", s(R.string.fp_cpu_max_freqs), "/sys/devices/system/cpu/cpu*/cpufreq/cpuinfo_max_freq",
+            stability = Stability.PERMANENT_HARDWARE,
+        ) {
+            FieldValue.Ok(
+                (0 until cores).joinToString(", ") { File("/sys/devices/system/cpu/cpu$it/cpufreq/cpuinfo_max_freq").readText().trim() },
+                "kHz",
+            )
         },
     )
 }
