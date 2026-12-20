@@ -69,6 +69,15 @@ class GpuLogicTest {
         assertEquals("none", GpuLogic.surfaceTypes(0))
     }
 
+    @Test fun limits() {
+        assertEquals("bytes", GpuLogic.limitUnit("maxUniformBufferRange"))
+        assertEquals("px", GpuLogic.limitUnit("maxImageDimension2D"))
+        assertEquals(null, GpuLogic.limitUnit("maxBoundDescriptorSets"))
+        assertEquals("1, 2, 4", GpuLogic.limitText("framebufferColorSampleCounts", "7"))
+        assertEquals("1 to 8", GpuLogic.limitText("lineWidthRange", "1,8"))
+        assertEquals("65535 x 65535 x 65535", GpuLogic.limitText("maxComputeWorkGroupCount", "65535,65535,65535"))
+    }
+
     @Test fun androidFeatureLevels() {
         assertEquals("3.2", GpuLogic.glEsVersionText(0x30002))
         assertEquals("2020-03-01", GpuLogic.deqpLevelText(0x07E40301))

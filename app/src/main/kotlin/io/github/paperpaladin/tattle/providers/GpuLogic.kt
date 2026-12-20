@@ -186,7 +186,7 @@ internal object GpuLogic {
 
     /** An OpenGL ES version string such as "OpenGL ES 3.2 V@0502.0" as major.minor, or null. */
     fun glVersionNumber(version: String?): String? =
-        Regex("""OpenGL ES (?:-CM |-CL )?(\d+)\.(\d+)""").find(version.orEmpty())?.let { "${it.groupValues[1]}.${it.groupValues[2]}" }
+        Regex("""OpenGL ES(?:-CM|-CL)? (\d+)\.(\d+)""").find(version.orEmpty())?.let { "${it.groupValues[1]}.${it.groupValues[2]}" }
 
     /** Whether the renderer string names ANGLE, for example "ANGLE (Google, Vulkan 1.3.0 (SwiftShader ...))". */
     fun isAngleRenderer(renderer: String?): Boolean = renderer.orEmpty().contains("ANGLE", ignoreCase = true)
@@ -206,5 +206,31 @@ internal object GpuLogic {
         return "RGBA ${n("RED_SIZE")}-${n("GREEN_SIZE")}-${n("BLUE_SIZE")}-${n("ALPHA_SIZE")}, depth ${n("DEPTH_SIZE")}, " +
             "stencil ${n("STENCIL_SIZE")}, samples ${n("SAMPLES")} (${n("SAMPLE_BUFFERS")} buffers), " +
             "renderable ${renderableTypes(n("RENDERABLE_TYPE"))}, surfaces ${surfaceTypes(n("SURFACE_TYPE"))}"
+    }
+
+    private val byteLimits = setOf(
+        "maxUniformBufferRange", "maxStorageBufferRange", "maxPushConstantsSize", "maxComputeSharedMemorySize",
+        "bufferImageGranularity", "minUniformBufferOffsetAlignment", "minStorageBufferOffsetAlignment",
+        "minMemoryMapAlignment", "nonCoherentAtomSize", "maxVertexInputAttributeOffset", "maxVertexInputBindingStride",
+    )
+    private val pixelLimits = setOf(
+        "maxImageDimension1D", "maxImageDimension2D", "maxImageDimension3D", "maxImageDimensionCube",
+        "maxFramebufferWidth", "maxFramebufferHeight", "maxViewportDimensions", "pointSizeRange", "lineWidthRange",
+        "viewportBoundsRange", "pointSizeGranularity", "lineWidthGranularity",
+    )
+
+    /** The unit of a VkPhysicalDeviceLimits member, or null for a plain count or a flag mask. */
+    fun limitUnit(name: String): String? = when (name) {
+        in byteLimits -> "bytes"
+        in pixelLimits -> "px"
+        "timestampPeriod" -> "ns per tick"
+        else -> null
+    }
+
+    /** A limit as the native report prints it: sample count masks are decoded, arrays are joined, ranges read "a to b". */
+    fun limitText(name: String, raw: String): String = when {
+        name.endsWith("SampleCounts") -> raw.toLongOrNull()?.let { sampleCounts(it) } ?: raw
+        name.endsWith("Range") -> raw.replace(",", " to ")
+        else -> raw.replace(",", " x ")
     }
 }
