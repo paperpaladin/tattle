@@ -13,6 +13,8 @@ mkdir -p "$ANDROID_AVD_HOME"
 mkdir -p "$out"
 [ $# -gt 0 ] || set -- 26 29 31 33 37.2
 status=0
+# The API 37 images abort in surfaceflinger under swangle_indirect; try EMULATOR_GPU=guest there.
+gpu=${EMULATOR_GPU:-swangle_indirect}
 
 for api in "$@"; do
     avd="tattle-$api"
@@ -21,7 +23,7 @@ for api in "$@"; do
             -k "system-images;android-$api;google_apis;x86_64" >"$out/$api.avd.log" 2>&1 ||
         { echo "API $api: could not create AVD, see $out/$api.avd.log"; status=1; continue; }
     "$sdk/emulator/emulator" -avd "$avd" -port 5580 -no-window -no-audio -no-boot-anim -no-metrics \
-        -no-snapshot -gpu swangle_indirect >"$out/$api.emulator.log" 2>&1 &
+        -no-snapshot -gpu "$gpu" >"$out/$api.emulator.log" 2>&1 &
     tries=0
     until [ "$($adb shell getprop sys.boot_completed </dev/null 2>/dev/null | tr -d '\r')" = 1 ]; do
         tries=$((tries + 1))
