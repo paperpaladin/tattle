@@ -32,7 +32,7 @@ import java.util.UUID
 private const val PROBE_ALIAS = "tattle_fingerprint_probe"
 private const val PROBE_FILE = "tattle_fingerprint_probe.tmp"
 
-internal fun instanceFields(context: Context): List<Field> = selfMadeFields(context) + ownInstallFields(context)
+internal fun instanceFields(context: Context): List<Field> = selfMadeFields(context) + ownInstallFields(context) + processFields(context)
 
 /** Writes a random value to a file, reads it back and deletes the file. Throws if any step fails. */
 private fun fileProbe(directory: File?): String {
@@ -135,6 +135,52 @@ private fun ownInstallFields(context: Context): List<Field> {
                 pm.getInstallerPackageName(context.packageName)
             }
             installer ?: FieldValue.Unavailable(s(R.string.fp_app_no_installer))
+        },
+    )
+}
+
+private val HOOK_CLASSES = listOf(
+    "de.robv.android.xposed.XposedBridge", "de.robv.android.xposed.IXposedHookLoadPackage",
+    "org.lsposed.lspd.core.Main", "org.meowcat.edxposed.xposedbridge.EdXposedBridge",
+)
+private val HOOK_LIBRARIES = listOf("frida", "xposed", "lspd", "lsposed", "substrate", "riru", "zygisk")
+
+// Device nodes and files of the stock Android emulator. device.emulator_signals checks Build values and properties.
+private val EMULATOR_FILES = listOf(
+    "/dev/socket/qemud", "/dev/qemu_pipe", "/dev/goldfish_pipe", "/sys/qemu_trace", "/system/bin/qemu-props",
+    "/system/lib/libc_malloc_debug_qemu.so",
+)
+
+/** What risk-scoring SDKs check about the process they run in. Informational, like the root rows. */
+private fun processFields(context: Context): List<Field> {
+    fun s(id: Int) = context.getString(id)
+    return listOf(
+        // TracerPid is the process tracing this one with ptrace, or 0. Native checks read it to spot a debugger.
+        field("fp.env.debugger", s(R.string.fp_env_debugger), "Debug.isDebuggerConnected(), /proc/self/status TracerPid") {
+            val tracer = File("/proc/self/status").useLines { lines -> lines.firstOrNull { it.startsWith("TracerPid:") } }
+            "Java debugger attached: ${Debug.isDebuggerConnected()}; ${tracer?.replace(Regex("\\s+"), " ") ?: "no TracerPid line"}"
+        },
+        // A hooking framework loads its classes or libraries into every app it changes. A clean
+        // result proves little, since such tools can hide from the process they are in.
+        field("fp.env.hook_signals", s(R.string.fp_env_hooks), "Class.forName() for Xposed and LSPosed classes, /proc/self/maps") {
+            val classes = HOOK_CLASSES.filter { runCatching { Class.forName(it, false, context.classLoader) }.isSuccess }
+            val libraries = File("/proc/self/maps").useLines { lines ->
+                lines.mapNotNull { line -> HOOK_LIBRARIES.firstOrNull { line.contains(it, ignoreCase = true) }?.let { line.substringAfterLast(' ') } }
+                    .distinct().take(10).toList()
+            }
+            (classes + libraries).ifEmpty { listOf(s(R.string.fp_none_found)) }
+        },
+        field("fp.env.emulator_files", s(R.string.fp_env_emulator_files), "File.exists() for ${EMULATOR_FILES.joinToString(", ")}") {
+            EMULATOR_FILES.filter { File(it).exists() }.ifEmpty { listOf(s(R.string.fp_none_found)) }
+        },
+        // HarmonyOS keeps the Android Build values, so SDKs ask Huawei's own class by reflection.
+        field("fp.env.harmony_os", s(R.string.fp_env_harmony), "com.huawei.system.BuildEx.getOsBrand(), by reflection") {
+            try {
+                val buildEx = Class.forName("com.huawei.system.BuildEx")
+                buildEx.getMethod("getOsBrand").invoke(buildEx)
+            } catch (e: ClassNotFoundException) {
+                FieldValue.Unavailable(s(R.string.fp_env_not_huawei))
+            }
         },
     )
 }
