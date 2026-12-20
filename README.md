@@ -86,11 +86,14 @@ Special access, which you switch on yourself in system settings and which is off
 
 | Access | Why |
 |---|---|
+| Display over other apps (`SYSTEM_ALERT_WINDOW`) | The floating overlay that shows CPU frequency, temperature, battery power and refresh rate on top of other apps. Off until you switch it on. |
 | Usage access (`PACKAGE_USAGE_STATS`) | How long each app was in the foreground, per-app storage and data use, and unlock counts. The rows that need it have an "Open settings" button. |
 
 Until you grant one, its rows show what is hidden. After you grant it the section reloads, so you can compare before and after. Revoke it again in the system settings for the app.
 
 `FOREGROUND_SERVICE` and `FOREGROUND_SERVICE_SPECIAL_USE` are declared for the live monitors. The service samples load, battery and temperature once a second, runs only while a monitor is on screen, and stops when you leave it or tap Stop in its notification.
+
+`WAKE_LOCK` comes with the home-screen widgets. They are built with Jetpack Glance, which updates through WorkManager, and WorkManager holds a wake lock while it runs. The widgets update when you tap them, when you open the app, and about every 30 minutes. `RECEIVE_BOOT_COMPLETED`, which the same library asks for, is removed in the manifest because the app does nothing at boot.
 
 The app does not declare `HIGH_SAMPLING_RATE_SENSORS`, on purpose. Without it Android limits motion sensors to 200 Hz for apps built for Android 12 or later, and the sensor rows show that limit next to the rate that was asked for.
 
