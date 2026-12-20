@@ -27,6 +27,7 @@ fun memoryFields(context: Context): List<Field> {
         statFsFields(context),
         storageStatsFields(context),
         volumeFields(context),
+        environmentFields(context),
     ).flatten()
 }
 
