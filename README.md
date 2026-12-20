@@ -108,6 +108,8 @@ You need JDK 21 and the Android SDK with platform 37.
 
 The debug build has the applicationId `io.github.paperpaladin.tattle.debug` and is signed with the debug key, so it installs next to a release build. Comparing the two shows which identifiers differ per app and per signing key.
 
+The release build is reproducible. `scripts/check-reproducible.sh` builds the unsigned release APK twice, the second time from a copy of the source in another directory, and fails unless the two files are identical.
+
 All dependency versions are pinned in `gradle/libs.versions.toml`, and the Gradle distribution is checked against a SHA-256 in `gradle/wrapper/gradle-wrapper.properties`. Dependencies come from Maven Central and Google's Maven only.
 
 ## Licence
