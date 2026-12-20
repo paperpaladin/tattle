@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="hwtest_title">Hardware tests</string>
+    <string name="hwtest_intro">Each test asks you to look at, touch or listen to the phone, and you mark it pass, fail or skip. Results stay in memory until you leave this screen. Nothing is saved to storage.</string>
+    <string name="hwtest_run_all">Run all in order</string>
+    <string name="hwtest_run">Run</string>
+    <string name="hwtest_clear">Clear results</string>
+    <string name="hwtest_report_heading">Report</string>
+    <string name="hwtest_report_title">Hardware tests</string>
+    <string name="hwtest_report_counts">Passed %1$d, failed %2$d, skipped %3$d, not run %4$d</string>
+    <string name="hwtest_report_line">%1$s: %2$s</string>
+    <string name="hwtest_report_line_note">%1$s: %2$s (%3$s)</string>
+    <string name="hwtest_report_subject">Hardware test report</string>
+
+    <string name="hwtest_result_not_run">not run</string>
+    <string name="hwtest_result_pass">pass</string>
+    <string name="hwtest_result_fail">fail</string>
+    <string name="hwtest_result_skip">skipped</string>
+
+    <string name="hwtest_pass">Pass</string>
+    <string name="hwtest_fail">Fail</string>
+    <string name="hwtest_skip">Skip</string>
+    <string name="hwtest_done">Done</string>
+    <string name="hwtest_next">Next</string>
+
+    <string name="hwtest_no_activity">This test needs the app\'s activity, and this screen is not hosted in one.</string>
+    <string name="hwtest_not_built">This test is not available in this build.</string>
+    <string name="hwtest_permission_waiting">Waiting for the permission %1$s. Answer the system prompt, or skip.</string>
+    <string name="hwtest_permission_refused">Skipped: the permission %1$s was refused.</string>
+    <string name="hwtest_unsupported_before">Skipped: this test needs Android %1$d or later, and this is Android %2$d.</string>
+
+    <string name="hwtest_name_display_colours">Display: solid colours</string>
+    <string name="hwtest_name_display_gradients">Display: gradients</string>
+    <string name="hwtest_name_display_dead_pixels">Display: dead-pixel sweep</string>
+    <string name="hwtest_name_display_burn_in">Display: burn-in check</string>
+    <string name="hwtest_name_touch_multi">Touch: multitouch</string>
+    <string name="hwtest_name_touch_grid">Touch: drawing grid</string>
+    <string name="hwtest_name_touch_edges">Touch: edge reach</string>
+    <string name="hwtest_name_buttons">Buttons</string>
+    <string name="hwtest_name_audio_speakers">Audio: speakers</string>
+    <string name="hwtest_name_audio_earpiece">Audio: earpiece</string>
+    <string name="hwtest_name_audio_microphones">Audio: microphones</string>
+    <string name="hwtest_name_vibration">Vibration</string>
+    <string name="hwtest_name_torch">Torch</string>
+    <string name="hwtest_name_cameras">Cameras</string>
+    <string name="hwtest_name_sensor_proximity">Sensor: proximity</string>
+    <string name="hwtest_name_sensor_light">Sensor: light</string>
+    <string name="hwtest_name_sensor_compass">Sensor: compass</string>
+    <string name="hwtest_name_sensor_accelerometer">Sensor: accelerometer</string>
+    <string name="hwtest_name_sensor_gyroscope">Sensor: gyroscope</string>
+    <string name="hwtest_name_gnss_first_fix">GNSS: time to first fix</string>
+    <string name="hwtest_name_biometric">Biometric prompt</string>
+    <string name="hwtest_name_charging">Charging current</string>
+    <string name="hwtest_name_headphone_jack">Headphone jack</string>
+    <string name="hwtest_name_usb_otg">USB OTG</string>
+    <string name="hwtest_name_nfc_tag">NFC tag read</string>
+    <string name="hwtest_name_bluetooth_scan">Bluetooth scan</string>
+    <string name="hwtest_name_wifi_scan">Wi-Fi scan</string>
+    <string name="hwtest_name_ir_emit">IR emitter</string>
+</resources>
