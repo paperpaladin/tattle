@@ -173,3 +173,215 @@ Each row quotes or paraphrases the inventory line, then what the documentation o
 | 22 | Tab 13: clipboard "Android 12+ toast" | Refines. The toast is shown only on the first read of a clip from another app, not when the app reads its own clip, and never for `getPrimaryClipDescription()`. See row 24 of part 1 | https://developer.android.com/develop/ui/views/touch-and-input/copy-paste |
 | 23 | Tab 3: Advertising ID read "over plain Binder" with the `AD_ID` permission optional | Refines. The Android 13 page says that an app targeting 33 or higher that does not declare `com.google.android.gms.permission.AD_ID` has the ID "automatically removed and replaced with a string of zeroes". Play's help page calls it a normal permission and says that after the user deletes the ID any read returns zeros. The app already declares it; the Field explanation should give both conditions | https://developer.android.com/about/versions/13/behavior-changes-13 ; https://support.google.com/googleplay/android-developer/answer/6048248 |
 | 24 | Tab 12: Bluetooth "active A2DP codec (attempt; hidden API, Shizuku via dumpsys)" | Refines. `BluetoothCodecConfig` and `BluetoothCodecStatus` are public classes from API 33 and `BluetoothA2dp.getSupportedCodecTypes()` is public from 35. No public getter for the active codec status appears in `api-versions.xml`, so the "hidden API" label is right for the active codec but the supported codec list has a public route | `api-versions.xml` |
+
+## 3. Restrictions by Android version
+
+Only changes that alter what an app can read, or how an identifier behaves, are listed. "All apps" means every app running on that Android version. "Target N" means the restriction applies only to apps whose `targetSdkVersion` is N or higher; an app that targets a lower level still gets the older behaviour, which is exactly what the exposure tab needs to explain.
+
+### Android 8.0 and 8.1 (API 26, 27)
+
+Source for every row unless noted: https://developer.android.com/about/versions/oreo/android-8.0-changes
+
+| Restriction | Applies to | APIs and values affected |
+|---|---|---|
+| `ANDROID_ID` is scoped per app signing key, per user and per device. It survives uninstall and reinstall with the same key. Apps installed before the upgrade keep their old value until reinstalled | All apps | `Settings.Secure.ANDROID_ID` |
+| `net.hostname` returns null | All apps | system property `net.hostname` |
+| `net.dns1` to `net.dns4` are unavailable; DNS servers come from `ConnectivityManager` with `ACCESS_NETWORK_STATE` | Target 26 | system properties `net.dns*` |
+| `Build.SERIAL` deprecated; `Build.getSerial()` needs `READ_PHONE_STATE` | Target 26 | `Build.SERIAL`, `Build.getSerial()` |
+| `GET_ACCOUNTS` no longer gives access to accounts; the app sees only accounts its authenticator owns or the user chose | Target 26 | `AccountManager.getAccounts()` |
+| Work profile apps cannot see the primary profile through `LauncherApps` | Target 26 | `LauncherApps` |
+| Contact usage data returns approximations | All apps | `ContactsContract` `TIMES_CONTACTED`, `LAST_TIME_CONTACTED`, `TIMES_USED`, `LAST_TIME_USED` |
+| `INSTALL_NON_MARKET_APPS` is always 1; use `PackageManager.canRequestPackageInstalls()` | All apps | `Settings.Secure.INSTALL_NON_MARKET_APPS` |
+| Runtime grant of one permission no longer grants the rest of its group | Target 26 | all runtime permissions |
+| Background apps receive location updates "only a few times each hour"; GNSS callbacks stop in the background; repeated `startScan()` returns cached results | All apps | `LocationManager`, `GnssMeasurement`, `WifiManager.startScan()`. Source: https://developer.android.com/about/versions/oreo/background-location-limits |
+| Background Wi-Fi scans limited to one per app in 30 minutes | All apps | `WifiManager.startScan()`. Source: https://developer.android.com/develop/connectivity/wifi/wifi-scan |
+| `getScanResults()` needs a location permission or `CHANGE_WIFI_STATE` | All apps | `WifiManager.getScanResults()`. Source: https://developer.android.com/develop/connectivity/wifi/wifi-scan |
+| Seccomp filter applied to all apps; overlay windows must use `TYPE_APPLICATION_OVERLAY` | All apps; target 26 for the overlay type | system calls; `SYSTEM_ALERT_WINDOW` windows |
+| Wallpaper colours become readable (new API in 8.1) | All apps | `WallpaperManager.getWallpaperColors()`. Source: https://developer.android.com/about/versions/oreo/android-8.1 |
+
+### Android 9 (API 28)
+
+Sources: https://developer.android.com/about/versions/pie/android-9.0-changes-all and https://developer.android.com/about/versions/pie/android-9.0-changes-28
+
+| Restriction | Applies to | APIs and values affected |
+|---|---|---|
+| Background apps cannot use the microphone or camera, and receive no sensor events from continuous, on-change or one-shot sensors | All apps | `SensorManager`, camera, `AudioRecord` |
+| `READ_CALL_LOG`, `WRITE_CALL_LOG` and `PROCESS_OUTGOING_CALLS` move to the new `CALL_LOG` group | All apps | call log permissions |
+| Phone numbers in phone state need `READ_CALL_LOG`; without it the number field is empty | All apps | `PHONE_STATE` broadcast, `PhoneStateListener.onCallStateChanged()` |
+| SSID and BSSID need a location permission, `ACCESS_WIFI_STATE` and location services on | All apps | `WifiManager.getConnectionInfo()`, `getScanResults()` |
+| `NETWORK_STATE_CHANGED_ACTION` no longer carries SSID, BSSID or connection information | All apps | Wi-Fi broadcasts, `WifiP2pManager` discovery |
+| Cell information is empty when device location is off | All apps | `TelephonyManager.getAllCellInfo()`, `listen()`, `getCellLocation()`, `getNeighboringCellInfo()` |
+| `/proc/net/xt_qtaguid` is unreadable | All apps | per-UID traffic files |
+| Non-SDK interface restrictions begin; lists are keyed to the app's target level | All apps, strictness by target | reflection and JNI access to hidden members. Source: https://developer.android.com/guide/app-compatibility/restrictions-non-sdk-interfaces |
+| Wi-Fi scan throttling: four scans per two minutes in the foreground, one per 30 minutes for all background apps together | All apps | `WifiManager.startScan()`. Source: https://developer.android.com/develop/connectivity/wifi/wifi-scan |
+| App standby buckets limit jobs, alarms and network for little-used apps | All apps | `UsageStatsManager.getAppStandbyBucket()`. Source: https://developer.android.com/about/versions/pie/power |
+| `Build.SERIAL` is always "UNKNOWN" | Target 28 | `Build.SERIAL` |
+| Cleartext traffic off by default | Target 28 | `NetworkSecurityPolicy.isCleartextTrafficPermitted()` |
+| Per-app SELinux domains: no sharing of data through world-readable files | Target 28 | app data directories |
+| `FOREGROUND_SERVICE` (normal) required for foreground services | Target 28 | foreground services |
+| VPN networks report merged capabilities of their underlying networks | All apps | `NetworkCapabilities` |
+
+### Android 10 (API 29)
+
+Sources: https://developer.android.com/about/versions/10/privacy/changes , https://developer.android.com/about/versions/10/behavior-changes-all and https://developer.android.com/about/versions/10/behavior-changes-10
+
+| Restriction | Applies to | APIs and values affected |
+|---|---|---|
+| Non-resettable identifiers need the privileged `READ_PRIVILEGED_PHONE_STATE` | All apps. Result differs by target: target 29 gets `SecurityException`; target 28 or lower gets null or placeholder data if it holds `READ_PHONE_STATE`, otherwise `SecurityException` | `Build.getSerial()`, `TelephonyManager.getImei()`, `getDeviceId()`, `getMeid()`, `getSimSerialNumber()`, `getSubscriberId()`. Also https://source.android.com/docs/core/connect/device-identifiers |
+| Randomised MAC address transmitted by default | All apps | Wi-Fi MAC. Factory MAC only for device owners through `DevicePolicyManager.getWifiMacAddress()` |
+| `/proc/net` is unreadable | All apps | `/proc/net/*` |
+| Clipboard readable only by the focused app or the default IME | All apps | `ClipboardManager` |
+| Contacts affinity no longer tracked | All apps | contact ordering and usage fields |
+| Device-specific camera metadata needs `CAMERA` | All apps | `CameraManager.getCameraCharacteristics()`, `getKeysNeedingPermission()` |
+| Screen content permissions become signature-only | All apps | `READ_FRAME_BUFFER`, `CAPTURE_VIDEO_OUTPUT`, `CAPTURE_SECURE_VIDEO_OUTPUT` |
+| Step counter and step detector need the runtime permission `ACTIVITY_RECOGNITION`; auto-granted in some cases to apps targeting 28 or lower | All apps | `Sensor.TYPE_STEP_COUNTER`, `TYPE_STEP_DETECTOR` |
+| Apps cannot look up how permissions are grouped in the UI | All apps | `PackageManager` permission group queries |
+| Background activity starts restricted | All apps | `startActivity()` from the background |
+| `SYSTEM_ALERT_WINDOW` cannot be granted on Go edition devices; `Settings.canDrawOverlays()` returns false | All apps | overlay access |
+| Wi-Fi Direct connection and device broadcasts are no longer sticky | All apps | `WIFI_P2P_CONNECTION_CHANGED_ACTION`, `WIFI_P2P_THIS_DEVICE_CHANGED_ACTION` |
+| TLS 1.3 on by default; SHA-1 certificates rejected; six SHA-2 CBC cipher suites removed | All apps | default `SSLContext` protocol and cipher suite lists shown in tab 2 |
+| System libraries mapped execute-only; several `/system/lib` paths become symlinks into `/apex` | All apps | `/proc/self/maps` contents |
+| `SystemHealthManager` statistics reset only after a major charging event | All apps | `takeMyUidSnapshot()` |
+| Scoped storage: only app-specific files and the app's own media without a permission | Target 29 (opt-out possible until target 30) | external storage, `MediaStore` |
+| `ACCESS_BACKGROUND_LOCATION` needed for background location; added automatically for apps targeting 28 or lower | Target 29 | location in the background |
+| Telephony, Wi-Fi and Bluetooth location-bearing calls need `ACCESS_FINE_LOCATION` (coarse suffices for apps targeting 28 or lower) | Target 29 | `TelephonyManager.getCellLocation()`, `getAllCellInfo()`, `requestNetworkScan()`, `requestCellInfoUpdate()`, `getAvailableNetworks()`, `getServiceState()`; `PhoneStateListener` cell and service state callbacks; `WifiManager.startScan()`, `getScanResults()`, `getConnectionInfo()`, `getConfiguredNetworks()`; `WifiAwareManager`, `WifiP2pManager`, `WifiRttManager`; `BluetoothAdapter.startDiscovery()`, `startLeScan()`, `BluetoothLeScanner.startScan()` |
+| `getConfiguredNetworks()` returns an empty list; add, update, remove and enable calls fail | Target 29 | `WifiManager` configured network methods |
+| `setWifiEnabled()` always returns false | Target 29 | `WifiManager.setWifiEnabled()` |
+| USB device serial number unreadable until the user grants access to the device | Target 29 | `UsbDevice.getSerialNumber()`, `UsbAccessory.getSerial()` |
+| No direct `/dev/ashmem`; no `execve()` on files in the app's home directory | Target 29 | native code |
+| `USE_FULL_SCREEN_INTENT` (normal) required for full-screen notifications | Target 29 | notifications |
+
+### Android 11 (API 30)
+
+Sources: https://developer.android.com/about/versions/11/behavior-changes-all , https://developer.android.com/about/versions/11/behavior-changes-11 , https://developer.android.com/about/versions/11/privacy/permissions , https://developer.android.com/about/versions/11/privacy/storage , https://developer.android.com/about/versions/11/privacy/location , https://developer.android.com/about/versions/11/privacy/foreground-services
+
+| Restriction | Applies to | APIs and values affected |
+|---|---|---|
+| ICC ID access restricted: "returns a non-null, empty string" | All apps | `SubscriptionInfo.getIccId()` |
+| One-time permissions for location, microphone and camera | All apps | runtime permission dialog |
+| Two denials of a permission mean "don't ask again" | All apps | `requestPermissions()` |
+| Usage statistics live in credential-encrypted storage; unreadable until `isUserUnlocked()` is true | All apps | `UsageStatsManager` |
+| Other apps' app-specific directories on external storage are inaccessible | All apps | `Android/data`, `Android/obb` |
+| A foreground service started from the background cannot use camera or microphone, and needs background location for location | All apps | foreground services; types `camera`, `microphone` must be declared |
+| Bluetooth scanning needs the device location setting on (exposure notification system exempt) | All apps | Bluetooth LE scanning |
+| MAC address unavailable to non-privileged apps; only interfaces with an IP address are visible | Stated for Android 11 in the identifiers guide; target condition not confirmed | `NetworkInterface.getHardwareAddress()`, `getifaddrs()`, `NETLINK_ROUTE` bind, `RTM_GETLINK`, the `ip` command. Source: https://developer.android.com/identity/user-data-ids |
+| Package visibility: queries about other apps are filtered unless declared in `<queries>` or the app holds `QUERY_ALL_PACKAGES` | Target 30 | `PackageManager.getInstalledApplications()`, `getPackageInfo()`, `queryIntentActivities()` and related calls. Also https://developer.android.com/training/package-visibility |
+| Scoped storage enforced; `requestLegacyExternalStorage` ignored; `WRITE_EXTERNAL_STORAGE` gives no extra access | Target 30 | external storage |
+| All-files access is the special permission `MANAGE_EXTERNAL_STORAGE` | All apps on 11 | `Environment.isExternalStorageManager()`. Source: https://developer.android.com/training/data-storage/manage-all-files |
+| Other apps' internal data directories are inaccessible even if world-readable | Target 30 | `/data/data/*` |
+| Phone number needs `READ_PHONE_NUMBERS`, not `READ_PHONE_STATE` | Target 30 | `TelephonyManager.getLine1Number()`, `getMsisdn()` |
+| Reading the APN database needs the privileged `WRITE_APN_SETTINGS` | Target 30 | `Telephony.Carriers` |
+| Unused apps have runtime permissions reset automatically | Target 30 | all runtime permissions |
+| Background location must be requested separately and granted in settings | Target 30 | `ACCESS_BACKGROUND_LOCATION` |
+| Text-to-speech and speech recognition services must be declared in `<queries>` | Target 30 | `TextToSpeech`, `SpeechRecognizer` discovery |
+| Input method lists filtered by package visibility | Target 30 | `InputMethodManager` list methods. Source: https://developer.android.com/reference/android/view/inputmethod/InputMethodManager |
+| Passpoint MAC randomisation is per profile | Target 30 | Wi-Fi Passpoint. Source: https://developer.android.com/identity/user-data-ids |
+
+### Android 12 and 12L (API 31, 32)
+
+Sources: https://developer.android.com/about/versions/12/behavior-changes-all , https://developer.android.com/about/versions/12/behavior-changes-12 , https://developer.android.com/about/versions/12/features
+
+| Restriction | Applies to | APIs and values affected |
+|---|---|---|
+| Users can grant approximate location only | All apps (the page notes target 31 on some releases) | `ACCESS_FINE_LOCATION` requests. Approximate is "about 3 square kilometers"; precise "usually within about 50 meters". Source for the figures: https://developer.android.com/develop/sensors-and-location/location/permissions |
+| Camera and microphone toggles and in-use indicators | All apps | camera, microphone; `SensorPrivacyManager.supportsSensorToggle()` |
+| Toast when an app reads another app's clip; none for `getPrimaryClipDescription()` | All apps | `ClipboardManager.getPrimaryClip()` |
+| Permission group and permission info queries filtered by package visibility | Target 30 running on 12 | `PackageManager.getAllPermissionGroups()`, `getPermissionGroupInfo()`, `getPermissionInfo()`, `queryPermissionsByGroup()` |
+| `getRealSize()` and `getRealMetrics()` deprecated and constrained for non-resizable apps | All apps | `Display` |
+| Touches through untrusted overlays blocked; maximum obscuring opacity 0.8 | All apps | `InputManager.getMaximumObscuringOpacityForTouch()` |
+| Bandwidth estimates become all-time weighted averages per carrier or SSID | All apps | `NetworkCapabilities.getLinkDownstreamBandwidthKbps()`, `getLinkUpstreamBandwidthKbps()` |
+| New build constants for the SoC | All apps | `Build.SOC_MANUFACTURER`, `Build.SOC_MODEL` |
+| Non-persistent MAC randomisation becomes possible for some networks; the MAC is then re-randomised at a new connection when the DHCP lease has expired and more than 4 hours have passed since disconnect, or when the address is more than 24 hours old | All apps | Wi-Fi MAC. Source: https://source.android.com/docs/core/connect/wifi-mac-randomization-behavior |
+| Motion and position sensor rate limited to 200 Hz (`registerListener`) and `RATE_NORMAL` (direct channel) without `HIGH_SAMPLING_RATE_SENSORS` | Target 31 | `SensorManager`. Source for the figures: https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview |
+| Bluetooth runtime permissions `BLUETOOTH_SCAN`, `BLUETOOTH_ADVERTISE`, `BLUETOOTH_CONNECT` replace `BLUETOOTH` and `BLUETOOTH_ADMIN` | Target 31 | `BluetoothAdapter.getName()`, `getBondedDevices()` and other annotated calls. Source also: https://developer.android.com/develop/connectivity/bluetooth/bt-permissions |
+| `getConnectionInfo()` deprecated; `WifiInfo` comes through `NetworkCallback` | Target 31 | `WifiManager.getConnectionInfo()` |
+| Call state needs `READ_PHONE_STATE` | Target 31 | `TelephonyManager.getCallState()`. Source: https://developer.android.com/reference/android/telephony/TelephonyManager |
+| App hibernation: unused apps lose permissions and are hibernated | Target 31 | runtime permissions |
+| Device properties can be attested by any app | Target 31 | `setDevicePropertiesAttestationIncluded()` |
+| Exact alarms need the special access `SCHEDULE_EXACT_ALARM` | Target 31 | `AlarmManager.canScheduleExactAlarms()` |
+| `adb backup` excludes app data unless debuggable | Target 31 | backups |
+| Vendor native libraries must be declared | Target 31 | `uses-native-library` |
+
+### Android 13 (API 33)
+
+Sources: https://developer.android.com/about/versions/13/behavior-changes-all , https://developer.android.com/about/versions/13/behavior-changes-13 , https://developer.android.com/about/versions/13/features
+
+| Restriction | Applies to | APIs and values affected |
+|---|---|---|
+| Notifications need the runtime permission `POST_NOTIFICATIONS` | All apps | `NotificationManager.areNotificationsEnabled()` |
+| Clipboard preview shown on copy; sensitive content can be flagged | All apps | `ClipDescription.EXTRA_IS_SENSITIVE` |
+| Advertising ID is replaced by zeros unless `com.google.android.gms.permission.AD_ID` is declared | Target 33 | Google Play services advertising ID. On user opt-out or deletion the ID is zeros for every app (enforced on all devices from 1 April 2022). Source also: https://support.google.com/googleplay/android-developer/answer/6048248 |
+| Granular media permissions replace `READ_EXTERNAL_STORAGE` | Target 33 | `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO`, `READ_MEDIA_AUDIO` |
+| `NEARBY_WIFI_DEVICES` replaces fine location for Wi-Fi Aware, Wi-Fi Direct, RTT and local-only hotspot; scans still need fine location | Target 33 | Wi-Fi APIs. Source also: https://developer.android.com/develop/connectivity/wifi/wifi-permissions |
+| Body sensors in the background need `BODY_SENSORS_BACKGROUND` | Target 33 | heart rate and similar sensors |
+| `BluetoothAdapter.enable()` and `disable()` always return false | Target 33 | Bluetooth |
+| New normal permission `READ_BASIC_PHONE_STATE` | All apps on 33 | see part 1 row 13. Source: framework manifest and https://developer.android.com/reference/android/telephony/TelephonyManager |
+| Shared user IDs deprecated | All apps | `android:sharedUserId` |
+
+### Android 14 (API 34)
+
+Sources: https://developer.android.com/about/versions/14/behavior-changes-all , https://developer.android.com/about/versions/14/behavior-changes-14 , https://developer.android.com/about/versions/14/changes/partial-photo-video-access
+
+| Restriction | Applies to | APIs and values affected |
+|---|---|---|
+| Apps targeting below 23 cannot be installed | All apps | package installation. This removes the oldest "install-time dangerous permissions" exposure |
+| `OWNER_PACKAGE_NAME` redacted unless the owner is visible or the caller holds `QUERY_ALL_PACKAGES` | All apps | `MediaStore.MediaColumns.OWNER_PACKAGE_NAME` |
+| `killBackgroundProcesses()` works only on the app's own processes | All apps | `ActivityManager` |
+| `SCHEDULE_EXACT_ALARM` denied by default for most new installs targeting 33 | All apps | `AlarmManager.canScheduleExactAlarms()` |
+| Partial photo and video access: the user may grant only selected items | Target 34 (compatibility mode below) | `READ_MEDIA_VISUAL_USER_SELECTED`, `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO` |
+| `BLUETOOTH_CONNECT` enforced for profile connection state | Target 34 | `BluetoothAdapter.getProfileConnectionState()` |
+| Foreground service types mandatory | Target 34 | `FOREGROUND_SERVICE_*` permissions |
+| Full-screen intents limited to calling and alarm apps | Target 34 | `NotificationManager.canUseFullScreenIntent()` |
+| Each screen capture session needs fresh user consent | Target 34 | `MediaProjection` |
+| Context-registered receivers must state exported or not | Target 34 | broadcast receivers |
+
+### Android 15 (API 35)
+
+Sources: https://developer.android.com/about/versions/15/behavior-changes-all , https://developer.android.com/about/versions/15/behavior-changes-15 (the last fifth of this page was not read verbatim, see part 5)
+
+| Restriction | Applies to | APIs and values affected |
+|---|---|---|
+| Private space: its apps are hidden from other apps while locked; only the default launcher with `ACCESS_HIDDEN_PROFILES` sees them | All apps | `LauncherApps`, `UserManager` profile lists |
+| Untrusted notification listeners no longer receive content of notifications where a one-time password is detected | All apps | `NotificationListenerService` |
+| Apps targeting below 24 cannot be installed | All apps | package installation |
+| Stopped state: apps leave it only through user action; pending intents are cancelled | All apps | `ApplicationStartInfo.wasForceStopped()`, `PackageManager.isPackageStopped()` |
+| Notification content and password entry hidden from screen sharing | All apps | `MediaProjection` output |
+| 16 KB page size devices | All apps | `Os.sysconf(_SC_PAGESIZE)` shown in tab 2 |
+| `Configuration` screen sizes no longer exclude system bars | Target 35 | `Configuration.screenWidthDp`, `screenHeightDp` shown in tab 8 |
+| TLS 1.0 and 1.1 restricted | Target 35 | default TLS protocol list shown in tab 2 |
+| Boot receivers cannot start several foreground service types; `dataSync` and `mediaProcessing` limited to 6 hours a day | Target 35 | foreground services |
+
+### Android 16 (API 36)
+
+Sources: https://developer.android.com/about/versions/16/behavior-changes-all , https://developer.android.com/about/versions/16/behavior-changes-16 , https://developer.android.com/about/versions/16/features
+
+| Restriction | Applies to | APIs and values affected |
+|---|---|---|
+| `MediaStore.getVersion()` is unique to each app | Target 36 | `MediaStore.getVersion(Context)` |
+| Heart rate and related body sensors move to `android.permission.health.READ_HEART_RATE` and related permissions; background reads to `READ_HEALTH_DATA_IN_BACKGROUND` | Target 36 | `Sensor.TYPE_HEART_RATE`, Health Connect |
+| Local network protection available as an opt-in test (`RESTRICT_LOCAL_NETWORK` compat flag); denied traffic fails with EPERM | All apps (opt-in) | LAN sockets, `NsdManager` |
+| New Bluetooth intents for bond loss and encryption change | Target 36 | `BluetoothDevice.ACTION_KEY_MISSING`, `ACTION_ENCRYPTION_CHANGE` |
+| Safer intents opt-in; intent redirection hardening on by default | Target 36 opt-in; all apps | intent resolution |
+| Advanced Protection mode can be queried | All apps on 36 | `AdvancedProtectionManager` |
+| Keystore keys can be shared between apps by UID | All apps on 36 | `KeyStoreManager.grantKeyAccess()` |
+
+### Android 17 (API 37)
+
+Sources: https://developer.android.com/about/versions/17/behavior-changes-all , https://developer.android.com/about/versions/17/behavior-changes-17 , https://developer.android.com/about/versions/17/features , https://developer.android.com/privacy-and-security/local-network-permission
+
+| Restriction | Applies to | APIs and values affected |
+|---|---|---|
+| Local network access needs the runtime permission `ACCESS_LOCAL_NETWORK` (Nearby devices group). Apps targeting 36 or lower keep access through `INTERNET` | Target 37 | TCP and UDP to LAN addresses, `NsdManager`, `.local` resolution. Exceptions: DNS to a local server on port 53; the system picker (`DiscoveryRequest.FLAG_SHOW_PICKER`) |
+| SMS carrying a one-time password in WebOTP format are withheld from most apps for three hours | All apps | `SMS_RECEIVED_ACTION`, `Telephony.Sms` queries. This affects the SMS count in tab 6 |
+| The same three-hour delay for standard SMS containing a one-time password | Target 37 | as above |
+| Account columns removed from the contacts data view; strict SQL checks without `READ_CONTACTS` | Target 37 | `ContactsContract.Data` `ACCOUNT_NAME`, `ACCOUNT_TYPE`; read them from `RawContacts` |
+| Password display settings split by input type | Target 37 | settings `show_passwords_touch`, `show_passwords_physical` |
+| Certificate transparency on by default; Encrypted Client Hello used where supported | Target 37 | `NetworkSecurityPolicy` |
+| Cross-profile loopback traffic blocked | All apps | loopback sockets between profiles |
+| Per-app memory limits; a limited session is reported in exit information | All apps | `ApplicationExitInfo.getReason()` |
+| Keystore key count limited to 50,000 for apps targeting 37 | Target 37 | Android Keystore |
+| Native libraries loaded with `System.load()` must be read-only; reflection can no longer change `static final` fields | Target 37 | native loading, reflection. Relevant to the app's hidden-API attempts |
+| Background audio and volume calls fail silently | All apps, stricter for target 37 | `AudioManager` |
+| `setContentCaptureEnabled(false)` no longer disables content capture | Target 37 | `ContentCaptureManager` |
+| Contacts picker gives access to selected contacts only, without a permission | All apps on 37 | system contacts picker |
+| Implicit URI permission grants continue in 17 and are announced to end in 18 | All apps | share and capture intents |
