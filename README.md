@@ -135,7 +135,9 @@ You need JDK 21 and the Android SDK with platform 37.
 ./gradlew connectedDebugAndroidTest   # needs a device or emulator
 ```
 
-The debug build has the applicationId `io.github.paperpaladin.tattle.debug` and is signed with the debug key, so it installs next to a release build. Comparing the two shows which identifiers differ per app and per signing key.
+The debug build has the applicationId `io.github.paperpaladin.tattle.debug` and is signed with the debug key, so it installs next to a release build. `-Ptattle.idSuffix=.alt` builds it under a further applicationId.
+
+Installing the same code under a second applicationId and under a second signing key showed what each identifier is tied to. On the Android 10 and Android 16 emulators, ANDROID_ID changed only with the signing key, the Widevine ID changed only with the applicationId, and the advertising ID and the hardware fingerprint hash did not change at all. The Identifiers section shows these as findings.
 
 The release build is reproducible. `scripts/check-reproducible.sh` builds the unsigned release APK twice, the second time from a copy of the source in another directory, and fails unless the two files are identical.
 
