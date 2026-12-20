@@ -35,6 +35,13 @@ android {
     }
 
     buildTypes {
+        release {
+            // Reproducible builds: this file records git state, so two builds of the same source
+            // differed in it and nothing else.
+            vcsInfo {
+                include = false
+            }
+        }
         debug {
             // A second applicationId signed with the debug key. Installing it next to the
             // release build shows which identifiers differ per app and per signing key.
