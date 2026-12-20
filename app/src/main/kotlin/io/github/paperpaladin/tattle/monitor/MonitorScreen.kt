@@ -142,7 +142,9 @@ private fun Metric(
     legend: List<String> = emptyList(),
 ) {
     val values = series.flatten()
-    val range = fixedRange ?: MonitorLogic.axisRange(values, fromZero)
+    // No reading at all means unavailable, even for a graph with a fixed range.
+    val present = values.filterNotNull()
+    val range = if (present.isEmpty()) null else fixedRange ?: MonitorLogic.axisRange(values, fromZero)
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
         Text(title, style = MaterialTheme.typography.labelLarge)
         if (range == null) {
@@ -164,7 +166,7 @@ private fun Metric(
                 }
             }
             Text(
-                stringResource(R.string.monitor_min_max, format(values.filterNotNull().min()), format(values.filterNotNull().max()), view.window),
+                stringResource(R.string.monitor_min_max, format(present.min()), format(present.max()), view.window),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
