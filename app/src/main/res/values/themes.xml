@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
     <!-- Only the window before Compose draws. Colours come from the Compose theme. -->
-    <style name="Theme.Tattle" parent="android:Theme.Material.NoActionBar" />
+    <style name="Theme.Tattle" parent="android:Theme.Material.Light.NoActionBar" />
 
     <color name="ic_launcher_background">#1F3A5F</color>
 </resources>
