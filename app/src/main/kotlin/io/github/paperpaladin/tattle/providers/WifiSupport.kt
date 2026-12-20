@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.providers
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.net.wifi.ScanResult
 import android.net.wifi.WifiManager
@@ -11,6 +12,7 @@ import io.github.paperpaladin.tattle.model.Field
 import io.github.paperpaladin.tattle.model.FieldValue
 import io.github.paperpaladin.tattle.model.Stability
 
+@SuppressLint("InlinedApi")
 private val wifiStandards = listOf(
     Triple("legacy", R.string.wifi_std_legacy, ScanResult.WIFI_STANDARD_LEGACY),
     Triple("11n", R.string.wifi_std_11n, ScanResult.WIFI_STANDARD_11N),

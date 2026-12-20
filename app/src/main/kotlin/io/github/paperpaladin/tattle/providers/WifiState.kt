@@ -5,6 +5,7 @@ import android.content.Context
 import android.location.LocationManager
 import android.net.wifi.WifiInfo
 import android.net.wifi.WifiManager
+import android.os.Build
 import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.model.Access
 import io.github.paperpaladin.tattle.model.Field
@@ -36,7 +37,7 @@ internal fun wifiConnectionFields(context: Context, wm: WifiManager): List<Field
     fun revealed(value: String?, placeholder: Boolean): Any {
         val v = value ?: return FieldValue.Unavailable(s(R.string.net_none))
         if (!placeholder) return v
-        val locationOn = context.getSystemService(LocationManager::class.java)?.isLocationEnabled
+        val locationOn = if (Build.VERSION.SDK_INT >= 28) context.getSystemService(LocationManager::class.java)?.isLocationEnabled else null
         return if (locationOn == false) s(R.string.wifi_placeholder_location_off) else s(R.string.wifi_placeholder_not_connected)
     }
 
