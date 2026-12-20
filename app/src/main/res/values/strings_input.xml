@@ -36,5 +36,29 @@
     <string name="input_dev_ranges">Motion ranges</string>
     <string name="input_dev_range">Motion range</string>
 
+    <!-- Touch -->
+    <string name="input_touch_touchscreen">Touchscreen feature</string>
+    <string name="input_touch_multitouch">Multitouch feature</string>
+    <string name="input_touch_distinct">Distinct multitouch feature</string>
+    <string name="input_touch_jazzhand">Jazzhand multitouch feature</string>
+    <string name="input_touch_faketouch">Fake touch feature</string>
+    <string name="input_touch_faketouch_distinct">Fake touch distinct multitouch feature</string>
+    <string name="input_touch_faketouch_jazzhand">Fake touch jazzhand multitouch feature</string>
+    <string name="input_touch_configuration">Touchscreen type in the configuration</string>
+    <string name="input_touch_max_points">Maximum touch points measured</string>
+    <string name="input_touch_max_points_reason">no API reports it; the number comes from the interactive touch test, which a later milestone adds</string>
+    <string name="input_touch_stylus">Input devices with a stylus source</string>
+    <string name="input_touch_stylus_icon">Stylus pointer icon enabled</string>
+    <string name="input_touch_usi">Universal Stylus Initiative version of the host</string>
+    <string name="input_touch_obscuring">Maximum opacity of an overlay that still lets touches through</string>
+    <string name="explain_input_touch">Which touch features a phone declares follows from its touch controller, so the set narrows down the hardware without any permission. Android has no public system feature for a stylus, so stylus support is read from the input devices instead. Distinct multitouch means the controller tells fingers apart. Jazzhand means it can track five or more.</string>
+
+    <!-- Keys -->
+    <string name="input_keys_present">Keys present</string>
+    <string name="input_keys_menu">Permanent menu key</string>
+    <string name="input_keys_one">Has key: %1$s</string>
+    <string name="explain_input_keys">Whether the phone has a key such as Back, Menu, Search or a camera button is a fact about its hardware. The answer covers all keyboards currently connected, so a Bluetooth keyboard adds function keys while it is attached.</string>
+
     <string name="explain_input">Every input device the system knows about, built in or connected: the touchscreen, buttons, a keyboard, a mouse or a game controller. Reading the list needs no permission. A device descriptor is a stable identifier the system derives from the device, so it names the same hardware in every app and survives reinstalling apps. A connected keyboard, controller or stylus says something about you, and its name often includes the product. Descriptors are marked sensitive and are left out of an export by default.</string>
+
 </resources>

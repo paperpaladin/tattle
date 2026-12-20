@@ -39,7 +39,9 @@ import io.github.paperpaladin.tattle.model.field
  *   They are attempted from Android 16 and 17 and shown as blocked when the running release lacks them.
  */
 fun inputTabFields(context: Context): List<Field> =
-    inputTabGroup(context, "devices") { inputTabDeviceFields(context) }
+    inputTabGroup(context, "touch") { inputTabTouchFields(context) } +
+        inputTabGroup(context, "keys") { inputTabKeyFields(context) } +
+        inputTabGroup(context, "devices") { inputTabDeviceFields(context) }
 
 /** A group that throws while its rows are built becomes one Blocked row instead of losing the whole section. */
 internal fun inputTabGroup(context: Context, id: String, build: () -> List<Field>): List<Field> = try {
