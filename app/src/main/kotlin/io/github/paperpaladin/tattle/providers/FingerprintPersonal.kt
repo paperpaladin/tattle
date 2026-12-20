@@ -36,7 +36,8 @@ import java.net.NetworkInterface
 // What the user has chosen, installed or set up. These values differ from person to person
 // on the same model, which is why fingerprinting code collects them. All are tagged sensitive.
 
-internal fun personalFields(context: Context): List<Field> = ringtoneFields(context) + appFields(context) + imeFields(context)
+internal fun personalFields(context: Context): List<Field> =
+    ringtoneFields(context) + appFields(context) + imeFields(context) + fontFields(context)
 
 private fun ringtoneFields(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
@@ -138,5 +139,18 @@ private fun imeFields(context: Context): List<Field> {
         imm.inputMethodList.map { ime ->
             ime.id to if (ime.id in on) "enabled: ${subtypeLocales(imm, ime).joinToString(", ")}" else "installed, not enabled"
         }
+    }
+}
+
+// Below API 29 there is no font API. The directory listing of /system/fonts in the system tab
+// (file.system.fonts) is what fingerprinting code falls back to.
+private fun fontFields(context: Context): List<Field> = listRows(
+    "fp.fonts", context.getString(R.string.fp_fonts),
+    "SystemFonts.getAvailableFonts(): getFile(), getStyle(), getLocaleList()", minSdk = 29,
+) {
+    SystemFonts.getAvailableFonts().groupBy { it.file?.name ?: "no file" }.map { (file, fonts) ->
+        val styles = fonts.map { "${it.style.weight}${if (it.style.slant == 0) "" else " italic"}" }.distinct().sorted()
+        val locales = fonts.map { it.localeList.toLanguageTags() }.filter { it.isNotEmpty() }.distinct().sorted()
+        file to "weights ${styles.joinToString("/")}" + if (locales.isEmpty()) "" else ", locales ${locales.joinToString("/")}"
     }
 }
