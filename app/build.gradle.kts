@@ -81,7 +81,7 @@ dependencies {
     // Home-screen widgets (Apache-2.0). Pulls in WorkManager and DataStore, which it needs for its own updates.
     // Its default theme is already Material 3 with wallpaper colours, so glance-material3 is not used.
     implementation(libs.glance.appwidget)
-    // Optional elevated access through Shizuku (Apache-2.0, Maven Central). The api artifact is the client;
+    // Optional elevated access through Shizuku (MIT, Maven Central). The api artifact is the client;
     // provider adds the ContentProvider that receives Shizuku's binder. Root needs no library: see ElevatedRunner.
     implementation(libs.shizuku.api)
     implementation(libs.shizuku.provider)
