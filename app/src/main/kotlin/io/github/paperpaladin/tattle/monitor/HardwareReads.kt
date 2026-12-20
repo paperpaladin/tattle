@@ -9,6 +9,7 @@ import android.os.Build
 import android.os.PowerManager
 import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.providers.BatteryLogic
+import io.github.paperpaladin.tattle.providers.BatterySettings
 import java.io.File
 
 /** The battery, thermal and GPU reads of one tick. Holds only caches of what was found on the first try. */
@@ -46,9 +47,9 @@ internal class HardwareReads(private val app: Context) {
             manager.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW).takeIf { it != Int.MIN_VALUE }
                 ?: throw Unreadable(s(R.string.monitor_reason_unsupported))
         }
-        // ponytail: scale and sign are guessed afresh each tick, as on the battery screen. A reading
-        // near the 20 mA threshold can flip scale between ticks; the manual switch is the fix.
-        val ma = raw?.let { BatteryLogic.currentMilliamps(it, BatteryLogic.guessScale(it), BatteryLogic.guessInvert(it, status)) }
+        // Unit and sign are guessed afresh each tick unless the user has set them in the app settings.
+        // A guessed reading near the 20 mA threshold can flip unit between ticks; setting it fixes that.
+        val ma = raw?.let { BatterySettings.milliamps(app, it, status) }
         val watts = log.read(SampleKey.POWER) {
             if (ma == null) throw Unreadable(log.reasons()[SampleKey.CURRENT].orEmpty())
             if (voltage == null) throw Unreadable(log.reasons()[SampleKey.VOLTAGE].orEmpty())

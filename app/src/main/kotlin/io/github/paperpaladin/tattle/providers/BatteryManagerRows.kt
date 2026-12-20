@@ -62,9 +62,7 @@ internal fun batteryManagerFields(context: Context, sticky: Result<Intent>): Lis
  * charging. Devices differ on both points, so each current gets three rows: the raw number,
  * how it was read, and the result in milliamperes.
  */
-// UI hook still to build: a per-device setting holding a CurrentScale and an invert flag. When
-// the user has set it, pass those to BatteryLogic.currentMilliamps() here in place of the two
-// guesses, and say "set by you" in the "how it was read" row.
+// The unit and sign are guessed unless the user has set them under Tools, App settings.
 private fun currentFields(context: Context, manager: Result<BatteryManager>, sticky: Result<Intent>): List<Field> {
     fun s(id: Int) = context.getString(id)
     // The status and the voltage come from the broadcast. Without them the sign is left as
@@ -72,8 +70,10 @@ private fun currentFields(context: Context, manager: Result<BatteryManager>, sti
     val status = sticky.getOrNull()?.getIntExtra(BatteryManager.EXTRA_STATUS, -1) ?: -1
     val millivolts = sticky.getOrNull()?.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1) ?: -1
 
-    fun milliamps(raw: Int): Double =
-        BatteryLogic.currentMilliamps(raw, BatteryLogic.guessScale(raw), BatteryLogic.guessInvert(raw, status))
+    val unitChoice = BatterySettings.unit(context)
+    val signChoice = BatterySettings.sign(context)
+
+    fun milliamps(raw: Int): Double = BatteryLogic.milliamps(raw, status, unitChoice, signChoice)
 
     fun rows(id: String, name: String, property: Int, rawLabel: Int, guessLabel: Int, label: Int): List<Field> {
         val source = "BatteryManager.getIntProperty($name)"
@@ -85,14 +85,22 @@ private fun currentFields(context: Context, manager: Result<BatteryManager>, sti
             },
             field("$id.guess", s(guessLabel), "$source, EXTRA_STATUS") {
                 val value = raw.getOrThrow() ?: return@field FieldValue.Unavailable(UNSUPPORTED)
-                val unit = when (BatteryLogic.guessScale(value)) {
-                    BatteryLogic.CurrentScale.MICROAMPS -> "unit taken as µA, because the magnitude is 20000 or more"
-                    BatteryLogic.CurrentScale.MILLIAMPS -> "unit taken as mA, because the magnitude is under 20000"
+                val unit = when (unitChoice) {
+                    BatteryLogic.UnitChoice.MICROAMPS -> "unit µA, set by you"
+                    BatteryLogic.UnitChoice.MILLIAMPS -> "unit mA, set by you"
+                    BatteryLogic.UnitChoice.AUTO -> when (BatteryLogic.guessScale(value)) {
+                        BatteryLogic.CurrentScale.MICROAMPS -> "unit taken as µA, because the magnitude is 20000 or more"
+                        BatteryLogic.CurrentScale.MILLIAMPS -> "unit taken as mA, because the magnitude is under 20000"
+                    }
                 }
-                val sign = if (BatteryLogic.guessInvert(value, status)) {
-                    "sign inverted, because it disagrees with the status ${BatteryLogic.statusName(status)}"
-                } else {
-                    "sign kept"
+                val sign = when (signChoice) {
+                    BatteryLogic.SignChoice.AS_REPORTED -> "sign kept, set by you"
+                    BatteryLogic.SignChoice.INVERTED -> "sign inverted, set by you"
+                    BatteryLogic.SignChoice.AUTO -> if (BatteryLogic.guessInvert(value, status)) {
+                        "sign inverted, because it disagrees with the status ${BatteryLogic.statusName(status)}"
+                    } else {
+                        "sign kept"
+                    }
                 }
                 "$unit; $sign; positive means charging"
             },
