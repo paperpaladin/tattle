@@ -4,5 +4,5 @@
     <!-- Only the window before Compose draws. Colours come from the Compose theme. -->
     <style name="Theme.Tattle" parent="android:Theme.Material.Light.NoActionBar" />
 
-    <color name="ic_launcher_background">#1F3A5F</color>
+    <color name="ic_launcher_background">#101418</color>
 </resources>

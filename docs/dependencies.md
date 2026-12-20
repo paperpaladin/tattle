@@ -15,6 +15,7 @@ Each licence below was read from the published artifact's own metadata (its POM 
 | `org.jetbrains.kotlinx:kotlinx-serialization-json` | 1.13.0 | Apache-2.0 | Maven Central | The JSON export |
 | `dev.rikka.shizuku:api` and `:provider` | 13.1.5 | MIT | Maven Central | Optional access through Shizuku |
 | `google/cpu_features` | v0.11.0 | Apache-2.0 | Source in `app/src/main/cpp/third_party/cpu_features` | CPU feature detection in native code |
+| Material Symbols, the "memory" glyph | sharp, weight 700, filled | Apache-2.0 | `github.com/google/material-design-icons`, copied into `ic_launcher_foreground.xml` | The launcher icon |
 
 Glance brings in further AndroidX libraries of its own, all Apache-2.0: WorkManager, Room, SQLite, Startup and DataStore. The Kotlin standard library and kotlinx.coroutines, which Compose depends on, are Apache-2.0.
 

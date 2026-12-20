@@ -1,13 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-<!-- A speech bubble holding three rows of data. -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!--
+  A processor chip. The shape is the "memory" glyph of Google's Material Symbols (sharp, weight 700,
+  filled), unchanged, from github.com/google/material-design-icons. It is 44 dp across, inside the
+  66 dp that every launcher mask keeps.
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path
-        android:fillColor="#FFFFFF"
-        android:fillType="evenOdd"
-        android:pathData="M36,34h36a6,6 0,0 1,6 6v22a6,6 0,0 1,-6 6H52l-10,9v-9h-6a6,6 0,0 1,-6 -6V40a6,6 0,0 1,6 -6zM38,42v4h32v-4zM38,49v4h32v-4zM38,56v4h20v-4z" />
+    <group
+        android:scaleX="0.0458333"
+        android:scaleY="0.0458333"
+        android:translateX="32"
+        android:translateY="76">
+        <path
+            android:fillColor="#7CF29A"
+            android:pathData="M377-377v-205h205v205H377ZM343-83v-92H175v-168H83v-71.33h92v-135.34H83V-621h92v-169h168v-87h71.33v87h135.34v-87H621v87h169v169h87v71.33h-87v135.34h87V-343h-87v168H621v92h-71.33v-92H414.33v92H343Zm352-186v-426H269v426h426Z" />
+    </group>
 </vector>
