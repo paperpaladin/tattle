@@ -55,6 +55,7 @@ fun sensorFields(context: Context): List<Field> {
         field("sensor.calibration_note", context.getString(R.string.sensor_calibration_label), "docs/fingerprint-coverage.md, source Z") {
             context.getString(R.string.sensor_calibration_note)
         } +
+        sensorAuditRows(context) +
         perSensor
 }
 
