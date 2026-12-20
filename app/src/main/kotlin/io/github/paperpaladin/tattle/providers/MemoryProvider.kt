@@ -18,6 +18,7 @@ import io.github.paperpaladin.tattle.model.field
 fun memoryFields(context: Context): List<Field> {
     return listOf(
         ramFields(context),
+        processMemoryFields(context),
     ).flatten()
 }
 
