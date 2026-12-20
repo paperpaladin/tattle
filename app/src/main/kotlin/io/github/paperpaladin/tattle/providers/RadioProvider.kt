@@ -57,7 +57,8 @@ fun radioFields(context: Context): List<Field> {
         radioGroup(context, "nfc") { nfcFields(context, live) } +
         radioGroup(context, "gnss") { gnssFields(context, live) } +
         radioGroup(context, "usb") { usbFields(context) } +
-        radioGroup(context, "short_range") { radioShortRangeFields(context, live) }
+        radioGroup(context, "short_range") { radioShortRangeFields(context, live) } +
+        radioGroup(context, "sticky") { radioStickyFields(context) }
 }
 
 /** A group that throws while its rows are built becomes one Blocked row instead of losing the whole section. */

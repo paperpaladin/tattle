@@ -269,4 +269,21 @@
     <string name="ir_permission">Permission to transmit infrared</string>
     <string name="ir_emitter">Infrared emitter present</string>
     <string name="ir_carriers">Infrared carrier frequency ranges</string>
+
+    <!-- Sticky broadcasts -->
+    <string name="sticky_explanation_label">What sticky broadcasts reveal</string>
+    <string name="explain_sticky">Some system broadcasts are kept after they are sent, and any app can read the last one with no permission by registering without a receiver. They show the physical situation of the phone: whether it sits in a car or desk dock, and whether it is plugged into a television. The battery, the headset and USB broadcasts are shown in their own groups.</string>
+    <string name="sticky_none">no such broadcast has been sent since boot, or this release no longer keeps it</string>
+    <string name="sticky_no_extras">the broadcast carries no extras</string>
+    <string name="sticky_present">broadcast present. Extras: %1$s</string>
+    <string name="sticky_dock_state">Dock state</string>
+    <string name="sticky_no_dock_extra">the broadcast has no dock state extra</string>
+    <string name="sticky_dock_extras">Dock broadcast: all extras</string>
+    <string name="sticky_hdmi_state">HDMI audio plug state</string>
+    <string name="sticky_no_hdmi_extra">the broadcast has no plug state extra</string>
+    <string name="sticky_hdmi_plugged">plugged in</string>
+    <string name="sticky_hdmi_unplugged">unplugged</string>
+    <string name="sticky_hdmi_extras">HDMI audio plug broadcast: all extras</string>
+    <string name="sticky_storage_low">Device storage low broadcast</string>
+    <string name="sticky_storage_ok">Device storage OK broadcast</string>
 </resources>
