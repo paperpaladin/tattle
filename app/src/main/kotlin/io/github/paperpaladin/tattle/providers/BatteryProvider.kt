@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.providers
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
@@ -45,6 +46,8 @@ private fun intExtra(
     if (intent.hasExtra(key)) show(intent.getIntExtra(key, -1)) else FieldValue.Unavailable("extra \"$key\" is not in the broadcast")
 }
 
+// The newer EXTRA_ names are compile-time strings, and each read is held back by minSdk.
+@SuppressLint("InlinedApi")
 private fun stickyFields(context: Context, sticky: Result<Intent>): List<Field> {
     fun s(id: Int) = context.getString(id)
     return listOf(
