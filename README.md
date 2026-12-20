@@ -27,11 +27,18 @@ What has been checked, all on emulators for Android 8, 10, 12, 13 and 16:
 - Grant to reveal, the live monitors, the floating overlay, the JSON export with redaction, and the Shizuku route, each driven on screen on the Android 16 emulator.
 - The release build is reproducible.
 
+What has been checked on one physical phone, a Samsung Galaxy Note9 with Android 10:
+
+- Every section loads, with about twice as many values as the emulator gives, and a sample matches `adb shell getprop`.
+- The hardware-backed values: Widevine L1, a key attestation chain that ends in Google's root, 41 sensors, three cameras, the GPU driver, per-core CPU frequencies and 68 thermal zones.
+- The fingerprint lab hashes, identical after uninstalling and reinstalling.
+- The live monitors, the floating overlay, Grant to reveal, the App settings for battery current, export in all three formats, and 19 of the 28 hardware tests opening.
+
 What has not been checked:
 
 - Android 17. Its emulator images do not start on the development machine.
-- Anything on a physical phone. This matters most for the hardware-backed values: Widevine level, key attestation, sensors, cameras and the GPU driver.
-- The home-screen widgets, the root route, the Markdown and HTML exports, and all but one of the hardware tests. They build and their logic is unit-tested, but they have not been run on a device.
+- A Pixel, or GrapheneOS.
+- The home-screen widgets on a launcher, the root route, and nine of the hardware tests. They build and their logic is unit-tested.
 
 Two documents record what was checked against the Android documentation and against published fingerprinting code: `docs/android-docs-audit.md` and `docs/fingerprint-coverage.md`.
 

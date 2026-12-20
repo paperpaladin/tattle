@@ -16,6 +16,7 @@ export ANDROID_HOME=/home/x/Android/Sdk
 sh scripts/check-manifest.sh                               # fails if INTERNET is declared
 sh scripts/emulator-matrix.sh 26 29 31 33 36               # boots each emulator, about 20 minutes
 sh scripts/check-reproducible.sh                           # two release builds, compared byte for byte
+sh scripts/device-check.sh                                 # the smoke test on a phone attached over adb
 ```
 
 The matrix script launches the app on each level and fails on a crash at start. It then runs the instrumented smoke test, which fails on a duplicate field id, a blank value, or a section that failed to load, and it requires the number of fields captured from the log to equal the number the test counted. It also compares four values with `adb shell getprop`.
@@ -36,16 +37,66 @@ On emulators for Android 8, 10, 12, 13 and 16:
 - Shizuku: with Shizuku 13.6.0 installed on the Android 16 emulator and started over adb, the app was granted access and read the IMEI, IMSI, SIM serial, phone number, system-wide CPU load and the process list.
 - The release build is reproducible from two different directories.
 
+## What was checked on a physical phone
+
+One phone, on 20 December 2026: a Samsung Galaxy Note9 (SM-N960W, Snapdragon 845, Android 10, security patch June 2022, locked bootloader, no SIM), over adb. Nothing on the phone was read except through the app.
+
+- The smoke test passes: 15,341 fields, none blank, no duplicate id, no failed section, and the four sampled values match `getprop`. The Android 10 emulator gives 8,190 fields.
+- Widevine reports L1. Key attestation parses a four-certificate chain: TEE, verified boot state Verified, device locked, and a root key that matches Google's RSA root. There is no StrongBox, which is right for this phone.
+- 41 sensors, 23 with a live reading in the 400 ms window. Three cameras, the back one at LEVEL_3. Adreno 630 through OpenGL ES and Vulkan. Both CPU clusters with their frequency tables, governors and cache sizes. 68 thermal zones, readable by an ordinary app. The GPU clock and busy percentage under `/sys/class/kgsl`.
+- Battery current: this phone reports milliamperes, not the documented microamperes. The guess picked milliamperes. The App settings screen was driven: setting the unit and the sign by hand changed the rows, and the choice survived a restart.
+- Fingerprint lab: all three hashes were identical across several uninstalls and reinstalls, once the estimated battery capacity was taken out (see below). The phone was not rebooted.
+- Driven on screen: the live monitors and their service starting and stopping, the floating overlay over the launcher and dragged, Grant to reveal with the CAMERA permission, and export in all three formats at the default redaction, with the files pulled from the app's cache and inspected.
+- Hardware tests: 19 of 28 were opened and showed what they should. The accelerometer and gyroscope tests passed by themselves. The proximity, light, compass and charging tests showed live readings. Nobody judged pass or fail on the display, touch, button, vibration and torch tests. The speaker, earpiece, microphone, camera, GNSS, biometric, NFC, Bluetooth scan and Wi-Fi scan tests were not opened.
+- Both widget providers are registered with the system. Neither widget was placed on the launcher.
+
+What the phone showed that the emulators could not, each fixed:
+
+- No CPU feature had ever shown as detected, on any device. The library keeps each flag in a signed one-bit field, which reads as -1, and the app accepted only 1.
+- The four Vulkan driver rows failed everywhere, because they were read under the wrong key.
+- The wakelock row threw when no wakelock had been taken.
+- One-shot sensors (four on this phone) refused a listener with no reason given. The row now says why.
+- A hardware attestation root is named by serial number alone, and showed as a bare OID.
+- CompanionDeviceManager refuses an app that does not declare the companion feature, on a phone that has it.
+- This phone hides 74 camera keys until CAMERA is granted, where the emulator hides none, and it returns that list only before the grant. The app now keeps the list for the rest of the session. An app started with CAMERA already granted cannot tell which rows were gated.
+- The estimated battery capacity drifts between readings on a real battery, so it changed the third lab hash. It is no longer a lab input.
+
+Things seen and left alone:
+
+- The first smoke test run was killed from outside. The Play Store updated the WebView package at that moment, and Android kills every process that has WebView loaded. `scripts/device-check.sh` prints the kill reason when this happens.
+- The hottest thermal zone is always `lmh-dcvs-01` at 75.0 °C. It looks like a fixed limit, not a temperature.
+- A value the system returns as null shows as "Unavailable: null", for example the SIM rows with no SIM.
+- `MediaDrm.getMaxSecurityLevel()` shows as 6. It is a constant to pass to `openSession`, not the phone's level, as the code comment says. The label could say so.
+
 ## What was never checked
 
 - Android 17.
-- Any physical phone. This matters most for Widevine L1, hardware-backed key attestation and StrongBox, real sensors, real cameras (the emulator has one), the GPU driver, per-core CPU frequency, thermal zones, GPU frequency files, and telephony with a real SIM.
-- The two home-screen widgets. They build and their logic is unit-tested. They have not been placed on a launcher.
+- A Pixel, and GrapheneOS. Many of the app's users are expected to run GrapheneOS, so this is the largest gap. See the next section.
+- Hardware-backed values other than those of the one phone above: StrongBox, remotely provisioned attestation keys, a Mali GPU, telephony with a real SIM.
+- The two home-screen widgets on a launcher. They build, their logic is unit-tested and the phone registers them.
 - The root route with real root.
-- The App settings screen for the battery current. It builds and the logic is unit-tested, but the scripted on-screen check did not reach the rows it should change.
-- Most hardware tests. Of 28, the display colours test was seen working and the vibration test was seen opening. The rest cannot be judged on an emulator.
+- The nine hardware tests listed above, and a pass or fail judgement on most of the others.
 - The HTML export's search box in a real browser.
 - The rows added from the documentation audit, beyond loading without error.
+
+## Pixels and GrapheneOS
+
+Nothing has been run on either. What was checked from the code:
+
+- The three native libraries for arm64 are aligned for 16 KB pages.
+- The attestation root check knows Google's RSA, ECDSA and ML-DSA roots.
+- A yellow verified boot state, which GrapheneOS reports with the bootloader locked, was listed as a bare modification signal. It now says what it means.
+- Google-tied identifiers show "not present" without Google services. Sandboxed Google Play is an ordinary app, so it should read as present.
+
+To check on a Pixel with GrapheneOS, starting with `scripts/device-check.sh`:
+
+- The Sensors permission switched off: what the sensor rows and the live readings say.
+- Storage Scopes and Contact Scopes: what the counts of photos and contacts say.
+- The root and modification rows, and the attestation rows, on an owner-signed system.
+- StrongBox and the remotely provisioned attestation chain.
+- The Mali GPU frequency rows on a Tensor chip.
+- The Browser section with the per-app WebView JIT switch off.
+- 16 KB page mode, and memory tagging switched on for the app.
 
 ## Known limits of the test harness
 
@@ -62,7 +113,8 @@ On emulators for Android 8, 10, 12, 13 and 16:
 
 ## What is left
 
-- Run everything on a physical phone, and on Android 17.
+- Run everything on a Pixel with GrapheneOS, and on Android 17.
+- Place the two widgets on a launcher, and judge the hardware tests by eye and ear.
 - A release signing key, then a signed release and the F-Droid metadata file. The repository has no public URL yet, which that file needs.
 - Foldable posture needs `androidx.window` and an Activity context.
 - A clipboard "read on tap" button. The provider deliberately reads only clipboard metadata.
