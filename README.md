@@ -37,6 +37,8 @@ Granted at install, without a prompt:
 | `READ_BASIC_PHONE_STATE` | Network type, SIM card details and similar values. Android has granted this silently since version 13, so the app shows what it unlocks. |
 | `ACCESS_WIFI_STATE` | Wi-Fi state. Without it the Wi-Fi MAC read fails outright and you cannot see the placeholder address an ordinary app is given. |
 | `BLUETOOTH` (Android 11 and earlier only) | The Bluetooth adapter name on those versions. |
+| `NFC`, `NFC_PREFERRED_PAYMENT_INFO` | NFC state, and the description of the default payment app. |
+| `TRANSMIT_IR` | The carrier frequencies of an infrared emitter, where there is one. The app never transmits. |
 | `USE_BIOMETRIC`, `USE_FINGERPRINT` | Whether a fingerprint or face is enrolled, which any app that declares these can ask. The app never shows a biometric prompt for this. |
 | `com.google.android.gms.permission.AD_ID` | Reading the advertising ID. Without it Android 13 and later return an ID of all zeros. The app declares it to show what any app that declares it can read. The ID is displayed on screen and goes nowhere. |
 | `com.google.android.providers.gsf.permission.READ_GSERVICES` | Reading the Google Services Framework ID. |
@@ -46,9 +48,10 @@ Asked for only when you tap "Grant to reveal" in the section that uses it, and n
 | Permission | Why |
 |---|---|
 | `BLUETOOTH_CONNECT` | The Bluetooth adapter name on Android 12 and later. |
+| `BLUETOOTH_SCAN` | The Bluetooth scan mode and discovery state. Declared with `neverForLocation`. The app never starts a scan. |
 | `READ_PHONE_NUMBERS` | The phone number of each SIM. |
 | `READ_PHONE_STATE` | SIM subscriptions, service state, voicemail number and other carrier details. |
-| `ACCESS_FINE_LOCATION` | The Wi-Fi network name and access point, Wi-Fi scan results and nearby cell towers. Android treats these as location data. The app does not read your position. |
+| `ACCESS_FINE_LOCATION` | The Wi-Fi network name and access point, Wi-Fi scan results, nearby cell towers, and the satellites in view with the age and accuracy of the last fix. Android treats these as location data. The app never shows or stores your coordinates. |
 | `ACCESS_COARSE_LOCATION` | Android 12 and later only show the precise location prompt when approximate location is requested with it. |
 | `NEARBY_WIFI_DEVICES` | The list of usable Wi-Fi channels. Declared with `neverForLocation`. |
 | `CAMERA` | The camera details Android hides until it is granted. The section reads camera descriptions only and never opens a camera. |

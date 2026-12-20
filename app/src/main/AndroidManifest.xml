@@ -20,6 +20,11 @@
     <uses-permission
         android:name="android.permission.BLUETOOTH"
         android:maxSdkVersion="30" />
+    <!-- NFC state, and details of the default payment app. -->
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-permission android:name="android.permission.NFC_PREFERRED_PAYMENT_INFO" />
+    <!-- The carrier frequencies of an infrared emitter. Nothing is ever transmitted. -->
+    <uses-permission android:name="android.permission.TRANSMIT_IR" />
     <!-- Whether a fingerprint or face is enrolled. USE_FINGERPRINT is the older name for the same read. -->
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <uses-permission android:name="android.permission.USE_FINGERPRINT" />
@@ -30,6 +35,11 @@
 
     <!-- Runtime permissions. Never requested at start; each is asked for only from its own section. -->
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- Bluetooth scan mode and discovery state. The app never scans, so no location is derived. -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="s" />
     <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
     <!-- SIM subscriptions, service state, voicemail number and other carrier details. -->
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
@@ -71,6 +81,31 @@
     <!-- The call log and SMS permissions must not hide the app from tablets without telephony. -->
     <uses-feature
         android:name="android.hardware.telephony"
+        android:required="false" />
+    <!-- Nor may the radio and location permissions hide it from devices without those parts. -->
+    <uses-feature
+        android:name="android.hardware.bluetooth"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.bluetooth_le"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.nfc"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.consumerir"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.location"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.location.gps"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.location.network"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.wifi"
         android:required="false" />
     <!-- Declaring CAMERA must not hide the app from devices without one. -->
     <uses-feature
