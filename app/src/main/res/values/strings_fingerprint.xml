@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <!-- The fingerprint tab. Labels are fp_*, explanations are explain_<field id with dots as underscores>.
+         An explanation named after a group applies to every row whose id starts with that group. -->
+    <string name="section_fingerprint">Fingerprint</string>
+
+    <string name="fp_not_set">not set</string>
+    <string name="fp_not_reported">not reported by this device</string>
+    <string name="fp_none_found">none found</string>
+
+    <string name="fp_hash_hardware">Device fingerprint, hardware only</string>
+    <string name="fp_hash_reinstall">Device fingerprint, hardware, OS build and settings</string>
+    <string name="fp_hash_everything">Device fingerprint, every signal</string>
+    <string name="fp_hash_value">%1$s (inputs with a value: %2$d/%3$d)</string>
+
+    <string name="fp_display_resolution">Screen resolution</string>
+    <string name="fp_display_density">Screen density</string>
+    <string name="fp_display_xdpi">Physical pixels per inch, each axis</string>
+    <string name="fp_display_diagonal">Screen diagonal, computed</string>
+    <string name="fp_display_refresh">Refresh rate now</string>
+    <string name="fp_display_modes">Supported display modes</string>
+
+    <string name="fp_memory_total">Total RAM</string>
+    <string name="fp_memory_advertised">Advertised RAM</string>
+    <string name="fp_memory_class">App memory class</string>
+    <string name="fp_cpu_cores">CPU cores</string>
+    <string name="fp_cpu_max_freqs">Maximum frequency of each core</string>
+
+    <string name="fp_sensors">Sensor list</string>
+    <string name="fp_cameras">Camera list</string>
+    <string name="fp_codecs">Media codec list</string>
+    <string name="fp_input_devices">Input devices</string>
+
+    <string name="fp_audio_sample_rate">Native output sample rate</string>
+    <string name="fp_audio_frames">Native output frames per buffer</string>
+    <string name="fp_audio_devices">Audio devices, with product names</string>
+
+    <string name="fp_battery_health">Battery health</string>
+    <string name="fp_battery_technology">Battery technology</string>
+    <string name="fp_battery_cycles">Battery charge cycles</string>
+    <string name="fp_battery_estimated">Battery full capacity now, estimated</string>
+
+    <string name="fp_storage_volumes">Storage volumes, with file system IDs</string>
+
+    <string name="fp_gl_vendor">OpenGL ES vendor</string>
+    <string name="fp_gl_renderer">OpenGL ES renderer (GPU model)</string>
+    <string name="fp_gl_version">OpenGL ES version and driver</string>
+    <string name="fp_gl_extensions">OpenGL ES extensions</string>
+    <string name="fp_gl_egl">EGL vendor and version</string>
+
+    <string name="fp_ringtone_ringtone">Ringtone</string>
+    <string name="fp_ringtone_notification">Notification sound</string>
+    <string name="fp_ringtone_alarm">Alarm sound</string>
+    <string name="fp_ringtone_uri">%1$s, address</string>
+    <string name="fp_ringtone_title">%1$s, title</string>
+    <string name="fp_ringtone_list">Available sounds</string>
+
+    <string name="fp_apps_system">System apps</string>
+    <string name="fp_apps_user">Apps you installed</string>
+
+    <string name="fp_ime_default">Keyboard in use</string>
+    <string name="fp_ime_enabled">Enabled keyboards</string>
+    <string name="fp_ime_subtype_locales">Languages of the enabled keyboards</string>
+    <string name="fp_ime_installed">Installed keyboards</string>
+
+    <string name="fp_fonts">System fonts</string>
+
+    <string name="fp_accessibility_enabled">Accessibility switched on</string>
+    <string name="fp_accessibility_installed">Installed accessibility services</string>
+    <string name="fp_accessibility_services">Enabled accessibility services</string>
+
+    <string name="fp_wallpaper_home">Home screen wallpaper</string>
+    <string name="fp_wallpaper_lock">Lock screen wallpaper</string>
+    <string name="fp_wallpaper_colours">%1$s, main colours</string>
+    <string name="fp_wallpaper_id">%1$s, change counter</string>
+    <string name="fp_wallpaper_live">Live wallpaper</string>
+    <string name="fp_wallpaper_dynamic">Material You colours taken from the wallpaper</string>
+    <string name="fp_wallpaper_none">no colours reported for this wallpaper</string>
+    <string name="fp_wallpaper_static">not a live wallpaper, or its app is not visible to this app</string>
+
+    <string name="fp_tts_engines">Text-to-speech engines</string>
+    <string name="fp_tts_default">Default text-to-speech engine</string>
+
+    <string name="fp_accounts_types">Account types the installed apps provide</string>
+    <string name="fp_accounts_visible">Accounts visible to this app</string>
+
+    <string name="fp_tel_sim_operator">SIM operator code (MCC and MNC)</string>
+    <string name="fp_tel_sim_operator_name">SIM operator name</string>
+    <string name="fp_tel_sim_country">SIM country</string>
+    <string name="fp_tel_network_operator">Network operator code (MCC and MNC)</string>
+    <string name="fp_tel_network_operator_name">Network operator name</string>
+    <string name="fp_tel_network_country">Network country</string>
+    <string name="fp_tel_phone_type">Phone type constant</string>
+    <string name="fp_tel_sim_state">SIM state constant</string>
+    <string name="fp_tel_carrier_id">SIM carrier ID and name</string>
+
+    <string name="fp_net_addresses">Local IP addresses</string>
+
+    <string name="fp_security_device_secure">Screen lock set</string>
+    <string name="fp_security_fingerprint">Fingerprint sensor and enrolment</string>
+    <string name="fp_security_biometric_strong">Strong biometric (class 3)</string>
+    <string name="fp_security_biometric_weak">Weak biometric (class 2)</string>
+    <string name="fp_security_credential">PIN, pattern or password</string>
+    <string name="fp_security_encryption">Storage encryption status</string>
+
+    <string name="fp_setting">%1$s setting %2$s</string>
+    <string name="fp_setting_can_install">This app may install other apps</string>
+    <string name="fp_setting_night_mode">Dark theme</string>
+    <string name="fp_setting_font_scale">Font scale in effect</string>
+    <string name="fp_setting_font_weight">Bold text, as a font weight adjustment</string>
+
+    <string name="fp_locale_default">Language and region</string>
+    <string name="fp_locale_list">All languages you added, in order</string>
+    <string name="fp_locale_available">Locales built into the system</string>
+    <string name="fp_locale_currency">Currency of the region</string>
+    <string name="fp_locale_mcc_mnc">SIM country and network code from the configuration</string>
+
+    <string name="fp_time_zone">Time zone</string>
+    <string name="fp_time_zone_name">Time zone name and offset</string>
+    <string name="fp_time_hour_format">Clock format</string>
+
+    <string name="fp_instance_keystore">Self-made ID: a key in the Android Keystore</string>
+    <string name="fp_instance_private_file">Self-made ID: a file in private storage</string>
+    <string name="fp_instance_external_file">Self-made ID: a file in the app folder on shared storage</string>
+    <string name="fp_instance_shared_file">Self-made ID: a file at the top of shared storage</string>
+    <string name="fp_instance_media_file">Self-made ID: a file added to your media or downloads</string>
+    <string name="fp_instance_media_reason">not attempted, because it would put a file among your own files</string>
+
+    <string name="fp_app_files_dir">Private files folder of this app</string>
+    <string name="fp_app_uid">Linux user ID of this app</string>
+    <string name="fp_app_first_install">This app first installed</string>
+    <string name="fp_app_last_update">This app last updated</string>
+    <string name="fp_app_installer">Installed by</string>
+    <string name="fp_app_no_installer">no installer recorded</string>
+
+    <string name="fp_env_debugger">Debugger attached</string>
+    <string name="fp_env_hooks">Hooking framework signals</string>
+    <string name="fp_env_emulator_files">Emulator files</string>
+    <string name="fp_env_harmony">HarmonyOS brand</string>
+    <string name="fp_env_not_huawei">the Huawei class is not present, so this is not HarmonyOS</string>
+
+    <!-- Explanations. -->
+    <string name="explain_fp_hash">One SHA-256 over a fixed list of the values in this app, in the way device fingerprinting code combines them. No permission is needed for any input. The list of inputs is given under Source. A tracker that computes the same hash on two visits can tell it is the same phone without storing anything on it. Tattle shows the hash and keeps nothing: uninstall, reinstall and compare it yourself.</string>
+    <string name="explain_fp_hash_hardware">Built only from hardware values: model, memory, storage, screen, sensors, cameras, input devices and GPU. It should stay the same after reinstalling the app, updating Android or a factory reset. Many phones of the same model and variant share it, so on its own it names the model more than the person.</string>
+    <string name="explain_fp_hash_reinstall">Adds the Android build and the settings people rarely change, such as languages, keyboards, ringtones, fonts and the preinstalled apps. It is far more distinctive than the hardware hash. It should stay the same after reinstalling the app, and it changes when Android is updated or when you change one of those settings.</string>
+    <string name="explain_fp_hash_everything">Adds the values that change with daily use, such as the apps you installed, the wallpaper, the SIM and the audio devices. It is the most distinctive of the three and the first to change.</string>
+
+    <string name="explain_fp_display">Screen size and density. They are the same on every phone of a model, so they help to name the model. The density also changes with the display size setting, which makes it a little more personal.</string>
+    <string name="explain_fp_memory">How much memory the phone has. It tells apart the memory variants of one model. The exact byte count can also differ slightly between Android builds.</string>
+    <string name="explain_fp_cpu">The number of processor cores and the top speed of each. Together they name the chip, and so narrow down the model.</string>
+    <string name="explain_fp_sensors">Every sensor with its maker and technical limits. The list is the same on phones of one model and hardware revision, and no permission is needed to read it. Trackers store its hash as a stable part of a fingerprint.</string>
+    <string name="explain_fp_cameras">The cameras and their basic properties, which can be read without the camera permission. The same on every phone of a model.</string>
+    <string name="explain_fp_codecs">The audio and video codecs the phone offers. The list depends on the chip and the Android build, so its hash changes with some OS updates.</string>
+    <string name="explain_fp_input">The input devices the system knows about, such as the touchscreen, buttons, and any connected keyboard, mouse or game controller. Built-in ones name the model. Connected ones say something about you.</string>
+    <string name="explain_fp_audio">Audio properties of the hardware, and every audio device with its product name. For a connected Bluetooth headset the product name is the name of the headset, and no Bluetooth permission is needed to read it.</string>
+    <string name="explain_fp_battery">Slow-changing battery values. The capacity a battery still holds falls as it ages, so an estimate of it differs between phones of the same model and changes only slowly.</string>
+    <string name="explain_fp_storage">The storage volumes. A memory card or USB drive reports the serial number of its file system, which stays the same until it is formatted and can be read with no permission.</string>
+    <string name="explain_fp_gl">The graphics chip and its driver, read through an off-screen graphics context. The renderer names the GPU model, and the version string changes with driver updates.</string>
+
+    <string name="explain_fp_ringtone">The sounds you chose for calls, notifications and alarms, and the list of sounds the phone offers. The built-in list differs by maker and Android build. A sound you picked yourself is a personal setting that few other people share.</string>
+    <string name="explain_fp_apps">The installed apps as two sets, each reduced to a count and a hash. The preinstalled set differs by maker, carrier and region. The set you installed is close to unique for most people, and it can also suggest interests, health, religion or finances. An app without the permission to see all packages gets a shorter list.</string>
+    <string name="explain_fp_ime">Your keyboards and the languages they are set up for. The languages someone types in say a lot about them, and the combination is a strong fingerprint signal.</string>
+    <string name="explain_fp_fonts">The font files the system provides. The list depends on the maker and the Android build, and its hash is a common fingerprint input.</string>
+    <string name="explain_fp_accessibility">Whether accessibility services are on, and which. This can reveal a disability, and it also shows apps such as password managers or automation tools that use the accessibility interface. No permission is needed.</string>
+    <string name="explain_fp_wallpaper">Apps cannot read your wallpaper image without a permission, but they can read its main colours and a counter that goes up each time the wallpaper is changed. The colours of a photo you chose are personal, and they stay the same until you change it.</string>
+    <string name="explain_fp_tts">The text-to-speech engines installed and the one in use. A small signal that depends on the maker and on what you installed.</string>
+    <string name="explain_fp_accounts">Apps cannot list your accounts, but they can see which kinds of account the installed apps offer, which is another way to learn which apps you have.</string>
+    <string name="explain_fp_telephony">The mobile operator of your SIM and of the network you are on, with their countries. No permission is needed. The SIM values show your home country and carrier even while travelling.</string>
+    <string name="explain_fp_net">The IP addresses of the active network interfaces on the device. They show whether you are on Wi-Fi, mobile data or a VPN, and a local address can stay the same on your home network for a long time.</string>
+    <string name="explain_fp_security">Whether a screen lock is set and whether a fingerprint or face is enrolled. Only yes or no is readable, never the biometric data. Fraud-scoring code reads these, and they also add to a fingerprint.</string>
+    <string name="explain_fp_settings">A system setting that any app can read with no permission. Each one is a small fact, such as whether developer options are on. Taken together they tell phones of the same model apart.</string>
+    <string name="explain_fp_locale">Your languages and region. The full list of languages, in your order of preference, is far more distinctive than the first language alone.</string>
+    <string name="explain_fp_time">Your time zone and clock format. The time zone places you roughly on the map without the location permission.</string>
+
+    <string name="explain_fp_instance">An identifier an app can create for itself. It tells the app that this is the same install as before, and nothing more: another app cannot read it, and it does not survive an uninstall unless it is kept somewhere outside the app. Tattle runs each test, deletes what it made and keeps nothing.</string>
+    <string name="explain_fp_instance_shared_storage_file">A file at the top of shared storage used to survive an uninstall, so an app could find its old ID again after being reinstalled. Android 11 and later refuse the write unless the user grants access to all files, and the refusal is shown here.</string>
+    <string name="explain_fp_instance_media_store_file">An app may add a picture or a download without any permission, and the file stays when the app is uninstalled. After a reinstall the app can read it again once you grant access to photos, which makes it a way to carry an ID across reinstalls.</string>
+    <string name="explain_fp_app">Facts about this app\'s own install. The install time marks one particular install, and the folder and user ID show whether the app runs in a work profile, a second user or a cloned app.</string>
+    <string name="explain_fp_env">Checks that fraud-scoring code runs on the process it is in, to decide whether the app is being inspected or changed. They are informational, and a clean result proves little.</string>
+</resources>
