@@ -24,6 +24,8 @@ Tap a row to see these details. Long-press a row to copy its value.
 
 The app does not declare the INTERNET permission, so it cannot send anything anywhere. The build checks this: `scripts/check-manifest.sh` fails if the merged release manifest asks for it.
 
+One consequence: Android will not list network interfaces for an app without INTERNET. On emulators from Android 8 to 16 the list comes back empty, so the rows for local IP addresses and interface MAC addresses say so. An app that has INTERNET can read them. The permission is not added to get round this.
+
 ## Permissions
 
 Granted at install, without a prompt:
