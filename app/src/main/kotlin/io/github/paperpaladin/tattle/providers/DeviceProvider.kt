@@ -27,7 +27,7 @@ import java.time.Instant
 fun deviceFields(context: Context): List<Field> {
     val (propFields, props) = propertyFields(context)
     return nameFields(context) + buildFields(context) + versionFields(context) +
-        typeFields(context) + emulatorField(context, props) + propFields
+        typeFields(context) + emulatorField(context, props) + propFields + deviceAuditRows(context)
 }
 
 private fun nameFields(context: Context): List<Field> {

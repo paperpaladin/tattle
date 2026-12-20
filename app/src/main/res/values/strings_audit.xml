@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <!-- Rows added to close the gaps listed in docs/audit-status.md. Labels are audit_*, explanations are
+         explain_<field id with dots as underscores>. One block per tab. -->
+
+    <!-- Device -->
+    <string name="audit_sdk_extensions">SDK extension versions</string>
+    <string name="audit_sdk_ext_ad_services">Ad services extension version</string>
+    <string name="audit_backported">Backported fix status</string>
+    <string name="audit_backported_reason">Build.getBackportedFixStatus(long) needs the identifier of one known issue, and this app has no documented identifier to ask about. Calling it with an arbitrary number would only return the unknown status, which says nothing. Android publishes the identifiers with the security bulletins it applies to.</string>
+    <string name="explain_build_sdk_extensions">Since Android 11 parts of the system are updated through Google Play system updates, and each update raises an extension version. The set of versions is not the same on every phone of one model, because it depends on which updates arrived and when. Any app can read it with no permission, so together with the other build values it narrows a phone down.</string>
+    <string name="explain_build_backported_fix_status">Android 16 QPR2 added a way for an app to ask whether a given security issue is fixed on this build, including by a backported patch that does not change the patch level. It needs the identifier of the issue.</string>
+
+    <!-- END -->
+</resources>
