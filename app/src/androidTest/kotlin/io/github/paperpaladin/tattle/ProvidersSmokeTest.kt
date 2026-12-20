@@ -26,16 +26,22 @@ class ProvidersSmokeTest {
         var count = 0
         // Logged in batches: Android throttles an app that writes thousands of single lines.
         val batch = StringBuilder()
+        var batchBytes = 0
         for (section in sections) for (field in section.fields) {
             val text = field.value.text(context.resources)
             count++
-            batch.append(field.id).append('=').append(text.take(300).replace('\n', ' ')).append('\n')
-            if (batch.length > 3000) {
+            val line = field.id + '=' + text.take(300).replace('\n', ' ') + '\n'
+            val lineBytes = line.toByteArray().size
+            // One log entry holds about 4,000 bytes. A larger one is split, which breaks a line in two.
+            if (batchBytes + lineBytes > 3500) {
                 Log.i("TattleSmoke", batch.toString()) // read back by scripts/emulator-matrix.sh
                 batch.setLength(0)
+                batchBytes = 0
                 // Android 10 drops lines from an app that logs this much at full speed.
                 Thread.sleep(15)
             }
+            batch.append(line)
+            batchBytes += lineBytes
             if (text.isBlank()) problems += "blank value: ${field.id}"
             // A provider that fails outside a read leaves this one row in place of its whole section.
             if (field.id == "${section.id}.provider") problems += "section failed: ${field.id}: $text"
