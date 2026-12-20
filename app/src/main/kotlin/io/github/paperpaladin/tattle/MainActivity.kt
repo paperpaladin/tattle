@@ -5,9 +5,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import io.github.paperpaladin.tattle.model.Section
@@ -24,11 +24,14 @@ class MainActivity : ComponentActivity() {
         val prefs = getPreferences(MODE_PRIVATE)
         setContent {
             var amoled by remember { mutableStateOf(prefs.getBoolean("amoled", false)) }
-            val sections by produceState<List<Section>?>(null) {
-                value = withContext(Dispatchers.Default) { loadSections(applicationContext) }
+            var sections by remember { mutableStateOf(emptyList<Section>()) }
+            var loading by remember { mutableStateOf(true) }
+            LaunchedEffect(Unit) {
+                withContext(Dispatchers.Default) { loadSections(applicationContext) { sections = sections + it } }
+                loading = false
             }
             TattleTheme(amoled) {
-                TattleApp(sections, amoled) {
+                TattleApp(sections, loading, amoled) {
                     amoled = it
                     prefs.edit().putBoolean("amoled", it).apply()
                 }

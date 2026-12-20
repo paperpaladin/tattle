@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -55,10 +56,10 @@ import io.github.paperpaladin.tattle.model.Section
 import io.github.paperpaladin.tattle.model.search
 
 @Composable
-fun TattleApp(sections: List<Section>?, amoled: Boolean, onAmoled: (Boolean) -> Unit) {
+fun TattleApp(sections: List<Section>, loading: Boolean, amoled: Boolean, onAmoled: (Boolean) -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
-    val open = sections?.firstOrNull { it.id == openId }
+    val open = sections.firstOrNull { it.id == openId }
     val resources = LocalResources.current
     val context = LocalContext.current
     BackHandler(enabled = open != null || query.isNotEmpty()) {
@@ -94,17 +95,16 @@ fun TattleApp(sections: List<Section>?, amoled: Boolean, onAmoled: (Boolean) -> 
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
-                sections == null -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                 query.isNotBlank() -> FieldList(search(sections, query), showHeaders = true)
                 open != null -> FieldList(listOf(open), showHeaders = false)
-                else -> SectionList(sections, amoled, onAmoled) { openId = it }
+                else -> SectionList(sections, loading, amoled, onAmoled) { openId = it }
             }
         }
     }
 }
 
 @Composable
-private fun SectionList(sections: List<Section>, amoled: Boolean, onAmoled: (Boolean) -> Unit, onOpen: (String) -> Unit) {
+private fun SectionList(sections: List<Section>, loading: Boolean, amoled: Boolean, onAmoled: (Boolean) -> Unit, onOpen: (String) -> Unit) {
     LazyColumn(Modifier.fillMaxSize()) {
         items(sections, key = { it.id }) { section ->
             Row(
@@ -120,6 +120,8 @@ private fun SectionList(sections: List<Section>, amoled: Boolean, onAmoled: (Boo
             }
             HorizontalDivider()
         }
+        // Sections appear as their reads finish. Some, such as key attestation, take a few seconds.
+        if (loading) item { CircularProgressIndicator(Modifier.padding(16.dp).size(20.dp), strokeWidth = 2.dp) }
         item {
             Row(
                 Modifier.fillMaxWidth().clickable { onAmoled(!amoled) }.padding(horizontal = 16.dp, vertical = 4.dp),

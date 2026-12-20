@@ -8,11 +8,15 @@ import io.github.paperpaladin.tattle.model.FieldValue
 import io.github.paperpaladin.tattle.model.Section
 
 /** Every tab, in display order. Each provider is one file that returns List<Field>. */
-fun loadSections(context: Context): List<Section> = listOf(
-    section(context, "device", R.string.section_device, ::deviceFields),
-    section(context, "system", R.string.section_system, ::systemFields),
-    section(context, "identifiers", R.string.section_identifiers, ::identifierFields),
+private val providers: List<Triple<String, Int, (Context) -> List<Field>>> = listOf(
+    Triple("device", R.string.section_device, ::deviceFields),
+    Triple("system", R.string.section_system, ::systemFields),
+    Triple("identifiers", R.string.section_identifiers, ::identifierFields),
 )
+
+/** Runs every provider in order. onSection is called as each one finishes, so the UI can show it early. */
+fun loadSections(context: Context, onSection: (Section) -> Unit = {}): List<Section> =
+    providers.map { (id, title, provider) -> section(context, id, title, provider).also(onSection) }
 
 // Each read already catches its own failure. This catches a provider that fails outside a read.
 private fun section(context: Context, id: String, title: Int, provider: (Context) -> List<Field>): Section {
