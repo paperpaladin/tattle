@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle
 
+import android.Manifest
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import android.widget.Toast
@@ -43,11 +44,22 @@ class MainActivity : ComponentActivity() {
                 sections = fresh
                 loading = false
             }
-            val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-                if (granted) reload++ else Toast.makeText(this, R.string.not_granted, Toast.LENGTH_LONG).show()
+            val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { results ->
+                if (results.values.any { it }) reload++ else Toast.makeText(this, R.string.not_granted, Toast.LENGTH_LONG).show()
             }
             TattleTheme(amoled) {
-                CompositionLocalProvider(LocalGrant provides { permission.launch(it) }) {
+                CompositionLocalProvider(
+                    LocalGrant provides {
+                        // Android 12 and later ignore a request for precise location on its own.
+                        permission.launch(
+                            if (it == Manifest.permission.ACCESS_FINE_LOCATION) {
+                                arrayOf(it, Manifest.permission.ACCESS_COARSE_LOCATION)
+                            } else {
+                                arrayOf(it)
+                            },
+                        )
+                    },
+                ) {
                     TattleApp(
                         sections, loading, amoled,
                         onAmoled = {

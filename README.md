@@ -49,6 +49,7 @@ Asked for only when you tap "Grant to reveal" in the section that uses it, and n
 | `READ_PHONE_NUMBERS` | The phone number of each SIM. |
 | `READ_PHONE_STATE` | SIM subscriptions, service state, voicemail number and other carrier details. |
 | `ACCESS_FINE_LOCATION` | The Wi-Fi network name and access point, Wi-Fi scan results and nearby cell towers. Android treats these as location data. The app does not read your position. |
+| `ACCESS_COARSE_LOCATION` | Android 12 and later only show the precise location prompt when approximate location is requested with it. |
 | `NEARBY_WIFI_DEVICES` | The list of usable Wi-Fi channels. Declared with `neverForLocation`. |
 | `CAMERA` | The camera details Android hides until it is granted. The section reads camera descriptions only and never opens a camera. |
 | `ACTIVITY_RECOGNITION` | The step counter and step detector readings. |
