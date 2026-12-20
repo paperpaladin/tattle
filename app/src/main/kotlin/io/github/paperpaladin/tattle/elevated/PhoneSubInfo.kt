@@ -16,7 +16,7 @@ package io.github.paperpaladin.tattle.elevated
 fun decodeServiceCallString(output: String): String? {
     val bytes = ArrayList<Byte>()
     for (raw in output.lineSequence()) {
-        var line = raw.substringBefore('\'')
+        var line = raw.substringBefore('\'').replace(")", "")
         line = when {
             Regex("^\\s*0x[0-9a-fA-F]+:").containsMatchIn(line) -> line.substringAfter(':')
             line.trimStart().startsWith("Result: Parcel(") -> line.substringAfter('(')
