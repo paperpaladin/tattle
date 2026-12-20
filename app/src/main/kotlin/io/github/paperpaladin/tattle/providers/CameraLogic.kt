@@ -4,9 +4,11 @@
 
 package io.github.paperpaladin.tattle.providers
 
+import android.graphics.ImageFormat
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraMetadata
 import android.hardware.camera2.params.DynamicRangeProfiles
+import android.media.CamcorderProfile
 import kotlin.math.atan
 import kotlin.math.hypot
 
@@ -295,6 +297,38 @@ fun cameraDynamicRangeName(profile: Long): String = when (profile) {
     DynamicRangeProfiles.DOLBY_VISION_8B_HDR_OEM -> "DOLBY_VISION_8B_HDR_OEM"
     DynamicRangeProfiles.DOLBY_VISION_8B_HDR_OEM_PO -> "DOLBY_VISION_8B_HDR_OEM_PO"
     else -> "unknown ($profile)"
+}
+
+fun cameraAePriorityNames(v: IntArray?) = namedList(
+    v,
+    CameraMetadata.CONTROL_AE_PRIORITY_MODE_OFF to "OFF",
+    CameraMetadata.CONTROL_AE_PRIORITY_MODE_SENSOR_EXPOSURE_TIME_PRIORITY to "SENSOR_EXPOSURE_TIME_PRIORITY",
+    CameraMetadata.CONTROL_AE_PRIORITY_MODE_SENSOR_SENSITIVITY_PRIORITY to "SENSOR_SENSITIVITY_PRIORITY",
+)
+
+/** Name of an ImageFormat or PixelFormat constant as it appears in a stream configuration map. */
+fun cameraFormatName(format: Int): String = named(
+    format,
+    ImageFormat.JPEG to "JPEG", ImageFormat.YUV_420_888 to "YUV_420_888", ImageFormat.RAW_SENSOR to "RAW_SENSOR",
+    ImageFormat.RAW10 to "RAW10", ImageFormat.RAW12 to "RAW12", ImageFormat.PRIVATE to "PRIVATE",
+    ImageFormat.HEIC to "HEIC", ImageFormat.JPEG_R to "JPEG_R", ImageFormat.YCBCR_P010 to "YCBCR_P010",
+    ImageFormat.DEPTH16 to "DEPTH16", ImageFormat.DEPTH_POINT_CLOUD to "DEPTH_POINT_CLOUD", ImageFormat.DEPTH_JPEG to "DEPTH_JPEG",
+    ImageFormat.NV21 to "NV21", ImageFormat.YV12 to "YV12", ImageFormat.Y8 to "Y8", ImageFormat.RAW_PRIVATE to "RAW_PRIVATE",
+)
+
+/** CamcorderProfile qualities worth asking about, with their names. Time-lapse and high-speed ones follow the plain ones. */
+val cameraProfileQualities: List<Pair<Int, String>> = listOf(
+    CamcorderProfile.QUALITY_LOW to "low", CamcorderProfile.QUALITY_HIGH to "high", CamcorderProfile.QUALITY_QCIF to "QCIF",
+    CamcorderProfile.QUALITY_CIF to "CIF", CamcorderProfile.QUALITY_QVGA to "QVGA", CamcorderProfile.QUALITY_VGA to "VGA",
+    CamcorderProfile.QUALITY_480P to "480p", CamcorderProfile.QUALITY_720P to "720p", CamcorderProfile.QUALITY_1080P to "1080p",
+    CamcorderProfile.QUALITY_2K to "2K", CamcorderProfile.QUALITY_QHD to "QHD", CamcorderProfile.QUALITY_2160P to "2160p",
+    CamcorderProfile.QUALITY_4KDCI to "4K DCI", CamcorderProfile.QUALITY_8KUHD to "8K UHD",
+).let { plain ->
+    plain + plain.map { (q, n) -> CamcorderProfile.QUALITY_TIME_LAPSE_LOW - CamcorderProfile.QUALITY_LOW + q to "time lapse $n" } + listOf(
+        CamcorderProfile.QUALITY_HIGH_SPEED_LOW to "high speed low", CamcorderProfile.QUALITY_HIGH_SPEED_HIGH to "high speed high",
+        CamcorderProfile.QUALITY_HIGH_SPEED_480P to "high speed 480p", CamcorderProfile.QUALITY_HIGH_SPEED_720P to "high speed 720p",
+        CamcorderProfile.QUALITY_HIGH_SPEED_1080P to "high speed 1080p", CamcorderProfile.QUALITY_HIGH_SPEED_2160P to "high speed 2160p",
+    )
 }
 
 /** Keys whose name does not start with "android." are added by the vendor. */
