@@ -36,6 +36,7 @@ fun memoryFields(context: Context): List<Field> {
         removableStorageFields(context, mounts),
         mediaCountFields(context),
         personalCountFields(context),
+        callSmsCountFields(context),
     ).flatten()
 }
 
