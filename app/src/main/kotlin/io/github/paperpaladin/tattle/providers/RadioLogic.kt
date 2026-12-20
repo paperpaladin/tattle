@@ -78,20 +78,20 @@ fun btAddressTypeName(type: Int): String = when (type) {
     else -> radioUnknown(type)
 }
 
-/** A public profile constant, its name, and the Android release that added it. */
-class BtProfile(val id: Int, val name: String, val minSdk: Int)
+/** A public profile constant, a short key for row ids, its name, and the Android release that added it. */
+class BtProfile(val id: Int, val key: String, val name: String, val minSdk: Int)
 
 val btProfiles: List<BtProfile> = listOf(
-    BtProfile(BluetoothProfile.HEADSET, "headset (HFP)", 11),
-    BtProfile(BluetoothProfile.A2DP, "A2DP (media audio)", 11),
-    BtProfile(BluetoothProfile.GATT, "GATT client", 18),
-    BtProfile(BluetoothProfile.GATT_SERVER, "GATT server", 18),
-    BtProfile(BluetoothProfile.SAP, "SIM access (SAP)", 23),
-    BtProfile(BluetoothProfile.HID_DEVICE, "HID device", 28),
-    BtProfile(BluetoothProfile.HEARING_AID, "hearing aid", 29),
-    BtProfile(BluetoothProfile.LE_AUDIO, "LE Audio", 33),
-    BtProfile(BluetoothProfile.HAP_CLIENT, "hearing access (HAP client)", 33),
-    BtProfile(BluetoothProfile.CSIP_SET_COORDINATOR, "coordinated set (CSIP)", 33),
+    BtProfile(BluetoothProfile.HEADSET, "headset", "headset (HFP)", 11),
+    BtProfile(BluetoothProfile.A2DP, "a2dp", "A2DP (media audio)", 11),
+    BtProfile(BluetoothProfile.GATT, "gatt", "GATT client", 18),
+    BtProfile(BluetoothProfile.GATT_SERVER, "gatt_server", "GATT server", 18),
+    BtProfile(BluetoothProfile.SAP, "sap", "SIM access (SAP)", 23),
+    BtProfile(BluetoothProfile.HID_DEVICE, "hid_device", "HID device", 28),
+    BtProfile(BluetoothProfile.HEARING_AID, "hearing_aid", "hearing aid", 29),
+    BtProfile(BluetoothProfile.LE_AUDIO, "le_audio", "LE Audio", 33),
+    BtProfile(BluetoothProfile.HAP_CLIENT, "hap_client", "hearing access (HAP client)", 33),
+    BtProfile(BluetoothProfile.CSIP_SET_COORDINATOR, "csip", "coordinated set (CSIP)", 33),
 )
 
 fun btMajorClassName(major: Int): String = when (major) {

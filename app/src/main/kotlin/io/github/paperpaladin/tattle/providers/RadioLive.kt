@@ -26,7 +26,7 @@ import java.util.concurrent.TimeUnit
  * once for at most this long, and each is then unregistered or closed in a finally block. The section therefore
  * costs about this much time in total, not this much per callback.
  */
-private const val RADIO_WINDOW_MS = 400L
+internal const val RADIO_WINDOW_MS = 400L
 
 /** The satellite state of the first GnssStatus callback that arrived. Nothing here is a position. */
 internal class GnssSnapshot(

@@ -37,4 +37,38 @@
     <string name="bt_inferred_version">Bluetooth version (inferred, not read)</string>
     <string name="bt_inferred_rule_label">Rule for the inferred version</string>
     <string name="bt_inferred_rule">The highest match wins. Low energy supported: at least 4.0. LE 2M PHY, LE coded PHY, LE extended advertising or LE periodic advertising supported: at least 5.0. LE Audio, LE Audio broadcast source or LE Audio broadcast assistant supported: at least 5.2. The channel sounding feature flag present: at least 6.0. No low energy: classic only, and the version cannot be told. A phone can be newer than this says. Android does not expose the version of the Bluetooth controller.</string>
+
+    <!-- Bluetooth behind BLUETOOTH_CONNECT and BLUETOOTH_SCAN -->
+    <string name="bt_connect_explanation_label">What the paired devices reveal</string>
+    <string name="explain_bt_devices">The list of paired Bluetooth devices is a record of what its owner uses: the name of a car, a watch, headphones or a medical device, usually with the owner\'s own name in it, and each device\'s address. On Android 12 and later an app needs the Nearby devices permission (BLUETOOTH_CONNECT) to read it; on Android 11 and earlier the install-time Bluetooth permission was enough. Names and addresses are marked sensitive and are left out of an export by default.</string>
+    <string name="bt_connect_permission">Permission for Bluetooth connections</string>
+    <string name="bt_max_audio_devices">Maximum connected audio devices</string>
+    <string name="bt_profile_state">Profile state: %1$s</string>
+    <string name="bt_connected_count">Connected devices: %1$s</string>
+    <string name="bt_a2dp_codec_active">Active A2DP codec</string>
+    <string name="bt_a2dp_codec_active_reason">no public API. The full answer needs the hidden BluetoothA2dp.getCodecStatus() or Shizuku running dumpsys bluetooth_manager</string>
+    <string name="bt_a2dp_codecs_supported">A2DP codecs the phone supports</string>
+    <string name="bt_companion_associations">Companion device associations by this app</string>
+    <string name="bt_bonded_count">Paired devices</string>
+    <string name="bt_bonded_row">%1$s (device %2$d)</string>
+    <string name="bt_dev_name">Name</string>
+    <string name="bt_dev_alias">Alias</string>
+    <string name="bt_dev_address">Address</string>
+    <string name="bt_dev_type">Type</string>
+    <string name="bt_dev_bond_state">Bond state</string>
+    <string name="bt_dev_class_major">Major device class</string>
+    <string name="bt_dev_class_minor">Minor device class</string>
+    <string name="bt_dev_services">Service classes</string>
+    <string name="bt_dev_uuids">Service UUIDs</string>
+    <string name="bt_dev_address_type">Address type</string>
+    <string name="bt_dev_no_class">the device has no Bluetooth class</string>
+    <string name="bt_dev_no_services">no service class bits set</string>
+    <string name="bt_dev_no_uuids">no UUIDs known for this device</string>
+    <string name="bt_scan_permission">Permission for Bluetooth scanning</string>
+    <string name="bt_scan_unlocks_label">What the scan permission would unlock</string>
+    <string name="bt_scan_unlocks">With the Nearby devices permission (BLUETOOTH_SCAN) an app can start a scan and receive the name, address and signal strength of every Bluetooth device in range. Over time that shows where a phone has been, so a scan is treated as location data. This app never starts a scan. It only shows whether the permission is held and the three state reads that need it.</string>
+    <string name="bt_scan_mode">Scan mode</string>
+    <string name="bt_scan_discovering">Discovery running</string>
+    <string name="bt_scan_discoverable_timeout">Discoverable timeout</string>
+    <string name="bt_scan_no_timeout">no timeout set</string>
 </resources>
