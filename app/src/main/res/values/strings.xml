@@ -13,6 +13,19 @@
     <string name="provider_failed">Section failed to load</string>
     <string name="refresh">Refresh</string>
     <string name="grant_to_reveal">Grant to reveal</string>
+
+    <string name="settings_title">App settings</string>
+    <string name="settings_current_heading">Battery current</string>
+    <string name="settings_current_about">Android says the battery current is in microamperes and positive while charging. Some phones report milliamperes, and some report the sign the other way round. The app guesses both. If the current or the power in watts looks wrong, set them here.</string>
+    <string name="settings_current_unit">Unit the phone reports</string>
+    <string name="settings_current_unit_auto">Guess from the size of the number</string>
+    <string name="settings_current_unit_micro">Microamperes</string>
+    <string name="settings_current_unit_milli">Milliamperes</string>
+    <string name="settings_current_sign">Sign</string>
+    <string name="settings_current_sign_auto">Guess from the charging state</string>
+    <string name="settings_current_sign_kept">Positive means charging, as reported</string>
+    <string name="settings_current_sign_inverted">Reversed: the phone reports positive while discharging</string>
+    <string name="settings_current_applies">Applies to the battery section, the live monitors, the overlay and the widgets. Refresh the battery section to see the change there.</string>
     <string name="open_settings">Open settings, then refresh</string>
     <string name="not_granted">Not granted. If no prompt appeared, Android has stopped asking; change it in the system settings for this app.</string>
     <string name="group_closed">%1$d, tap to show</string>

@@ -102,6 +102,7 @@ fun TattleApp(
                                 TOOL_OVERLAY -> R.string.overlay_title
                                 TOOL_HWTEST -> R.string.hwtest_title
                                 TOOL_ELEVATED -> R.string.elevated_title
+                                TOOL_SETTINGS -> R.string.settings_title
                                 else -> R.string.app_name
                             },
                         ),
@@ -135,6 +136,7 @@ fun TattleApp(
                 tool == TOOL_OVERLAY -> OverlayControls()
                 tool == TOOL_HWTEST -> HardwareTestsScreen()
                 tool == TOOL_ELEVATED -> ElevatedControls()
+                tool == TOOL_SETTINGS -> AppSettingsScreen()
                 query.isNotBlank() -> FieldList(search(sections, query), showHeaders = true)
                 open != null -> GroupedFieldList(open)
                 else -> SectionList(exposure, sections, loading, amoled, onAmoled) { openId = it }
@@ -158,6 +160,7 @@ private fun SectionList(
         item(key = TOOL_HWTEST) { ToolRow(stringResource(R.string.hwtest_title)) { onOpen(TOOL_HWTEST) } }
         item(key = TOOL_OVERLAY) { ToolRow(stringResource(R.string.overlay_title)) { onOpen(TOOL_OVERLAY) } }
         item(key = TOOL_ELEVATED) { ToolRow(stringResource(R.string.elevated_title)) { onOpen(TOOL_ELEVATED) } }
+        item(key = TOOL_SETTINGS) { ToolRow(stringResource(R.string.settings_title)) { onOpen(TOOL_SETTINGS) } }
         // Export needs the finished sections, so it appears once loading ends.
         if (!loading) item(key = TOOL_EXPORT) { ToolRow(stringResource(R.string.export_title)) { onOpen(TOOL_EXPORT) } }
         if (exposure.isNotEmpty()) {
@@ -195,6 +198,7 @@ private const val TOOL_EXPORT = "tool.export"
 private const val TOOL_OVERLAY = "tool.overlay"
 private const val TOOL_HWTEST = "tool.hwtest"
 private const val TOOL_ELEVATED = "tool.elevated"
+private const val TOOL_SETTINGS = "tool.settings"
 
 @Composable
 private fun ToolRow(title: String, onOpen: () -> Unit) {
