@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="section_sensor">Sensors</string>
+
+    <!-- %1$d is the sensor's position in the list, %2$s its name, %3$s the row name. -->
+    <string name="sensor_label">Sensor %1$d (%2$s): %3$s</string>
+
+    <string name="sensor_count">Sensor count</string>
+    <string name="sensor_dynamic_discovery">Dynamic sensor discovery</string>
+    <string name="sensor_direct_summary">Direct channel support</string>
+    <string name="sensor_rate_cap">Sampling rate cap</string>
+    <string name="sensor_heading">Compass heading (derived)</string>
+    <string name="sensor_altitude">Altitude from pressure (derived)</string>
+
+    <string name="sensor_privacy_camera">Camera privacy toggle</string>
+    <string name="sensor_privacy_microphone">Microphone privacy toggle</string>
+    <!-- %1$s is "Camera privacy toggle" or "Microphone privacy toggle". -->
+    <string name="sensor_privacy_software">%1$s, software</string>
+    <string name="sensor_privacy_hardware">%1$s, hardware</string>
+
+    <string name="sensor_calibration_label">Calibration fingerprinting (research note)</string>
+    <string name="sensor_calibration_note">Zhang, Beresford and Sheret, \"SensorID: Sensor Calibration Fingerprinting for Smartphones\", IEEE S&amp;P 2019, describe fingerprinting a phone from the factory calibration of its gyroscope and magnetometer, found by analysing raw sensor output. Tattle does not run that analysis. Paper: https://www.cl.cam.ac.uk/~arb33/papers/ZhangBeresfordSheret-SensorID-Oakland2019.pdf</string>
+
+    <string name="sensor_name">Name</string>
+    <string name="sensor_vendor">Vendor</string>
+    <string name="sensor_version">Version</string>
+    <string name="sensor_type">Type</string>
+    <string name="sensor_string_type">String type</string>
+    <string name="sensor_id">Id</string>
+    <string name="sensor_max_range">Maximum range</string>
+    <string name="sensor_resolution">Resolution</string>
+    <string name="sensor_power">Power</string>
+    <string name="sensor_min_delay">Minimum delay</string>
+    <string name="sensor_max_delay">Maximum delay</string>
+    <string name="sensor_fifo_reserved">FIFO events reserved</string>
+    <string name="sensor_fifo_max">FIFO events maximum</string>
+    <string name="sensor_reporting_mode">Reporting mode</string>
+    <string name="sensor_wake_up">Wake-up sensor</string>
+    <string name="sensor_dynamic">Dynamic sensor</string>
+    <string name="sensor_additional_info_supported">Additional info supported</string>
+    <string name="sensor_direct_memory_file">Direct channel, MemoryFile</string>
+    <string name="sensor_direct_hardware_buffer">Direct channel, HardwareBuffer</string>
+    <string name="sensor_direct_max_rate">Highest direct report rate</string>
+
+    <string name="sensor_values">Last values</string>
+    <string name="sensor_events">Events received</string>
+    <string name="sensor_measured_rate">Measured rate</string>
+    <string name="sensor_requested_rate">Requested rate</string>
+    <string name="sensor_additional_info_frames">Additional info frames</string>
+</resources>
