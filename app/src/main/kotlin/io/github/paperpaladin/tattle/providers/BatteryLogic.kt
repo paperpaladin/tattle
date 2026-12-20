@@ -102,4 +102,18 @@ internal object BatteryLogic {
     // Every code is shown with its number, so a code this list does not know is still readable.
     private fun named(code: Int, first: Int, vararg names: String): String =
         "${names.getOrNull(code - first) ?: "unrecognised"} ($code)"
+
+    /** "thermal_zone12" gives 12. Null for any other directory name. */
+    fun thermalZoneIndex(name: String): Int? = name.removePrefix("thermal_zone").takeIf { it != name }?.toIntOrNull()
+
+    /**
+     * A thermal zone's temp file as degrees Celsius. The kernel documents millidegrees, so a
+     * magnitude of 1000 or more is divided by 1000 and anything smaller is taken as whole degrees.
+     */
+    // ponytail: a zone that reports tenths of a degree (some battery zones) reads ten times too
+    // hot. The row shows the raw number beside the result so this can be seen.
+    fun thermalZoneCelsius(text: String): Double? {
+        val raw = text.trim().toLongOrNull() ?: return null
+        return if (abs(raw) >= 1000) raw / 1000.0 else raw.toDouble()
+    }
 }

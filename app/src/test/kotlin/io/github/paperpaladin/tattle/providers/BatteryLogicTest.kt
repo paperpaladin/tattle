@@ -93,4 +93,14 @@ class BatteryLogicTest {
         assertEquals("default (1)", BatteryLogic.chargingPolicyName(1))
         assertEquals("unrecognised (0)", BatteryLogic.chargingPolicyName(0))
     }
+
+    @Test fun thermalZones() {
+        assertEquals(12, BatteryLogic.thermalZoneIndex("thermal_zone12"))
+        assertNull(BatteryLogic.thermalZoneIndex("cooling_device3"))
+        assertNull(BatteryLogic.thermalZoneIndex("thermal_zone"))
+        assertEquals(35.0, BatteryLogic.thermalZoneCelsius("35000\n")!!, 0.0)
+        assertEquals(-5.5, BatteryLogic.thermalZoneCelsius("-5500")!!, 0.0)
+        assertEquals(35.0, BatteryLogic.thermalZoneCelsius("35")!!, 0.0)
+        assertNull(BatteryLogic.thermalZoneCelsius("n/a"))
+    }
 }
