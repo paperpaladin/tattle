@@ -43,5 +43,22 @@
     <string name="audit_cell_sms_unknown">the modem did not report it</string>
     <string name="explain_cell_phone_state_sms_capacity">How many messages the SIM card can hold. SIM cards differ in this, so with the other SIM values it helps tell cards apart. It needs the phone permission.</string>
 
+    <!-- Battery -->
+    <string name="audit_uid_cpu">This app\'s CPU time</string>
+    <string name="audit_uid_network">This app\'s network traffic</string>
+    <string name="audit_uid_radio">This app\'s radio time</string>
+    <string name="audit_uid_wakelocks">This app\'s wake locks</string>
+    <string name="audit_power_supported">Power monitors the phone has</string>
+    <string name="audit_power_readings">Power monitor readings</string>
+    <string name="audit_power_no_answer">The system gave no answer within half a second.</string>
+    <string name="audit_hw_temperatures">CPU temperatures from the hardware properties service</string>
+    <string name="audit_hw_fans">Fan speeds from the hardware properties service</string>
+    <string name="audit_dropbox">Newest crash entry in the system log store</string>
+    <string name="audit_dropbox_none">no entry</string>
+    <string name="explain_battery_uid_stats">The system keeps a running account of what each app has used: processor time, bytes sent and received by each radio, time the radios were busy and wake locks held. Any app can read its own record with no permission. The same account is what the battery usage screen is built from, which is why it exists. It shows that the system measures an app closely even when the app asks for nothing.</string>
+    <string name="explain_battery_power_monitors">Some phones have energy meters on individual parts of the board. The system lists them and gives each one a running total of energy used. No permission is documented for either call. Many phones have none, and then the list is empty.</string>
+    <string name="explain_battery_hardware_properties">The hardware properties service gives CPU temperatures and fan speeds, but only to a device owner or the current VR listener. An ordinary app is refused, and the refusal is the answer.</string>
+    <string name="explain_battery_dropbox">The drop box holds the system\'s crash and error records, which name the apps that crashed. Reading it needs two permissions that an ordinary app cannot hold, so the app is refused.</string>
+
     <!-- END -->
 </resources>
