@@ -19,6 +19,8 @@ import java.io.File
 fun memoryFields(context: Context): List<Field> {
     // Each file is read once and serves several rows. If a read fails, each of its rows shows that failure.
     val meminfo = runCatching { MemoryLogic.parseMeminfo(File("/proc/meminfo").readText()) }
+    val mounts = runCatching { MemoryLogic.parseMounts(File("/proc/self/mounts").readText()) }
+    val props = runCatching { SystemParsers.parseGetprop(systemExec("getprop")) }
     return listOf(
         ramFields(context),
         processMemoryFields(context),
@@ -28,6 +30,8 @@ fun memoryFields(context: Context): List<Field> {
         storageStatsFields(context),
         volumeFields(context),
         environmentFields(context),
+        filesystemFields(context, mounts),
+        encryptionFields(context, props),
     ).flatten()
 }
 
