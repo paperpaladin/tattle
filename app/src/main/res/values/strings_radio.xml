@@ -8,4 +8,33 @@
     <string name="radio_no_service">the system has no such service</string>
     <string name="radio_granted">granted</string>
     <string name="radio_denied">not granted</string>
+
+    <!-- Bluetooth features and adapter -->
+    <string name="bt_no_adapter">this device has no Bluetooth adapter</string>
+    <string name="bt_features_explanation_label">What the Bluetooth features reveal</string>
+    <string name="explain_bt_features">Which Bluetooth features a phone supports follows from its Bluetooth chip, so the list narrows down the hardware generation without any permission. Every row in this group is readable by any app with no Bluetooth permission. The version row is an inference from those features and is not read from the chip.</string>
+    <string name="bt_feature_classic">Feature: Bluetooth</string>
+    <string name="bt_feature_le">Feature: Bluetooth Low Energy</string>
+    <string name="bt_feature_channel_sounding">Feature: Bluetooth channel sounding</string>
+    <string name="bt_feature_companion">Feature: companion device setup</string>
+    <string name="bt_adapter_present">Bluetooth adapter present</string>
+    <string name="bt_adapter_state">Adapter state</string>
+    <string name="bt_adapter_enabled">Bluetooth switched on</string>
+    <string name="bt_cap_2m">LE 2M PHY</string>
+    <string name="bt_cap_coded">LE coded PHY (long range)</string>
+    <string name="bt_cap_extended_adv">LE extended advertising</string>
+    <string name="bt_cap_periodic_adv">LE periodic advertising</string>
+    <string name="bt_cap_max_adv_data">Maximum LE advertising data length</string>
+    <string name="bt_cap_multi_adv">Multiple advertisement</string>
+    <string name="bt_cap_offload_filter">Offloaded scan filtering</string>
+    <string name="bt_cap_offload_batch">Offloaded scan batching</string>
+    <string name="bt_cap_le_audio">LE Audio</string>
+    <string name="bt_cap_le_audio_source">LE Audio broadcast source</string>
+    <string name="bt_cap_le_audio_assistant">LE Audio broadcast assistant</string>
+    <string name="bt_cap_hdt">LE high data throughput PHY</string>
+    <string name="bt_cap_advertiser">LE advertiser available</string>
+    <string name="bt_cap_scanner">LE scanner available</string>
+    <string name="bt_inferred_version">Bluetooth version (inferred, not read)</string>
+    <string name="bt_inferred_rule_label">Rule for the inferred version</string>
+    <string name="bt_inferred_rule">The highest match wins. Low energy supported: at least 4.0. LE 2M PHY, LE coded PHY, LE extended advertising or LE periodic advertising supported: at least 5.0. LE Audio, LE Audio broadcast source or LE Audio broadcast assistant supported: at least 5.2. The channel sounding feature flag present: at least 6.0. No low energy: classic only, and the version cannot be told. A phone can be newer than this says. Android does not expose the version of the Bluetooth controller.</string>
 </resources>
