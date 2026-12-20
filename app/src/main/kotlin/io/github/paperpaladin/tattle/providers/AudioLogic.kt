@@ -366,6 +366,17 @@ fun audioCoordinate(x: Float, y: Float, z: Float): String = "x ${audioNum(x)}, y
 /** A float with at most two decimals and no trailing zeros. */
 fun audioNum(v: Float): String = "%.2f".format(java.util.Locale.ROOT, v).trimEnd('0').trimEnd('.')
 
+/**
+ * An AudioFormat as text. A part the format leaves unset (rate 0, mask 0, invalid encoding) is left out.
+ * [sink] picks which channel mask table applies: playback is output, a recording is input.
+ */
+fun audioFormatText(sampleRate: Int, channelMask: Int, encoding: Int, sink: Boolean): String =
+    listOfNotNull(
+        encoding.takeIf { it != AudioFormat.ENCODING_INVALID }?.let(::audioEncodingName),
+        sampleRate.takeIf { it > 0 }?.let { "$it Hz" },
+        channelMask.takeIf { it != 0 }?.let { audioChannelMaskName(it, sink) },
+    ).joinToString(", ")
+
 /** SHA-256 over the strings, sorted, one per line. The order of a list the system returns is not stable. */
 fun audioSha256(items: List<String>): String =
     MessageDigest.getInstance("SHA-256").digest(items.sorted().joinToString("\n").toByteArray())

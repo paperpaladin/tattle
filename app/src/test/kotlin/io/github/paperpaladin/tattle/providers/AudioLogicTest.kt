@@ -71,6 +71,15 @@ class AudioLogicTest {
         assertEquals("2", audioNum(2f))
     }
 
+    @Test fun formatText() {
+        assertEquals(
+            "PCM 16-bit, 48000 Hz, stereo",
+            audioFormatText(48000, AudioFormat.CHANNEL_OUT_STEREO, AudioFormat.ENCODING_PCM_16BIT, true),
+        )
+        assertEquals("48000 Hz", audioFormatText(48000, 0, AudioFormat.ENCODING_INVALID, false))
+        assertEquals("", audioFormatText(0, 0, AudioFormat.ENCODING_INVALID, false))
+    }
+
     @Test fun hashIgnoresOrder() {
         val a = audioSha256(listOf("b", "a"))
         assertEquals(a, audioSha256(listOf("a", "b")))
