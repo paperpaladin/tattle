@@ -237,6 +237,73 @@ signal("web.intl.timezone_offset", function () { return new Date().getTimezoneOf
 signal("web.intl.number_sample", function () { return (1234567.891).toLocaleString(); });
 signal("web.intl.date_sample", function () { return SAMPLE_DATE.toLocaleString(); });
 
+// ---- 2D canvas ----
+
+// Text, an emoji, a gradient, blended circles and a curve. Small differences in fonts,
+// anti-aliasing and the graphics stack change a few pixels, and so the encoded image.
+function drawCanvas() {
+  var canvas = document.createElement("canvas");
+  canvas.width = 320;
+  canvas.height = 100;
+  var g = need(canvas.getContext("2d"), "canvas.getContext('2d')");
+
+  g.fillStyle = "#f3efe4";
+  g.fillRect(0, 0, 320, 100);
+
+  var gradient = g.createLinearGradient(8, 0, 312, 0);
+  gradient.addColorStop(0, "#c2185b");
+  gradient.addColorStop(0.45, "#fdd835");
+  gradient.addColorStop(1, "#00838f");
+  g.fillStyle = gradient;
+  g.fillRect(8, 6, 304, 12);
+
+  g.globalCompositeOperation = "multiply";
+  var colours = ["#ff5252", "#40c4ff", "#b2ff59"];
+  for (var i = 0; i < colours.length; i++) {
+    g.fillStyle = colours[i];
+    g.beginPath();
+    g.arc(250 + i * 17, 58 + (i % 2) * 13, 21.5, 0, Math.PI * 2);
+    g.fill();
+  }
+  g.globalCompositeOperation = "source-over";
+
+  g.shadowColor = "rgba(20, 20, 90, 0.6)";
+  g.shadowBlur = 3.5;
+  g.strokeStyle = "#263238";
+  g.lineWidth = 1.7;
+  g.beginPath();
+  g.moveTo(10, 92);
+  g.bezierCurveTo(70, 40, 130, 110, 225, 70);
+  g.stroke();
+  g.shadowBlur = 0;
+
+  // The first family does not exist, so the engine falls back to its own default serif.
+  g.fillStyle = "#1a237e";
+  g.font = "17px 'Tattle Missing Font', serif";
+  g.fillText("Sphinx of black quartz, judge my vow", 9.5, 40.25);
+  g.fillStyle = "rgba(0, 105, 92, 0.8)";
+  g.font = "italic 15px sans-serif";
+  g.fillText("0123456789 @&%{} 😃🦉", 9, 62.5);
+
+  return canvas.toDataURL();
+}
+
+// Kotlin hashes this string. The image itself is never shown.
+signal("web.canvas.hash", drawCanvas);
+// False means the engine adds noise to canvas reads, as some privacy browsers do.
+signal("web.canvas.repeatable", function () { return drawCanvas() === drawCanvas(); });
+signal("web.canvas.winding", function () {
+  var g = need(document.createElement("canvas").getContext("2d"), "canvas.getContext('2d')");
+  g.rect(0, 0, 10, 10);
+  g.rect(2, 2, 6, 6);
+  return g.isPointInPath(5, 5, "evenodd") === false;
+});
+signal("web.canvas.text_width", function () {
+  var g = need(document.createElement("canvas").getContext("2d"), "canvas.getContext('2d')");
+  g.font = "23px serif";
+  return g.measureText("Sphinx of black quartz, judge my vow").width;
+});
+
 // ---- report ----
 
 Promise.all(pending).then(function () {

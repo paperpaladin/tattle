@@ -67,4 +67,10 @@
     <string name="web_intl_number_sample">Number formatting sample</string>
     <string name="web_intl_date_sample">Date formatting sample</string>
     <string name="explain_web_intl">Time zone and regional formatting. No permission is needed. The time zone gives your rough region even when your network address is hidden, for example behind a VPN, and the formatting shows the region set in the phone settings.</string>
+
+    <string name="web_canvas_hash">Canvas fingerprint</string>
+    <string name="web_canvas_repeatable">Same drawing gives the same image</string>
+    <string name="web_canvas_winding">Even-odd fill rule supported</string>
+    <string name="web_canvas_text_width">Measured width of a test sentence</string>
+    <string name="explain_web_canvas">The page draws text, an emoji and shapes on a hidden canvas and reads the image back. The pixels depend on the fonts, the graphics chip and driver, and the browser version, so the hash of the image is the same on each visit and often differs between phone models. No permission is needed. Only the hash is shown here, not the image. If the same drawing gives a different image each time, the browser is adding noise to resist this.</string>
 </resources>

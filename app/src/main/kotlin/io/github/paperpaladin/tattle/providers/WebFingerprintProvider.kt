@@ -126,6 +126,11 @@ internal val webSignals: List<WebSignal> = listOf(
     WebSignal("web.intl.timezone_offset", R.string.web_intl_timezone_offset, "new Date().getTimezoneOffset()"),
     WebSignal("web.intl.number_sample", R.string.web_intl_number_sample, "(1234567.891).toLocaleString()", changeable),
     WebSignal("web.intl.date_sample", R.string.web_intl_date_sample, "new Date(Date.UTC(2021, 1, 3, 16, 5, 6)).toLocaleString()", changeable),
+
+    WebSignal("web.canvas.hash", R.string.web_canvas_hash, "SHA-256 of canvas.toDataURL() after drawing text, an emoji and shapes", changeable, sensitive = true, hash = true),
+    WebSignal("web.canvas.repeatable", R.string.web_canvas_repeatable, "canvas.toDataURL() === canvas.toDataURL() for two identical drawings"),
+    WebSignal("web.canvas.winding", R.string.web_canvas_winding, "context.isPointInPath(5, 5, \"evenodd\") === false", changeable),
+    WebSignal("web.canvas.text_width", R.string.web_canvas_text_width, "context.measureText(\"Sphinx of black quartz, judge my vow\").width at 23px serif", changeable),
 )
 
 fun webFingerprintFields(context: Context): List<Field> {
