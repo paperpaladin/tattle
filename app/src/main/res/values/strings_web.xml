@@ -106,4 +106,14 @@
     <string name="web_webgpu_features">WebGPU features</string>
     <string name="web_webgpu_preferred_format">Preferred canvas format</string>
     <string name="explain_web_webgpu">WebGPU is the successor to WebGL. Where the browser has it, a page can ask for the vendor and family of the graphics chip and the list of optional features it supports. No permission is needed. Not every Android browser or WebView has it, and whether it is there is itself a small signal.</string>
+
+    <string name="web_audio_offline_sum">Audio fingerprint (sum of samples)</string>
+    <string name="web_audio_offline_hash">Audio fingerprint, SHA-256</string>
+    <string name="web_audio_sample_rate">Output sample rate (Hz)</string>
+    <string name="web_audio_base_latency">Base latency (seconds)</string>
+    <string name="web_audio_output_latency">Output latency (seconds)</string>
+    <string name="web_audio_max_channel_count">Maximum output channels</string>
+    <string name="web_audio_channel_count">Output channels in use</string>
+    <string name="web_audio_state">Audio context state</string>
+    <string name="explain_web_audio">The page generates a short tone, passes it through an audio compressor and reads the resulting numbers. Nothing is played and the microphone is not used. The arithmetic differs slightly between browser versions and processor types, so the result is the same on each visit and can differ between devices. The other rows describe the audio output. No permission is needed.</string>
 </resources>

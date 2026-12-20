@@ -466,9 +466,61 @@ signal("web.webgpu.preferred_format", function () {
   return need(navigator.gpu, "navigator.gpu").getPreferredCanvasFormat();
 });
 
+// ---- audio ----
+
+// Renders a short tone through a compressor without playing it. The arithmetic differs
+// slightly between engines and CPU types, and so do the samples.
+var renderedAudio = once(function () {
+  var Offline = need(window.OfflineAudioContext || window.webkitOfflineAudioContext, "OfflineAudioContext");
+  var context = new Offline(1, 8000, 44100);
+  var oscillator = context.createOscillator();
+  oscillator.type = "sawtooth";
+  oscillator.frequency.value = 880;
+  var compressor = context.createDynamicsCompressor();
+  compressor.threshold.value = -40;
+  compressor.knee.value = 30;
+  compressor.ratio.value = 10;
+  compressor.attack.value = 0.002;
+  compressor.release.value = 0.2;
+  oscillator.connect(compressor);
+  compressor.connect(context.destination);
+  oscillator.start(0);
+  return new Promise(function (resolve, reject) {
+    context.oncomplete = function (event) { resolve(event.renderedBuffer.getChannelData(0)); };
+    var rendering = context.startRendering();
+    if (rendering && rendering.then) rendering.then(null, reject);
+  });
+});
+
+signal("web.audio.offline_sum", function () {
+  return renderedAudio().then(function (samples) {
+    var sum = 0;
+    for (var i = 4000; i < samples.length; i++) sum += Math.abs(samples[i]);
+    return sum;
+  });
+});
+// 500 samples from the middle of the tone. Kotlin hashes them.
+signal("web.audio.offline_hash", function () {
+  return renderedAudio().then(function (samples) { return samples.subarray(4000, 4500); });
+});
+
+// A live context is created only to read its properties. It plays nothing and is closed at the end.
+var liveAudio = once(function () {
+  var Live = need(window.AudioContext || window.webkitAudioContext, "AudioContext");
+  return new Live();
+});
+
+signal("web.audio.sample_rate", function () { return liveAudio().sampleRate; });
+signal("web.audio.base_latency", function () { return liveAudio().baseLatency; });
+signal("web.audio.output_latency", function () { return liveAudio().outputLatency; });
+signal("web.audio.max_channel_count", function () { return liveAudio().destination.maxChannelCount; });
+signal("web.audio.channel_count", function () { return liveAudio().destination.channelCount; });
+signal("web.audio.state", function () { return liveAudio().state; });
+
 // ---- report ----
 
 Promise.all(pending).then(function () {
+  try { liveAudio().close(); } catch (err) { /* there was no context to close */ }
   // Without the bridge (the file opened in a desktop browser) the result is only kept here.
   window.tattleResults = results;
   if (typeof TattleBridge !== "undefined") TattleBridge.done(JSON.stringify(results));

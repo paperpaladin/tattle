@@ -170,6 +170,23 @@ internal val webSignals: List<WebSignal> = listOf(
     WebSignal("web.webgpu.adapter_info", R.string.web_webgpu_adapter_info, "(await navigator.gpu.requestAdapter()).info", hardware),
     WebSignal("web.webgpu.features", R.string.web_webgpu_features, "(await navigator.gpu.requestAdapter()).features", hardware),
     WebSignal("web.webgpu.preferred_format", R.string.web_webgpu_preferred_format, "navigator.gpu.getPreferredCanvasFormat()", hardware),
+
+    WebSignal(
+        "web.audio.offline_sum", R.string.web_audio_offline_sum,
+        "OfflineAudioContext: OscillatorNode into DynamicsCompressorNode, sum of Math.abs(sample) from sample 4000",
+        changeable, sensitive = true,
+    ),
+    WebSignal(
+        "web.audio.offline_hash", R.string.web_audio_offline_hash,
+        "SHA-256 of samples 4000 to 4499 of the same OfflineAudioContext rendering",
+        changeable, sensitive = true, hash = true,
+    ),
+    WebSignal("web.audio.sample_rate", R.string.web_audio_sample_rate, "new AudioContext().sampleRate", changeable),
+    WebSignal("web.audio.base_latency", R.string.web_audio_base_latency, "new AudioContext().baseLatency"),
+    WebSignal("web.audio.output_latency", R.string.web_audio_output_latency, "new AudioContext().outputLatency"),
+    WebSignal("web.audio.max_channel_count", R.string.web_audio_max_channel_count, "new AudioContext().destination.maxChannelCount", changeable),
+    WebSignal("web.audio.channel_count", R.string.web_audio_channel_count, "new AudioContext().destination.channelCount"),
+    WebSignal("web.audio.state", R.string.web_audio_state, "new AudioContext().state"),
 )
 
 fun webFingerprintFields(context: Context): List<Field> {
