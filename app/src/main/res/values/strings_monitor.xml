@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="monitor_title">Live monitors</string>
+
+    <!-- Reasons a value is missing, shown in place of a graph. -->
+    <string name="monitor_reason_first_reading">Needs two readings a second apart, so it shows from the next tick.</string>
+    <string name="monitor_reason_unsupported">The device reports this as not supported.</string>
+    <string name="monitor_reason_api">Needs Android %1$d or later; this is Android %2$d.</string>
+    <string name="monitor_reason_nan">The system returned NaN: not supported, or asked more than about once a second.</string>
+    <string name="monitor_reason_parse">The file could not be parsed.</string>
+    <string name="monitor_reason_no_line">The file has no %1$s line.</string>
+    <string name="monitor_reason_no_swap">The device has no swap.</string>
+    <string name="monitor_reason_no_sticky">The system returned no battery broadcast.</string>
+    <string name="monitor_reason_no_voltage">The battery broadcast has no voltage.</string>
+    <string name="monitor_reason_no_display">The system has no default display.</string>
+    <string name="monitor_reason_no_service">The system has no %1$s service.</string>
+    <string name="monitor_reason_no_path">No GPU frequency file was found.</string>
+    <string name="monitor_reason_gpu_tried">%1$s (%2$d paths tried)</string>
+    <string name="monitor_reason_system_refused">Needs Shizuku or root. Reading /proc/stat here failed: %1$s</string>
+    <string name="monitor_reason_system_readable">Needs Shizuku or root. /proc/stat could be read on this device, but system load is not sampled yet.</string>
+    <string name="monitor_reason_no_reading">No reading yet.</string>
+</resources>
