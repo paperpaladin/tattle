@@ -151,4 +151,28 @@
     <string name="audio_fx_effect">Effect</string>
     <string name="audio_fx_unnamed_type">unlisted type</string>
     <string name="audio_fx_value">type %1$s (%2$s), uuid %3$s, implementor %4$s, connect mode %5$s</string>
+
+    <!-- MIDI and headset -->
+    <string name="audio_midi_no_service">the device has no MIDI service</string>
+    <string name="audio_midi_count">MIDI devices</string>
+    <string name="audio_midi_count_ump">MIDI devices using universal MIDI packets</string>
+    <string name="audio_midi_count_bytes">MIDI devices using byte streams</string>
+    <string name="audio_midi_tag">MIDI device %1$d, %2$s</string>
+    <string name="audio_midi_type">Type</string>
+    <string name="audio_midi_manufacturer">Manufacturer</string>
+    <string name="audio_midi_product">Product</string>
+    <string name="audio_midi_name">Name</string>
+    <string name="audio_midi_version">Version</string>
+    <string name="audio_midi_serial">Serial number</string>
+    <string name="audio_midi_id">Id</string>
+    <string name="audio_midi_inputs">Input ports</string>
+    <string name="audio_midi_outputs">Output ports</string>
+    <string name="audio_midi_private">Private to its owner</string>
+    <string name="audio_midi_protocol">Default protocol</string>
+    <string name="audio_headset_none">no headset plug broadcast has been sent since boot</string>
+    <string name="audio_headset_state">Headset plug state</string>
+    <string name="audio_headset_plugged">plugged in</string>
+    <string name="audio_headset_unplugged">unplugged</string>
+    <string name="audio_headset_name">Headset name</string>
+    <string name="audio_headset_mic">Headset has a microphone</string>
 </resources>
