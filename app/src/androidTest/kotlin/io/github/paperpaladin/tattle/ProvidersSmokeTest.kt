@@ -13,7 +13,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** Runs every provider on the device. None may throw, and every field has a value or a stated reason. */
+/**
+ * Observed on the Android 16 emulator: Android exempts an instrumented process from the limit on
+ * hidden Settings keys, so this test reads 16 keys that the installed app is refused. The app's
+ * own view is the true one. For that, export from the running app, not from this test.
+ *
+ * Runs every provider on the device. None may throw, and every field has a value or a stated reason. */
 @RunWith(AndroidJUnit4::class)
 class ProvidersSmokeTest {
     @Test fun everyFieldHasAValueOrAReason() {
