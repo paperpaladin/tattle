@@ -6,7 +6,7 @@ It is free software under the GPL, version 3 or later.
 
 ## Status
 
-In development. The sections below read their values and show them in a searchable list. Live graphs, hardware tests, export, widgets, the installed-app inventory and the Shizuku and root layer are not built yet.
+In development. Everything below is built. How far each part has been checked is stated after the list.
 
 - Device and build, system and software
 - CPU and SoC, GPU, memory and storage, battery and power, display
@@ -15,8 +15,23 @@ In development. The sections below read their values and show them in a searchab
 - Identifiers: ANDROID_ID, MediaDrm, the Google-tied IDs, the hardware IDs Android refuses, key attestation
 - Fingerprint: the signals device-fingerprinting code collects, with a combined hash at three stability levels
 - Browser: what a web page or an embedded WebView can compute, run on a page bundled in the app with all network access blocked
+- Settings, locale and time; users, security and accessibility; input and haptics; installed apps
+- Privacy exposure: every value regrouped by what an app needs to read it, and a fingerprint lab
+- Tools: live monitors with a task panel, hardware tests, a floating overlay, export, and optional Shizuku or root access
+- Two home-screen widgets
 
-Each section has been run on emulators for Android 8, 10, 12, 13 and 16. The Android 17 emulator images do not start on the development machine, so behaviour on Android 17 has not been checked. Nothing has been run on a physical phone yet, which matters most for the hardware-backed values: Widevine level, key attestation, sensors, cameras and the GPU driver.
+What has been checked, all on emulators for Android 8, 10, 12, 13 and 16:
+
+- Every section loads on all five versions, and a sample of values matches `adb shell getprop`.
+- The fingerprint lab: on the Android 16 emulator its hashes were identical after uninstalling and reinstalling, and after a reboot.
+- Grant to reveal, the live monitors, the floating overlay, the JSON export with redaction, and the Shizuku route, each driven on screen on the Android 16 emulator.
+- The release build is reproducible.
+
+What has not been checked:
+
+- Android 17. Its emulator images do not start on the development machine.
+- Anything on a physical phone. This matters most for the hardware-backed values: Widevine level, key attestation, sensors, cameras and the GPU driver.
+- The home-screen widgets, the root route, the Markdown and HTML exports, and all but one of the hardware tests. They build and their logic is unit-tested, but they have not been run on a device.
 
 Two documents record what was checked against the Android documentation and against published fingerprinting code: `docs/android-docs-audit.md` and `docs/fingerprint-coverage.md`.
 
