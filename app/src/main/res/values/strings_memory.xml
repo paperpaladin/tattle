@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="section_memory">Memory and storage</string>
+
+    <string name="mem_total">Total RAM</string>
+    <string name="mem_advertised">Advertised RAM</string>
+    <string name="mem_available">Available RAM</string>
+    <string name="mem_free">Free RAM</string>
+    <string name="mem_threshold">Low memory threshold</string>
+    <string name="mem_low">System is low on memory</string>
+    <string name="mem_class">Heap limit for an app</string>
+    <string name="mem_large_class">Heap limit for an app with largeHeap</string>
+    <string name="mem_low_ram_device">Low-RAM device</string>
+
+    <string name="mem_heap_max">This app: Java heap limit</string>
+    <string name="mem_heap_total">This app: Java heap size now</string>
+    <string name="mem_heap_free">This app: Java heap free</string>
+    <string name="mem_native_size">This app: native heap size</string>
+    <string name="mem_native_allocated">This app: native heap allocated</string>
+    <string name="mem_native_free">This app: native heap free</string>
+    <string name="mem_pss">This app: proportional set size</string>
+    <string name="mem_rss">This app: resident set size</string>
+    <string name="mem_total_pss">This app: total PSS, from Debug.MemoryInfo</string>
+    <string name="mem_private_dirty">This app: private dirty memory</string>
+    <string name="mem_shared_dirty">This app: shared dirty memory</string>
+    <string name="mem_stats">This app: memory statistics, in kB</string>
+    <string name="mem_state">This app: process importance and last trim level</string>
+
+    <string name="mem_zram_disksize">zram size</string>
+    <string name="mem_zram_algorithm">zram compression algorithm</string>
+    <string name="mem_zram_mm_stat">zram memory statistics</string>
+    <string name="mem_swap_devices">Swap devices</string>
+    <string name="mem_swap_used">Swap in use</string>
+    <string name="mem_swappiness">Swappiness</string>
+
+    <string name="sto_statfs_total">%1$s: total size</string>
+    <string name="sto_statfs_available">%1$s: available to apps</string>
+    <string name="sto_statfs_free">%1$s: free, including reserved blocks</string>
+    <string name="sto_statfs_block_size">%1$s: block size</string>
+
+    <string name="sto_stats_total">Internal storage, size as sold</string>
+    <string name="sto_stats_free">Internal storage, free including clearable caches</string>
+    <string name="sto_allocatable">Space this app could allocate</string>
+    <string name="sto_cache_quota">Cache quota for this app</string>
+    <string name="sto_cache_size">Cache this app holds</string>
+    <string name="sto_own_app">This app: code size</string>
+    <string name="sto_own_data">This app: data size</string>
+    <string name="sto_own_cache">This app: cache size</string>
+    <string name="sto_own_external_cache">This app: cache on shared storage</string>
+    <string name="sto_stats_user">Storage used by all apps of this user</string>
+    <string name="sto_stats_shared">Shared storage by kind of file</string>
+
+    <string name="sto_volumes">Storage volumes</string>
+    <string name="sto_vol_description">Volume %1$d: description</string>
+    <string name="sto_vol_uuid">Volume %1$d: UUID</string>
+    <string name="sto_vol_storage_uuid">Volume %1$d: storage UUID</string>
+    <string name="sto_vol_primary">Volume %1$d: primary</string>
+    <string name="sto_vol_removable">Volume %1$d: removable</string>
+    <string name="sto_vol_emulated">Volume %1$d: emulated</string>
+    <string name="sto_vol_state">Volume %1$d: state</string>
+    <string name="sto_vol_media_name">Volume %1$d: MediaStore volume name</string>
+    <string name="sto_vol_directory">Volume %1$d: directory</string>
+    <string name="sto_media_volumes">MediaStore volume names</string>
+    <string name="sto_media_version">MediaStore version</string>
+
+    <string name="sto_env_state">Shared storage state</string>
+    <string name="sto_env_emulated">Shared storage is emulated</string>
+    <string name="sto_env_removable">Shared storage is removable</string>
+    <string name="sto_env_legacy">This app has the legacy view of shared storage</string>
+    <string name="sto_env_manager">This app has all-files access</string>
+    <string name="sto_env_data_dir">Data directory</string>
+    <string name="sto_env_root_dir">System directory</string>
+    <string name="sto_env_external_dir">Shared storage directory</string>
+    <string name="sto_env_storage_dir">Directory that holds every volume</string>
+    <string name="sto_env_download_cache_dir">Download cache directory</string>
+    <string name="sto_app_data_dir">This app: data directory</string>
+    <string name="sto_app_external_files">This app: file directories on shared volumes</string>
+    <string name="sto_app_external_cache">This app: cache directories on shared volumes</string>
+    <string name="sto_app_obb">This app: OBB directories</string>
+    <string name="sto_app_storage_uuid">This app: volume it is installed on</string>
+
+    <string name="sto_fs_of">Filesystem of %1$s</string>
+    <string name="sto_fs_types">Filesystem types in use</string>
+    <string name="sto_fs_mount_count">Mounts visible to this app</string>
+
+    <string name="sto_enc_status">Encryption status</string>
+    <string name="sto_enc_type">Encryption type</string>
+    <string name="sto_enc_state_prop">Encryption state property</string>
+    <string name="sto_enc_type_prop">Encryption type property</string>
+    <string name="sto_enc_metadata">Metadata encryption</string>
+    <string name="sto_enc_app_data">This app: data directory is encrypted</string>
+    <string name="sto_checkpoint">Filesystem checkpoints supported</string>
+
+    <string name="sto_type">Internal storage type, a guess</string>
+    <string name="sto_type_boot_device">Boot device</string>
+    <string name="sto_type_data_device">Device behind the data partition</string>
+
+    <string name="sto_adoptable_mounts">Adopted storage mounts</string>
+    <string name="sto_portable_mounts">Portable storage mounts</string>
+    <string name="sto_portable_volumes">Removable volumes</string>
+    <string name="sto_usb_host">USB host support</string>
+    <string name="sto_usb_mass_storage">USB mass storage devices attached</string>
+
+    <string name="cnt_media_access">Photo and video access</string>
+    <string name="cnt_media_access_none">none: only media this app added itself is visible</string>
+    <string name="cnt_media_access_partial">partial: only the photos and videos the user selected</string>
+    <string name="cnt_media_access_full">full: every photo and video on shared storage</string>
+    <string name="cnt_images">Number of photos</string>
+    <string name="cnt_video">Number of videos</string>
+    <string name="cnt_audio">Number of audio files</string>
+    <string name="cnt_unit_selected">selected by the user (partial access)</string>
+    <string name="cnt_without_permission">%1$s, visible with no permission</string>
+    <string name="cnt_files">Number of files of any kind in MediaStore, as this app sees them</string>
+    <string name="cnt_downloads">Number of downloads made by this app</string>
+    <string name="cnt_internal_audio">Number of system sounds (internal volume)</string>
+    <string name="cnt_internal_images">Number of system images (internal volume)</string>
+    <string name="cnt_media_location">Where each photo was taken (GPS position in EXIF)</string>
+    <string name="cnt_media_location_before_29">not hidden before Android 10: any app that can read a photo can read its position</string>
+    <string name="cnt_media_location_granted">granted: this app could read the position stored in every photo it can open</string>
+
+    <string name="cnt_contacts">Number of contacts</string>
+    <string name="cnt_calendars">Number of calendars</string>
+    <string name="cnt_calendar_events">Number of calendar events</string>
+    <string name="cnt_call_log">Number of call log entries</string>
+    <string name="cnt_sms">Number of text messages</string>
+</resources>
