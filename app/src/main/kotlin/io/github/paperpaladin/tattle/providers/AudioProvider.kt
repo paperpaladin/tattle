@@ -34,5 +34,5 @@ fun audioFields(context: Context): List<Field> {
         )
     return audioDeviceFields(context, audio) + audioMicFields(context, audio) +
         audioPropertyFields(context, audio) + audioStateFields(context, audio) + audioSessionFields(context, audio) +
-        audioAdvancedFields(context, audio)
+        audioAdvancedFields(context, audio) + audioAuditRows(context)
 }

@@ -72,5 +72,21 @@
     <string name="audit_headroom_nan">the system reports no value on this phone</string>
     <string name="explain_cpu_headroom">Android 16 added an estimate of how much spare processor or graphics capacity the whole phone has, as a percentage. It is a phone-wide figure, available even though the app may not read /proc/stat. Games use it to adjust effects. Read repeatedly, it also shows when other apps are busy.</string>
 
+    <!-- Audio and media -->
+    <string name="audit_no_service">the system returned no such service</string>
+    <string name="audit_none">none</string>
+    <string name="audit_routes_count">Playback routes the system offers (count)</string>
+    <string name="audit_routes_list">Playback routes the system offers</string>
+    <string name="audit_routes_selected">Selected audio route</string>
+    <string name="audit_router2">Playback routes, newer router</string>
+    <string name="audit_router2_empty">the newer router lists routes only after an app registers for updates, and this app does not</string>
+    <string name="audit_tv_inputs">Television inputs</string>
+    <string name="audit_tv_parental">Television parental controls on</string>
+    <string name="audit_tv_blocked">Television content ratings blocked</string>
+    <string name="audit_tv_auto_picture">Automatic picture quality on</string>
+    <string name="audit_tv_super_resolution">Super resolution on</string>
+    <string name="explain_audio_routes">The system keeps a list of places sound can go: the speaker, wired and Bluetooth headsets, and cast targets. The names often include what the person called their headset or speaker. No permission is needed to read the list, and the selected route says what is connected right now.</string>
+    <string name="explain_audio_tv">On a television Android also records whether parental controls are on, which content ratings are blocked and which picture options are enabled. The parental control state says whether a child uses the device. On a phone these rows are mostly empty.</string>
+
     <!-- END -->
 </resources>
