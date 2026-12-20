@@ -32,6 +32,14 @@ Every value is one record with the same parts:
 
 Tap a row to see these details. Long-press a row to copy its value. Long sections are split into groups that open when tapped. A row that needs a permission shows a "Grant to reveal" button.
 
+## Shizuku and root
+
+Both are optional and off until you choose one under Tools, Elevated access. With either on, an Elevated section shows what an ordinary app cannot read: the full system-wide CPU load, thermal zones, the properties and settings that are hidden from apps, the hardware identifiers, and the list of running processes. Every such value is tagged "via Shizuku" or "via root". Nothing elevated runs while the choice is Off, and the rest of the app works the same without it.
+
+Root commands go through a plain `su` call. The app does not bundle a root library, because the usual one is not published on Maven Central or Google's Maven.
+
+The app declares `moe.shizuku.manager.permission.API_V23`, which comes with the Shizuku library and lets the app ask Shizuku for access when you tap Grant.
+
 ## Export
 
 Export writes what the app shows to one JSON, Markdown or HTML file. Identifiers and personal values are replaced by a marker unless you choose the full export, and the list of installed apps is left out unless you ask for it. The file is saved where you choose through the system file picker, or handed to another app through the share sheet. The app itself cannot send it anywhere.
