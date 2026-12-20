@@ -41,7 +41,7 @@ fun displayFields(context: Context): List<Field> {
         rows.basics() + rows.modes() + rows.hdr() + rows.panel() + rows.productInfo() + rows.window()
     }
     return managerFields(context, manager, displays) + perDisplay + systemBarFields(context) +
-        foldFields(context) + configurationFields(context)
+        foldFields(context) + configurationFields(context) + displaySettingFields(context)
 }
 
 /** A row with an id under "display." and its label from a string resource. */

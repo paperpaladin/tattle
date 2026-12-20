@@ -138,4 +138,23 @@
     <string name="dp_config_mcc">Mobile country code</string>
     <string name="dp_config_mnc">Mobile network code</string>
     <string name="dp_config_no_operator">0, no SIM operator in the configuration</string>
+
+    <string name="dp_setting_not_set">not set on this device</string>
+    <string name="dp_set_brightness">Brightness setting</string>
+    <string name="dp_set_brightness_percent">Brightness of the default display</string>
+    <string name="dp_set_brightness_mode">Brightness mode</string>
+    <string name="dp_set_screen_off_timeout">Screen-off timeout</string>
+    <string name="dp_set_auto_rotate">Auto-rotate</string>
+    <string name="dp_set_night_mode">Dark theme setting</string>
+    <string name="dp_set_contrast">Contrast level</string>
+    <string name="dp_set_match_frame_rate">Match content frame rate</string>
+    <string name="dp_set_hdr_conversion">HDR conversion mode</string>
+    <string name="dp_set_night_light">Night light</string>
+    <string name="dp_set_night_light_schedule">Night light schedule</string>
+    <string name="dp_set_extra_dim">Extra dim</string>
+    <string name="dp_set_always_on">Always-on display</string>
+    <string name="dp_set_peak_refresh_rate">Peak refresh rate setting</string>
+    <string name="dp_set_min_refresh_rate">Minimum refresh rate setting</string>
+    <string name="dp_set_color_mode">Colour profile setting</string>
+    <string name="dp_nav_mode_setting">Navigation mode (setting)</string>
 </resources>
