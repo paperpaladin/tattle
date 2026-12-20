@@ -35,10 +35,10 @@ import kotlin.math.min
 // but together they name the model and its storage and memory variant. None needs a permission.
 
 internal fun hardwareFields(context: Context): List<Field> =
-    displayFields(context) + memoryFields(context) + sensorFields(context) + cameraFields(context) +
-        codecFields(context) + inputFields(context) + audioFields(context) + batteryFields(context) + storageFields(context)
+    fpDisplayFields(context) + fpMemoryFields(context) + fpSensorFields(context) + fpCameraFields(context) +
+        fpCodecFields(context) + fpInputFields(context) + fpAudioFields(context) + fpBatteryFields(context) + fpStorageFields(context)
 
-private fun displayFields(context: Context): List<Field> {
+private fun fpDisplayFields(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
     val display = runCatching { context.getSystemService(DisplayManager::class.java).getDisplay(Display.DEFAULT_DISPLAY) }
     // Real metrics ignore the system bars. Width and height swap with rotation, so the
@@ -71,7 +71,7 @@ private fun displayFields(context: Context): List<Field> {
     )
 }
 
-private fun memoryFields(context: Context): List<Field> {
+private fun fpMemoryFields(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
     val activity = context.getSystemService(ActivityManager::class.java)
     val info = runCatching { ActivityManager.MemoryInfo().also { activity.getMemoryInfo(it) } }
@@ -103,7 +103,7 @@ private fun memoryFields(context: Context): List<Field> {
     )
 }
 
-private fun sensorFields(context: Context): List<Field> = listRows(
+private fun fpSensorFields(context: Context): List<Field> = listRows(
     "fp.sensors", context.getString(R.string.fp_sensors),
     "SensorManager.getSensorList(TYPE_ALL): getName(), getVendor(), getStringType(), getMaximumRange(), getResolution(), getPower()",
     Stability.PERMANENT_HARDWARE,
@@ -123,7 +123,7 @@ private fun facingName(facing: Int?): String = when (facing) {
 
 // From API 29 some keys need the CAMERA permission (CameraCharacteristics.getKeysNeedingPermission()).
 // The ones read here are documented as available without it. A missing key shows as null.
-private fun cameraFields(context: Context): List<Field> = listRows(
+private fun fpCameraFields(context: Context): List<Field> = listRows(
     "fp.cameras", context.getString(R.string.fp_cameras),
     "CameraManager.getCameraIdList(), getCameraCharacteristics(): LENS_FACING, SENSOR_ORIENTATION, " +
         "SENSOR_INFO_PIXEL_ARRAY_SIZE, SENSOR_INFO_PHYSICAL_SIZE, LENS_INFO_AVAILABLE_FOCAL_LENGTHS, INFO_SUPPORTED_HARDWARE_LEVEL, FLASH_INFO_AVAILABLE",
@@ -146,7 +146,7 @@ private fun cameraFields(context: Context): List<Field> = listRows(
 }
 
 // The full capabilities of each codec belong to the audio and media tab. A tracker keeps the hash.
-private fun codecFields(context: Context): List<Field> = listRows(
+private fun fpCodecFields(context: Context): List<Field> = listRows(
     "fp.codecs", context.getString(R.string.fp_codecs),
     "MediaCodecList(ALL_CODECS).getCodecInfos(): getName(), isEncoder(), getSupportedTypes()", rows = false,
 ) {
@@ -158,7 +158,7 @@ private fun codecFields(context: Context): List<Field> = listRows(
 }
 
 // The identifiers tab shows the descriptor of each input device. Fingerprinting code reads the name and vendor ID.
-private fun inputFields(context: Context): List<Field> = listRows(
+private fun fpInputFields(context: Context): List<Field> = listRows(
     "fp.input.devices", context.getString(R.string.fp_input_devices),
     "InputDevice.getDeviceIds(), getDevice(): getName(), getVendorId(), getProductId(), getSources()",
     Stability.PERMANENT_HARDWARE,
@@ -168,7 +168,7 @@ private fun inputFields(context: Context): List<Field> = listRows(
     }
 }
 
-private fun audioFields(context: Context): List<Field> {
+private fun fpAudioFields(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
     val audio = context.getSystemService(AudioManager::class.java)
     return listOf(
@@ -205,7 +205,7 @@ private fun healthName(health: Int): String = when (health) {
  * Battery values that change slowly. The design capacity is in the identifiers tab
  * (id.other.battery_design_capacity). Level, voltage and temperature belong to the battery tab.
  */
-private fun batteryFields(context: Context): List<Field> {
+private fun fpBatteryFields(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
     // A sticky broadcast: passing no receiver returns the last value and registers nothing.
     val sticky = runCatching {
@@ -248,7 +248,7 @@ private fun batteryFields(context: Context): List<Field> {
 
 // The UUID of a removable volume is the file system's serial number. It stays the same until
 // the card is formatted, and it is readable with no permission.
-private fun storageFields(context: Context): List<Field> = listRows(
+private fun fpStorageFields(context: Context): List<Field> = listRows(
     "fp.storage.volumes", context.getString(R.string.fp_storage_volumes),
     "StorageManager.getStorageVolumes(): getDescription(), getUuid(), isPrimary(), isRemovable(), isEmulated(), getState()",
     Stability.USER_CHANGEABLE, sensitive = true,
