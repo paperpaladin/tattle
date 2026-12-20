@@ -58,4 +58,9 @@
     <string name="hwtest_name_bluetooth_scan">Bluetooth scan</string>
     <string name="hwtest_name_wifi_scan">Wi-Fi scan</string>
     <string name="hwtest_name_ir_emit">IR emitter</string>
+
+    <string name="hwtest_display_colours_help">Tap to start, then tap for each colour: red, green, blue, white, black, grey. Look for stains, tinted areas, and pixels that stay lit or dark. Pass, Fail and Skip appear after the last colour.</string>
+    <string name="hwtest_display_gradients_help">Tap to start, then tap through five ramps from black: grey across, grey down, then red, green and blue across. A smooth ramp is good. Clear steps or bands mean low colour depth or poor dithering.</string>
+    <string name="hwtest_display_dead_help">Tap to start. A thin bright line crosses a black screen left to right, then top to bottom, then a dark line crosses a white screen the same two ways. Watch for dots or gaps as it passes. Tap again to finish early.</string>
+    <string name="hwtest_display_burn_in_help">Tap to start. The screen turns mid-grey. Look for faint ghost images of the status bar, navigation bar, keyboard or anything left on screen for long periods. Tap again for the buttons.</string>
 </resources>

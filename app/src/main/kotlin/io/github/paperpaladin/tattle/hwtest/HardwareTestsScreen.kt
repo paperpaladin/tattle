@@ -193,6 +193,10 @@ private fun shareReport(context: Context, text: String) {
 @Composable
 private fun RunTest(id: TestId, finish: Finish) {
     when (id) {
+        TestId.DISPLAY_COLOURS -> ColoursTest(finish)
+        TestId.DISPLAY_GRADIENTS -> GradientsTest(finish)
+        TestId.DISPLAY_DEAD_PIXELS -> DeadPixelTest(finish)
+        TestId.DISPLAY_BURN_IN -> BurnInTest(finish)
         else -> UnavailableFrame(stringResource(R.string.hwtest_not_built), finish)
     }
 }
