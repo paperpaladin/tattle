@@ -200,6 +200,7 @@ private fun RunTest(id: TestId, finish: Finish) {
         TestId.TOUCH_MULTI -> MultiTouchTest(finish)
         TestId.TOUCH_GRID -> GridTest(finish)
         TestId.TOUCH_EDGES -> EdgesTest(finish)
+        TestId.BUTTONS -> ButtonsTest(finish)
         else -> UnavailableFrame(stringResource(R.string.hwtest_not_built), finish)
     }
 }

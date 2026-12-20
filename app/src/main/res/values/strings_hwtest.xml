@@ -76,4 +76,13 @@
     <string name="hwtest_touch_grid_partial">%1$d of %2$d cells touched</string>
     <string name="hwtest_touch_edges_help">Tap each of the eight targets at the edges and corners of the screen. Tapped so far: %1$d of %2$d. The test passes by itself when all are tapped. Back leaves without a result.</string>
     <string name="hwtest_touch_edges_note">%1$d of %2$d edge targets tapped</string>
+
+    <string name="hwtest_seen">seen</string>
+    <string name="hwtest_not_seen">not seen yet</string>
+    <string name="hwtest_buttons_help">Press the volume up and volume down buttons, and any other hardware button the phone has. Each key is listed as it arrives. Pass is offered once both volume keys have been seen. The Back key still leaves.</string>
+    <string name="hwtest_buttons_status">Volume up: %1$s. Volume down: %2$s.</string>
+    <string name="hwtest_buttons_counts">Key presses seen at the window: %1$d. Seen by Compose: %2$d.</string>
+    <string name="hwtest_buttons_source_window">window</string>
+    <string name="hwtest_buttons_source_compose">Compose</string>
+    <string name="hwtest_buttons_note_volume">volume up %1$s, volume down %2$s</string>
 </resources>
