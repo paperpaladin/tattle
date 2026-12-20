@@ -28,4 +28,35 @@
     <string name="dp_diagonal">Physical diagonal</string>
     <string name="dp_no_dpi">the display reports no usable pixel density</string>
     <string name="dp_aspect_ratio">Aspect ratio</string>
+
+    <string name="dp_refresh_rate">Refresh rate</string>
+    <string name="dp_supported_refresh_rates">Refresh rates of the default modes</string>
+    <string name="dp_mode">Current mode</string>
+    <string name="dp_modes">Supported modes</string>
+    <string name="dp_mode_count">Number of supported modes</string>
+    <string name="dp_arr">Adaptive refresh rate</string>
+    <string name="dp_suggested_rate_normal">Suggested frame rate, normal</string>
+    <string name="dp_suggested_rate_high">Suggested frame rate, high</string>
+    <string name="dp_frame_rate_velocity">Frame rate by scroll velocity</string>
+    <string name="dp_minimal_post_processing">Minimal post-processing mode</string>
+    <string name="dp_app_vsync_offset">App vsync offset</string>
+    <string name="dp_presentation_deadline">Presentation deadline</string>
+
+    <string name="dp_hdr_types">HDR types</string>
+    <string name="dp_hdr_mode_types">HDR types of the current mode</string>
+    <string name="dp_hdr_max_luminance">Desired maximum luminance</string>
+    <string name="dp_hdr_max_average_luminance">Desired maximum frame-average luminance</string>
+    <string name="dp_hdr_min_luminance">Desired minimum luminance</string>
+    <string name="dp_no_hdr_capabilities">the display reports no HDR capabilities</string>
+    <string name="dp_not_reported">not reported by the display</string>
+    <string name="dp_is_hdr">HDR display</string>
+    <string name="dp_wide_color_gamut">Wide colour gamut</string>
+    <string name="dp_wide_gamut_color_space">Preferred wide-gamut colour space</string>
+    <string name="dp_no_wide_gamut">the display has no wide-gamut colour space</string>
+    <string name="dp_hdr_sdr_ratio_available">Reports HDR to SDR ratio</string>
+    <string name="dp_hdr_sdr_ratio">HDR to SDR ratio now</string>
+    <string name="dp_hdr_highest_sdr_ratio">Highest HDR to SDR ratio</string>
+    <string name="dp_overlay_mixed">Overlays with mixed colour spaces</string>
+    <string name="dp_overlay_combinations">Buffer encodings the composer can overlay</string>
+    <string name="dp_overlay_luts">Overlay lookup tables</string>
 </resources>

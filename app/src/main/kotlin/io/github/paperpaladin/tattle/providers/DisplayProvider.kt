@@ -38,7 +38,7 @@ fun displayFields(context: Context): List<Field> {
     }
     val perDisplay = displays.flatMap { display ->
         val rows = DisplayRows(context, display, displays.size > 1)
-        rows.basics()
+        rows.basics() + rows.modes() + rows.hdr()
     }
     return managerFields(context, manager, displays) + perDisplay
 }
