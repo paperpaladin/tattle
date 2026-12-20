@@ -116,7 +116,10 @@ internal fun batteryAuditRows(context: Context): List<Field> {
         "mobile sent ms" to UidHealthStats.MEASUREMENT_MOBILE_TX_MS, "Bluetooth received ms" to UidHealthStats.MEASUREMENT_BLUETOOTH_RX_MS,
     )
     rows += field("battery.uid_stats.wakelocks", s(R.string.audit_uid_wakelocks), "SystemHealthManager.takeMyUidSnapshot(), TIMERS_WAKELOCKS_PARTIAL") {
-        val timers = snapshot.getOrThrow().getTimers(UidHealthStats.TIMERS_WAKELOCKS_PARTIAL)
+        // getTimers throws for a key the snapshot does not hold, which is the case when no wakelock was taken.
+        val stats = snapshot.getOrThrow()
+        val key = UidHealthStats.TIMERS_WAKELOCKS_PARTIAL
+        val timers = if (stats.hasTimers(key)) stats.getTimers(key) else emptyMap()
         if (timers.isEmpty()) "none held" else timers.entries.joinToString(", ") { "${it.key} ${it.value.time} ms" }
     }
 
