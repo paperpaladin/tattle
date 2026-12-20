@@ -206,6 +206,7 @@ private fun RunTest(id: TestId, finish: Finish) {
         TestId.AUDIO_MICROPHONES -> MicrophonesTest(finish)
         TestId.VIBRATION -> VibrationTest(finish)
         TestId.TORCH -> TorchTest(finish)
+        TestId.CAMERAS -> CamerasTest(finish)
         else -> UnavailableFrame(stringResource(R.string.hwtest_not_built), finish)
     }
 }

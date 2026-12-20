@@ -122,4 +122,15 @@
     <string name="hwtest_torch_level">Strength %1$d of %2$d</string>
     <string name="hwtest_torch_one_level">The flash reports one strength level, or this is before Android 13, so there is no strength control.</string>
     <string name="hwtest_torch_note_levels">%1$d strength levels</string>
+
+    <string name="hwtest_cameras_none">Skipped: this device lists no cameras.</string>
+    <string name="hwtest_cameras_help">Each camera id is opened in turn with a live preview. Cover the lens, point it at something and check the picture is live and the right way up. Next closes this camera and opens the following one. Physical ids that sit behind a logical camera are tried directly, and many phones refuse that, which shows below as a message.</string>
+    <string name="hwtest_cameras_label">Camera %1$d of %2$d: id %3$s %4$s</string>
+    <string name="hwtest_cameras_label_physical">Camera %1$d of %2$d: physical id %3$s, part of logical camera %4$s</string>
+    <string name="hwtest_cameras_opening">Opening the camera.</string>
+    <string name="hwtest_cameras_streaming">Streaming %1$d x %2$d.</string>
+    <string name="hwtest_cameras_disconnected">The camera was disconnected.</string>
+    <string name="hwtest_cameras_error">The camera reported error %1$s (%2$d).</string>
+    <string name="hwtest_cameras_no_size">This camera lists no preview sizes.</string>
+    <string name="hwtest_cameras_note">%1$d of %2$d camera ids streamed a preview</string>
 </resources>
