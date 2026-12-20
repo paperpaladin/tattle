@@ -10,4 +10,27 @@
     <string name="web_context_secure">Page counts as a secure context</string>
     <string name="web_context_visibility">Page visibility</string>
     <string name="explain_web_context">Describes the page that Tattle uses to compute this tab. It is loaded from inside the app, not from the internet. Some browser features only exist in a secure context, which for a website means HTTPS. If this page does not count as one, several rows below show as not available although a normal HTTPS website could read them.</string>
+
+    <string name="web_nav_user_agent">User agent</string>
+    <string name="web_nav_ua_brands">Client hints: browser brands</string>
+    <string name="web_nav_ua_mobile">Client hints: mobile device</string>
+    <string name="web_nav_ua_platform">Client hints: platform</string>
+    <string name="web_nav_ua_high_entropy">Client hints: detailed values</string>
+    <string name="web_nav_platform">Platform</string>
+    <string name="web_nav_vendor">Browser vendor</string>
+    <string name="web_nav_language">Language</string>
+    <string name="web_nav_languages">Preferred languages</string>
+    <string name="web_nav_hardware_concurrency">Processor cores</string>
+    <string name="web_nav_device_memory">Device memory, rounded (GB)</string>
+    <string name="web_nav_max_touch_points">Simultaneous touch points</string>
+    <string name="web_nav_cookie_enabled">Cookies enabled</string>
+    <string name="web_nav_do_not_track">Do Not Track setting</string>
+    <string name="web_nav_pdf_viewer_enabled">Built-in PDF viewer</string>
+    <string name="web_nav_webdriver">Controlled by automation</string>
+    <string name="web_nav_online">Reports being online</string>
+    <string name="web_nav_plugins_count">Number of plugins</string>
+    <string name="web_nav_mime_types_count">Number of plugin MIME types</string>
+    <string name="explain_web_nav">Properties of the navigator object. A website reads them without a permission. Together they give the browser and its version, the operating system, your languages, and a rough idea of the processor and memory. That narrows down the phone model and separates you from visitors with other settings.</string>
+    <string name="explain_web_nav_user_agent">The text a browser sends with every request and also shows to scripts. It names the browser version and the Android version, and in a WebView often the phone model and build as well. No permission is needed.</string>
+    <string name="explain_web_nav_ua_data">User agent client hints, the newer replacement for the user agent text. The basic values are given to every page. The detailed values, which can include the exact browser version, the Android version and the phone model, are given to a script that asks for them. No permission is needed.</string>
 </resources>

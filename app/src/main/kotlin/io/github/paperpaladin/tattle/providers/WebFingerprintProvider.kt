@@ -70,6 +70,31 @@ internal val webSignals: List<WebSignal> = listOf(
     WebSignal("web.context.location", R.string.web_context_location, "location.href"),
     WebSignal("web.context.secure", R.string.web_context_secure, "window.isSecureContext"),
     WebSignal("web.context.visibility", R.string.web_context_visibility, "document.visibilityState"),
+
+    WebSignal("web.nav.user_agent", R.string.web_nav_user_agent, "navigator.userAgent", changeable, sensitive = true),
+    WebSignal("web.nav.ua_data.brands", R.string.web_nav_ua_brands, "navigator.userAgentData.brands", changeable),
+    WebSignal("web.nav.ua_data.mobile", R.string.web_nav_ua_mobile, "navigator.userAgentData.mobile", hardware),
+    WebSignal("web.nav.ua_data.platform", R.string.web_nav_ua_platform, "navigator.userAgentData.platform", hardware),
+    WebSignal(
+        "web.nav.ua_data.high_entropy", R.string.web_nav_ua_high_entropy,
+        "navigator.userAgentData.getHighEntropyValues([\"architecture\", \"bitness\", \"formFactors\", " +
+            "\"fullVersionList\", \"model\", \"platformVersion\", \"uaFullVersion\", \"wow64\"])",
+        changeable, sensitive = true,
+    ),
+    WebSignal("web.nav.platform", R.string.web_nav_platform, "navigator.platform", hardware),
+    WebSignal("web.nav.vendor", R.string.web_nav_vendor, "navigator.vendor", changeable),
+    WebSignal("web.nav.language", R.string.web_nav_language, "navigator.language", changeable),
+    WebSignal("web.nav.languages", R.string.web_nav_languages, "navigator.languages", changeable),
+    WebSignal("web.nav.hardware_concurrency", R.string.web_nav_hardware_concurrency, "navigator.hardwareConcurrency", hardware),
+    WebSignal("web.nav.device_memory", R.string.web_nav_device_memory, "navigator.deviceMemory", hardware),
+    WebSignal("web.nav.max_touch_points", R.string.web_nav_max_touch_points, "navigator.maxTouchPoints", hardware),
+    WebSignal("web.nav.cookie_enabled", R.string.web_nav_cookie_enabled, "navigator.cookieEnabled", changeable),
+    WebSignal("web.nav.do_not_track", R.string.web_nav_do_not_track, "navigator.doNotTrack", changeable),
+    WebSignal("web.nav.pdf_viewer_enabled", R.string.web_nav_pdf_viewer_enabled, "navigator.pdfViewerEnabled", changeable),
+    WebSignal("web.nav.webdriver", R.string.web_nav_webdriver, "navigator.webdriver", changeable),
+    WebSignal("web.nav.online", R.string.web_nav_online, "navigator.onLine"),
+    WebSignal("web.nav.plugins_count", R.string.web_nav_plugins_count, "navigator.plugins.length", changeable),
+    WebSignal("web.nav.mime_types_count", R.string.web_nav_mime_types_count, "navigator.mimeTypes.length", changeable),
 )
 
 fun webFingerprintFields(context: Context): List<Field> {

@@ -130,6 +130,46 @@ signal("web.context.location", function () { return location.href; });
 signal("web.context.secure", function () { return window.isSecureContext; });
 signal("web.context.visibility", function () { return document.visibilityState; });
 
+// ---- navigator ----
+
+signal("web.nav.user_agent", function () { return navigator.userAgent; });
+signal("web.nav.platform", function () { return navigator.platform; });
+signal("web.nav.vendor", function () { return navigator.vendor; });
+signal("web.nav.language", function () { return navigator.language; });
+signal("web.nav.languages", function () { return navigator.languages; });
+signal("web.nav.hardware_concurrency", function () { return navigator.hardwareConcurrency; });
+signal("web.nav.device_memory", function () { return navigator.deviceMemory; });
+signal("web.nav.max_touch_points", function () { return navigator.maxTouchPoints; });
+signal("web.nav.cookie_enabled", function () { return navigator.cookieEnabled; });
+signal("web.nav.do_not_track", function () { return navigator.doNotTrack; });
+signal("web.nav.pdf_viewer_enabled", function () { return navigator.pdfViewerEnabled; });
+signal("web.nav.webdriver", function () { return navigator.webdriver; });
+signal("web.nav.online", function () { return navigator.onLine; });
+signal("web.nav.plugins_count", function () { return need(navigator.plugins, "navigator.plugins").length; });
+signal("web.nav.mime_types_count", function () { return need(navigator.mimeTypes, "navigator.mimeTypes").length; });
+
+function uaData() {
+  return need(navigator.userAgentData, "navigator.userAgentData");
+}
+
+function brandList(brands) {
+  return brands.map(function (b) { return b.brand + " " + b.version; });
+}
+
+signal("web.nav.ua_data.brands", function () { return brandList(uaData().brands); });
+signal("web.nav.ua_data.mobile", function () { return uaData().mobile; });
+signal("web.nav.ua_data.platform", function () { return uaData().platform; });
+signal("web.nav.ua_data.high_entropy", function () {
+  var hints = ["architecture", "bitness", "formFactors", "fullVersionList", "model", "platformVersion", "uaFullVersion", "wow64"];
+  return uaData().getHighEntropyValues(hints).then(function (values) {
+    return hints.map(function (hint) {
+      var value = values[hint];
+      if (hint === "fullVersionList" && Array.isArray(value)) value = brandList(value).join(" / ");
+      return hint + "=" + text(value === undefined ? "not returned" : value);
+    });
+  });
+});
+
 // ---- report ----
 
 Promise.all(pending).then(function () {
