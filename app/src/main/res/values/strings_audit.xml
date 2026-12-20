@@ -174,5 +174,31 @@
     <string name="explain_credential_integrity_apk_verity">Whether the file system can verify installed apps block by block. It is a hardware and kernel feature, the same on every phone of one model.</string>
     <string name="explain_credential_screenshot_detection">An app that declares a normal permission can learn when the user takes a screenshot of it. The callback needs a window, which these rows do not have, so the rows say so.</string>
 
+    <!-- Apps -->
+    <string name="audit_start_reasons">Why this app was last started</string>
+    <string name="audit_usage_configs">Languages the phone was set to, last 7 days</string>
+    <string name="audit_appop">App operation %1$s, mode for this app</string>
+    <string name="audit_widget_providers">Home screen widget providers installed</string>
+    <string name="audit_global_search">Apps that offer results to global search</string>
+    <string name="audit_stopped">This app is in the stopped state</string>
+    <string name="audit_archivable">This app could be archived</string>
+    <string name="audit_media_sessions">Apps playing media, with titles</string>
+    <string name="audit_notifications">Notifications on screen</string>
+    <string name="audit_notifications_reason">Reading other apps\' notifications is possible only inside a notification listener service that the user has switched on. This app is not one, and a row cannot become one.</string>
+    <string name="audit_proc_start">Process start, since boot</string>
+    <string name="audit_proc_requested">Process start requested, since boot</string>
+    <string name="audit_proc_cores">Cores reserved for this app</string>
+    <string name="audit_proc_isolated">Running in an isolated process</string>
+    <string name="audit_proc_sandbox">Running in the SDK sandbox</string>
+    <string name="audit_proc_runtime">Runtime statistics</string>
+    <string name="audit_proc_sandbox_state">SDK sandbox state</string>
+    <string name="explain_apps_audit_start_reasons">Android records why each app process started: a tap on its icon, a broadcast, a job, a push message. It keeps the last few and whether the user force stopped the app. This app reads its own record only.</string>
+    <string name="explain_apps_audit_usage_configurations">With usage access an app can read which language and display settings the phone has used and when. A change of language or of dark mode shows travel and routine.</string>
+    <string name="explain_apps_audit_appop">Each special access has a mode. Allowed means the user switched it on, default means they have not decided, ignored and errored mean it is off. An app can read its own mode with no permission.</string>
+    <string name="explain_apps_audit_widget_providers">The installed home screen widgets add to the list of installed apps and show which apps the person might use daily. It is the same kind of list as the installed packages, reached by a different call.</string>
+    <string name="explain_apps_audit_global_search">The apps that offer results to the system search are another list of installed apps. It is readable with no permission.</string>
+    <string name="explain_apps_audit_media_sessions">Which app is playing media, and the title, is open only to an app that the user made a notification listener. An ordinary app is refused, and the refusal is shown.</string>
+    <string name="explain_apps_audit_process">Facts about this app\'s own process: when it started, whether it is isolated, and runtime counters. The runtime counters show how much the garbage collector has worked, which differs between phones.</string>
+
     <!-- END -->
 </resources>

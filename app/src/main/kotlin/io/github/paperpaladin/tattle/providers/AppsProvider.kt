@@ -30,6 +30,7 @@ fun appsTabFields(context: Context): List<Field> {
     rows += appsGroup(context, "apps.trackers") { appsTrackerFields(context) }
     rows += appsGroup(context, "apps.usage") { appsUsageFields(context, load) }
     rows += appsGroup(context, "apps.self") { appsSelfFields(context) }
+    rows += appsGroup(context, "apps.audit") { appsAuditRows(context) }
     // The per-package rows come last: they are the long part. A failed load leaves one Blocked row in their place.
     rows += appsGroup(context, "app") {
         val l = load.getOrNull()
