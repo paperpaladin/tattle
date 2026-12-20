@@ -1,0 +1,76 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Returns what google/cpu_features detects, as key=value lines, for the architecture this
+// library was built for. Keys: "arch", "feature.<name>" (0 or 1) and a few info values.
+#include <jni.h>
+#include <stdio.h>
+
+#include "cpu_features_macros.h"
+
+#if defined(CPU_FEATURES_ARCH_AARCH64)
+#include "cpuinfo_aarch64.h"
+#elif defined(CPU_FEATURES_ARCH_ARM)
+#include "cpuinfo_arm.h"
+#elif defined(CPU_FEATURES_ARCH_X86)
+#include "cpuinfo_x86.h"
+#endif
+
+#define OUT_SIZE 12288
+
+static char out[OUT_SIZE];
+static size_t used;
+
+static void line(const char *prefix, const char *key, const char *value) {
+    if (used >= OUT_SIZE) return;
+    int w = snprintf(out + used, OUT_SIZE - used, "%s%s=%s\n", prefix, key, value);
+    if (w > 0) used = (used + (size_t)w < OUT_SIZE) ? used + (size_t)w : OUT_SIZE;
+}
+
+static void number(const char *prefix, const char *key, int value) {
+    char buf[16];
+    snprintf(buf, sizeof buf, "%d", value);
+    line(prefix, key, buf);
+}
+
+JNIEXPORT jstring JNICALL
+Java_io_github_paperpaladin_tattle_providers_CpuNative_nativeFeatures(JNIEnv *env, jobject self) {
+    (void)self;
+    used = 0;
+    out[0] = '\0';
+#if defined(CPU_FEATURES_ARCH_AARCH64)
+    line("", "arch", "aarch64");
+    Aarch64Info i = GetAarch64Info();
+    number("", "implementer", i.implementer);
+    number("", "variant", i.variant);
+    number("", "part", i.part);
+    number("", "revision", i.revision);
+    for (int f = 0; f < AARCH64_LAST_; f++)
+        number("feature.", GetAarch64FeaturesEnumName((Aarch64FeaturesEnum)f),
+               GetAarch64FeaturesEnumValue(&i.features, (Aarch64FeaturesEnum)f));
+#elif defined(CPU_FEATURES_ARCH_ARM)
+    line("", "arch", "arm");
+    ArmInfo i = GetArmInfo();
+    number("", "implementer", i.implementer);
+    number("", "architecture", i.architecture);
+    number("", "variant", i.variant);
+    number("", "part", i.part);
+    number("", "revision", i.revision);
+    for (int f = 0; f < ARM_LAST_; f++)
+        number("feature.", GetArmFeaturesEnumName((ArmFeaturesEnum)f),
+               GetArmFeaturesEnumValue(&i.features, (ArmFeaturesEnum)f));
+#elif defined(CPU_FEATURES_ARCH_X86)
+    line("", "arch", "x86");
+    X86Info i = GetX86Info();
+    line("", "vendor", i.vendor);
+    line("", "brand", i.brand_string);
+    line("", "microarchitecture", GetX86MicroarchitectureName(GetX86Microarchitecture(&i)));
+    number("", "family", i.family);
+    number("", "model", i.model);
+    number("", "stepping", i.stepping);
+    for (int f = 0; f < X86_LAST_; f++)
+        number("feature.", GetX86FeaturesEnumName((X86FeaturesEnum)f),
+               GetX86FeaturesEnumValue(&i.features, (X86FeaturesEnum)f));
+#else
+    line("", "arch", "unsupported");
+#endif
+    return (*env)->NewStringUTF(env, out);
+}
