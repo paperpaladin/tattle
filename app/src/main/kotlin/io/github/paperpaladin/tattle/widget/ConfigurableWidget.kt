@@ -3,6 +3,8 @@ package io.github.paperpaladin.tattle.widget
 
 import android.content.Context
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.Preferences
@@ -17,6 +19,7 @@ import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.provideContent
 import androidx.glance.appwidget.state.getAppWidgetState
 import androidx.glance.background
+import androidx.glance.currentState
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
@@ -48,21 +51,29 @@ internal class ConfigurableWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Exact
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val stored: String? = try {
-            getAppWidgetState<Preferences>(context, id)[WidgetValuesKey]
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            null
-        }
-        val chosen = if (stored == null) WidgetLogic.DEFAULT_SELECTION else WidgetLogic.decode(stored)
         val unavailable = context.getString(R.string.widget_unavailable)
-        val rows = withContext(Dispatchers.IO) {
-            chosen.map { ValueRow(WidgetReads.label(context, it), WidgetReads.read(context, it) ?: unavailable) }
+        suspend fun rows(state: Preferences?): List<ValueRow> {
+            val stored = state?.get(WidgetValuesKey)
+            val chosen = if (stored == null) WidgetLogic.DEFAULT_SELECTION else WidgetLogic.decode(stored)
+            return withContext(Dispatchers.IO) {
+                chosen.map { ValueRow(WidgetReads.label(context, it), WidgetReads.read(context, it) ?: unavailable) }
+            }
         }
+        val first = rows(
+            try {
+                getAppWidgetState<Preferences>(context, id)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                null
+            },
+        )
         val empty = context.getString(R.string.widget_nothing_chosen)
         val tapHint = context.getString(R.string.widget_refresh_description)
         provideContent {
+            // Read through the state, so a saved choice or a refresh redraws a composition Glance has kept alive.
+            val state = currentState<Preferences>()
+            val rows by produceState(first, state) { value = rows(state) }
             val size = LocalSize.current
             val padding = WidgetStyle.padding(size.height)
             WidgetSurface(tapHint, padding) {

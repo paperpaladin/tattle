@@ -3,8 +3,11 @@ package io.github.paperpaladin.tattle.widget
 
 import android.content.Context
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.datastore.preferences.core.Preferences
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.LocalSize
@@ -12,6 +15,7 @@ import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.provideContent
+import androidx.glance.currentState
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
@@ -36,13 +40,18 @@ internal class SmallWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Exact
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val data = withContext(Dispatchers.IO) { WidgetReads.small(context) }
+        val first = withContext(Dispatchers.IO) { WidgetReads.small(context) }
         val unavailable = context.getString(R.string.widget_unavailable)
         val battery = context.getString(R.string.widget_label_battery)
         val ram = context.getString(R.string.widget_label_ram)
         val storage = context.getString(R.string.widget_label_storage)
         val tapHint = context.getString(R.string.widget_refresh_description)
         provideContent {
+            // Glance keeps this composition alive for a while after an update, and an update then only
+            // recomposes what reads the widget's state. So the values are read again whenever the state
+            // changes, and WidgetRefresh changes it on every refresh.
+            val state = currentState<Preferences>()
+            val data by produceState(first, state) { value = withContext(Dispatchers.IO) { WidgetReads.small(context) } }
             val size = LocalSize.current
             val padding = WidgetStyle.padding(size.height)
             val inner = size.width - padding * 2
@@ -62,9 +71,11 @@ internal class SmallWidget : GlanceAppWidget() {
                     // Pushes the two meters to the bottom edge, so spare height sits between the groups.
                     Spacer(GlanceModifier.defaultWeight())
                     val bars = size.height >= 170.dp
-                    Meter(ram, data.ram ?: unavailable, data.ramFraction.takeIf { bars }, inner)
+                    // A two-cell width on a Pixel has no room for "part / whole" beside the label: the part stays.
+                    fun fit(value: String?) = (value ?: unavailable).let { if (size.width < 210.dp) it.substringBefore(" / ") else it }
+                    Meter(ram, fit(data.ram), data.ramFraction.takeIf { bars }, inner)
                     Spacer(GlanceModifier.height(8.dp))
-                    Meter(storage, data.storage ?: unavailable, data.storageUsedFraction.takeIf { bars }, inner)
+                    Meter(storage, fit(data.storage), data.storageUsedFraction.takeIf { bars }, inner)
                 }
             }
         }
