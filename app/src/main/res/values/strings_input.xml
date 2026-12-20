@@ -115,4 +115,38 @@
     <string name="viewconfig_rotary_max_fling">Maximum fling velocity of the rotary encoder</string>
     <string name="viewconfig_no_rotary">no input device has a rotary encoder</string>
     <string name="explain_viewconfig">The timing and distance limits that Android uses to tell a tap from a drag and a fling from a scroll. The scaled values follow the screen density and the display size setting, and some makers change them, so together they help to recognise a device model. They need no permission. Values in px are pixels at the current density.</string>
+
+    <!-- Keyboards -->
+    <string name="ime_current">Keyboard in use, from the input method manager</string>
+    <string name="ime_enabled_count">Enabled keyboards, count</string>
+    <string name="ime_installed_count">Installed keyboards, count</string>
+    <string name="ime_current_subtype">Current keyboard subtype</string>
+    <string name="ime_last_subtype">Last keyboard subtype</string>
+    <string name="ime_stylus_available">Stylus handwriting available</string>
+    <string name="ime_stylus_connectionless">Connectionless stylus handwriting available</string>
+    <string name="ime_suppressing">Keyboard in use suppresses the spell checker</string>
+    <string name="ime_subtypes">Enabled subtypes</string>
+    <string name="ime_package">Package</string>
+    <string name="ime_service">Service</string>
+    <string name="ime_settings">Settings activity</string>
+    <string name="ime_system">System app</string>
+    <string name="ime_enabled">Enabled</string>
+    <string name="ime_subtype_count">Subtypes</string>
+    <string name="ime_aux_count">Auxiliary subtypes</string>
+    <string name="ime_stylus">Supports stylus handwriting</string>
+    <string name="ime_stylus_cl">Supports connectionless stylus handwriting</string>
+    <string name="ime_suppresses">Suppresses the spell checker</string>
+    <string name="ime_in_picker">Shown in the keyboard picker</string>
+    <string name="ime_st_locale">Locale string</string>
+    <string name="ime_st_extra">Extra value</string>
+    <string name="ime_st_ascii">ASCII capable</string>
+    <string name="ime_st_aux">Auxiliary</string>
+    <string name="ime_st_overrides">Overrides an implicitly enabled subtype</string>
+    <string name="ime_st_hint_lang">Physical keyboard hint language</string>
+    <string name="ime_st_hint_layout">Physical keyboard hint layout</string>
+    <string name="ime_spell_enabled">Spell checker enabled</string>
+    <string name="ime_spell_current">Spell checker in use</string>
+    <string name="ime_spell_list">Enabled spell checkers and their languages</string>
+    <string name="explain_ime">The keyboards installed on a phone are a list of apps, and the one in use is a personal choice. Any app can read these lists with no permission, but on Android 11 and later the lists show only the keyboards the app is allowed to see. The package visibility rules apply, so an app without the all-packages permission may see fewer. Rows about keyboards are marked sensitive and are left out of an export by default.</string>
+    <string name="explain_ime_subtypes">Each enabled keyboard lists its subtypes, which are the languages and layouts the user has switched on, such as French AZERTY or Arabic. The languages someone types in say a lot about them, and the set is a strong fingerprint signal. The language tag and mode of each subtype are in the fingerprint tab. This group adds the rest. The spell checker languages say the same thing.</string>
 </resources>
