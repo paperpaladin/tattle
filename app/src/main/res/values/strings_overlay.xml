@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="overlay_title">Floating overlay</string>
+    <string name="overlay_summary">A small box over other apps with the fastest CPU core, battery and hottest zone temperature, battery power and the display refresh rate. Drag it to move it.</string>
+    <string name="overlay_switch">Show the overlay</string>
+    <string name="overlay_refresh_note">The refresh rate is what the display is set to now, read once a second. It is not a count of frames drawn.</string>
+    <string name="overlay_sampling_note">While the overlay is shown, the live monitor samples once a second and its notification stays on. Turning the overlay off stops both.</string>
+
+    <string name="overlay_size">Text size</string>
+    <string name="overlay_size_small">Small</string>
+    <string name="overlay_size_medium">Medium</string>
+    <string name="overlay_size_large">Large</string>
+    <string name="overlay_opacity">Opacity</string>
+    <string name="overlay_opacity_low">40%</string>
+    <string name="overlay_opacity_medium">70%</string>
+    <string name="overlay_opacity_high">100%</string>
+
+    <string name="overlay_access_name">Display over other apps</string>
+    <string name="overlay_access_needed">The overlay needs the special access \"Display over other apps\", which is off. Without it these stay hidden: CPU frequency, temperatures, battery power and refresh rate.</string>
+    <string name="overlay_access_granted">Display over other apps is on.</string>
+    <string name="overlay_open_settings">Open settings</string>
+    <string name="overlay_settings_failed">Could not open the settings screen: %1$s</string>
+    <string name="overlay_show_failed">Android refused to show the overlay: %1$s</string>
+
+    <string name="overlay_cpu">CPU %1$s</string>
+    <string name="overlay_battery_temp">Battery %1$s</string>
+    <string name="overlay_zone_temp">Hottest zone %1$s</string>
+    <string name="overlay_power">Power %1$s</string>
+    <string name="overlay_display">Display %1$s</string>
+    <string name="overlay_unavailable">unavailable</string>
+</resources>
