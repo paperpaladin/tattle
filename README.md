@@ -6,7 +6,19 @@ It is free software under the GPL, version 3 or later.
 
 ## Status
 
-Early. The app has the field list, search across every field, copy and share, and one small section of build values. The remaining sections are being added one at a time.
+In development. The sections below read their values and show them in a searchable list. Live graphs, hardware tests, export, widgets, the installed-app inventory and the Shizuku and root layer are not built yet.
+
+- Device and build, system and software
+- CPU and SoC, GPU, memory and storage, battery and power, display
+- Sensors, cameras, audio, media codecs
+- Networks and Wi-Fi, cellular, Bluetooth, NFC, GNSS and USB
+- Identifiers: ANDROID_ID, MediaDrm, the Google-tied IDs, the hardware IDs Android refuses, key attestation
+- Fingerprint: the signals device-fingerprinting code collects, with a combined hash at three stability levels
+- Browser: what a web page or an embedded WebView can compute, run on a page bundled in the app with all network access blocked
+
+Each section has been run on emulators for Android 8, 10, 12, 13 and 16. The Android 17 emulator images do not start on the development machine, so behaviour on Android 17 has not been checked. Nothing has been run on a physical phone yet, which matters most for the hardware-backed values: Widevine level, key attestation, sensors, cameras and the GPU driver.
+
+Two documents record what was checked against the Android documentation and against published fingerprinting code: `docs/android-docs-audit.md` and `docs/fingerprint-coverage.md`.
 
 ## How values are shown
 
@@ -18,7 +30,7 @@ Every value is one record with the same parts:
 - for identifiers, how long the value stays the same
 - whether it is an identifier or personal data
 
-Tap a row to see these details. Long-press a row to copy its value.
+Tap a row to see these details. Long-press a row to copy its value. Long sections are split into groups that open when tapped. A row that needs a permission shows a "Grant to reveal" button.
 
 ## Network access
 
