@@ -45,7 +45,7 @@ private fun nameFields(context: Context): List<Field> {
         // emulator matrix for what is observed.
         field(
             "device.bluetooth_name.settings", s(R.string.d_bluetooth_name_settings),
-            "Settings.Secure.getString(\"bluetooth_name\"), hidden key, restricted for targetSdk 31+",
+            "Settings.Secure.getString(\"bluetooth_name\"), hidden key, observed readable up to Android 12 and refused from 13",
             stability = Stability.USER_CHANGEABLE, sensitive = true,
         ) { Settings.Secure.getString(resolver, "bluetooth_name") },
         // Reference: targetSdk 30 or lower needs BLUETOOTH (normal), targetSdk 31+ needs BLUETOOTH_CONNECT
