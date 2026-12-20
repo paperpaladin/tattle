@@ -57,10 +57,14 @@ for api in "$@"; do
     gradle_exit=$?
     $adb logcat -d -v tag -s TattleSmoke:I </dev/null | sed -n 's/^I\/TattleSmoke: *//p' | tr -d '\r' >"$out/$api.fields.txt"
     # Gradle's exit code alone is not proof: the test must also have logged its fields.
-    if [ $gradle_exit -eq 0 ] && [ -s "$out/$api.fields.txt" ]; then
-        echo "API $api: smoke test passed, $(wc -l <"$out/$api.fields.txt") fields"
+    # The test logs how many fields it saw. The capture must hold exactly that many.
+    total=$(sed -n 's/^smoke\.total=//p' "$out/$api.fields.txt")
+    sed -i '/^smoke\.total=/d' "$out/$api.fields.txt"
+    logged=$(wc -l <"$out/$api.fields.txt")
+    if [ $gradle_exit -eq 0 ] && [ -n "$total" ] && [ "$logged" -eq "$total" ]; then
+        echo "API $api: smoke test passed, $logged fields"
     else
-        echo "API $api: smoke test FAILED (gradle exit $gradle_exit, $(wc -l <"$out/$api.fields.txt") fields logged), see $out/$api.test.log"
+        echo "API $api: smoke test FAILED (gradle exit $gradle_exit, $logged of ${total:-?} fields captured), see $out/$api.test.log"
         status=1
     fi
 

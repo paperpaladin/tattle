@@ -32,5 +32,6 @@ class ProvidersSmokeTest {
             assertTrue("duplicate id: ${field.id}", ids.add(field.id))
         }
         Log.i("TattleSmoke", batch.toString())
+        Log.i("TattleSmoke", "smoke.total=${ids.size}") // lets the script prove no line was lost
     }
 }
