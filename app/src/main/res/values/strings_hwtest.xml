@@ -103,4 +103,23 @@
     <string name="hwtest_audio_recording">Recording for three seconds, then playing back.</string>
     <string name="hwtest_audio_recorded">Recorded. Loudest sample %1$d%% of full scale.</string>
     <string name="hwtest_audio_mics_note">%1$d of %2$d inputs recorded</string>
+
+    <string name="hwtest_vibration_none">Skipped: this device reports no vibrator.</string>
+    <string name="hwtest_vibration_help">Press each button and feel the phone. Only the effects and primitives this vibrator reports as supported are listed. Pass if what you feel matches the name and nothing is missing or rattling.</string>
+    <string name="hwtest_vibration_pattern">Short pattern: 200, 200, 500 ms</string>
+    <string name="hwtest_vibration_ramp">Amplitude ramp, weak to strong</string>
+    <string name="hwtest_vibration_no_amplitude">The vibrator has no amplitude control, so there is no ramp.</string>
+    <string name="hwtest_vibration_old">Before Android 11 the app cannot ask which primitives are supported, so none are offered.</string>
+    <string name="hwtest_vibration_note">%1$d predefined effects and %2$d primitives offered</string>
+
+    <string name="hwtest_torch_none">Skipped: no camera on this device reports a flash unit.</string>
+    <string name="hwtest_torch_help">Switch the torch on and off and check the light follows. Where the flash has several strength levels, each is listed. The torch is switched off when you leave.</string>
+    <string name="hwtest_torch_state_on">Torch on (camera %1$s)</string>
+    <string name="hwtest_torch_state_off">Torch off (camera %1$s)</string>
+    <string name="hwtest_torch_state_unknown">Torch state not reported yet (camera %1$s)</string>
+    <string name="hwtest_torch_on">On</string>
+    <string name="hwtest_torch_off">Off</string>
+    <string name="hwtest_torch_level">Strength %1$d of %2$d</string>
+    <string name="hwtest_torch_one_level">The flash reports one strength level, or this is before Android 13, so there is no strength control.</string>
+    <string name="hwtest_torch_note_levels">%1$d strength levels</string>
 </resources>
