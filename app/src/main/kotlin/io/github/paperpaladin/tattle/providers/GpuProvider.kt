@@ -29,7 +29,8 @@ fun gpuFields(context: Context): List<Field> {
     }
 }
 
-private const val GPU_LIMIT_SECONDS = 2L
+// Eight seconds: two was too short on a slow emulator just after boot, and the GL rows were lost.
+private const val GPU_LIMIT_SECONDS = 8L
 
 private fun <T> gpuAwait(future: Future<T>, deadlineNanos: Long): Result<T> = try {
     Result.success(future.get(maxOf(0L, deadlineNanos - System.nanoTime()), TimeUnit.NANOSECONDS))
