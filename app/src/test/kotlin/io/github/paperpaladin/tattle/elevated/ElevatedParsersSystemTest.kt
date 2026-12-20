@@ -59,6 +59,17 @@ class ElevatedParsersSystemTest {
     }
 
     @Test
+    fun catBlocksSplitOnTheMarkerAndErrorsAreRecognised() {
+        val text = "== /sys/a/gpuclk\n600000000\n== /sys/a/gpu_model\ncat: /sys/a/gpu_model: No such file or directory\n== /sys/a/list\n1 2\n3 4\n"
+        val blocks = parseCatBlocks(text)
+        assertEquals(listOf("/sys/a/gpuclk", "/sys/a/gpu_model", "/sys/a/list"), blocks.map { it.first })
+        assertEquals("600000000", blocks[0].second)
+        assertEquals("1 2\n3 4", blocks[2].second)
+        assertEquals(listOf(false, true, false), blocks.map { catFailed(it.second) })
+        assertEquals(emptyList<Pair<String, String>>(), parseCatBlocks("stray\n"))
+    }
+
+    @Test
     fun firstLinesCountsAllLines() {
         assertEquals("a\nb" to 4, firstLines("a\nb\nc\nd\n", 2))
         assertEquals("" to 0, firstLines("", 5))

@@ -70,6 +70,36 @@ fun parsePs(text: String): List<ProcessRow> = text.lineSequence().mapNotNull { l
 /** The [count] processes with the largest resident set, largest first. */
 fun topByRss(rows: List<ProcessRow>, count: Int): List<ProcessRow> = rows.sortedByDescending { it.rssKb }.take(count)
 
+/**
+ * Splits the output of a command that prints "== PATH" before each file it cats into path and content. Content that is
+ * a cat error ("No such file", "Permission denied") is kept as the text, so the caller can tell a file that was
+ * read from one that was not with [catFailed].
+ */
+fun parseCatBlocks(text: String): List<Pair<String, String>> {
+    val out = ArrayList<Pair<String, String>>()
+    var path: String? = null
+    val body = StringBuilder()
+    fun flush() {
+        path?.let { out.add(it to body.toString().trim()) }
+        body.setLength(0)
+    }
+    for (line in text.lineSequence()) {
+        if (line.startsWith("== ")) {
+            flush()
+            path = line.removePrefix("== ").trim()
+        } else {
+            body.appendLine(line)
+        }
+    }
+    flush()
+    return out
+}
+
+/** True when the text is what cat prints for a file it could not read. */
+fun catFailed(content: String): Boolean =
+    content.contains("No such file or directory") || content.contains("Permission denied") ||
+        content.contains("Is a directory") || content.contains("Invalid argument")
+
 /** The first [n] lines of [text], and how many lines there were in all. */
 fun firstLines(text: String, n: Int): Pair<String, Int> {
     val lines = text.lines().let { if (it.lastOrNull() == "") it.dropLast(1) else it }
