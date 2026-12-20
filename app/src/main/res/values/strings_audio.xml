@@ -78,4 +78,49 @@
     <string name="audio_record_buffer">Minimum recording buffer</string>
     <string name="audio_buffer_bad">the configuration is not supported</string>
     <string name="audio_buffer_error">the system returned error %1$d</string>
+
+    <!-- State -->
+    <string name="audio_vol_current">Volume</string>
+    <string name="audio_vol_min">Minimum volume</string>
+    <string name="audio_vol_max">Maximum volume</string>
+    <string name="audio_vol_muted">Muted</string>
+    <string name="audio_vol_db">Gain at current volume on the built-in speaker</string>
+    <string name="audio_st_ringer">Ringer mode</string>
+    <string name="audio_st_mode">Audio mode</string>
+    <string name="audio_st_music_active">Music or other media is playing</string>
+    <string name="audio_st_speakerphone">Speakerphone on</string>
+    <string name="audio_st_comm_device">Communication device</string>
+    <string name="audio_st_comm_devices">Available communication devices</string>
+    <string name="audio_st_sco_off_call">Bluetooth SCO available outside a call</string>
+    <string name="audio_st_sco_on">Bluetooth SCO on</string>
+    <string name="audio_st_mic_mute">Microphone muted</string>
+    <string name="audio_st_volume_fixed">Volume is fixed</string>
+    <string name="audio_st_call_screening">Call screening mode supported</string>
+    <string name="audio_st_capture_policy">Who may capture this app\'s audio</string>
+    <string name="audio_st_surround_mode">Encoded surround output mode</string>
+    <string name="audio_st_ramping">Ramping ringer</string>
+    <string name="audio_st_haptic">Haptic playback supported</string>
+    <string name="audio_st_supported_types">Output device types the device can use</string>
+    <string name="audio_st_supported_in_types">Input device types the device can use</string>
+
+    <!-- Playback and recording configurations -->
+    <string name="audio_sessions_explanation_label">What playback and recording lists reveal</string>
+    <string name="explain_audio_sessions">Any app can ask the system which apps are playing sound and which are recording from a microphone, with no permission. The lists show the purpose of each stream, such as a call, a game or voice recognition, and for a recording the audio source and format. An app can also register a callback for each list and be told the moment another app starts or stops playing or recording, which lets it watch what the user does on the phone. This tab reads the lists once and does not register a callback. The values are marked sensitive because they describe what other apps are doing.</string>
+    <string name="audio_playback_count">Active playback configurations</string>
+    <string name="audio_recording_count">Active recording configurations</string>
+    <string name="audio_playback_tag">playback %1$d</string>
+    <string name="audio_recording_tag">recording %1$d</string>
+    <string name="audio_cfg_usage">Usage</string>
+    <string name="audio_cfg_content">Content type</string>
+    <string name="audio_cfg_flags">Flags</string>
+    <string name="audio_cfg_capture">Capture policy</string>
+    <string name="audio_cfg_device">Device</string>
+    <string name="audio_cfg_client_source">Audio source requested by the app</string>
+    <string name="audio_cfg_source">Audio source in use</string>
+    <string name="audio_cfg_session">Client audio session id</string>
+    <string name="audio_cfg_client_format">Format the app asked for</string>
+    <string name="audio_cfg_format">Format of the device</string>
+    <string name="audio_cfg_silenced">Silenced by the system</string>
+    <string name="audio_cfg_effects">Effects on the recording</string>
+    <string name="audio_cfg_client_effects">Effects the app attached</string>
 </resources>
