@@ -16,7 +16,6 @@
     <string name="overlay_opacity_medium">70%</string>
     <string name="overlay_opacity_high">100%</string>
 
-    <string name="overlay_access_name">Display over other apps</string>
     <string name="overlay_access_needed">The overlay needs the special access \"Display over other apps\", which is off. Without it these stay hidden: CPU frequency, temperatures, battery power and refresh rate.</string>
     <string name="overlay_access_granted">Display over other apps is on.</string>
     <string name="overlay_open_settings">Open settings</string>

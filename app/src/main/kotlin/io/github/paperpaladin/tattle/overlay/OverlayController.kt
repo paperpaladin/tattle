@@ -124,6 +124,7 @@ internal object OverlayController {
         prefs(context).edit().putInt(KEY_OPACITY, opacityFlow.value).apply()
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     fun show(context: Context) = onMain {
         if (view != null) return@onMain
         val app = context.applicationContext
