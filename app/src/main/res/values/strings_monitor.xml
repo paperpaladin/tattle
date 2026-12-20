@@ -8,6 +8,18 @@
     <string name="monitor_notification_text">Reading CPU, memory, battery, temperature and network counters once a second. Nothing is saved or sent.</string>
     <string name="monitor_notification_stop">Stop</string>
 
+    <string name="monitor_window">Window</string>
+    <string name="monitor_seconds">%1$d s</string>
+    <string name="monitor_min_max">Lowest %1$s, highest %2$s in the last %3$d s</string>
+    <string name="monitor_refused">Android refused the background service, so sampling runs only while this screen is open. %1$s</string>
+    <string name="monitor_stopped">Sampling was stopped from the notification.</string>
+    <string name="monitor_start">Start sampling</string>
+
+    <string name="monitor_cpu_freq">CPU core frequencies, each against its own maximum</string>
+    <string name="monitor_cpu_freq_now">%1$s MHz on the fastest core now (%2$d of %3$d cores readable)</string>
+    <string name="monitor_cpu_self">CPU load of this app</string>
+    <string name="monitor_cpu_system">CPU load of the whole system</string>
+
     <!-- Reasons a value is missing, shown in place of a graph. -->
     <string name="monitor_reason_first_reading">Needs two readings a second apart, so it shows from the next tick.</string>
     <string name="monitor_reason_unsupported">The device reports this as not supported.</string>
