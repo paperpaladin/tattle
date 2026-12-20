@@ -47,6 +47,19 @@ class SystemParsersTest {
         ),
     )
 
+    // GrapheneOS on a Pixel: locked bootloader, its own signing key.
+    @Test fun ownerSignedSystemIsNamedAsSuchAndNothingElse() = assertEquals(
+        listOf("ro.boot.verifiedbootstate=yellow (not the maker's system: one signed with a key the owner installed, and still verified at start)"),
+        SystemParsers.rootSignals(
+            emptyList(), emptyList(), "release-keys",
+            mapOf(
+                "ro.debuggable" to "0", "ro.secure" to "1", "ro.boot.flash.locked" to "1",
+                "ro.boot.vbmeta.device_state" to "locked", "ro.boot.verifiedbootstate" to "yellow",
+            ),
+            "1",
+        ),
+    )
+
     @Test fun unreadableInputsAreNotSignals() =
         assertEquals(emptyList<String>(), SystemParsers.rootSignals(emptyList(), emptyList(), null, emptyMap(), null))
 
@@ -59,7 +72,7 @@ class SystemParsersTest {
             "ro.secure=0",
             "ro.boot.flash.locked=0 (bootloader unlocked)",
             "ro.boot.vbmeta.device_state=unlocked",
-            "ro.boot.verifiedbootstate=orange",
+            "ro.boot.verifiedbootstate=orange (bootloader unlocked, so nothing is verified at start)",
             "SELinux is permissive",
         ),
         SystemParsers.rootSignals(

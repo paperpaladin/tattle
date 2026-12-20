@@ -61,7 +61,13 @@ internal object SystemParsers {
         if (props["ro.secure"] == "0") add("ro.secure=0")
         if (props["ro.boot.flash.locked"] == "0") add("ro.boot.flash.locked=0 (bootloader unlocked)")
         if (props["ro.boot.vbmeta.device_state"] == "unlocked") add("ro.boot.vbmeta.device_state=unlocked")
-        props["ro.boot.verifiedbootstate"]?.let { if (it != "green") add("ro.boot.verifiedbootstate=$it") }
+        // Yellow is not a fault: it is what GrapheneOS and other systems installed with the bootloader locked again report.
+        when (val state = props["ro.boot.verifiedbootstate"]) {
+            null, "green" -> {}
+            "yellow" -> add("ro.boot.verifiedbootstate=yellow (not the maker's system: one signed with a key the owner installed, and still verified at start)")
+            "orange" -> add("ro.boot.verifiedbootstate=orange (bootloader unlocked, so nothing is verified at start)")
+            else -> add("ro.boot.verifiedbootstate=$state")
+        }
         if (selinuxEnforce?.trim() == "0") add("SELinux is permissive")
     }
 
