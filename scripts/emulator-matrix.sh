@@ -45,8 +45,15 @@ for api in "$@"; do
 
     ANDROID_SERIAL=emulator-5580 ./gradlew -q installDebug
     $adb shell am start -W -n io.github.paperpaladin.tattle.debug/io.github.paperpaladin.tattle.MainActivity </dev/null >/dev/null
-    sleep 4
+    sleep 20
     $adb exec-out screencap -p >"$out/$api.png"
+    # The app must survive its own start on every level.
+    crashes=$($adb logcat -d -b crash </dev/null | grep -c 'FATAL EXCEPTION')
+    if [ "$crashes" -gt 0 ]; then
+        echo "API $api: app CRASHED on start"
+        $adb logcat -d -b crash </dev/null | grep -A4 'FATAL EXCEPTION' | head -6 | cut -c1-200 | sed "s/^/API $api: /"
+        status=1
+    fi
     # Android 8 refuses the test runner's install if the app is already there.
     $adb uninstall io.github.paperpaladin.tattle.debug </dev/null >/dev/null
 
