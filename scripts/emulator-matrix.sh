@@ -60,6 +60,8 @@ for api in "$@"; do
     $adb logcat -d -v tag -s TattleSmokeProblem:E </dev/null | sed -n 's/^E\/TattleSmokeProblem: *//p' | tr -d '\r' >"$out/$api.problems.txt"
     [ -s "$out/$api.problems.txt" ] && sed "s/^/API $api: /" "$out/$api.problems.txt" | head -40
     $adb logcat -d -v tag -s TattleTiming:D </dev/null | sed -n 's/^D\/TattleTiming: *//p' | tr -d '\r' >"$out/$api.timing.txt"
+    $adb logcat -d -v tag -s TattleLab:I </dev/null | sed -n 's/^I\/TattleLab: *//p' | tr -d '\r' >"$out/$api.lab.txt"
+    grep '^hash\.' "$out/$api.lab.txt" | sed "s/^/API $api: lab /"
     # The test logs how many fields it saw. The capture must hold exactly that many.
     total=$(sed -n 's/^smoke\.total=//p' "$out/$api.fields.txt")
     sed -i '/^smoke\.total=/d' "$out/$api.fields.txt"
