@@ -152,5 +152,27 @@
     <string name="explain_account_visible_to_package">Since Android 8 an app sees only the accounts that the account owner has made visible to it. This asks for Google accounts as this package. An answer of none means either that there are none or that they are hidden from this app.</string>
     <string name="explain_locale_translation_capabilities">The languages the person has downloaded for on-device translation, and so the languages they read. The list can reveal a second language.</string>
 
+    <!-- Security -->
+    <string name="audit_safe_mode">Booted in safe mode</string>
+    <string name="audit_upgrading">Device is upgrading</string>
+    <string name="audit_autofill_supported">Autofill supported</string>
+    <string name="audit_autofill_enabled">Autofill enabled for this app</string>
+    <string name="audit_autofill_service">An autofill service is enabled</string>
+    <string name="audit_content_capture">Content capture enabled</string>
+    <string name="audit_content_capture_none">the phone has no content capture service</string>
+    <string name="audit_apk_verity">APK verity supported</string>
+    <string name="audit_cleartext">Plain HTTP permitted by policy</string>
+    <string name="audit_ct_required">Certificate transparency required (example.com)</string>
+    <string name="audit_domain_encryption">Domain encryption mode (example.com)</string>
+    <string name="audit_screenshot_detection">Screenshot detection</string>
+    <string name="audit_recording_detection">Screen recording detection</string>
+    <string name="audit_capture_reason">Detection works through a callback that is registered on a window, and these rows are built without one. The permission needed is a normal one, so an app that declares it learns when the user takes a screenshot or records the screen, with no prompt. This app does not declare it.</string>
+    <string name="explain_user_state_safe_mode">Safe mode is a boot that switches off every app the user installed. An app that learns of it knows the person is troubleshooting.</string>
+    <string name="explain_credential_autofill">Whether an autofill service is on says whether the person uses a password manager, and which kind of person they might be. It is readable with no permission.</string>
+    <string name="explain_credential_content_capture">Content capture is a system service that watches the text on screen to offer suggestions. Whether it is on shows how much the phone observes what the person reads.</string>
+    <string name="explain_credential_network_policy">These are the platform\'s own rules for network security: whether plain HTTP is allowed, whether certificate transparency is required and whether domain encryption is used. They depend on what this app targets and on the Android version.</string>
+    <string name="explain_credential_integrity_apk_verity">Whether the file system can verify installed apps block by block. It is a hardware and kernel feature, the same on every phone of one model.</string>
+    <string name="explain_credential_screenshot_detection">An app that declares a normal permission can learn when the user takes a screenshot of it. The callback needs a window, which these rows do not have, so the rows say so.</string>
+
     <!-- END -->
 </resources>

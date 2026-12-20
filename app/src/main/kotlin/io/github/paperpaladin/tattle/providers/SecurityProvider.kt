@@ -33,7 +33,7 @@ fun userSecurityFields(context: Context): List<Field> =
         securityGroup(context, "credential") { credentialFields(context) } +
         securityGroup(context, "a11y.manager") { a11yManagerFields(context) } +
         securityGroup(context, "a11y.captions") { a11yCaptionFields(context) } +
-        securityGroup(context, "a11y.setting") { a11ySettingFields(context) }
+        securityGroup(context, "a11y.setting") { a11ySettingFields(context) } + securityGroup(context, "audit") { securityAuditRows(context) }
 
 /** A group that throws while its rows are built becomes one Blocked row instead of losing the whole section. */
 private fun securityGroup(context: Context, id: String, build: () -> List<Field>): List<Field> = try {
