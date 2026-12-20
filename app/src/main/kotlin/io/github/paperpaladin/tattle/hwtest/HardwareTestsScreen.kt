@@ -212,6 +212,9 @@ private fun RunTest(id: TestId, finish: Finish) {
         TestId.SENSOR_COMPASS -> CompassTest(finish)
         TestId.SENSOR_ACCELEROMETER -> AccelerometerTest(finish)
         TestId.SENSOR_GYROSCOPE -> GyroscopeTest(finish)
+        TestId.GNSS_FIRST_FIX -> GnssTest(finish)
+        TestId.BIOMETRIC -> BiometricTest(finish)
+        TestId.CHARGING -> ChargingTest(finish)
         else -> UnavailableFrame(stringResource(R.string.hwtest_not_built), finish)
     }
 }

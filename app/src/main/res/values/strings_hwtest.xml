@@ -170,4 +170,34 @@
     <string name="hwtest_gyro_help">Lay the phone still on a table. The test passes by itself when the rotation rate stays under %1$.2f rad/s for %2$.0f second.</string>
     <string name="hwtest_gyro_value">%1$s rad/s</string>
     <string name="hwtest_gyro_note">%1$s rad/s at rest</string>
+
+    <string name="hwtest_gnss_no_gps">Skipped: this device has no GPS location provider.</string>
+    <string name="hwtest_gnss_location_off">Skipped: location is switched off. Turn it on in system settings, then run the test again.</string>
+    <string name="hwtest_gnss_help">Go outside with a clear view of the sky and keep the phone still. The clock starts when this screen opens and stops at the first fix, and the test then passes by itself. An indoor start may never get a fix. Only the time, accuracy and age of the fix are shown, never the position.</string>
+    <string name="hwtest_gnss_waiting">Waiting for a fix: %1$d s</string>
+    <string name="hwtest_gnss_fixed">First fix after %1$d s</string>
+    <string name="hwtest_gnss_fix_facts">Accuracy %1$s m, age of the fix %2$d ms</string>
+    <string name="hwtest_gnss_unknown">not reported</string>
+    <string name="hwtest_gnss_no_status">No satellite report yet.</string>
+    <string name="hwtest_gnss_sats">Satellites in view: %1$d. Used in the fix: %2$d.</string>
+    <string name="hwtest_gnss_note">time to first fix %1$d s</string>
+
+    <string name="hwtest_biometric_unsupported">Unsupported: the platform biometric prompt needs Android 9, and this is Android API %1$d.</string>
+    <string name="hwtest_biometric_help">Show the system prompt and use your fingerprint or face, or press its Cancel button. A successful match passes the test by itself. An error or a cancel is shown here and you can try again, fail or skip.</string>
+    <string name="hwtest_biometric_show">Show the prompt</string>
+    <string name="hwtest_biometric_title">Hardware test</string>
+    <string name="hwtest_biometric_negative">Cancel</string>
+    <string name="hwtest_biometric_note_ok">authentication succeeded</string>
+    <string name="hwtest_biometric_cancelled">Cancelled with the negative button.</string>
+    <string name="hwtest_biometric_error">Error %1$d: %2$s</string>
+    <string name="hwtest_biometric_rejected">Not recognised: %1$d times</string>
+
+    <string name="hwtest_charging_help">Watch the current while the phone is plugged in, then unplug it, or the other way round. The test passes by itself once a plugged reading and an unplugged reading have opposite signs, or differ by at least %1$d mA. Signs are compared as the phone reports them.</string>
+    <string name="hwtest_charging_plugged">Plugged in</string>
+    <string name="hwtest_charging_unplugged">On battery</string>
+    <string name="hwtest_charging_current">Current %1$s mA (raw reading %2$d), positive into the battery by the app\'s sign guess</string>
+    <string name="hwtest_charging_power">Power %1$s W</string>
+    <string name="hwtest_charging_seen">Last plugged reading %1$s mA. Last unplugged reading %2$s mA.</string>
+    <string name="hwtest_charging_unsupported">This phone does not report the battery current.</string>
+    <string name="hwtest_charging_note">plugged %1$s mA, unplugged %2$s mA, signs as reported</string>
 </resources>
