@@ -6,6 +6,8 @@
     <!-- No INTERNET permission, on purpose. The app cannot send anything anywhere. -->
 
     <!-- Granted at install without asking. Each one is listed in the README with its reason. -->
+    <!-- The vibration and haptic tests. Nothing vibrates outside them. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Seeing every installed package: the app inventory, and whether Play services is present. -->
     <uses-permission
         android:name="android.permission.QUERY_ALL_PACKAGES"
@@ -82,6 +84,8 @@
         android:name="android.permission.NEARBY_WIFI_DEVICES"
         android:usesPermissionFlags="neverForLocation"
         tools:targetApi="33" />
+    <!-- The microphone test records three seconds in memory and plays it back. Nothing is saved or sent. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- The few camera details Android hides until this is granted. No camera is ever opened for them. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- Step counter and step detector readings. -->
@@ -136,6 +140,10 @@
         android:required="false" />
     <uses-feature
         android:name="android.hardware.wifi"
+        android:required="false" />
+    <!-- Declaring RECORD_AUDIO must not hide the app from devices without a microphone. -->
+    <uses-feature
+        android:name="android.hardware.microphone"
         android:required="false" />
     <!-- Declaring CAMERA must not hide the app from devices without one. -->
     <uses-feature
