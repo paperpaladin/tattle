@@ -75,6 +75,9 @@ dependencies {
     // FileProvider, for sharing an export. Already resolved transitively at this version.
     implementation(libs.core)
     implementation(libs.serialization.json)
+    // Home-screen widgets (Apache-2.0). Pulls in WorkManager and DataStore, which it needs for its own updates.
+    implementation(libs.glance.appwidget)
+    implementation(libs.glance.material3)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.junit)

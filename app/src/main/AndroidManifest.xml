@@ -51,6 +51,13 @@
     <!-- The foreground service type for it: no standard type fits a device-load sampler. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 
+    <!-- Merged in by WorkManager, which Glance depends on. Only needed to restart periodic work after a
+         reboot; the widgets use none, so it is removed. WAKE_LOCK, also from WorkManager, stays: its
+         workers take a wake lock and fail without it. -->
+    <uses-permission
+        android:name="android.permission.RECEIVE_BOOT_COMPLETED"
+        tools:node="remove" />
+
     <!-- Runtime permissions. Never requested at start; each is asked for only from its own section. -->
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <!-- Bluetooth scan mode and discovery state. The app never scans, so no location is derived. -->
