@@ -37,5 +37,11 @@
     <string name="explain_id_net_property">Android once put the phone\'s name and DNS servers in these properties. From Android 8 they are empty for ordinary apps. An empty row is the evidence that the old route is closed.</string>
     <string name="explain_id_attestation_device">The certificate for a hardware key can carry the phone\'s brand, device, product, manufacturer and model, signed by the secure hardware. Unlike the build strings, a modified or emulated phone cannot change them. A server that asks for this certificate learns the real model.</string>
 
+    <!-- Cellular -->
+    <string name="audit_cell_multisim_reboot">Switching the SIM configuration needs a reboot</string>
+    <string name="audit_cell_sms_capacity">SMS storage capacity on the SIM</string>
+    <string name="audit_cell_sms_unknown">the modem did not report it</string>
+    <string name="explain_cell_phone_state_sms_capacity">How many messages the SIM card can hold. SIM cards differ in this, so with the other SIM values it helps tell cards apart. It needs the phone permission.</string>
+
     <!-- END -->
 </resources>
