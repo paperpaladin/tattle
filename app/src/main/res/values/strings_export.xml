@@ -19,4 +19,26 @@
     <string name="export_doc_sensitive">Sensitive</string>
     <string name="export_doc_search_hint">Search this report</string>
     <string name="export_doc_marker">[redacted]</string>
+
+    <!-- The export screen. -->
+    <string name="export_title">Export</string>
+    <string name="export_level_heading">What to leave out</string>
+    <string name="export_level_identifiers">Identifiers redacted</string>
+    <string name="export_level_identifiers_hint">Hides the value of every identifier, address and account row, and masks MAC, IP and email addresses in the rest. The rows stay, so you can see what exists.</string>
+    <string name="export_level_spec">Spec sheet only</string>
+    <string name="export_level_spec_hint">Keeps only hardware and software details. Leaves out settings, identifiers, networks, apps and anything that changes with use.</string>
+    <string name="export_level_full">Everything as shown</string>
+    <string name="export_level_full_hint">Leaves nothing out, including identifiers, addresses, accounts and the installed apps.</string>
+    <string name="export_include_apps">Include the list of installed apps</string>
+    <string name="export_format_heading">Format</string>
+    <string name="export_format_json">JSON, for scripts and bug reports</string>
+    <string name="export_format_markdown">Markdown, for issue trackers and notes</string>
+    <string name="export_format_html">HTML, one page you can open and search</string>
+    <string name="export_counts">%1$d fields will be written, %2$d of them with a hidden value. %3$d fields are left out.</string>
+    <string name="export_counting">Counting fields\u2026</string>
+    <string name="export_warning_full">This file will contain identifiers and personal data. Do not post it publicly.</string>
+    <string name="export_save">Save to a file</string>
+    <string name="export_share">Share</string>
+    <string name="export_working">Working\u2026</string>
+    <string name="export_failed">Export failed: %1$s</string>
 </resources>

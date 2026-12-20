@@ -5,6 +5,7 @@ import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import androidx.core.content.FileProvider
 import io.github.paperpaladin.tattle.model.Section
@@ -59,7 +60,7 @@ fun currentMeta(context: Context, level: RedactionLevel): ExportMeta {
 }
 
 /** Writes the text to a Uri from the file picker. Returns the error as text, or null on success. */
-fun saveToUri(context: Context, uri: android.net.Uri, text: String): String? = try {
+fun saveToUri(context: Context, uri: Uri, text: String): String? = try {
     val out = context.contentResolver.openOutputStream(uri, "wt") ?: throw java.io.IOException("openOutputStream returned null")
     out.use { it.write(text.toByteArray(Charsets.UTF_8)) }
     null
@@ -68,16 +69,20 @@ fun saveToUri(context: Context, uri: android.net.Uri, text: String): String? = t
 }
 
 /**
- * Writes the text under cache/exports, after clearing older exports, and offers it to other apps
- * through the share sheet. Returns the error as text, or null on success.
+ * Writes the text under cache/exports, after clearing older exports, and returns the Uri the
+ * FileProvider gives it. Does file I/O: call it off the main thread. Throws on failure.
  */
-fun shareExport(context: Context, fileName: String, mime: String, text: String): String? = try {
+fun prepareShare(context: Context, fileName: String, text: String): Uri {
     val dir = File(context.cacheDir, EXPORT_DIR)
     dir.mkdirs()
     dir.listFiles()?.forEach { it.delete() }
     val file = File(dir, fileName)
     file.writeText(text, Charsets.UTF_8)
-    val uri = FileProvider.getUriForFile(context, context.packageName + ".exports", file)
+    return FileProvider.getUriForFile(context, context.packageName + ".exports", file)
+}
+
+/** Offers the prepared file to other apps through the share sheet. Returns the error as text, or null. */
+fun offerShare(context: Context, uri: Uri, mime: String, fileName: String): String? = try {
     val send = Intent(Intent.ACTION_SEND)
         .setType(mime)
         .putExtra(Intent.EXTRA_STREAM, uri)
