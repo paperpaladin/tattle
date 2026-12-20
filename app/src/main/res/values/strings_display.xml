@@ -59,4 +59,28 @@
     <string name="dp_overlay_mixed">Overlays with mixed colour spaces</string>
     <string name="dp_overlay_combinations">Buffer encodings the composer can overlay</string>
     <string name="dp_overlay_luts">Overlay lookup tables</string>
+
+    <string name="dp_cutout_rects">Cutout bounding rectangles</string>
+    <string name="dp_cutout_safe_insets">Cutout safe insets</string>
+    <string name="dp_cutout_waterfall">Waterfall insets of a curved edge</string>
+    <string name="dp_cutout_path">Cutout outline</string>
+    <string name="dp_no_cutout">the display has no cutout</string>
+    <string name="dp_no_cutout_path">the display reports no cutout outline</string>
+    <string name="dp_corner_top_left">Rounded corner, top left</string>
+    <string name="dp_corner_top_right">Rounded corner, top right</string>
+    <string name="dp_corner_bottom_right">Rounded corner, bottom right</string>
+    <string name="dp_corner_bottom_left">Rounded corner, bottom left</string>
+    <string name="dp_no_rounded_corner">no rounded corner reported at this position</string>
+    <string name="dp_shape">Display outline</string>
+
+    <string name="dp_product_name">Panel product name</string>
+    <string name="dp_product_pnp_id">Panel manufacturer PNP ID</string>
+    <string name="dp_product_id">Panel product ID</string>
+    <string name="dp_product_model_year">Panel model year</string>
+    <string name="dp_product_manufacture_year">Panel manufacture year</string>
+    <string name="dp_product_manufacture_week">Panel manufacture week</string>
+    <string name="dp_product_connection">Connection to the panel</string>
+    <string name="dp_product_video_input">Video input type</string>
+    <string name="dp_product_edid_version">EDID structure version</string>
+    <string name="dp_no_product_info">the display reports no product information</string>
 </resources>
