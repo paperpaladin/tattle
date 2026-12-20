@@ -23,7 +23,7 @@ for api in "$@"; do
     "$sdk/emulator/emulator" -avd "$avd" -port 5580 -no-window -no-audio -no-boot-anim -no-metrics \
         -no-snapshot -gpu swangle_indirect >"$out/$api.emulator.log" 2>&1 &
     tries=0
-    until [ "$($adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; do
+    until [ "$($adb shell getprop sys.boot_completed </dev/null 2>/dev/null | tr -d '\r')" = 1 ]; do
         tries=$((tries + 1))
         if [ $tries -gt 450 ]; then
             echo "API $api: emulator did not boot in 15 minutes, see $out/$api.emulator.log"
@@ -38,24 +38,32 @@ for api in "$@"; do
         continue
     fi
 
+    # boot_completed can be set before the package service answers.
+    until $adb shell pm path android </dev/null >/dev/null 2>&1; do sleep 2; done
+
     ANDROID_SERIAL=emulator-5580 ./gradlew -q installDebug
-    $adb shell am start -W -n io.github.paperpaladin.tattle.debug/io.github.paperpaladin.tattle.MainActivity >/dev/null
+    $adb shell am start -W -n io.github.paperpaladin.tattle.debug/io.github.paperpaladin.tattle.MainActivity </dev/null >/dev/null
     sleep 4
     $adb exec-out screencap -p >"$out/$api.png"
+    # Android 8 refuses the test runner's install if the app is already there.
+    $adb uninstall io.github.paperpaladin.tattle.debug </dev/null >/dev/null
 
     $adb logcat -c
-    if ANDROID_SERIAL=emulator-5580 ./gradlew -q connectedDebugAndroidTest; then
-        echo "API $api: smoke test passed"
+    ANDROID_SERIAL=emulator-5580 ./gradlew -q connectedDebugAndroidTest >"$out/$api.test.log" 2>&1
+    gradle_exit=$?
+    $adb logcat -d -v tag -s TattleSmoke:I </dev/null | sed -n 's/^I\/TattleSmoke: *//p' | tr -d '\r' >"$out/$api.fields.txt"
+    # Gradle's exit code alone is not proof: the test must also have logged its fields.
+    if [ $gradle_exit -eq 0 ] && [ -s "$out/$api.fields.txt" ]; then
+        echo "API $api: smoke test passed, $(wc -l <"$out/$api.fields.txt") fields"
     else
-        echo "API $api: smoke test FAILED"
+        echo "API $api: smoke test FAILED (gradle exit $gradle_exit, $(wc -l <"$out/$api.fields.txt") fields logged), see $out/$api.test.log"
         status=1
     fi
-    $adb logcat -d -s TattleSmoke:I | sed -n 's/.*TattleSmoke: //p' >"$out/$api.fields.txt"
 
     # Field id on the left, the system property it should equal on the right.
     while read -r id prop; do
         ours=$(sed -n "s/^$id=//p" "$out/$api.fields.txt")
-        theirs=$($adb shell getprop "$prop" | tr -d '\r')
+        theirs=$($adb shell getprop "$prop" </dev/null | tr -d '\r')
         if [ "$ours" = "$theirs" ]; then
             echo "API $api: $id matches $prop"
         else
