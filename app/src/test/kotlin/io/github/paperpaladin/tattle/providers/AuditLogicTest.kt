@@ -33,4 +33,13 @@ class AuditLogicTest {
         assertEquals("1 route", auditCount(1, "route"))
         assertEquals("0 routes", auditCount(0, "route"))
     }
+
+    @Test fun timeoutReturnsNullWhenTheBlockIsSlow() {
+        assertEquals(7, auditWithTimeout(1000) { 7 })
+        assertNull(auditWithTimeout(50) { Thread.sleep(2000); 1 })
+    }
+
+    @Test(expected = IllegalStateException::class) fun timeoutRethrowsTheBlocksException() {
+        auditWithTimeout<Int>(1000) { throw IllegalStateException("refused") }
+    }
 }

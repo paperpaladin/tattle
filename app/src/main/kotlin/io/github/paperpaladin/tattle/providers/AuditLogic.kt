@@ -37,3 +37,22 @@ fun auditHeadroomText(value: Float): String? =
 
 /** A count with one unit word, for example "1 route" or "3 routes". */
 fun auditCount(n: Int, singular: String): String = if (n == 1) "1 $singular" else "$n ${singular}s"
+
+/**
+ * Runs the block on a helper thread and waits at most [millis]. Returns null if it has not finished by then, and
+ * rethrows what the block threw. The helper thread is interrupted on the way out.
+ */
+fun <T> auditWithTimeout(millis: Long, block: () -> T): T? {
+    val pool = java.util.concurrent.Executors.newSingleThreadExecutor()
+    try {
+        return try {
+            pool.submit<T> { block() }.get(millis, java.util.concurrent.TimeUnit.MILLISECONDS)
+        } catch (e: java.util.concurrent.TimeoutException) {
+            null
+        } catch (e: java.util.concurrent.ExecutionException) {
+            throw e.cause ?: e
+        }
+    } finally {
+        pool.shutdownNow()
+    }
+}
