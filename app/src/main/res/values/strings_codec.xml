@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="section_codec">Media codecs</string>
+
+    <string name="codec_row_label">%1$s (%2$s)</string>
+    <string name="codec_absent">not reported by this codec</string>
+    <string name="codec_heuristic"> (heuristic from the name)</string>
+    <string name="codec_yes">yes</string>
+    <string name="codec_no">no</string>
+    <string name="codec_none">none</string>
+    <string name="codec_list">Media codec list</string>
+
+    <!-- Summary -->
+    <string name="codec_summary_count">Codecs in the list</string>
+    <string name="codec_summary_count_value">%1$d in total: %2$d decoders, %3$d encoders, %4$d hardware, %5$d software, %6$d vendor, %7$d aliases</string>
+    <string name="codec_summary_video">%1$s video support</string>
+    <string name="codec_summary_hdr">%1$s support</string>
+    <string name="codec_summary_audio">%1$s audio support</string>
+    <string name="codec_fingerprint">Codec list fingerprint</string>
+
+    <!-- One codec -->
+    <string name="codec_name">Name</string>
+    <string name="codec_canonical">Canonical name</string>
+    <string name="codec_is_alias">Is an alias</string>
+    <string name="codec_kind">Kind</string>
+    <string name="codec_encoder">encoder</string>
+    <string name="codec_decoder">decoder</string>
+    <string name="codec_hardware">Hardware accelerated</string>
+    <string name="codec_software">Software only</string>
+    <string name="codec_vendor">Provided by the vendor</string>
+    <string name="codec_security_model">Security model</string>
+    <string name="codec_types">Supported types</string>
+    <string name="codec_max_instances">Most instances at once</string>
+
+    <!-- One type of one codec -->
+    <string name="codec_capabilities">Capabilities</string>
+    <string name="codec_profile_levels">Profiles and levels</string>
+    <string name="codec_colour_formats">Colour formats</string>
+    <string name="codec_size_range">Supported width and height</string>
+    <string name="codec_alignment">Size alignment</string>
+    <string name="codec_frame_rates">Supported frame rates</string>
+    <string name="codec_bitrate">Bitrate range</string>
+    <string name="codec_performance_points">Performance points</string>
+    <string name="codec_size_support">Sizes supported</string>
+    <string name="codec_achievable_fps">Achievable frame rates</string>
+    <string name="codec_sample_rates">Sample rates</string>
+    <string name="codec_max_channels">Most input channels</string>
+    <string name="codec_channel_ranges">Input channel counts</string>
+    <string name="codec_bitrate_modes">Bitrate modes</string>
+    <string name="codec_complexity">Complexity range</string>
+    <string name="codec_quality">Quality range</string>
+    <string name="codec_layering">Layering schemas</string>
+    <string name="codec_features">Features</string>
+    <string name="codec_default_format">Default format</string>
+
+    <!-- Related -->
+    <string name="codec_regular_count">Codecs in the regular list</string>
+    <string name="codec_regular_count_value">%1$d regular, %2$d in the full list, %3$d only in the full list</string>
+    <string name="codec_find_decoder">Decoder chosen for 1080p %1$s</string>
+    <string name="codec_find_encoder">Encoder chosen for 1080p %1$s</string>
+    <string name="codec_find_none">no codec matches the format</string>
+    <string name="codec_unused_mimes">Media types no codec offers</string>
+    <string name="codec_all_offered">every media type this release names has a codec</string>
+</resources>
