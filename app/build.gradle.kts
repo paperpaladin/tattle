@@ -6,7 +6,10 @@ plugins {
 
 android {
     namespace = "io.github.paperpaladin.tattle"
-    compileSdk = 37
+    // The pinned Compose libraries need API 37.2 to compile against. targetSdk stays the major level.
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
 
     defaultConfig {
         applicationId = "io.github.paperpaladin.tattle"
@@ -27,6 +30,14 @@ android {
 
     buildFeatures {
         compose = true
+    }
+
+    lint {
+        // The app calls restricted APIs without their permission on purpose, to show the
+        // refusal. Every such call sits inside field(), which catches the exception.
+        disable += "MissingPermission"
+        // One SharedPreferences call does not justify a core-ktx dependency.
+        disable += "UseKtx"
     }
 
     // Reproducible builds: no Google-encrypted dependency blob in the APK.
