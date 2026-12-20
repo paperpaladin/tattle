@@ -36,7 +36,7 @@ import java.net.NetworkInterface
 // What the user has chosen, installed or set up. These values differ from person to person
 // on the same model, which is why fingerprinting code collects them. All are tagged sensitive.
 
-internal fun personalFields(context: Context): List<Field> = ringtoneFields(context)
+internal fun personalFields(context: Context): List<Field> = ringtoneFields(context) + appFields(context)
 
 private fun ringtoneFields(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
@@ -81,4 +81,26 @@ private fun ringtoneFields(context: Context): List<Field> {
         }
     }
     return defaults + list
+}
+
+/**
+ * System and user apps as two hashed sets. The identifiers tab has the hash of all packages
+ * together (id.other.installed_packages) and the apps tab will list each one. Without
+ * QUERY_ALL_PACKAGES an app targeting API 30 or later gets a filtered list.
+ */
+@SuppressLint("QueryPermissionsNeeded")
+private fun appFields(context: Context): List<Field> {
+    val apps = runCatching { context.packageManager.getInstalledApplications(0) }
+    val system = ApplicationInfo.FLAG_SYSTEM or ApplicationInfo.FLAG_UPDATED_SYSTEM_APP
+    val access = Access.NormalPermission(Manifest.permission.QUERY_ALL_PACKAGES)
+    val source = "PackageManager.getInstalledApplications(0), ApplicationInfo.flags & FLAG_SYSTEM"
+    return listOf(
+        // Preinstalled apps differ by maker, carrier and region, and change with OS updates.
+        field("fp.apps.system", context.getString(R.string.fp_apps_system), source, access, sensitive = true) {
+            FingerprintHash.listSummary(apps.getOrThrow().filter { it.flags and system != 0 }.map { it.packageName })
+        },
+        field("fp.apps.user", context.getString(R.string.fp_apps_user), source, access, Stability.USER_CHANGEABLE, sensitive = true) {
+            FingerprintHash.listSummary(apps.getOrThrow().filter { it.flags and system == 0 }.map { it.packageName })
+        },
+    )
 }
