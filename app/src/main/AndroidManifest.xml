@@ -189,6 +189,27 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_small_info" />
         </receiver>
+        <!-- Home-screen widget with up to four values the user picks. Same update policy as the small one. -->
+        <receiver
+            android:name=".widget.ConfigurableWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_config_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_config_info" />
+        </receiver>
+        <!-- Opened by the launcher to choose the values of the configurable widget. -->
+        <activity
+            android:name=".widget.WidgetConfigActivity"
+            android:exported="true"
+            android:label="@string/widget_config_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
         <!-- Hands one exported report from cache/exports to the app the user picks in the share sheet. -->
         <provider
             android:name="androidx.core.content.FileProvider"

@@ -30,6 +30,7 @@ internal object WidgetRefresh {
         val app = context.applicationContext
         try {
             SmallWidget().updateAll(app)
+            ConfigurableWidget().updateAll(app)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
