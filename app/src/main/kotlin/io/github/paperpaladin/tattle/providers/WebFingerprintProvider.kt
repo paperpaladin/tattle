@@ -226,7 +226,7 @@ internal val webSignals: List<WebSignal> = listOf(
 fun webFingerprintFields(context: Context): List<Field> {
     // One page run serves every row. If it fails, each row shows that failure.
     val page = runCatching { runFingerprintPage(context) }
-    return webSignals.map { signal ->
+    val signals = webSignals.map { signal ->
         field(signal.id, context.getString(signal.label), signal.source, stability = signal.stability, sensitive = signal.sensitive) {
             val run = page.getOrThrow()
             val result = run.results[signal.id]
@@ -235,6 +235,20 @@ fun webFingerprintFields(context: Context): List<Field> {
             webValue(result, signal.hash)
         }
     }
+    val inputs = signals.filter { it.stability != null }
+    return signals + listOf(
+        field(
+            "web.fingerprint.combined", context.getString(R.string.web_fingerprint_combined),
+            "SHA-256 of one line \"id=value\" for each row named in web.fingerprint.inputs",
+            stability = changeable, sensitive = true,
+        ) {
+            page.getOrThrow().timeout?.let { throw it } // not computed from an incomplete set
+            combinedFingerprint(inputs)
+        },
+        field("web.fingerprint.inputs", context.getString(R.string.web_fingerprint_inputs), "the rows of this tab that are marked with a stability") {
+            inputs.map { it.id }
+        },
+    )
 }
 
 /** Maps what the page reported for one signal to a FieldValue. A missing result is shown, not hidden. */
@@ -245,6 +259,13 @@ internal fun webValue(result: WebResult?, hash: Boolean): FieldValue = when {
     hash && !result.v.isNullOrEmpty() -> FieldValue.Ok(sha256Hex(result.v.toByteArray()))
     else -> toFieldValue(result.v)
 }
+
+/**
+ * SHA-256 over one line "id=value" per input, in the order given. An input without a value
+ * contributes an empty value, so the hash also changes when an API appears or disappears.
+ */
+internal fun combinedFingerprint(inputs: List<Field>): String =
+    sha256Hex(inputs.joinToString("\n") { "${it.id}=${(it.value as? FieldValue.Ok)?.text.orEmpty()}" }.toByteArray())
 
 private fun parseWebResults(json: String): Map<String, WebResult> {
     val root = JSONObject(json)

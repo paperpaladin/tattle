@@ -163,4 +163,8 @@
     <string name="web_engine_js_heap_limit">JavaScript memory limit (bytes)</string>
     <string name="web_engine_features">Features present</string>
     <string name="explain_web_engine">Small differences between JavaScript engines: the last digits of some maths results, the wording of error messages, and which features exist. No permission is needed. They show which browser engine and roughly which version is really in use, even if the user agent text has been changed.</string>
+
+    <string name="web_fingerprint_combined">Combined browser fingerprint</string>
+    <string name="web_fingerprint_inputs">Rows used for the combined fingerprint</string>
+    <string name="explain_web_fingerprint">One SHA-256 hash over every row of this tab that stays the same from visit to visit. The second row names them. A fingerprinting script computes a value like this and uses it to recognise the same browser later, without cookies and without a permission. It stays the same until one of its inputs changes, for example after a WebView update or a change of language, time zone or theme. Other phones of the same model with the same software and settings can share it.</string>
 </resources>
