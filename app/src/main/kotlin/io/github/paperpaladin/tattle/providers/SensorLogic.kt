@@ -144,7 +144,7 @@ internal object SensorLogic {
     /** Highest rate a sensor's minDelay (microseconds between events) allows. Null for 0 or negative (not continuous). */
     fun maxHz(minDelayUs: Int): Double? = if (minDelayUs > 0) 1e6 / minDelayUs else null
 
-    fun hz(v: Double): String = String.format(Locale.ROOT, "%.1f", v)
+    fun oneDecimal(v: Double): String = String.format(Locale.ROOT, "%.1f", v)
 
     /**
      * Azimuth in degrees, 0 to 360 and 0 for magnetic north, from a rotation vector (x, y, z, optional w).
