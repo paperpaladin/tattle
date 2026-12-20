@@ -42,6 +42,10 @@ Asked for only when you tap "Grant to reveal" in the section that uses it, and n
 |---|---|
 | `BLUETOOTH_CONNECT` | The Bluetooth adapter name on Android 12 and later. |
 | `READ_PHONE_NUMBERS` | The phone number of each SIM. |
+| `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO`, `READ_MEDIA_AUDIO` (`READ_EXTERNAL_STORAGE` on Android 12 and earlier) | How many photos, videos and audio files an app with this permission can see. The app counts them and reads no file. |
+| `READ_MEDIA_VISUAL_USER_SELECTED` | Lets you choose "selected photos only", so the app can show what partial access looks like. |
+| `ACCESS_MEDIA_LOCATION` | Whether the location stored in your photos is readable. |
+| `READ_CONTACTS`, `READ_CALENDAR`, `READ_CALL_LOG`, `READ_SMS` | How many contacts, calendars, call log entries and text messages there are. The app counts them and reads no entry. |
 
 The "Grant to reveal" button is not built yet, so for now these two stay ungranted and their rows show what is hidden.
 
