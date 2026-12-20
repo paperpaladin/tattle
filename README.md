@@ -26,7 +26,26 @@ The app does not declare the INTERNET permission, so it cannot send anything any
 
 ## Permissions
 
-The app declares no permissions at present. Each permission added later will be listed here with the reason for it.
+Granted at install, without a prompt:
+
+| Permission | Why |
+|---|---|
+| `QUERY_ALL_PACKAGES` | The app inventory is a feature, and it is how the app tells whether Google Play services is installed. |
+| `ACCESS_WIFI_STATE` | Wi-Fi state. Without it the Wi-Fi MAC read fails outright and you cannot see the placeholder address an ordinary app is given. |
+| `BLUETOOTH` (Android 11 and earlier only) | The Bluetooth adapter name on those versions. |
+| `com.google.android.gms.permission.AD_ID` | Reading the advertising ID. Without it Android 13 and later return an ID of all zeros. The app declares it to show what any app that declares it can read. The ID is displayed on screen and goes nowhere. |
+| `com.google.android.providers.gsf.permission.READ_GSERVICES` | Reading the Google Services Framework ID. |
+
+Asked for only when you tap "Grant to reveal" in the section that uses it, and never at start:
+
+| Permission | Why |
+|---|---|
+| `BLUETOOTH_CONNECT` | The Bluetooth adapter name on Android 12 and later. |
+| `READ_PHONE_NUMBERS` | The phone number of each SIM. |
+
+The "Grant to reveal" button is not built yet, so for now these two stay ungranted and their rows show what is hidden.
+
+The Google-tied values are read with plain Binder and ContentResolver calls. The app contains no Google library. On a phone without Google services they show as not present.
 
 ## Building
 

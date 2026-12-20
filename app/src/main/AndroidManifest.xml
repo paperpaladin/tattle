@@ -1,8 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- No INTERNET permission, on purpose. The app cannot send anything anywhere. -->
+
+    <!-- Granted at install without asking. Each one is listed in the README with its reason. -->
+    <!-- Seeing every installed package: the app inventory, and whether Play services is present. -->
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+    <!-- Wi-Fi state, including the placeholder MAC address an ordinary app is given. -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- Bluetooth adapter name on Android 11 and earlier. -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <!-- Without this the advertising ID reads as all zeros on Android 13 and later. -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+    <!-- The Google Services Framework ID. Absent on phones without Google services. -->
+    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
+
+    <!-- Runtime permissions. Never requested at start; each is asked for only from its own section. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
 
     <application
         android:allowBackup="false"
