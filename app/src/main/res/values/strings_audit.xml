@@ -137,5 +137,20 @@
     <string name="explain_health_connect_text">Health Connect is the phone\'s shared store for health and fitness data. It holds steps, heart rate, sleep, blood pressure, nutrition, menstrual cycles, sexual activity, medical records and many more types. Each type has its own read permission, and the user grants them one at a time. This app asks for none of them, except the heart rate permission that Android 16 uses for the heart rate sensor, and reads no record. The rows show whether Health Connect is there and how many permissions exist.</string>
     <string name="explain_health_connect">A single app that holds the right permission can read another app\'s health history, so each permission is a separate decision. The count shows how many kinds of health data Android distinguishes.</string>
 
+    <!-- Settings -->
+    <string name="audit_night_start">Dark theme starts at</string>
+    <string name="audit_night_end">Dark theme ends at</string>
+    <string name="audit_home_zone">Home time zone</string>
+    <string name="audit_sync_adapters">Accounts types that sync, by data type</string>
+    <string name="audit_sync_master">Automatic sync switched on</string>
+    <string name="audit_sync_current">Syncs running now</string>
+    <string name="audit_accounts_for_package">Google accounts this app can see</string>
+    <string name="audit_translation">Languages downloaded for on-device translation</string>
+    <string name="explain_time_night_mode">If the person set the dark theme to follow a schedule, the start and end times are readable by any app with no permission. They are a good guess at when the person gets up and goes to bed.</string>
+    <string name="explain_time_home_zone">Android 17 keeps a home time zone apart from the zone the phone is in now. While someone travels, the two differ, so the row says where the person lives. It needs no permission.</string>
+    <string name="explain_sync">The sync settings say which kinds of account data the phone keeps up to date, whether automatic sync is on and what is syncing now. The list of sync adapters reveals which services the person has accounts with. The switch and the running list need two install-time permissions that this app declares.</string>
+    <string name="explain_account_visible_to_package">Since Android 8 an app sees only the accounts that the account owner has made visible to it. This asks for Google accounts as this package. An answer of none means either that there are none or that they are hidden from this app.</string>
+    <string name="explain_locale_translation_capabilities">The languages the person has downloaded for on-device translation, and so the languages they read. The list can reveal a second language.</string>
+
     <!-- END -->
 </resources>

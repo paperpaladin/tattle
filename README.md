@@ -90,6 +90,7 @@ Granted at install, without a prompt:
 | `USE_BIOMETRIC`, `USE_FINGERPRINT` | Whether a fingerprint or face is enrolled, which any app that declares these can ask. The app never shows a biometric prompt for this. |
 | `com.google.android.gms.permission.AD_ID` | Reading the advertising ID. Without it Android 13 and later return an ID of all zeros. The app declares it to show what any app that declares it can read. The ID is displayed on screen and goes nowhere. |
 | `com.google.android.providers.gsf.permission.READ_GSERVICES` | Reading the Google Services Framework ID. |
+| `READ_SYNC_SETTINGS`, `READ_SYNC_STATS` | Whether automatic sync is switched on, and which syncs are running now, which say which accounts and services the phone keeps in step. |
 
 Asked for only when you tap "Grant to reveal" in the section that uses it, and never at start:
 

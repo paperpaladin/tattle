@@ -48,6 +48,9 @@
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
     <!-- The Google Services Framework ID. Absent on phones without Google services. -->
     <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
+    <!-- Whether automatic sync is on, and which syncs are running. Both are normal in the framework manifest. -->
+    <uses-permission android:name="android.permission.READ_SYNC_SETTINGS" />
+    <uses-permission android:name="android.permission.READ_SYNC_STATS" />
 
     <!-- Special access, off until the user turns it on in system settings. Declaring this is what
          lists the app under Usage access. It grants nothing by itself. -->

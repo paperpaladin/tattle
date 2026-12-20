@@ -1,0 +1,74 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.paperpaladin.tattle.providers
+
+import android.accounts.AccountManager
+import android.app.UiModeManager
+import android.app.time.TimeManager
+import android.content.ContentResolver
+import android.content.Context
+import android.view.translation.TranslationManager
+import android.view.translation.TranslationSpec
+import io.github.paperpaladin.tattle.R
+import io.github.paperpaladin.tattle.model.Access
+import io.github.paperpaladin.tattle.model.Field
+import io.github.paperpaladin.tattle.model.FieldValue
+import io.github.paperpaladin.tattle.model.Stability
+import io.github.paperpaladin.tattle.model.field
+
+// Audit rows 31, 32, 76 and 81 (docs/audit-status.md). One line adds this to settingsTabFields():
+//     ... + guarded("settings.wallpaper") { settingsWallpaperFields(context) } + guarded("audit") { settingsAuditRows(context) }
+//
+// UiModeManager.getCustomNightModeStart() and getCustomNightModeEnd() (API 30), TimeManager.getHomeTimeZone()
+// (API 37.2), ContentResolver.getSyncAdapterTypes() and AccountManager.getAccountsByTypeForPackage() have no
+// @RequiresPermission in annotations.zip. getMasterSyncAutomatically() needs READ_SYNC_SETTINGS and
+// getCurrentSyncs() needs READ_SYNC_STATS; both are normal permissions in the framework manifest and are
+// declared in the manifest.
+
+private const val READ_SYNC_SETTINGS = "android.permission.READ_SYNC_SETTINGS"
+private const val READ_SYNC_STATS = "android.permission.READ_SYNC_STATS"
+
+internal fun settingsAuditRows(context: Context): List<Field> {
+    fun s(id: Int) = context.getString(id)
+    val user = Stability.USER_CHANGEABLE
+    return listOf(
+        field("time.night_mode.start", s(R.string.audit_night_start), "UiModeManager.getCustomNightModeStart(), API 30", stability = user, sensitive = true, minSdk = 30) {
+            context.getSystemService(UiModeManager::class.java).customNightModeStart.toString()
+        },
+        field("time.night_mode.end", s(R.string.audit_night_end), "UiModeManager.getCustomNightModeEnd(), API 30", stability = user, sensitive = true, minSdk = 30) {
+            context.getSystemService(UiModeManager::class.java).customNightModeEnd.toString()
+        },
+        field("time.home_zone", s(R.string.audit_home_zone), "TimeManager.getHomeTimeZone(), API 37.2", stability = user, sensitive = true, minSdk = 37) {
+            (context.getSystemService(TimeManager::class.java) ?: error(s(R.string.audit_no_service))).homeTimeZone?.id ?: FieldValue.Unavailable(s(R.string.audit_none))
+        },
+        field("sync.adapter_types", s(R.string.audit_sync_adapters), "ContentResolver.getSyncAdapterTypes()", stability = user, sensitive = true) {
+            ContentResolver.getSyncAdapterTypes().filter { it.isUserVisible }.map { "${it.authority} (${it.accountType})" }
+                .ifEmpty { FieldValue.Unavailable(s(R.string.audit_none)) }
+        },
+        field(
+            "sync.master", s(R.string.audit_sync_master), "ContentResolver.getMasterSyncAutomatically()",
+            access = Access.NormalPermission(READ_SYNC_SETTINGS), stability = user,
+        ) { ContentResolver.getMasterSyncAutomatically() },
+        field(
+            "sync.current", s(R.string.audit_sync_current), "ContentResolver.getCurrentSyncs()",
+            access = Access.NormalPermission(READ_SYNC_STATS), stability = user, sensitive = true,
+        ) {
+            ContentResolver.getCurrentSyncs().map { "${it.authority} (${it.account.type})" }.ifEmpty { FieldValue.Unavailable(s(R.string.audit_none)) }
+        },
+        field(
+            "account.visible_to_package", s(R.string.audit_accounts_for_package),
+            "AccountManager.getAccountsByTypeForPackage(\"com.google\", own package)", stability = user, sensitive = true,
+        ) {
+            val accounts = AccountManager.get(context).getAccountsByTypeForPackage("com.google", context.packageName)
+            if (accounts.isEmpty()) FieldValue.Unavailable(s(R.string.audit_none)) else "${accounts.size} visible to this app"
+        },
+        field(
+            "locale.translation_capabilities", s(R.string.audit_translation), "TranslationManager.getOnDeviceTranslationCapabilities(DATA_FORMAT_TEXT, DATA_FORMAT_TEXT), API 31",
+            stability = user, sensitive = true, minSdk = 31,
+        ) {
+            val manager = context.getSystemService(TranslationManager::class.java) ?: error(s(R.string.audit_no_service))
+            manager.getOnDeviceTranslationCapabilities(TranslationSpec.DATA_FORMAT_TEXT, TranslationSpec.DATA_FORMAT_TEXT)
+                .map { "${it.sourceSpec.locale.toLanguageTag()} to ${it.targetSpec.locale.toLanguageTag()}" }
+                .ifEmpty { FieldValue.Unavailable(s(R.string.audit_none)) }
+        },
+    )
+}

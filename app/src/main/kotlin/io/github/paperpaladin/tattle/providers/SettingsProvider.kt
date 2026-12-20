@@ -31,7 +31,7 @@ fun settingsTabFields(context: Context): List<Field> =
         guarded("role") { settingsRoleFields(context) } +
         guarded("clipboard") { settingsClipboardFields(context) } +
         guarded("account") { settingsAccountFields(context) } +
-        guarded("settings.wallpaper") { settingsWallpaperFields(context) }
+        guarded("settings.wallpaper") { settingsWallpaperFields(context) } + guarded("audit") { settingsAuditRows(context) }
 
 private fun guarded(id: String, build: () -> List<Field>): List<Field> =
     try {
