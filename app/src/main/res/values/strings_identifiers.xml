@@ -140,4 +140,15 @@
     <string name="explain_id_other_installed_packages">The apps this app is allowed to see. The exact set of installed apps is close to unique for each person. Apps that target Android 11 or later see only a filtered list unless they hold the permission to query all packages.</string>
     <string name="id_gsf_no_provider">no provider answered at this address</string>
     <string name="id_gsf_no_row">the provider answered but returned no ID</string>
+
+    <!-- Findings from installing the same code three ways on the Android 10 and Android 16 emulators. -->
+    <string name="id_finding_source">Experiment on the Android 10 and Android 16 emulators, 20 December 2026</string>
+    <string name="id_finding_scope">Finding: what each identifier is tied to</string>
+    <string name="id_finding_scope_text">The same code was installed four times on one emulator: as it is, under a second application ID with the same signing key, under the same application ID with a second signing key, and as it is once more. The rows below say which identifiers changed. The results were the same on Android 10 and Android 16.</string>
+    <string name="id_finding_android_id">Finding: ANDROID_ID follows the signing key</string>
+    <string name="id_finding_android_id_text">Same after a reinstall. Same under a different application ID signed with the same key. Different under the same application ID signed with a different key. So every app from one publisher sees one value, and apps from different publishers see different values.</string>
+    <string name="id_finding_widevine">Finding: the Widevine ID follows the application ID</string>
+    <string name="id_finding_widevine_text">Same after a reinstall. Different under a different application ID. Same when only the signing key changed. So it identifies this phone to one app for as long as the app keeps its name, and reinstalling does not reset it.</string>
+    <string name="id_finding_shared">Finding: what every app sees alike</string>
+    <string name="id_finding_shared_text">The advertising ID and the hardware fingerprint hash were identical in all four installs. The MediaStore version on Android 16 was different in every install, including a plain reinstall.</string>
 </resources>

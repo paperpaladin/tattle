@@ -77,6 +77,19 @@ fun identifierFields(context: Context): List<Field> {
     fun privileged(id: String, label: Int, source: String, stability: Stability, read: () -> Any?) =
         field(id, s(label), source, Access.Shizuku, stability, sensitive = true, read = read)
 
+    // Documented findings, not live reads: what the same code saw when installed under another
+    // applicationId and under another signing key. See scripts and the README for how it was done.
+    val findings = listOf(
+        field("id.finding.scope", s(R.string.id_finding_scope), s(R.string.id_finding_source)) { s(R.string.id_finding_scope_text) },
+        field("id.finding.android_id", s(R.string.id_finding_android_id), s(R.string.id_finding_source)) {
+            s(R.string.id_finding_android_id_text)
+        },
+        field("id.finding.widevine", s(R.string.id_finding_widevine), s(R.string.id_finding_source)) {
+            s(R.string.id_finding_widevine_text)
+        },
+        field("id.finding.shared", s(R.string.id_finding_shared), s(R.string.id_finding_source)) { s(R.string.id_finding_shared_text) },
+    )
+
     val scoped = listOf(
         // Scoped to signing key, user and device since API 26. The debug build has another
         // applicationId and key, so it shows a different value on the same device.
@@ -226,5 +239,5 @@ fun identifierFields(context: Context): List<Field> {
         },
     )
 
-    return scoped + mediaDrmFields(context) + gmsFields(context) + blocked + macs + attestationFields(context) + other
+    return findings + scoped + mediaDrmFields(context) + gmsFields(context) + blocked + macs + attestationFields(context) + other
 }
