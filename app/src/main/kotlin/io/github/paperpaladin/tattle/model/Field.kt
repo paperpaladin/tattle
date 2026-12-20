@@ -101,9 +101,14 @@ fun search(sections: List<Section>, query: String): List<Section> {
 
 /**
  * Fields split into groups by id prefix, in first-seen order, so a long section can be collapsed.
- * The prefix is the first id segment, or the first two when every field shares the first.
+ * The prefix is the first id segment, or the first two when every field shares the first. A group
+ * that is still very large is split by its first two segments.
  */
-fun groupFields(fields: List<Field>): List<Pair<String, List<Field>>> {
-    val depth = if (fields.map { it.id.substringBefore('.') }.distinct().size > 1) 1 else 2
-    return fields.groupBy { it.id.split('.').take(depth).joinToString(".") }.toList()
+fun groupFields(fields: List<Field>, splitAbove: Int = 150): List<Pair<String, List<Field>>> {
+    fun prefix(f: Field, depth: Int) = f.id.split('.').take(depth).joinToString(".")
+    val depth = if (fields.map { prefix(it, 1) }.distinct().size > 1) 1 else 2
+    return fields.groupBy { prefix(it, depth) }.toList().flatMap { (name, group) ->
+        val deeper = group.groupBy { prefix(it, depth + 1) }
+        if (group.size > splitAbove && deeper.size in 2..40) deeper.toList() else listOf(name to group)
+    }
 }
