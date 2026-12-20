@@ -86,4 +86,38 @@
     <string name="net_vpn_always_on">Always-on VPN app</string>
     <string name="net_vpn_always_on_none">not set, or the system hides the setting from apps</string>
     <string name="net_vpn_lockdown">Always-on VPN lockdown</string>
+
+    <!-- Interfaces -->
+    <string name="net_if_explain_label">About network interfaces</string>
+    <string name="explain_net_interfaces">Android hides the hardware (MAC) address of every interface from ordinary apps: getHardwareAddress() returns nothing from Android 11. Until Android 10 a Wi-Fi interface also gave away the MAC inside its IPv6 link-local address, because the address was built from it (EUI-64: the MAC with ff:fe in the middle and one bit flipped). Current Android uses a stable random identifier instead, so these rows normally find none. The list below is empty for this app because it has no INTERNET permission; the interface names and addresses of each network stay readable through ConnectivityManager with only ACCESS_NETWORK_STATE, which is how they are shown for each network above. The hardware address rows are in the identifiers tab.</string>
+    <string name="net_if_list">Interfaces</string>
+    <string name="net_if_via_connectivity">Interface names through ConnectivityManager</string>
+    <string name="net_if_via_connectivity_value">%1$s. These come from LinkProperties and need only ACCESS_NETWORK_STATE, so the missing INTERNET permission does not hide them.</string>
+    <string name="net_if_up">Up</string>
+    <string name="net_if_virtual">Virtual</string>
+    <string name="net_if_loopback">Loopback</string>
+    <string name="net_if_p2p">Point to point</string>
+    <string name="net_if_multicast">Supports multicast</string>
+    <string name="net_if_mtu">MTU</string>
+    <string name="net_if_index">Index</string>
+    <string name="net_if_display_name">Display name</string>
+    <string name="net_if_addresses">Addresses with prefix length</string>
+    <string name="net_if_eui64_none">no link-local IPv6 address on this interface embeds a MAC address</string>
+
+    <!-- Traffic counters -->
+    <string name="net_traffic_explain_label">About traffic counters</string>
+    <string name="explain_net_traffic">The device totals count every app\'s traffic since boot, and any app can read them with no permission. Taken twice, a few seconds apart, they show whether something else is using the network right now. The rows with a loopback interface also count traffic the device sends to itself, which the totals leave out.</string>
+    <string name="net_traffic_unsupported">the system does not keep this counter (TrafficStats.UNSUPPORTED)</string>
+    <string name="net_traffic_total_rx_bytes">Received, all interfaces</string>
+    <string name="net_traffic_total_tx_bytes">Sent, all interfaces</string>
+    <string name="net_traffic_total_rx_packets">Packets received, all interfaces</string>
+    <string name="net_traffic_total_tx_packets">Packets sent, all interfaces</string>
+    <string name="net_traffic_mobile_rx_bytes">Received over mobile data</string>
+    <string name="net_traffic_mobile_tx_bytes">Sent over mobile data</string>
+    <string name="net_traffic_mobile_rx_packets">Packets received over mobile data</string>
+    <string name="net_traffic_mobile_tx_packets">Packets sent over mobile data</string>
+    <string name="net_traffic_uid_rx_bytes">Received by this app</string>
+    <string name="net_traffic_uid_tx_bytes">Sent by this app</string>
+    <string name="net_traffic_uid_rx_packets">Packets received by this app</string>
+    <string name="net_traffic_uid_tx_packets">Packets sent by this app</string>
 </resources>

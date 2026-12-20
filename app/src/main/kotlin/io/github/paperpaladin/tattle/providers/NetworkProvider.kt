@@ -34,7 +34,7 @@ import io.github.paperpaladin.tattle.model.field
  * need them show "Grant to reveal".
  */
 fun networkFields(context: Context): List<Field> =
-    netConnectivityFields(context)
+    netConnectivityFields(context) + netInterfaceFields(context) + netTrafficFields(context)
 
 internal const val NET_STATE = "android.permission.ACCESS_NETWORK_STATE"
 internal const val WIFI_STATE = "android.permission.ACCESS_WIFI_STATE"
