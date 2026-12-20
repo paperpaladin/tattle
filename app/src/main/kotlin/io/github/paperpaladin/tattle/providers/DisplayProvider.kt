@@ -40,7 +40,8 @@ fun displayFields(context: Context): List<Field> {
         val rows = DisplayRows(context, display, displays.size > 1)
         rows.basics() + rows.modes() + rows.hdr() + rows.panel() + rows.productInfo() + rows.window()
     }
-    return managerFields(context, manager, displays) + perDisplay + systemBarFields(context)
+    return managerFields(context, manager, displays) + perDisplay + systemBarFields(context) +
+        foldFields(context) + configurationFields(context)
 }
 
 /** A row with an id under "display." and its label from a string resource. */

@@ -103,4 +103,39 @@
     <string name="dp_resource_missing">this release has no such framework resource</string>
     <string name="dp_window_activity">Bounds and insets of this app\'s own window</string>
     <string name="dp_needs_activity">needs the activity\'s window, and this section is read without one</string>
+
+    <string name="dp_fold_feature">Hinge angle sensor feature</string>
+    <string name="dp_fold_sensor">Hinge angle sensor</string>
+    <string name="dp_fold_no_sensor">this device has no hinge angle sensor</string>
+    <string name="dp_fold_angle">Hinge angle now</string>
+    <string name="dp_fold_needs_listener">a sensor value needs a registered listener, and this section reads one snapshot</string>
+    <string name="dp_fold_states">Device states that count as folded</string>
+    <string name="dp_fold_no_states">the framework lists no folded states</string>
+    <string name="dp_fold_posture">Fold posture and hinge position</string>
+    <string name="dp_fold_needs_library">only available through the androidx.window library, which this app does not include</string>
+
+    <string name="dp_config_screen_size">Screen size class</string>
+    <string name="dp_config_screen_long">Long screen</string>
+    <string name="dp_config_screen_round">Round screen</string>
+    <string name="dp_config_layout_direction">Layout direction</string>
+    <string name="dp_config_smallest_width">Smallest screen width</string>
+    <string name="dp_config_width">Screen width</string>
+    <string name="dp_config_height">Screen height</string>
+    <string name="dp_config_density">Configuration density</string>
+    <string name="dp_config_font_scale">Font scale</string>
+    <string name="dp_config_font_weight">Font weight adjustment (bold text)</string>
+    <string name="dp_config_night">Night mode active</string>
+    <string name="dp_config_ui_type">UI mode type</string>
+    <string name="dp_config_wide_gamut">Screen colour mode, wide gamut</string>
+    <string name="dp_config_hdr">Screen colour mode, HDR</string>
+    <string name="dp_config_touchscreen">Touchscreen type</string>
+    <string name="dp_config_keyboard">Keyboard type</string>
+    <string name="dp_config_keyboard_hidden">Keyboard hidden</string>
+    <string name="dp_config_hard_keyboard_hidden">Hardware keyboard hidden</string>
+    <string name="dp_config_navigation">Navigation method</string>
+    <string name="dp_config_navigation_hidden">Navigation hidden</string>
+    <string name="dp_config_orientation">Orientation</string>
+    <string name="dp_config_mcc">Mobile country code</string>
+    <string name="dp_config_mnc">Mobile network code</string>
+    <string name="dp_config_no_operator">0, no SIM operator in the configuration</string>
 </resources>
