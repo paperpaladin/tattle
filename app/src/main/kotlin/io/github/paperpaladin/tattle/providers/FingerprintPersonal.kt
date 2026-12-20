@@ -38,7 +38,7 @@ import java.net.NetworkInterface
 
 internal fun personalFields(context: Context): List<Field> =
     ringtoneFields(context) + appFields(context) + imeFields(context) + fontFields(context) +
-        accessibilityFields(context)
+        accessibilityFields(context) + wallpaperFields(context)
 
 private fun ringtoneFields(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
@@ -177,4 +177,53 @@ private fun accessibilityFields(context: Context): List<Field> {
             it.id to "feedback ${AccessibilityServiceInfo.feedbackTypeToString(it.feedbackType)}"
         }
     }
+}
+
+private fun hex(colour: Int): String = "#%08x".format(colour)
+
+/**
+ * The wallpaper image itself needs a permission. Its dominant colours, its change counter
+ * and the Material You palette derived from it do not, according to the reference.
+ */
+private fun wallpaperFields(context: Context): List<Field> {
+    fun s(id: Int) = context.getString(id)
+    val manager = WallpaperManager.getInstance(context)
+    val kinds = listOf(
+        Triple("system", WallpaperManager.FLAG_SYSTEM, R.string.fp_wallpaper_home),
+        Triple("lock", WallpaperManager.FLAG_LOCK, R.string.fp_wallpaper_lock),
+    )
+    return kinds.flatMap { (key, flag, label) ->
+        val name = "FLAG_${key.uppercase()}"
+        listOf(
+            // The reference warns that this call goes through IPC and can take a while.
+            field(
+                "fp.wallpaper.colours.$key", context.getString(R.string.fp_wallpaper_colours, s(label)),
+                "WallpaperManager.getWallpaperColors($name)", stability = Stability.USER_CHANGEABLE, sensitive = true, minSdk = 27,
+            ) {
+                val colours = withTimeout { manager.getWallpaperColors(flag) } ?: return@field FieldValue.Unavailable(s(R.string.fp_wallpaper_none))
+                listOfNotNull(colours.primaryColor, colours.secondaryColor, colours.tertiaryColor).joinToString(", ") { hex(it.toArgb()) }
+            },
+            // A counter that goes up each time a wallpaper is set. A negative value means none is set for this kind.
+            field(
+                "fp.wallpaper.id.$key", context.getString(R.string.fp_wallpaper_id, s(label)),
+                "WallpaperManager.getWallpaperId($name)", stability = Stability.USER_CHANGEABLE, sensitive = true,
+            ) { manager.getWallpaperId(flag) },
+        )
+    } + listOf(
+        // Null for a static image. On Android 14 and later the live wallpaper's package must be visible to the caller.
+        field(
+            "fp.wallpaper.live", s(R.string.fp_wallpaper_live), "WallpaperManager.getWallpaperInfo()",
+            stability = Stability.USER_CHANGEABLE, sensitive = true,
+        ) { manager.wallpaperInfo?.component?.flattenToShortString() ?: FieldValue.Unavailable(s(R.string.fp_wallpaper_static)) },
+        field(
+            "fp.wallpaper.dynamic_colours", s(R.string.fp_wallpaper_dynamic),
+            "Context.getColor(android.R.color.system_accent1_500, system_accent2_500, system_accent3_500, system_neutral1_500)",
+            stability = Stability.USER_CHANGEABLE, sensitive = true, minSdk = 31,
+        ) {
+            listOf(
+                android.R.color.system_accent1_500, android.R.color.system_accent2_500,
+                android.R.color.system_accent3_500, android.R.color.system_neutral1_500,
+            ).joinToString(", ") { hex(context.getColor(it)) }
+        },
+    )
 }
