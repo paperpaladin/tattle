@@ -144,4 +144,11 @@
     <string name="audio_sur_truehd">Dolby TrueHD over HDMI</string>
     <string name="audio_sur_dts">DTS formats over HDMI</string>
     <string name="audio_sur_enabled">Surround formats switched on</string>
+
+    <!-- Effects -->
+    <string name="audio_fx_count">Audio effects installed</string>
+    <string name="audio_fx_hash">Hash of the effect list</string>
+    <string name="audio_fx_effect">Effect</string>
+    <string name="audio_fx_unnamed_type">unlisted type</string>
+    <string name="audio_fx_value">type %1$s (%2$s), uuid %3$s, implementor %4$s, connect mode %5$s</string>
 </resources>
