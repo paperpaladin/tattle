@@ -18,12 +18,19 @@ class ProvidersSmokeTest {
         val sections = loadSections(context)
         assertTrue(sections.isNotEmpty())
         val ids = HashSet<String>()
+        // Logged in batches: Android throttles an app that writes thousands of single lines.
+        val batch = StringBuilder()
         for (section in sections) for (field in section.fields) {
             val text = field.value.text(context.resources)
-            Log.i("TattleSmoke", "${field.id}=$text") // read back by scripts/emulator-matrix.sh
+            batch.append(field.id).append('=').append(text.take(300).replace('\n', ' ')).append('\n')
+            if (batch.length > 3000) {
+                Log.i("TattleSmoke", batch.toString()) // read back by scripts/emulator-matrix.sh
+                batch.setLength(0)
+            }
             assertTrue("blank value: ${field.id}", text.isNotBlank())
             assertTrue("blank label: ${field.id}", field.label.isNotBlank())
             assertTrue("duplicate id: ${field.id}", ids.add(field.id))
         }
+        Log.i("TattleSmoke", batch.toString())
     }
 }
