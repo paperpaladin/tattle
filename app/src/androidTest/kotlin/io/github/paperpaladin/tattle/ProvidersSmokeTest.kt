@@ -32,6 +32,8 @@ class ProvidersSmokeTest {
                 batch.setLength(0)
             }
             if (text.isBlank()) problems += "blank value: ${field.id}"
+            // A provider that fails outside a read leaves this one row in place of its whole section.
+            if (field.id.endsWith(".provider")) problems += "section failed: ${field.id}: $text"
             if (field.label.isBlank()) problems += "blank label: ${field.id}"
             if (!ids.add(field.id)) problems += "duplicate id: ${field.id}"
         }
