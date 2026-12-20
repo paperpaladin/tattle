@@ -32,6 +32,10 @@ Every value is one record with the same parts:
 
 Tap a row to see these details. Long-press a row to copy its value. Long sections are split into groups that open when tapped. A row that needs a permission shows a "Grant to reveal" button.
 
+## Export
+
+Export writes what the app shows to one JSON, Markdown or HTML file. Identifiers and personal values are replaced by a marker unless you choose the full export, and the list of installed apps is left out unless you ask for it. The file is saved where you choose through the system file picker, or handed to another app through the share sheet. The app itself cannot send it anywhere.
+
 ## Network access
 
 The app does not declare the INTERNET permission, so it cannot send anything anywhere. The build checks this: `scripts/check-manifest.sh` fails if the merged release manifest asks for it.
