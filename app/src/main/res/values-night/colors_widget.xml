@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <!-- The Material 3 baseline dark roles. See values/colors_widget.xml. -->
+    <color name="widget_container">#FF211F26</color>
+    <color name="widget_on_surface">#FFE6E0E9</color>
+    <color name="widget_on_surface_variant">#FFCAC4D0</color>
+    <color name="widget_primary">#FFD0BCFF</color>
+    <color name="widget_tile">#FF4A4458</color>
+    <color name="widget_on_tile">#FFE8DEF8</color>
+    <color name="widget_track">#FF49454F</color>
+</resources>

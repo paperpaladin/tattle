@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <!-- Before Android 12 the launcher gives no radius, so the widget rounds itself. -->
+    <dimen name="widget_radius">24dp</dimen>
+</resources>

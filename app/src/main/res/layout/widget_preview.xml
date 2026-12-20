@@ -1,24 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- The picker preview on Android 12 and later. It uses the widget's own shape and colours. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/widget_preview_background"
-    android:gravity="center"
+    android:background="@drawable/widget_surface"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/widget_label_battery"
+        android:textColor="@color/widget_on_surface_variant"
+        android:textSize="12sp" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/widget_preview_battery"
-        android:textColor="@color/widget_preview_text"
-        android:textSize="28sp" />
+        android:textColor="@color/widget_on_surface"
+        android:textSize="32sp" />
+
+    <ProgressBar
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:max="100"
+        android:progress="87"
+        android:progressBackgroundTint="@color/widget_track"
+        android:progressTint="@color/widget_primary" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
         android:text="@string/widget_preview_detail"
-        android:textColor="@color/widget_preview_text"
-        android:textSize="12sp" />
+        android:textColor="@color/widget_on_surface_variant"
+        android:textSize="14sp" />
 </LinearLayout>
