@@ -1,0 +1,102 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// DEPRECATION: getInstallerPackageName() and getExternalStorageDirectory() are the calls on older releases.
+// InlinedApi: the newer permission names are plain strings.
+@file:Suppress("DEPRECATION", "InlinedApi")
+
+package io.github.paperpaladin.tattle.providers
+
+import android.Manifest
+import android.content.Context
+import android.os.Build
+import android.os.Debug
+import android.os.Environment
+import android.os.Process
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyProperties
+import io.github.paperpaladin.tattle.R
+import io.github.paperpaladin.tattle.model.Access
+import io.github.paperpaladin.tattle.model.Field
+import io.github.paperpaladin.tattle.model.FieldValue
+import io.github.paperpaladin.tattle.model.Stability
+import io.github.paperpaladin.tattle.model.field
+import java.io.File
+import java.security.KeyPairGenerator
+import java.security.KeyStore
+import java.time.Instant
+import java.util.UUID
+
+// Identifiers an app can make for itself, and what an app can tell about its own install and
+// the process it runs in. Tattle stores nothing: each probe below creates its test object,
+// reads it back and deletes it within the same read.
+
+private const val PROBE_ALIAS = "tattle_fingerprint_probe"
+private const val PROBE_FILE = "tattle_fingerprint_probe.tmp"
+
+internal fun instanceFields(context: Context): List<Field> = selfMadeFields(context)
+
+/** Writes a random value to a file, reads it back and deletes the file. Throws if any step fails. */
+private fun fileProbe(directory: File?): String {
+    val file = File(directory ?: error("no such directory on this device"), PROBE_FILE)
+    val written = UUID.randomUUID().toString()
+    try {
+        file.writeText(written)
+        check(file.readText() == written) { "the value read back differs" }
+    } finally {
+        file.delete()
+    }
+    return "possible: a test file was written, read back and deleted in ${file.parent}"
+}
+
+private fun selfMadeFields(context: Context): List<Field> {
+    fun s(id: Int) = context.getString(id)
+    return listOf(
+        // A key pair in the Android Keystore belongs to this app's UID. It cannot be exported,
+        // and its public key works as an ID. The key is expected to last until the app is uninstalled.
+        field(
+            "fp.instance.keystore_key", s(R.string.fp_instance_keystore),
+            "KeyPairGenerator.getInstance(\"EC\", \"AndroidKeyStore\"), then KeyStore.deleteEntry()", stability = Stability.PER_INSTALL,
+        ) {
+            withTimeout(5) {
+                val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+                try {
+                    val generator = KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_EC, "AndroidKeyStore")
+                    generator.initialize(
+                        KeyGenParameterSpec.Builder(PROBE_ALIAS, KeyProperties.PURPOSE_SIGN).setDigests(KeyProperties.DIGEST_SHA256).build(),
+                    )
+                    val id = sha256Hex(generator.generateKeyPair().public.encoded)
+                    "possible: a test key was made and deleted. Its public key hash was $id, and a kept key would give the same hash until uninstall"
+                } finally {
+                    store.deleteEntry(PROBE_ALIAS)
+                }
+            }
+        },
+        // What the Android identifier guidance recommends: a random ID in the app's private files.
+        field(
+            "fp.instance.private_file", s(R.string.fp_instance_private_file), "UUID.randomUUID() in a file under Context.getFilesDir()",
+            stability = Stability.PER_INSTALL,
+        ) { fileProbe(context.filesDir) },
+        // On shared storage, but inside the app's own directory, which is removed on uninstall.
+        field(
+            "fp.instance.external_app_file", s(R.string.fp_instance_external_file),
+            "UUID.randomUUID() in a file under Context.getExternalFilesDir(null)", stability = Stability.PER_INSTALL,
+        ) { fileProbe(context.getExternalFilesDir(null)) },
+        // The old way to survive an uninstall: a file at the top of shared storage. It needed
+        // WRITE_EXTERNAL_STORAGE up to Android 10. With scoped storage (targetSdk 30 or later on
+        // Android 11 or later) only all-files access allows it, so here the write is expected to fail.
+        field(
+            "fp.instance.shared_storage_file", s(R.string.fp_instance_shared_file),
+            "UUID.randomUUID() in a file under Environment.getExternalStorageDirectory()",
+            if (Build.VERSION.SDK_INT >= 30) Access.SpecialAccess(Manifest.permission.MANAGE_EXTERNAL_STORAGE)
+            else Access.RuntimePermission(Manifest.permission.WRITE_EXTERNAL_STORAGE),
+            Stability.UNTIL_FACTORY_RESET,
+        ) { fileProbe(Environment.getExternalStorageDirectory()) },
+        // Not attempted: it would put a real file among the user's downloads or pictures, and
+        // the delete could fail. A file added through MediaStore needs no permission to write,
+        // stays after an uninstall, and can be read again after a reinstall once the user grants
+        // media access.
+        field(
+            "fp.instance.media_store_file", s(R.string.fp_instance_media_file), "ContentResolver.insert(MediaStore.Images or MediaStore.Downloads)",
+            Access.RuntimePermission(Manifest.permission.READ_MEDIA_IMAGES), Stability.UNTIL_FACTORY_RESET,
+        ) { FieldValue.Unavailable(s(R.string.fp_instance_media_reason)) },
+    )
+}
