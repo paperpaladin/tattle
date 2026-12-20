@@ -1,0 +1,66 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.paperpaladin.tattle.elevated
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class ElevatedParsersSystemTest {
+    private val first = """
+        cpu  1000 0 500 8000 500 0 0 0 0 0
+        cpu0 400 0 200 4000 400 0 0 0 0 0
+        cpu1 600 0 300 4000 100 0 0 0 0 0
+        intr 123456 0 0
+    """.trimIndent()
+    private val second = """
+        cpu  1100 0 600 8100 500 0 0 0 0 0
+        cpu0 450 0 250 4050 400 0 0 0 0 0
+        cpu1 650 0 350 4050 100 0 0 0 0 0
+    """.trimIndent()
+
+    @Test
+    fun procStatGivesBusyAndTotalPerLine() {
+        val rows = parseProcStat(first)
+        assertEquals(listOf("cpu", "cpu0", "cpu1"), rows.map { it.name })
+        assertEquals(CpuTicks("cpu", 1500, 10000), rows[0])
+    }
+
+    @Test
+    fun loadIsBusyOverTotalBetweenTwoReads() {
+        val load = cpuLoad(parseProcStat(first), parseProcStat(second))
+        assertEquals(0.5, load["cpu"]!!, 1e-9) // 200 busy of 400
+        assertEquals(0.5, load["cpu0"]!!, 1e-9) // 100 of 200
+    }
+
+    @Test
+    fun aCounterThatWentBackwardsOrDidNotMoveGivesNoLoad() {
+        val load = cpuLoad(parseProcStat(second), parseProcStat(first))
+        assertNull(load["cpu"])
+        assertNull(cpuLoad(parseProcStat(first), parseProcStat(first))["cpu"])
+    }
+
+    @Test
+    fun thermalPairsTypeWithTemperatureAndScalesMillidegrees() {
+        val zones = parseThermal(
+            "zone thermal_zone0 cpu-1-0\ntemp thermal_zone0 42500\nzone thermal_zone1 battery\ntemp thermal_zone1 31.5\n" +
+                "zone thermal_zone2 gpu\ntemp thermal_zone2 \n",
+        )
+        assertEquals(
+            listOf(ThermalZone("thermal_zone0", "cpu-1-0", 42.5), ThermalZone("thermal_zone1", "battery", 31.5), ThermalZone("thermal_zone2", "gpu", null)),
+            zones,
+        )
+    }
+
+    @Test
+    fun psSkipsTheHeaderAndKeepsNamesWithSpaces() {
+        val rows = parsePs("  PID USER  RSS NAME\n    1 root  2048 init\n 1234 u0_a12 90000 com.example app\nbad line\n")
+        assertEquals(listOf(ProcessRow(1, "root", 2048, "init"), ProcessRow(1234, "u0_a12", 90000, "com.example app")), rows)
+        assertEquals(listOf(1234), topByRss(rows, 1).map { it.pid })
+    }
+
+    @Test
+    fun firstLinesCountsAllLines() {
+        assertEquals("a\nb" to 4, firstLines("a\nb\nc\nd\n", 2))
+        assertEquals("" to 0, firstLines("", 5))
+    }
+}
