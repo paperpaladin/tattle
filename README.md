@@ -33,6 +33,8 @@ Granted at install, without a prompt:
 | Permission | Why |
 |---|---|
 | `QUERY_ALL_PACKAGES` | The app inventory is a feature, and it is how the app tells whether Google Play services is installed. |
+| `ACCESS_NETWORK_STATE` | The list of networks with their capabilities, addresses and DNS servers, the data saver state, and the mobile data switches. |
+| `READ_BASIC_PHONE_STATE` | Network type, SIM card details and similar values. Android has granted this silently since version 13, so the app shows what it unlocks. |
 | `ACCESS_WIFI_STATE` | Wi-Fi state. Without it the Wi-Fi MAC read fails outright and you cannot see the placeholder address an ordinary app is given. |
 | `BLUETOOTH` (Android 11 and earlier only) | The Bluetooth adapter name on those versions. |
 | `USE_BIOMETRIC`, `USE_FINGERPRINT` | Whether a fingerprint or face is enrolled, which any app that declares these can ask. The app never shows a biometric prompt for this. |
@@ -45,6 +47,9 @@ Asked for only when you tap "Grant to reveal" in the section that uses it, and n
 |---|---|
 | `BLUETOOTH_CONNECT` | The Bluetooth adapter name on Android 12 and later. |
 | `READ_PHONE_NUMBERS` | The phone number of each SIM. |
+| `READ_PHONE_STATE` | SIM subscriptions, service state, voicemail number and other carrier details. |
+| `ACCESS_FINE_LOCATION` | The Wi-Fi network name and access point, Wi-Fi scan results and nearby cell towers. Android treats these as location data. The app does not read your position. |
+| `NEARBY_WIFI_DEVICES` | The list of usable Wi-Fi channels. Declared with `neverForLocation`. |
 | `CAMERA` | The camera details Android hides until it is granted. The section reads camera descriptions only and never opens a camera. |
 | `ACTIVITY_RECOGNITION` | The step counter and step detector readings. |
 | `BODY_SENSORS` (Android 15 and earlier), `android.permission.health.READ_HEART_RATE` (Android 16 and later) | The heart rate sensor reading, on devices that have one. |
