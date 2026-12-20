@@ -66,7 +66,7 @@ private fun selfMadeFields(context: Context): List<Field> {
                     val id = sha256Hex(generator.generateKeyPair().public.encoded)
                     "possible: a test key was made and deleted. Its public key hash was $id, and a kept key would give the same hash until uninstall"
                 } finally {
-                    store.deleteEntry(PROBE_ALIAS)
+                    if (store.containsAlias(PROBE_ALIAS)) store.deleteEntry(PROBE_ALIAS)
                 }
             }
         },

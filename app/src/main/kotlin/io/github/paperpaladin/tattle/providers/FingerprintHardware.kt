@@ -95,10 +95,10 @@ private fun memoryFields(context: Context): List<Field> {
             "fp.cpu.max_freqs", s(R.string.fp_cpu_max_freqs), "/sys/devices/system/cpu/cpu*/cpufreq/cpuinfo_max_freq",
             stability = Stability.PERMANENT_HARDWARE,
         ) {
-            FieldValue.Ok(
-                (0 until cores).joinToString(", ") { File("/sys/devices/system/cpu/cpu$it/cpufreq/cpuinfo_max_freq").readText().trim() },
-                "kHz",
-            )
+            // A core that is offline has no cpufreq directory. The row only fails if no core can be read.
+            val reads = (0 until cores).map { runCatching { File("/sys/devices/system/cpu/cpu$it/cpufreq/cpuinfo_max_freq").readText().trim() } }
+            if (reads.none { it.isSuccess }) reads.first().getOrThrow()
+            FieldValue.Ok(reads.joinToString(", ") { it.getOrDefault("unreadable") }, "kHz")
         },
     )
 }

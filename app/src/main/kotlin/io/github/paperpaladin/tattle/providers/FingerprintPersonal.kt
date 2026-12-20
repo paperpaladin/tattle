@@ -273,14 +273,14 @@ private fun telephonyFields(context: Context): List<Field> {
         stability = Stability.USER_CHANGEABLE, sensitive = true,
     ) { read() ?: FieldValue.Unavailable(context.getString(R.string.fp_not_reported)) }
     return listOf(
-        row("sim_operator", R.string.fp_tel_sim_operator, "getSimOperator") { telephony.simOperator.ifEmpty { null } },
-        row("sim_operator_name", R.string.fp_tel_sim_operator_name, "getSimOperatorName") { telephony.simOperatorName.ifEmpty { null } },
-        row("sim_country", R.string.fp_tel_sim_country, "getSimCountryIso") { telephony.simCountryIso.ifEmpty { null } },
-        row("network_operator", R.string.fp_tel_network_operator, "getNetworkOperator") { telephony.networkOperator.ifEmpty { null } },
+        row("sim_operator", R.string.fp_tel_sim_operator, "getSimOperator") { telephony.simOperator?.ifEmpty { null } },
+        row("sim_operator_name", R.string.fp_tel_sim_operator_name, "getSimOperatorName") { telephony.simOperatorName?.ifEmpty { null } },
+        row("sim_country", R.string.fp_tel_sim_country, "getSimCountryIso") { telephony.simCountryIso?.ifEmpty { null } },
+        row("network_operator", R.string.fp_tel_network_operator, "getNetworkOperator") { telephony.networkOperator?.ifEmpty { null } },
         row("network_operator_name", R.string.fp_tel_network_operator_name, "getNetworkOperatorName") {
-            telephony.networkOperatorName.ifEmpty { null }
+            telephony.networkOperatorName?.ifEmpty { null }
         },
-        row("network_country", R.string.fp_tel_network_country, "getNetworkCountryIso") { telephony.networkCountryIso.ifEmpty { null } },
+        row("network_country", R.string.fp_tel_network_country, "getNetworkCountryIso") { telephony.networkCountryIso?.ifEmpty { null } },
         row("phone_type", R.string.fp_tel_phone_type, "getPhoneType") { telephony.phoneType },
         row("sim_state", R.string.fp_tel_sim_state, "getSimState") { telephony.simState },
         row("carrier_id", R.string.fp_tel_carrier_id, "getSimCarrierId, getSimCarrierIdName") {
