@@ -15,6 +15,7 @@ import java.io.IOException
 // None of these reads is tied to a permission.
 
 private const val POWER_SUPPLY = "/sys/class/power_supply"
+private const val THERMAL = "/sys/class/thermal"
 
 private fun names(path: String): List<String> =
     File(path).list()?.sorted() ?: throw IOException("list() returned null: not a directory, or not readable")
@@ -53,4 +54,22 @@ internal fun powerSupplyFields(): List<Field> {
         fileRow("battery.sysfs.battery.charge_full_design", "$battery/charge_full_design", "µAh", Stability.PERMANENT_HARDWARE) +
         // Rises slowly over the battery's life; PERMANENT_HARDWARE is the nearest Stability value.
         fileRow("battery.sysfs.battery.cycle_count", "$battery/cycle_count", stability = Stability.PERMANENT_HARDWARE)
+}
+
+/** `/sys/class/thermal`: the listing, then one row per thermal zone with its type and temperature. */
+// Later milestone: `dumpsys thermalservice` through Shizuku, for the zones closed to apps.
+internal fun thermalZoneFields(): List<Field> {
+    val listing = runCatching { names(THERMAL) }
+    // Zone 0 is tried by name when the listing is refused, so there is always one direct attempt.
+    val zones = listing.getOrDefault(emptyList()).mapNotNull(BatteryLogic::thermalZoneIndex).sorted().ifEmpty { listOf(0) }
+    return listOf(listingRow("thermal.sysfs", THERMAL, listing)) + zones.map { index ->
+        val zone = "$THERMAL/thermal_zone$index"
+        // The label is the zone's type (for example "battery" or "cpu-0-0-usr") when that file opens.
+        val type = runCatching { File("$zone/type").readText().trim() }.getOrNull().orEmpty().ifEmpty { "thermal_zone$index" }
+        field("thermal.zone.$index", type, "$zone/type, $zone/temp") {
+            val text = File("$zone/temp").readText().trim()
+            BatteryLogic.thermalZoneCelsius(text)?.let { FieldValue.Ok(BatteryLogic.oneDecimal(it), "°C (raw $text)") }
+                ?: FieldValue.Unavailable("not a number: $text")
+        }
+    }
 }
