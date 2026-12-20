@@ -37,9 +37,9 @@ fun cpuLoad(before: List<CpuTicks>, after: List<CpuTicks>): Map<String, Double?>
 data class ThermalZone(val zone: String, val type: String, val celsius: Double?)
 
 /**
- * Parses the output of one shell command that prints, for each zone, a line "zone <name> <type>" and then
- * "temp <name> <value>": `for z in /sys/class/thermal/thermal_zone*; do echo "zone ${z##*/} $(cat $z/type)";
- * echo "temp ${z##*/} $(cat $z/temp)"; done`. The kernel reports millidegrees; values above 1000 are divided.
+ * Parses the output of one shell command that prints, for each zone directory under /sys/class/thermal, a line
+ * "zone NAME TYPE" and a line "temp NAME VALUE" (the command is in ElevatedRowsSystem.kt). The kernel reports
+ * millidegrees; values of 1000 or more are divided.
  */
 fun parseThermal(text: String): List<ThermalZone> {
     val types = LinkedHashMap<String, String>()

@@ -28,8 +28,8 @@ class ElevatedParsersSystemTest {
     @Test
     fun loadIsBusyOverTotalBetweenTwoReads() {
         val load = cpuLoad(parseProcStat(first), parseProcStat(second))
-        assertEquals(0.5, load["cpu"]!!, 1e-9) // 200 busy of 400
-        assertEquals(0.5, load["cpu0"]!!, 1e-9) // 100 of 200
+        assertEquals(2.0 / 3, load["cpu"]!!, 1e-9) // 200 busy of 300
+        assertEquals(2.0 / 3, load["cpu0"]!!, 1e-9) // 100 of 150
     }
 
     @Test
