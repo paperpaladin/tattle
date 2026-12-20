@@ -2,6 +2,8 @@
 package io.github.paperpaladin.tattle.providers
 
 import android.content.Context
+import android.os.SystemClock
+import android.util.Log
 import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.model.Field
 import io.github.paperpaladin.tattle.model.FieldValue
@@ -44,10 +46,13 @@ fun loadSections(context: Context, onSection: (Section) -> Unit = {}): List<Sect
 
 // Each read already catches its own failure. This catches a provider that fails outside a read.
 private fun section(context: Context, id: String, title: Int, provider: (Context) -> List<Field>): Section {
+    val started = SystemClock.elapsedRealtime()
     val fields = try {
         provider(context)
     } catch (t: Throwable) {
         listOf(Field("$id.provider", context.getString(R.string.provider_failed), FieldValue.Blocked(t.toString()), id))
     }
+    // How long each section takes, for finding slow ones. No field values are logged.
+    Log.d("TattleTiming", "$id ${SystemClock.elapsedRealtime() - started} ms, ${fields.size} fields")
     return Section(id, context.getString(title), fields)
 }
