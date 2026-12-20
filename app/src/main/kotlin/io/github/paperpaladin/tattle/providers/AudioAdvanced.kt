@@ -17,8 +17,13 @@ import io.github.paperpaladin.tattle.model.field
 private val audioMediaAttributes: AudioAttributes = AudioAttributes.Builder()
     .setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
 
-private fun audioFormatOf(encoding: Int, rate: Int, mask: Int): AudioFormat =
+// Null when this Android release does not know the encoding: the builder throws "Invalid encoding"
+// for one added later, as seen with Opus on Android 10 and E-AC3-JOC on Android 8.
+private fun audioFormatOf(encoding: Int, rate: Int, mask: Int): AudioFormat? = try {
     AudioFormat.Builder().setEncoding(encoding).setSampleRate(rate).setChannelMask(mask).build()
+} catch (e: IllegalArgumentException) {
+    null
+}
 
 private fun audioFormatName(f: AudioFormat) = audioFormatText(f.sampleRate, f.channelMask, f.encoding, true)
 
@@ -26,7 +31,7 @@ private fun audioFormatId(f: AudioFormat) = audioEncodingName(f.encoding).lowerc
 
 /** Formats the spatializer is asked about: plain PCM at three layouts, then the Dolby formats. */
 private val audioSpatialFormats: List<AudioFormat> by lazy {
-    listOf(
+    listOfNotNull(
         audioFormatOf(AudioFormat.ENCODING_PCM_16BIT, 48000, AudioFormat.CHANNEL_OUT_STEREO),
         audioFormatOf(AudioFormat.ENCODING_PCM_16BIT, 48000, AudioFormat.CHANNEL_OUT_5POINT1),
         audioFormatOf(AudioFormat.ENCODING_PCM_16BIT, 48000, AudioFormat.CHANNEL_OUT_7POINT1_SURROUND),
@@ -37,7 +42,7 @@ private val audioSpatialFormats: List<AudioFormat> by lazy {
 
 /** Compressed formats a player might hand to a hardware decoder, for the offload and direct playback questions. */
 private val audioOffloadFormats: List<AudioFormat> by lazy {
-    listOf(
+    listOfNotNull(
         audioFormatOf(AudioFormat.ENCODING_MP3, 44100, AudioFormat.CHANNEL_OUT_STEREO),
         audioFormatOf(AudioFormat.ENCODING_AAC_LC, 48000, AudioFormat.CHANNEL_OUT_STEREO),
         audioFormatOf(AudioFormat.ENCODING_OPUS, 48000, AudioFormat.CHANNEL_OUT_STEREO),
@@ -47,7 +52,7 @@ private val audioOffloadFormats: List<AudioFormat> by lazy {
 }
 
 private val audioDirectFormats: List<AudioFormat> by lazy {
-    listOf(
+    listOfNotNull(
         audioFormatOf(AudioFormat.ENCODING_AC3, 48000, AudioFormat.CHANNEL_OUT_5POINT1),
         audioFormatOf(AudioFormat.ENCODING_E_AC3, 48000, AudioFormat.CHANNEL_OUT_5POINT1),
         audioFormatOf(AudioFormat.ENCODING_E_AC3_JOC, 48000, AudioFormat.CHANNEL_OUT_5POINT1),
