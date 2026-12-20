@@ -30,6 +30,8 @@ class ProvidersSmokeTest {
             if (batch.length > 3000) {
                 Log.i("TattleSmoke", batch.toString()) // read back by scripts/emulator-matrix.sh
                 batch.setLength(0)
+                // Android 10 drops lines from an app that logs this much at full speed.
+                Thread.sleep(15)
             }
             if (text.isBlank()) problems += "blank value: ${field.id}"
             // A provider that fails outside a read leaves this one row in place of its whole section.
