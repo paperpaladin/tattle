@@ -84,9 +84,13 @@ internal fun CameraRows.permissionRows(): List<Field> {
     return listOf(list) + perKey
 }
 
-/** Names of the keys that need CAMERA, or an empty set where the call does not exist or fails. */
-internal fun cameraHiddenKeyNames(chars: CameraCharacteristics): Set<String> =
-    if (android.os.Build.VERSION.SDK_INT >= 29) {
+/**
+ * Names of the keys that need CAMERA, or an empty set where the call does not exist or fails.
+ * Seen on a Galaxy Note9 with Android 10: the call lists 74 keys before CAMERA is granted and none
+ * after, so the list seen before the grant is kept, under `cameraKey`, to tag the same rows afterwards.
+ */
+internal fun cameraHiddenKeyNames(chars: CameraCharacteristics, cameraKey: String): Set<String> {
+    val now = if (android.os.Build.VERSION.SDK_INT >= 29) {
         try {
             chars.keysNeedingPermission.map { it.name }.toSet()
         } catch (t: Throwable) {
@@ -95,7 +99,14 @@ internal fun cameraHiddenKeyNames(chars: CameraCharacteristics): Set<String> =
     } else {
         emptySet()
     }
+    if (now.isNotEmpty()) hiddenSeen[cameraKey] = now
+    return now.ifEmpty { hiddenSeen[cameraKey] ?: emptySet() }
+}
+
+// ponytail: kept in memory only, so an app started with CAMERA already granted cannot tell which
+// keys were gated. Persisting the names would fix that, at the cost of the app storing something.
+private val hiddenSeen = java.util.concurrent.ConcurrentHashMap<String, Set<String>>()
 
 @androidx.annotation.RequiresApi(29)
 private fun cameraHiddenKey(chars: CameraCharacteristics, name: String): CameraCharacteristics.Key<*> =
-    chars.keysNeedingPermission.first { it.name == name }
+    (chars.keysNeedingPermission + chars.keys).first { it.name == name }

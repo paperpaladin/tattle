@@ -60,7 +60,7 @@ fun cameraFields(context: Context): List<Field> {
     fields += cameraDiscoveryFields(context, manager, listed, loaded, physicalOf, probe)
 
     fun group(id: String, prefix: String, tag: String, chars: CameraCharacteristics, withMedia: Boolean) {
-        val r = CameraRows(context, prefix, tag, chars, cameraHiddenKeyNames(chars), granted)
+        val r = CameraRows(context, prefix, tag, chars, cameraHiddenKeyNames(chars, prefix), granted)
         fields += r.identityRows() + r.sensorRows() + r.colorCalibrationRows() + r.lensRows() + r.calibrationRows() +
             r.flashRows() + r.controlRows() + r.requestRows() + r.streamRows() + r.keyRows() + r.permissionRows()
         if (withMedia) fields += r.extensionRows(manager, id) + r.profileRows(id)
