@@ -36,7 +36,7 @@ import kotlin.math.min
 
 internal fun hardwareFields(context: Context): List<Field> =
     displayFields(context) + memoryFields(context) + sensorFields(context) + cameraFields(context) +
-        codecFields(context) + inputFields(context) + audioFields(context) + batteryFields(context)
+        codecFields(context) + inputFields(context) + audioFields(context) + batteryFields(context) + storageFields(context)
 
 private fun displayFields(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
@@ -244,4 +244,19 @@ private fun batteryFields(context: Context): List<Field> {
             }
         },
     )
+}
+
+// The UUID of a removable volume is the file system's serial number. It stays the same until
+// the card is formatted, and it is readable with no permission.
+private fun storageFields(context: Context): List<Field> = listRows(
+    "fp.storage.volumes", context.getString(R.string.fp_storage_volumes),
+    "StorageManager.getStorageVolumes(): getDescription(), getUuid(), isPrimary(), isRemovable(), isEmulated(), getState()",
+    Stability.USER_CHANGEABLE, sensitive = true,
+) {
+    context.getSystemService(StorageManager::class.java).storageVolumes.map {
+        it.getDescription(context) to listOfNotNull(
+            "UUID ${it.uuid ?: "none"}", "primary".takeIf { _ -> it.isPrimary }, "removable".takeIf { _ -> it.isRemovable },
+            "emulated".takeIf { _ -> it.isEmulated }, it.state,
+        ).joinToString(", ")
+    }
 }
