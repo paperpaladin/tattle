@@ -21,6 +21,7 @@ import io.github.paperpaladin.tattle.providers.loadSections
 import io.github.paperpaladin.tattle.ui.LocalGrant
 import io.github.paperpaladin.tattle.ui.TattleApp
 import io.github.paperpaladin.tattle.ui.TattleTheme
+import io.github.paperpaladin.tattle.widget.WidgetRefresh
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -71,5 +72,11 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Home-screen widgets otherwise update only when tapped and about every 30 minutes.
+        WidgetRefresh.requestAll(this)
     }
 }
