@@ -31,6 +31,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.providers.CpuLogic
+import io.github.paperpaladin.tattle.providers.MemoryLogic
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -107,6 +108,7 @@ fun MonitorScreen() {
             }
         }
         cpuGroup(view)
+        memoryGroup(view)
     }
 }
 
@@ -186,6 +188,34 @@ private fun LazyListScope.cpuGroup(view: View) {
         Metric(
             stringResource(R.string.monitor_cpu_system), view, SampleKey.SYSTEM_LOAD,
             listOf(view.samples.line { it.systemLoad?.times(100) }), { number(it, "%") },
+        )
+    }
+}
+
+private fun LazyListScope.memoryGroup(view: View) {
+    item {
+        val last = view.samples.lastOrNull()
+        val total = last?.ramTotal
+        Metric(
+            stringResource(R.string.monitor_ram), view, SampleKey.RAM,
+            listOf(view.samples.line { it.ramUsed }), { MemoryLogic.humanBytes(it.toLong()) },
+            current = if (total != null && last.ramUsed != null && last.ramAvailable != null) {
+                stringResource(
+                    R.string.monitor_ram_now, MemoryLogic.humanBytes(last.ramUsed), MemoryLogic.humanBytes(total),
+                    MemoryLogic.humanBytes(last.ramAvailable),
+                )
+            } else null,
+            fixedRange = total?.let { 0f..it.toFloat() },
+        )
+    }
+    item {
+        val total = view.samples.lastOrNull()?.swapTotal
+        // A device with no swap has nothing to draw; the reason says so.
+        val used = if (total == null || total == 0L) view.samples.line { null } else view.samples.line { it.swapUsed }
+        Metric(
+            stringResource(R.string.monitor_swap), view, SampleKey.SWAP, listOf(used), { MemoryLogic.humanBytes(it.toLong()) },
+            current = total?.takeIf { it > 0 }?.let { stringResource(R.string.monitor_swap_now, MemoryLogic.humanBytes(it)) },
+            fixedRange = total?.takeIf { it > 0 }?.let { 0f..it.toFloat() },
         )
     }
 }

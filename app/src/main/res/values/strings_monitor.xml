@@ -20,6 +20,11 @@
     <string name="monitor_cpu_self">CPU load of this app</string>
     <string name="monitor_cpu_system">CPU load of the whole system</string>
 
+    <string name="monitor_ram">Memory in use</string>
+    <string name="monitor_ram_now">%1$s used of %2$s, %3$s available</string>
+    <string name="monitor_swap">Swap in use</string>
+    <string name="monitor_swap_now">of %1$s swap</string>
+
     <!-- Reasons a value is missing, shown in place of a graph. -->
     <string name="monitor_reason_first_reading">Needs two readings a second apart, so it shows from the next tick.</string>
     <string name="monitor_reason_unsupported">The device reports this as not supported.</string>
