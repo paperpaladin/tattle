@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="section_camera">Cameras</string>
+
+    <string name="cam_row_label">%1$s (%2$s)</string>
+    <string name="cam_tag">camera %1$s</string>
+    <string name="cam_tag_physical">camera %1$s, physical %2$s</string>
+    <string name="cam_tag_unlisted">camera %1$s, not in the list</string>
+    <string name="cam_absent">not reported by this camera</string>
+    <string name="cam_none">none</string>
+    <string name="cam_manager">Camera service</string>
+    <string name="cam_no_manager">the system has no camera service</string>
+    <string name="cam_characteristics">Characteristics of camera %1$s</string>
+
+    <!-- Discovery -->
+    <string name="cam_count">Cameras in the id list</string>
+    <string name="cam_ids">Camera ids</string>
+    <string name="cam_logical_count">Logical multi-cameras</string>
+    <string name="cam_physical_count">Physical cameras behind them</string>
+    <string name="cam_physical_of">Physical cameras of camera %1$s</string>
+    <string name="cam_concurrent">Cameras that can run at the same time</string>
+    <string name="cam_probe_range">Ids tried that are not in the list</string>
+    <string name="cam_probe_range_value">0 to %1$d</string>
+    <string name="cam_probe_unlisted">Unlisted ids that answered</string>
+    <string name="cam_probe_none">no unlisted id answered</string>
+    <string name="cam_probe_errors">Unlisted ids that failed in another way</string>
+    <string name="cam_features">Camera system features</string>
+
+    <!-- Identity -->
+    <string name="cam_facing">Facing</string>
+    <string name="cam_automotive_facing">Automotive facing</string>
+    <string name="cam_automotive_location">Automotive location</string>
+    <string name="cam_sensor_orientation">Sensor orientation</string>
+    <string name="cam_hardware_level">Hardware level</string>
+    <string name="cam_info_version">Vendor info version</string>
+    <string name="cam_device_type">Device type</string>
+    <string name="cam_capabilities">Capabilities</string>
+    <string name="cam_physical_ids">Physical camera ids</string>
+    <string name="cam_sync_type">Multi-camera sync type</string>
+
+    <!-- Sensor -->
+    <string name="cam_pixel_array">Pixel array</string>
+    <string name="cam_megapixels">Megapixels</string>
+    <string name="cam_active_array">Active array</string>
+    <string name="cam_precorrection_array">Active array before correction</string>
+    <string name="cam_pixel_array_max">Pixel array, maximum resolution mode</string>
+    <string name="cam_megapixels_max">Megapixels, maximum resolution mode</string>
+    <string name="cam_active_array_max">Active array, maximum resolution mode</string>
+    <string name="cam_binning_factor">Binning factor</string>
+    <string name="cam_physical_size">Sensor physical size</string>
+    <string name="cam_pixel_pitch">Pixel pitch</string>
+    <string name="cam_iso_range">ISO range</string>
+    <string name="cam_max_analog_iso">Maximum analog ISO</string>
+    <string name="cam_exposure_range">Exposure time range</string>
+    <string name="cam_max_frame_duration">Longest frame duration</string>
+    <string name="cam_color_filter">Colour filter arrangement</string>
+    <string name="cam_white_level">White level</string>
+    <string name="cam_black_level">Black level pattern</string>
+    <string name="cam_timestamp_source">Timestamp source</string>
+    <string name="cam_readout_timestamp">Readout timestamp</string>
+    <string name="cam_calibration_transform1">Calibration transform 1</string>
+    <string name="cam_calibration_transform2">Calibration transform 2</string>
+    <string name="cam_color_transform1">Colour transform 1</string>
+    <string name="cam_color_transform2">Colour transform 2</string>
+    <string name="cam_forward_matrix1">Forward matrix 1</string>
+    <string name="cam_forward_matrix2">Forward matrix 2</string>
+
+    <!-- Lens -->
+    <string name="cam_focal_lengths">Focal lengths</string>
+    <string name="cam_focal_35mm">35mm-equivalent focal lengths</string>
+    <string name="cam_field_of_view">Field of view</string>
+    <string name="cam_apertures">Apertures</string>
+    <string name="cam_filter_densities">Neutral density filters</string>
+    <string name="cam_min_focus">Minimum focus distance</string>
+    <string name="cam_hyperfocal">Hyperfocal distance</string>
+    <string name="cam_focus_calibration">Focus distance calibration</string>
+    <string name="cam_ois">Optical image stabilisation</string>
+    <string name="cam_ois_data_modes">OIS data modes</string>
+    <string name="cam_video_stabilization">Video stabilisation modes</string>
+    <string name="cam_pose_rotation">Lens pose rotation</string>
+    <string name="cam_pose_translation">Lens pose translation</string>
+    <string name="cam_pose_reference">Lens pose reference</string>
+    <string name="cam_intrinsic">Intrinsic calibration</string>
+    <string name="cam_intrinsic_max">Intrinsic calibration, maximum resolution mode</string>
+    <string name="cam_distortion">Lens distortion</string>
+    <string name="cam_distortion_max">Lens distortion, maximum resolution mode</string>
+    <string name="cam_distortion_modes">Distortion correction modes</string>
+
+    <!-- Flash -->
+    <string name="cam_flash_available">Flash unit</string>
+    <string name="cam_torch_default">Torch default strength</string>
+    <string name="cam_torch_max">Torch maximum strength</string>
+    <string name="cam_single_default">Single flash default strength</string>
+    <string name="cam_single_max">Single flash maximum strength</string>
+    <string name="cam_session_torch_default">In-session torch default strength</string>
+    <string name="cam_session_torch_max">In-session torch maximum strength</string>
+
+    <!-- Control -->
+    <string name="cam_af_modes">Autofocus modes</string>
+    <string name="cam_ae_modes">Auto-exposure modes</string>
+    <string name="cam_awb_modes">White balance modes</string>
+    <string name="cam_antibanding">Anti-banding modes</string>
+    <string name="cam_ae_compensation">Exposure compensation</string>
+    <string name="cam_ae_lock">Exposure lock</string>
+    <string name="cam_awb_lock">White balance lock</string>
+    <string name="cam_max_regions">Metering regions</string>
+    <string name="cam_scene_modes">Scene modes</string>
+    <string name="cam_extended_scene_modes">Extended scene modes</string>
+    <string name="cam_effects">Effects</string>
+    <string name="cam_ae_fps_ranges">Auto-exposure frame rate ranges</string>
+    <string name="cam_zoom_ratio">Zoom ratio range</string>
+    <string name="cam_max_digital_zoom">Maximum digital zoom</string>
+    <string name="cam_rotate_and_crop">Rotate and crop modes</string>
+    <string name="cam_autoframing">Autoframing</string>
+    <string name="cam_settings_override">Settings override modes</string>
+    <string name="cam_low_light_boost">Low-light boost luminance range</string>
+    <string name="cam_ae_priority">Auto-exposure priority modes</string>
+    <string name="cam_color_correction_modes">Colour correction modes (raw values)</string>
+    <string name="cam_color_temperature_range">Colour temperature range</string>
+    <string name="cam_face_modes">Face detection modes</string>
+    <string name="cam_face_max_count">Most faces detected</string>
+
+    <!-- Request limits and newer formats -->
+    <string name="cam_max_outputs">Most output streams</string>
+    <string name="cam_pipeline_depth">Pipeline depth</string>
+    <string name="cam_partial_results">Partial results per capture</string>
+    <string name="cam_dynamic_range">10-bit dynamic range profiles</string>
+    <string name="cam_ten_bit_recommended">Recommended 10-bit profile</string>
+    <string name="cam_color_spaces">Colour space profiles</string>
+    <string name="cam_stream_use_cases">Stream use cases</string>
+    <string name="cam_secure_size">Default secure image size</string>
+    <string name="cam_mandatory_combinations">Guaranteed stream combinations</string>
+
+    <!-- Streams -->
+    <string name="cam_stream_formats">Output formats</string>
+    <string name="cam_sizes_jpeg">JPEG output sizes</string>
+    <string name="cam_sizes_yuv">YUV_420_888 output sizes</string>
+    <string name="cam_sizes_raw">RAW_SENSOR output sizes</string>
+    <string name="cam_sizes_heic">HEIC output sizes</string>
+    <string name="cam_sizes_private">PRIVATE output sizes</string>
+    <string name="cam_sizes_jpeg_r">JPEG_R (Ultra HDR) output sizes</string>
+    <string name="cam_sizes_preview">Preview (SurfaceTexture) sizes</string>
+    <string name="cam_sizes_recorder">Video recorder sizes</string>
+    <string name="cam_min_frame_duration">Fastest frame time at full YUV size</string>
+    <string name="cam_sizes_max_jpeg">JPEG sizes, maximum resolution mode</string>
+    <string name="cam_sizes_max_yuv">YUV_420_888 sizes, maximum resolution mode</string>
+    <string name="cam_sizes_max_raw">RAW_SENSOR sizes, maximum resolution mode</string>
+    <string name="cam_multi_resolution">Multi-resolution streams</string>
+    <string name="cam_high_speed_sizes">High-speed video sizes</string>
+    <string name="cam_high_speed_fps">High-speed frame rate ranges</string>
+
+    <!-- Keys -->
+    <string name="cam_keys_available">Available characteristics keys</string>
+    <string name="cam_keys_vendor">Vendor characteristics keys</string>
+    <string name="cam_keys_request">Capture request keys</string>
+    <string name="cam_keys_result">Capture result keys</string>
+    <string name="cam_keys_session">Session keys</string>
+    <string name="cam_keys_physical_request">Physical camera request keys</string>
+    <string name="cam_keys_session_characteristics">Session characteristics keys</string>
+    <string name="cam_hidden_keys">Keys hidden until CAMERA is granted</string>
+
+    <!-- Extensions and profiles -->
+    <string name="cam_ext_supported">Camera extensions supported</string>
+    <string name="cam_ext_automatic">Automatic extension</string>
+    <string name="cam_ext_bokeh">Bokeh extension</string>
+    <string name="cam_ext_hdr">HDR extension</string>
+    <string name="cam_ext_night">Night extension</string>
+    <string name="cam_ext_face_retouch">Face retouch extension</string>
+    <string name="cam_camcorder_profiles">Video recording profiles</string>
+
+    <!-- Callbacks -->
+    <string name="cam_torch_callback">Torch callback</string>
+    <string name="cam_availability_callback">Availability callback</string>
+    <string name="cam_no_callback">no callback arrived within %1$d ms</string>
+    <string name="cam_availability">Availability of camera %1$s</string>
+    <string name="cam_torch_state">Torch state of camera %1$s</string>
+    <string name="cam_torch_strength">Torch strength now, camera %1$s</string>
+    <string name="cam_availability_physical">Physical camera availability</string>
+    <string name="cam_priorities_changed">Camera access priorities changed</string>
+    <string name="cam_live_explanation_label">What an app can keep watching</string>
+    <string name="cam_live_explanation">Tattle registered a torch callback and a camera availability callback for a fraction of a second, read the state they hold, and removed them. Neither needs a permission. An app can leave both registered and be told every time any app turns the flashlight on or off, and every time another app opens or closes a camera. The callbacks give the camera id, not the name of the app. Over time that shows when you take photos, make video calls or use the torch.</string>
+</resources>
