@@ -149,7 +149,7 @@ internal fun gmsFields(context: Context): List<Field> {
             cursor.use {
                 if (!it.moveToFirst() || it.columnCount < 2) return@use FieldValue.Unavailable(s(R.string.id_gsf_no_row))
                 // The provider returns the ID as a decimal number. It is usually written in hex.
-                val raw = it.getString(1) ?: return@use notPresent
+                val raw = it.getString(1) ?: return@use FieldValue.Unavailable(s(R.string.id_gsf_no_row))
                 raw.toLongOrNull()?.let { n -> "${java.lang.Long.toHexString(n)} (decimal $raw)" } ?: raw
             }
         },
