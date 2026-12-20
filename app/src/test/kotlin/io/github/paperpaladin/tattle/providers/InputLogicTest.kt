@@ -41,6 +41,12 @@ class InputLogicTest {
         assertEquals("unknown (9)", inputTabKeyboardTypeName(9))
     }
 
+    @Test fun keyMaps() {
+        assertEquals("full", inputTabKeyMapName(4))
+        assertEquals("virtual keyboard", inputTabKeyMapName(-1))
+        assertEquals("unknown (0)", inputTabKeyMapName(0))
+    }
+
     @Test fun axes() {
         assertEquals("pressure", inputTabAxisName(2))
         assertEquals("touch major", inputTabAxisName(4))

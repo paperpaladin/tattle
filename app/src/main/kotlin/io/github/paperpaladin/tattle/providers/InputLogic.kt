@@ -59,6 +59,17 @@ internal fun inputTabKeyboardTypeName(type: Int): String = when (type) {
     else -> "unknown ($type)"
 }
 
+/** KeyCharacterMap.getKeyboardType(): the kind of key map a device has. -1 is the virtual keyboard map. */
+internal fun inputTabKeyMapName(type: Int): String = when (type) {
+    -1 -> "virtual keyboard"
+    1 -> "numeric"
+    2 -> "predictive"
+    3 -> "alphabetic"
+    4 -> "full"
+    5 -> "special function"
+    else -> "unknown ($type)"
+}
+
 private val axisTable = mapOf(
     0 to "X", 1 to "Y", 2 to "pressure", 3 to "size", 4 to "touch major", 5 to "touch minor", 6 to "tool major",
     7 to "tool minor", 8 to "orientation", 9 to "vertical scroll", 10 to "horizontal scroll", 11 to "Z", 12 to "RX",
@@ -72,7 +83,9 @@ internal fun inputTabAxisName(axis: Int): String = axisTable[axis]
     ?: if (axis in 32..47) "generic ${axis - 31}" else "axis $axis"
 
 /** The axes the specification names (x, y, pressure, size, touch major and minor) first, then the rest by number. */
-internal fun inputTabAxisOrder(axes: List<Int>): List<Int> = axes.sortedBy { if (it in 0..5) it else 100 + it }
+internal fun inputTabAxisRank(axis: Int): Int = if (axis in 0..5) axis else 100 + axis
+
+internal fun inputTabAxisOrder(axes: List<Int>): List<Int> = axes.sortedBy(::inputTabAxisRank)
 
 /** "min 0, max 1079, flat 0, fuzz 0, resolution 1" with whole numbers shown without a decimal point. */
 internal fun inputTabRangeText(min: Float, max: Float, flat: Float, fuzz: Float, resolution: Float): String {

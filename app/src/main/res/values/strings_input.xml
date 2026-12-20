@@ -6,6 +6,35 @@
     <string name="section_input">Input and haptics</string>
     <string name="input_group_failed">Group %1$s could not be built</string>
     <string name="input_no_service">the system has no such service</string>
+    <string name="input_not_public">not part of the public SDK in platform 37.2, so an ordinary app cannot read it</string>
+    <string name="input_not_alphabetic">only asked for devices with an alphabetic keyboard</string>
+    <string name="input_label">%1$s: %2$s</string>
+
+    <!-- Input devices -->
+    <string name="input_count">Input devices</string>
+    <string name="input_device_gone">Input device %1$d</string>
+    <string name="input_dev_descriptor">Descriptor</string>
+    <string name="input_dev_sources">Sources</string>
+    <string name="input_dev_supports">Sources it supports</string>
+    <string name="input_dev_kbtype">Keyboard type</string>
+    <string name="input_dev_kblayout">Keyboard layout type</string>
+    <string name="input_dev_kblang">Keyboard language tag</string>
+    <string name="input_dev_virtual">Virtual</string>
+    <string name="input_dev_external">External</string>
+    <string name="input_dev_enabled">Enabled</string>
+    <string name="input_dev_mic">Has a microphone</string>
+    <string name="input_dev_controller">Controller number</string>
+    <string name="input_dev_vibrator">Vibrator</string>
+    <string name="input_dev_vibrator_ids">Vibrator ids</string>
+    <string name="input_dev_battery">Battery</string>
+    <string name="input_dev_lights">Lights</string>
+    <string name="input_dev_sensors">Sensor manager</string>
+    <string name="input_dev_kcm">Key character map</string>
+    <string name="input_dev_letters">Top letter row</string>
+    <string name="input_dev_display">Associated display</string>
+    <string name="input_dev_bus">Bus</string>
+    <string name="input_dev_ranges">Motion ranges</string>
+    <string name="input_dev_range">Motion range</string>
 
     <string name="explain_input">Every input device the system knows about, built in or connected: the touchscreen, buttons, a keyboard, a mouse or a game controller. Reading the list needs no permission. A device descriptor is a stable identifier the system derives from the device, so it names the same hardware in every app and survives reinstalling apps. A connected keyboard, controller or stylus says something about you, and its name often includes the product. Descriptors are marked sensitive and are left out of an export by default.</string>
 </resources>
