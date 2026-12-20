@@ -36,7 +36,7 @@ import kotlin.math.min
 
 internal fun hardwareFields(context: Context): List<Field> =
     displayFields(context) + memoryFields(context) + sensorFields(context) + cameraFields(context) +
-        codecFields(context) + inputFields(context)
+        codecFields(context) + inputFields(context) + audioFields(context)
 
 private fun displayFields(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
@@ -166,4 +166,27 @@ private fun inputFields(context: Context): List<Field> = listRows(
     InputDevice.getDeviceIds().toList().mapNotNull(InputDevice::getDevice).map {
         it.name to "vendor ${it.vendorId}, product ${it.productId}, sources 0x${Integer.toHexString(it.sources)}"
     }
+}
+
+private fun audioFields(context: Context): List<Field> {
+    fun s(id: Int) = context.getString(id)
+    val audio = context.getSystemService(AudioManager::class.java)
+    return listOf(
+        field("fp.audio.output_sample_rate", s(R.string.fp_audio_sample_rate), "AudioManager.getProperty(PROPERTY_OUTPUT_SAMPLE_RATE)") {
+            audio.getProperty(AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE)?.let { FieldValue.Ok(it, "Hz") }
+        },
+        field("fp.audio.frames_per_buffer", s(R.string.fp_audio_frames), "AudioManager.getProperty(PROPERTY_OUTPUT_FRAMES_PER_BUFFER)") {
+            audio.getProperty(AudioManager.PROPERTY_OUTPUT_FRAMES_PER_BUFFER)
+        },
+    ) +
+        // The product name of a connected Bluetooth headset is its user-visible name. No Bluetooth permission is involved.
+        listRows(
+            "fp.audio.devices", s(R.string.fp_audio_devices),
+            "AudioManager.getDevices(GET_DEVICES_INPUTS | GET_DEVICES_OUTPUTS): getProductName(), getType(), isSink()",
+            Stability.USER_CHANGEABLE, sensitive = true,
+        ) {
+            audio.getDevices(AudioManager.GET_DEVICES_INPUTS or AudioManager.GET_DEVICES_OUTPUTS).map { d: AudioDeviceInfo ->
+                "${d.productName} (type ${d.type})" to if (d.isSink) "output" else "input"
+            }.distinct()
+        }
 }
