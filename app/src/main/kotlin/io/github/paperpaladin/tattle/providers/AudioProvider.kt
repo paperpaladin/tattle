@@ -32,5 +32,5 @@ fun audioFields(context: Context): List<Field> {
                 FieldValue.Unavailable(context.getString(R.string.audio_no_manager))
             },
         )
-    return audioDeviceFields(context, audio)
+    return audioDeviceFields(context, audio) + audioMicFields(context, audio)
 }

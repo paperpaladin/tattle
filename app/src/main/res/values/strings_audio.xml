@@ -37,4 +37,25 @@
     <string name="audio_dev_encap_modes">Encapsulation modes</string>
     <string name="audio_dev_encap_meta">Encapsulation metadata types</string>
     <string name="audio_dev_layout">Speaker layout</string>
+
+    <!-- Microphones -->
+    <string name="audio_not_reported">not reported by this microphone</string>
+    <string name="audio_mic_tag">microphone %1$d, %2$s</string>
+    <string name="audio_mics_count">Microphones</string>
+    <string name="audio_mic_description">Description</string>
+    <string name="audio_mic_id">Id</string>
+    <string name="audio_mic_type">Type</string>
+    <string name="audio_mic_address">Address</string>
+    <string name="audio_mic_location">Location</string>
+    <string name="audio_mic_group">Group</string>
+    <string name="audio_mic_index">Index in group</string>
+    <string name="audio_mic_position">Position</string>
+    <string name="audio_mic_orientation">Orientation</string>
+    <string name="audio_mic_response">Frequency response</string>
+    <string name="audio_mic_channels">Channel mapping</string>
+    <string name="audio_mic_channel_value">channel %1$d: %2$s</string>
+    <string name="audio_mic_sensitivity">Sensitivity</string>
+    <string name="audio_mic_max_spl">Maximum sound pressure level</string>
+    <string name="audio_mic_min_spl">Minimum sound pressure level</string>
+    <string name="audio_mic_directionality">Directionality</string>
 </resources>
