@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="section_audio">Audio</string>
+
+    <string name="audio_manager">Audio service</string>
+    <string name="audio_no_manager">the system has no audio service</string>
+    <string name="audio_row">%1$s (%2$s)</string>
+    <string name="audio_none">none</string>
+</resources>
