@@ -65,6 +65,7 @@ Asked for only when you tap "Grant to reveal" in the section that uses it, and n
 | `BLUETOOTH_CONNECT` | The Bluetooth adapter name on Android 12 and later. |
 | `BLUETOOTH_SCAN` | The Bluetooth scan mode and discovery state. Declared with `neverForLocation`. The app never starts a scan. |
 | `READ_PHONE_NUMBERS` | The phone number of each SIM. |
+| `POST_NOTIFICATIONS` | Declared so the notification permission state can be granted and compared. The app posts no notifications at present. |
 | `READ_PHONE_STATE` | SIM subscriptions, service state, voicemail number and other carrier details. |
 | `ACCESS_FINE_LOCATION` | The Wi-Fi network name and access point, Wi-Fi scan results, nearby cell towers, and the satellites in view with the age and accuracy of the last fix. Android treats these as location data. The app never shows or stores your coordinates. |
 | `ACCESS_COARSE_LOCATION` | Android 12 and later only show the precise location prompt when approximate location is requested with it. |

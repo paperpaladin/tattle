@@ -48,6 +48,8 @@
         android:usesPermissionFlags="neverForLocation"
         tools:targetApi="s" />
     <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
+    <!-- Only so the notification permission state can be granted and compared. The app posts none yet. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- SIM subscriptions, service state, voicemail number and other carrier details. -->
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <!-- Wi-Fi network name and access point, Wi-Fi scan results, and nearby cell towers. -->
