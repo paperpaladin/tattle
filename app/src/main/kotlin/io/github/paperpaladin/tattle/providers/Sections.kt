@@ -28,6 +28,7 @@ private val providers: List<Triple<String, Int, (Context) -> List<Field>>> = lis
     Triple("radio", R.string.section_radio, ::radioFields),
     Triple("settings", R.string.section_settings, ::settingsTabFields),
     Triple("security", R.string.section_security, ::userSecurityFields),
+    Triple("apps", R.string.section_apps, ::appsTabFields),
     Triple("identifiers", R.string.section_identifiers, ::identifierFields),
     Triple("fingerprint", R.string.section_fingerprint, ::fingerprintFields),
     Triple("web", R.string.section_web, ::webFingerprintFields),
