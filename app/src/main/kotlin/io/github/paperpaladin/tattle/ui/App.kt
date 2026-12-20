@@ -53,6 +53,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import io.github.paperpaladin.tattle.R
+import io.github.paperpaladin.tattle.export.ExportScreen
 import io.github.paperpaladin.tattle.model.Access
 import io.github.paperpaladin.tattle.model.Field
 import io.github.paperpaladin.tattle.model.FieldValue
@@ -91,7 +92,13 @@ fun TattleApp(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (open != null || tool != null) TextButton(onClick = { openId = null }) { Text(stringResource(R.string.back)) }
                     Text(
-                        open?.title ?: stringResource(if (tool == TOOL_MONITOR) R.string.monitor_title else R.string.app_name),
+                        open?.title ?: stringResource(
+                            when (tool) {
+                                TOOL_MONITOR -> R.string.monitor_title
+                                TOOL_EXPORT -> R.string.export_title
+                                else -> R.string.app_name
+                            },
+                        ),
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.weight(1f).padding(horizontal = 4.dp),
                     )
@@ -118,6 +125,7 @@ fun TattleApp(
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
                 tool == TOOL_MONITOR -> MonitorScreen()
+                tool == TOOL_EXPORT -> ExportScreen(sections)
                 query.isNotBlank() -> FieldList(search(sections, query), showHeaders = true)
                 open != null -> GroupedFieldList(open)
                 else -> SectionList(exposure, sections, loading, amoled, onAmoled) { openId = it }
@@ -138,6 +146,8 @@ private fun SectionList(
     LazyColumn(Modifier.fillMaxSize()) {
         item(key = "heading:tools") { ListHeading(stringResource(R.string.tools_heading)) }
         item(key = TOOL_MONITOR) { ToolRow(stringResource(R.string.monitor_title)) { onOpen(TOOL_MONITOR) } }
+        // Export needs the finished sections, so it appears once loading ends.
+        if (!loading) item(key = TOOL_EXPORT) { ToolRow(stringResource(R.string.export_title)) { onOpen(TOOL_EXPORT) } }
         if (exposure.isNotEmpty()) {
             item(key = "heading:exposure") { ListHeading(stringResource(R.string.exposure_heading)) }
             items(exposure, key = { it.id }) { SectionRow(it, onOpen) }
@@ -169,6 +179,7 @@ private fun ListHeading(text: String) {
 }
 
 private const val TOOL_MONITOR = "tool.monitor"
+private const val TOOL_EXPORT = "tool.export"
 
 @Composable
 private fun ToolRow(title: String, onOpen: () -> Unit) {
