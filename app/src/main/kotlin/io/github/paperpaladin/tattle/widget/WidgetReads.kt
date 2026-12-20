@@ -21,7 +21,13 @@ import io.github.paperpaladin.tattle.providers.MemoryLogic
 import java.io.File
 
 /** What the small widget shows: the battery line, its state, and two more lines. Null means not readable. */
-internal class SmallData(val battery: String?, val state: String, val ram: String?, val storage: String?)
+internal class SmallData(
+    val battery: String?, val state: String, val ram: String?, val storage: String?,
+    // Battery temperature and power, whichever could be read, for example "29.0 °C  +8.8 W".
+    val detail: String,
+    // For the bars: how full the battery, the RAM and the storage are, from 0 to 1.
+    val batteryFraction: Float?, val ramFraction: Float?, val storageUsedFraction: Float?,
+)
 
 /**
  * The reads behind the widgets. Each is taken once, at update time, and never held: a widget does
@@ -154,5 +160,10 @@ internal object WidgetReads {
         ),
         ram = read(context, WidgetValue.RAM_USED),
         storage = read(context, WidgetValue.STORAGE_FREE),
+        detail = listOfNotNull(read(context, WidgetValue.BATTERY_TEMP), read(context, WidgetValue.BATTERY_POWER)).joinToString("  "),
+        batteryFraction = batteryPercent(context)?.let { (it / 100).toFloat() },
+        ramFraction = ram()?.let { WidgetLogic.fraction(it.first, it.second) },
+        // The text says how much is free. The bar fills as the storage does, as storage bars usually do.
+        storageUsedFraction = storage()?.let { WidgetLogic.fraction(it.second - it.first, it.second) },
     )
 }

@@ -72,6 +72,21 @@ internal object WidgetLogic {
         return "${bytes(part, binary)} / ${bytes(whole, binary)}"
     }
 
+    /**
+     * Whether [count] values fit as tiles two across, in dp. A tile needs 56 dp of height (two lines
+     * of text and its padding) with 8 dp between rows, and 100 dp of width to hold a value such as "100.0 GiB".
+     */
+    fun tilesFit(count: Int, width: Float, innerHeight: Float): Boolean {
+        val tileRows = (count + 1) / 2
+        return width >= 2 * 100 + 8 + 32 && innerHeight >= tileRows * 56 + (tileRows - 1) * 8
+    }
+
+    /** The part as a share of the whole, from 0 to 1. Null under the same conditions as [partOfWhole]. */
+    fun fraction(part: Long?, whole: Long?): Float? {
+        if (part == null || whole == null || whole <= 0 || part < 0 || part > whole) return null
+        return (part.toDouble() / whole).toFloat()
+    }
+
     /** "2 d 3 h", "5 h 12 min" or "7 min". Null for a negative time. */
     fun uptime(millis: Long?): String? {
         if (millis == null || millis < 0) return null

@@ -69,6 +69,22 @@ class WidgetLogicTest {
         assertNull(WidgetLogic.partOfWhole(null, 4, true))
     }
 
+    @Test fun tilesNeedRoomForEveryRow() {
+        // Two values are one row of tiles, three or four are two rows.
+        assertEquals(true, WidgetLogic.tilesFit(2, 250f, 56f))
+        assertEquals(false, WidgetLogic.tilesFit(3, 250f, 91f))
+        assertEquals(true, WidgetLogic.tilesFit(4, 250f, 120f))
+        assertEquals(false, WidgetLogic.tilesFit(2, 200f, 200f))
+    }
+
+    @Test fun fraction() {
+        assertEquals(0.25f, WidgetLogic.fraction(1, 4))
+        assertEquals(1f, WidgetLogic.fraction(4, 4))
+        assertNull(WidgetLogic.fraction(5, 4))
+        assertNull(WidgetLogic.fraction(1, 0))
+        assertNull(WidgetLogic.fraction(null, 4))
+    }
+
     @Test fun uptimeUnits() {
         assertEquals("0 min", WidgetLogic.uptime(30_000))
         assertEquals("7 min", WidgetLogic.uptime(7 * 60_000L))

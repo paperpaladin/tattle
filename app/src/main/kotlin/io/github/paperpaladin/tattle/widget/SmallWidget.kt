@@ -3,86 +3,88 @@ package io.github.paperpaladin.tattle.widget
 
 import android.content.Context
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
-import androidx.glance.GlanceTheme
-import androidx.glance.action.clickable
+import androidx.glance.LocalSize
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
-import androidx.glance.appwidget.action.actionRunCallback
-import androidx.glance.appwidget.appWidgetBackground
-import androidx.glance.appwidget.cornerRadius
+import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.provideContent
-import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
+import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
-import androidx.glance.layout.fillMaxSize
+import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
-import androidx.glance.semantics.contentDescription
-import androidx.glance.semantics.semantics
-import androidx.glance.text.FontWeight
+import androidx.glance.layout.width
 import androidx.glance.text.Text
-import androidx.glance.text.TextStyle
 import io.github.paperpaladin.tattle.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * Battery level and state, RAM used of total, storage free of total. The theme is Glance's own
- * Material 3 one: wallpaper colours on Android 12 and later, the baseline palette before that.
- * Values are read when the widget updates and not held.
+ * Battery level and state as the headline, then RAM used and storage free, each with a bar.
+ * A tall cell also shows the battery temperature and power.
+ * What is shown depends on the height the launcher gives: the two lower bars go first, then the
+ * two lower lines. Values are read when the widget updates and not held.
  */
 internal class SmallWidget : GlanceAppWidget() {
+    // Exact, so the bars can be sized and rows dropped for the space there is.
+    override val sizeMode = SizeMode.Exact
+
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val data = withContext(Dispatchers.IO) { WidgetReads.small(context) }
         val unavailable = context.getString(R.string.widget_unavailable)
-        val labels = Triple(
-            context.getString(R.string.widget_label_battery),
-            context.getString(R.string.widget_label_ram),
-            context.getString(R.string.widget_label_storage),
-        )
+        val battery = context.getString(R.string.widget_label_battery)
+        val ram = context.getString(R.string.widget_label_ram)
+        val storage = context.getString(R.string.widget_label_storage)
         val tapHint = context.getString(R.string.widget_refresh_description)
         provideContent {
-            GlanceTheme {
-                Column(
-                    modifier = GlanceModifier.fillMaxSize()
-                        .appWidgetBackground()
-                        .background(GlanceTheme.colors.widgetBackground)
-                        .cornerRadius(16.dp)
-                        .padding(10.dp)
-                        .semantics { contentDescription = tapHint }
-                        .clickable(actionRunCallback<WidgetTapCallback>()),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        data.battery ?: unavailable,
-                        style = TextStyle(fontSize = 24.sp, fontWeight = FontWeight.Bold, color = GlanceTheme.colors.onSurface),
-                        maxLines = 1,
-                    )
-                    Text(
-                        "${labels.first}, ${data.state}",
-                        style = TextStyle(fontSize = 11.sp, color = GlanceTheme.colors.onSurfaceVariant),
-                        maxLines = 1,
-                    )
-                    Spacer(GlanceModifier.height(6.dp))
-                    Line(labels.second, data.ram ?: unavailable)
-                    Spacer(GlanceModifier.height(4.dp))
-                    Line(labels.third, data.storage ?: unavailable)
+            val size = LocalSize.current
+            val padding = WidgetStyle.padding(size.height)
+            val inner = size.width - padding * 2
+            WidgetSurface(tapHint, padding) {
+                Text(battery, style = WidgetStyle.label, maxLines = 1)
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Text(data.battery ?: unavailable, style = WidgetStyle.hero, maxLines = 1)
+                    Spacer(GlanceModifier.width(8.dp))
+                    Text(data.state, style = WidgetStyle.body, maxLines = 1, modifier = GlanceModifier.padding(bottom = 6.dp))
+                }
+                data.batteryFraction?.let { WidgetBar(it, inner) }
+                // Room to spare on a tall cell: the battery's temperature and power go under its bar.
+                if (size.height >= 200.dp && data.detail.isNotEmpty()) {
+                    Text(data.detail, style = WidgetStyle.body, maxLines = 1, modifier = GlanceModifier.padding(top = 8.dp))
+                }
+                if (size.height >= 130.dp) {
+                    // Pushes the two meters to the bottom edge, so spare height sits between the groups.
+                    Spacer(GlanceModifier.defaultWeight())
+                    val bars = size.height >= 170.dp
+                    Meter(ram, data.ram ?: unavailable, data.ramFraction.takeIf { bars }, inner)
+                    Spacer(GlanceModifier.height(8.dp))
+                    Meter(storage, data.storage ?: unavailable, data.storageUsedFraction.takeIf { bars }, inner)
                 }
             }
         }
     }
 }
 
-/** A small caption with its value under it. */
+/** A label with its value at the far end, and under them a bar when there is a fraction to show. */
 @Composable
-private fun Line(caption: String, value: String) {
-    Text(caption, style = TextStyle(fontSize = 10.sp, color = GlanceTheme.colors.onSurfaceVariant), maxLines = 1)
-    Text(value, style = TextStyle(fontSize = 12.sp, color = GlanceTheme.colors.onSurface), maxLines = 1)
+private fun Meter(label: String, value: String, fraction: Float?, width: Dp) {
+    // Its own column: Glance keeps only the first ten children of a container and drops the rest without a word.
+    Column(modifier = GlanceModifier.fillMaxWidth()) {
+        Row(modifier = GlanceModifier.fillMaxWidth()) {
+            Text(label, style = WidgetStyle.label, maxLines = 1, modifier = GlanceModifier.defaultWeight())
+            Text(value, style = WidgetStyle.smallValue, maxLines = 1)
+        }
+        if (fraction != null) {
+            Spacer(GlanceModifier.height(4.dp))
+            WidgetBar(fraction, width, height = 4.dp)
+        }
+    }
 }
 
 class SmallWidgetReceiver : GlanceAppWidgetReceiver() {
