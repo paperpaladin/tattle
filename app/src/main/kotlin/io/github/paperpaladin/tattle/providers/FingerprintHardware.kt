@@ -234,7 +234,8 @@ private fun fpBatteryFields(context: Context): List<Field> {
         field(
             "fp.battery.estimated_capacity", s(R.string.fp_battery_estimated),
             "BatteryManager.getIntProperty(BATTERY_PROPERTY_CHARGE_COUNTER) / (EXTRA_LEVEL / EXTRA_SCALE)",
-            stability = Stability.USER_CHANGEABLE,
+            // No stability, so it stays out of the fingerprint lab: on a Galaxy Note9 the estimate moved
+            // by tens of mAh between two runs minutes apart, which changed the hash for no real reason.
         ) {
             val counter = manager.getIntProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER)
             val level = sticky.getOrThrow().getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
