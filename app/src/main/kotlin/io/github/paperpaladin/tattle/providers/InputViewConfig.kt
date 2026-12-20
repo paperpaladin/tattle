@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.providers
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.view.InputDevice
 import android.view.MotionEvent
@@ -40,11 +41,6 @@ internal fun inputTabViewConfigFields(context: Context): List<Field> {
         inputTabField("viewconfig.action_mode_hide_duration", s(R.string.viewconfig_action_mode_hide_duration), "ViewConfiguration.getDefaultActionModeHideDuration()", null, minSdk = 23) { FieldValue.Ok((ViewConfiguration.getDefaultActionModeHideDuration()).toString(), "ms") },
         inputTabField("viewconfig.scroll_bar_fade_duration", s(R.string.viewconfig_scroll_bar_fade_duration), "ViewConfiguration.getScrollBarFadeDuration()", null, minSdk = 5) { FieldValue.Ok((ViewConfiguration.getScrollBarFadeDuration()).toString(), "ms") },
         inputTabField("viewconfig.scroll_default_delay", s(R.string.viewconfig_scroll_default_delay), "ViewConfiguration.getScrollDefaultDelay()", null, minSdk = 5) { FieldValue.Ok((ViewConfiguration.getScrollDefaultDelay()).toString(), "ms") },
-        inputTabField("viewconfig.tap_timeout_ms", s(R.string.viewconfig_tap_timeout_ms), "ViewConfiguration.getTapTimeoutMillis()", null, minSdk = 36) { FieldValue.Ok((vc.tapTimeoutMillis).toString(), "ms") },
-        inputTabField("viewconfig.double_tap_timeout_ms", s(R.string.viewconfig_double_tap_timeout_ms), "ViewConfiguration.getDoubleTapTimeoutMillis()", null, minSdk = 36) { FieldValue.Ok((vc.doubleTapTimeoutMillis).toString(), "ms") },
-        inputTabField("viewconfig.long_press_timeout_ms", s(R.string.viewconfig_long_press_timeout_ms), "ViewConfiguration.getLongPressTimeoutMillis()", null, minSdk = 36) { FieldValue.Ok((vc.longPressTimeoutMillis).toString(), "ms") },
-        inputTabField("viewconfig.multi_press_timeout_ms", s(R.string.viewconfig_multi_press_timeout_ms), "ViewConfiguration.getMultiPressTimeoutMillis()", null, minSdk = 36) { FieldValue.Ok((vc.multiPressTimeoutMillis).toString(), "ms") },
-        inputTabField("viewconfig.text_cursor_blink", s(R.string.viewconfig_text_cursor_blink), "ViewConfiguration.getTextCursorBlinkIntervalMillis()", null, minSdk = 36) { FieldValue.Ok((vc.textCursorBlinkIntervalMillis).toString(), "ms") },
         inputTabField("viewconfig.touch_slop", s(R.string.viewconfig_touch_slop), "ViewConfiguration.getScaledTouchSlop()", Stability.USER_CHANGEABLE) { FieldValue.Ok((vc.scaledTouchSlop).toString(), "px") },
         inputTabField("viewconfig.touch_slop_base", s(R.string.viewconfig_touch_slop_base), "ViewConfiguration.getTouchSlop()", null) { FieldValue.Ok((ViewConfiguration.getTouchSlop()).toString(), "px") },
         inputTabField("viewconfig.paging_touch_slop", s(R.string.viewconfig_paging_touch_slop), "ViewConfiguration.getScaledPagingTouchSlop()", Stability.USER_CHANGEABLE, minSdk = 8) { FieldValue.Ok((vc.scaledPagingTouchSlop).toString(), "px") },
@@ -68,7 +64,6 @@ internal fun inputTabViewConfigFields(context: Context): List<Field> {
         inputTabField("viewconfig.max_drawing_cache", s(R.string.viewconfig_max_drawing_cache), "ViewConfiguration.getScaledMaximumDrawingCacheSize()", Stability.USER_CHANGEABLE) { FieldValue.Ok((vc.scaledMaximumDrawingCacheSize).toString(), "bytes") },
         inputTabField("viewconfig.max_drawing_cache_base", s(R.string.viewconfig_max_drawing_cache_base), "ViewConfiguration.getMaximumDrawingCacheSize()", null) { FieldValue.Ok((ViewConfiguration.getMaximumDrawingCacheSize()).toString(), "bytes") },
         inputTabField("viewconfig.scroll_friction", s(R.string.viewconfig_scroll_friction), "ViewConfiguration.getScrollFriction()", null) { ViewConfiguration.getScrollFriction() },
-        inputTabField("viewconfig.scroll_friction_amount", s(R.string.viewconfig_scroll_friction_amount), "ViewConfiguration.getScrollFrictionAmount()", null, minSdk = 36) { vc.scrollFrictionAmount },
         inputTabField("viewconfig.ambiguous_gesture", s(R.string.viewconfig_ambiguous_gesture), "ViewConfiguration.getAmbiguousGestureMultiplier()", null, minSdk = 29) { ViewConfiguration.getAmbiguousGestureMultiplier() },
         inputTabField("viewconfig.ambiguous_gesture_scaled", s(R.string.viewconfig_ambiguous_gesture_scaled), "ViewConfiguration.getScaledAmbiguousGestureMultiplier()", null, minSdk = 30) { vc.scaledAmbiguousGestureMultiplier },
         inputTabField("viewconfig.horizontal_scroll_factor", s(R.string.viewconfig_horizontal_scroll_factor), "ViewConfiguration.getScaledHorizontalScrollFactor()", Stability.USER_CHANGEABLE, minSdk = 26) { FieldValue.Ok((vc.scaledHorizontalScrollFactor).toString(), "px per scroll unit") },
@@ -85,5 +80,22 @@ internal fun inputTabViewConfigFields(context: Context): List<Field> {
             rotary()?.let { FieldValue.Ok(vc.getScaledMaximumFlingVelocity(it, MotionEvent.AXIS_SCROLL, InputDevice.SOURCE_ROTARY_ENCODER).toString(), "px/s") }
                 ?: FieldValue.Unavailable(s(R.string.viewconfig_no_rotary))
         },
+    ) + inputTabViewConfig361(context, vc)
+}
+
+/**
+ * The getters added in 36.1. Lint checks them against API 36.1 and a device on 36.0 does not have them, so they are
+ * guarded by minSdk = 36, and a missing method on 36.0 is caught by field() and shown as blocked.
+ */
+@SuppressLint("NewApi")
+private fun inputTabViewConfig361(context: Context, vc: ViewConfiguration): List<Field> {
+    fun s(id: Int) = context.getString(id)
+    return listOf(
+        inputTabField("viewconfig.tap_timeout_ms", s(R.string.viewconfig_tap_timeout_ms), "ViewConfiguration.getTapTimeoutMillis()", null, minSdk = 36) { FieldValue.Ok((vc.tapTimeoutMillis).toString(), "ms") },
+        inputTabField("viewconfig.double_tap_timeout_ms", s(R.string.viewconfig_double_tap_timeout_ms), "ViewConfiguration.getDoubleTapTimeoutMillis()", null, minSdk = 36) { FieldValue.Ok((vc.doubleTapTimeoutMillis).toString(), "ms") },
+        inputTabField("viewconfig.long_press_timeout_ms", s(R.string.viewconfig_long_press_timeout_ms), "ViewConfiguration.getLongPressTimeoutMillis()", null, minSdk = 36) { FieldValue.Ok((vc.longPressTimeoutMillis).toString(), "ms") },
+        inputTabField("viewconfig.multi_press_timeout_ms", s(R.string.viewconfig_multi_press_timeout_ms), "ViewConfiguration.getMultiPressTimeoutMillis()", null, minSdk = 36) { FieldValue.Ok((vc.multiPressTimeoutMillis).toString(), "ms") },
+        inputTabField("viewconfig.text_cursor_blink", s(R.string.viewconfig_text_cursor_blink), "ViewConfiguration.getTextCursorBlinkIntervalMillis()", null, minSdk = 36) { FieldValue.Ok((vc.textCursorBlinkIntervalMillis).toString(), "ms") },
+        inputTabField("viewconfig.scroll_friction_amount", s(R.string.viewconfig_scroll_friction_amount), "ViewConfiguration.getScrollFrictionAmount()", null, minSdk = 36) { vc.scrollFrictionAmount },
     )
 }
