@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Tab 3: identifiers. Labels are id_*, explanations are explain_<field id with dots as underscores>. -->
+    <string name="section_identifiers">Identifiers</string>
+
+    <string name="id_not_present">not present (no Google Play services visible to this app)</string>
+    <string name="id_no_saved_networks">no saved networks are visible to this app</string>
+
+    <string name="id_android_id">Android ID</string>
+
+    <string name="id_drm_supported_schemes">Supported DRM schemes</string>
+    <string name="id_drm_supported">%1$s supported</string>
+    <string name="id_drm_unique_id">%1$s device unique ID</string>
+    <string name="id_drm_unique_id_sha256">%1$s device unique ID, SHA-256</string>
+    <string name="id_drm_property">%1$s property %2$s</string>
+    <string name="id_drm_widevine_level">Widevine security level (L1, L2 or L3)</string>
+    <string name="id_drm_session_level">%1$s session security level</string>
+    <string name="id_drm_max_level">%1$s maximum security level constant</string>
+    <string name="id_drm_connected_hdcp">%1$s connected HDCP level</string>
+    <string name="id_drm_max_hdcp">%1$s maximum HDCP level</string>
+    <string name="id_drm_open_sessions">%1$s open sessions</string>
+    <string name="id_drm_max_sessions">%1$s maximum sessions</string>
+    <string name="id_drm_metrics">%1$s metrics</string>
+
+    <string name="id_gms_version">Google Play services version</string>
+    <string name="id_gms_advertising_id">Advertising ID</string>
+    <string name="id_gms_limit_ad_tracking">Limit ad tracking</string>
+    <string name="id_gms_gsf_id">Google Services Framework ID</string>
+
+    <string name="id_imei">IMEI</string>
+    <string name="id_meid">MEID</string>
+    <string name="id_imsi">IMSI (subscriber ID)</string>
+    <string name="id_iccid">ICCID (SIM serial number)</string>
+    <string name="id_eid">EID (eSIM chip ID)</string>
+    <string name="id_serial_field">Serial number, Build.SERIAL</string>
+    <string name="id_serial">Serial number, Build.getSerial()</string>
+    <string name="id_tac">Type Allocation Code</string>
+    <string name="id_manufacturer_code">MEID manufacturer code</string>
+    <string name="id_line1_number">Phone number, old API</string>
+    <string name="id_phone_number">Phone number</string>
+
+    <string name="id_mac_wifi">Wi-Fi MAC address</string>
+    <string name="id_mac_interfaces">Network interface MAC addresses</string>
+    <string name="id_mac_bluetooth">Bluetooth MAC address</string>
+    <string name="id_mac_randomisation">MAC randomisation setting per saved network</string>
+
+    <string name="id_att_absent">not in the attestation</string>
+    <string name="id_att_empty">empty</string>
+    <string name="id_att_version">Attestation version</string>
+    <string name="id_att_security_level">Attestation security level</string>
+    <string name="id_att_keymint_version">KeyMint or Keymaster version</string>
+    <string name="id_att_keymint_security_level">KeyMint or Keymaster security level</string>
+    <string name="id_att_os_version">Attested Android version</string>
+    <string name="id_att_os_patch">Attested OS patch level</string>
+    <string name="id_att_vendor_patch">Attested vendor patch level</string>
+    <string name="id_att_boot_patch">Attested boot patch level</string>
+    <string name="id_att_boot_state">Verified boot state</string>
+    <string name="id_att_device_locked">Bootloader locked</string>
+    <string name="id_att_boot_key">Verified boot key hash</string>
+    <string name="id_att_boot_hash">Verified boot hash</string>
+    <string name="id_att_application_id">Attestation application ID</string>
+    <string name="id_att_chain_length">Certificates in the attestation chain</string>
+    <string name="id_att_root_subject">Attestation root certificate subject</string>
+    <string name="id_att_root_sha256">Attestation root certificate SHA-256</string>
+    <string name="id_att_root_key_sha256">Attestation root public key SHA-256</string>
+    <string name="id_att_root_match">Attestation root check</string>
+    <string name="id_att_root_google_rsa">The root public key matches the Google hardware attestation root (RSA).</string>
+    <string name="id_att_root_google_ecdsa" tools:ignore="Typos">The root public key matches the Google hardware attestation root (ECDSA P-384, Key Attestation CA1).</string>
+    <string name="id_att_root_google_mldsa" tools:ignore="Typos">The root public key matches the Google hardware attestation root (ML-DSA-87, PQC Key Attestation CA1).</string>
+    <string name="id_att_root_unverified">Unverified. The root public key is not one of the three Google roots this version of the app knows. It may be a software attestation, a root made by the device maker, or a Google root published later. The app does not check signatures or revocation.</string>
+    <string name="id_att_rkp">Remote Key Provisioning extension in the chain</string>
+    <string name="id_att_keyinfo_level">Security level reported by KeyInfo</string>
+    <string name="id_att_feature_device_id">Device ID attestation feature</string>
+    <string name="id_att_strongbox">StrongBox keystore</string>
+
+    <string name="id_user_creation_time">User creation time</string>
+    <string name="id_system_first_install">First install time of the system package</string>
+    <string name="id_boot_count">Boot count</string>
+    <string name="id_mediastore_version">MediaStore version</string>
+    <string name="id_mediastore_generation">MediaStore generation</string>
+    <string name="id_input_descriptors">Input device descriptors</string>
+    <string name="id_total_storage">Total storage</string>
+    <string name="id_battery_design_capacity">Battery design capacity</string>
+    <string name="id_battery_charge_full_design">Battery design charge, sysfs</string>
+    <string name="id_installed_packages">Installed packages visible to this app</string>
+
+    <!-- Explanations: what it is, whether it is per app, what resets it. -->
+    <string name="explain_id_android_id">A 64-bit number that Android gives to each combination of app signing key, user and device. Two apps signed with different keys see different values, so it cannot be used to follow you from one company to another. It changes after a factory reset or if the app is signed with a new key. The debug build of this app has a different key and shows a different value on the same phone.</string>
+
+    <string name="explain_id_mediadrm">Read from the DRM plugin that plays protected video. No permission is needed. Most rows describe the plugin and are the same on every phone of this model with the same software, which still helps to narrow down the model.</string>
+    <string name="explain_id_mediadrm_widevine_device_unique_id">An identifier created when Widevine DRM is provisioned on the device. No permission is needed to read it. Android guidance describes it as a per-app identifier, so another app should see a different value. It is expected to survive reinstalling the app and to change after a factory reset. Compare it with the debug build of this app to see whether it differs per app on this phone.</string>
+    <string name="explain_id_mediadrm_widevine_device_unique_id_sha256">@string/explain_id_mediadrm_widevine_device_unique_id</string>
+    <string name="explain_id_mediadrm_clearkey_device_unique_id">The device unique ID property of this DRM plugin. No permission is needed to read it. Many plugins other than Widevine do not have one, in which case the read fails and the failure is shown.</string>
+    <string name="explain_id_mediadrm_clearkey_device_unique_id_sha256">@string/explain_id_mediadrm_clearkey_device_unique_id</string>
+    <string name="explain_id_mediadrm_playready_device_unique_id">@string/explain_id_mediadrm_clearkey_device_unique_id</string>
+    <string name="explain_id_mediadrm_playready_device_unique_id_sha256">@string/explain_id_mediadrm_clearkey_device_unique_id</string>
+    <string name="explain_id_mediadrm_widevine_property_securityLevel">L1 means keys and video decoding are handled inside secure hardware. L3 means software only. L2 is in between. Streaming apps usually require L1 before they play HD or 4K. The level is the same for every app and does not identify you.</string>
+
+    <string name="explain_id_gms_play_services_version">The version of Google Play services installed. It is the same for every app and changes when Play services updates. On a phone without Google apps it is not present.</string>
+    <string name="explain_id_gms_advertising_id">An identifier from Google Play services that is the same for every app on the phone, made for advertising. You can reset or delete it in Settings, under Google or Privacy, Ads. An app that targets Android 13 or later must declare the AD_ID permission, otherwise it receives zeros. It is also all zeros when you have deleted it.</string>
+    <string name="explain_id_gms_limit_ad_tracking">Whether you have opted out of ad personalisation or deleted the advertising ID. It is the same for every app and you can change it in Settings.</string>
+    <string name="explain_id_gms_gsf_id">A number that Google Services Framework is given when the device first registers with Google. It is the same for every app that can read it and normally changes only after a factory reset. Reading it needs a permission that Google Services Framework defines.</string>
+
+    <string name="explain_id_telephony_imei">The serial number of the mobile radio. It is fixed in hardware, the same for every app, and does not change after a factory reset. Since Android 10 an ordinary app cannot read it: the call fails with the error shown here.</string>
+    <string name="explain_id_telephony_meid">The equipment identifier used on CDMA networks, the older counterpart of the IMEI. It is fixed in hardware. Ordinary apps cannot read it, and Android no longer supports CDMA.</string>
+    <string name="explain_id_telephony_imsi">The subscriber number stored on your SIM, which identifies your mobile account to the network. It is the same for every app and changes only when you change SIM. Since Android 10 an ordinary app cannot read it.</string>
+    <string name="explain_id_telephony_iccid">The serial number of the SIM card itself. It is the same for every app and changes only when you change SIM. Since Android 10 an ordinary app cannot read it.</string>
+    <string name="explain_id_telephony_eid">The serial number of the eSIM chip. It is fixed in hardware. Only carrier apps and system apps can read it.</string>
+    <string name="explain_id_build_serial_field">The old way to read the hardware serial number. Android now always returns the word unknown here, for every app.</string>
+    <string name="explain_id_build_serial">The hardware serial number of the phone. It is fixed, the same for every app, and does not change after a factory reset. Since Android 10 an ordinary app cannot read it: the call fails with the error shown here.</string>
+    <string name="explain_id_telephony_tac">The first eight digits of the IMEI. It identifies the make and model, not your individual phone. It is fixed in hardware.</string>
+    <string name="explain_id_telephony_manufacturer_code">The part of the MEID that identifies the manufacturer. It only exists on CDMA phones, which Android no longer supports.</string>
+    <string name="explain_id_telephony_line1_number">Your phone number as the SIM or the network reports it, read with the older API. It is the same for every app that holds the phone numbers permission and changes when you change number or SIM. Without the permission the call fails with the error shown here. Many SIMs do not store the number at all.</string>
+    <string name="explain_id_telephony_phone_number">Your phone number, read with the API that replaced the older one in Android 13. An app needs the phone numbers permission, which you can grant or refuse. It is the same for every app that has the permission.</string>
+
+    <string name="explain_id_mac_wifi_info">The hardware address of the Wi-Fi radio. Since Android 6 ordinary apps receive the placeholder 02:00:00:00:00:00 instead of the real address. The phone also uses a random address per Wi-Fi network by default, so networks do not see the real one either.</string>
+    <string name="explain_id_mac_network_interfaces">The hardware address of each network interface, read the Java way. An app that targets Android 11 or later gets no address at all for each interface.</string>
+    <string name="explain_id_mac_bluetooth">The hardware address of the Bluetooth radio. Ordinary apps receive the placeholder 02:00:00:00:00:00, and on Android 12 and later they need the nearby devices permission even to get that.</string>
+    <string name="explain_id_mac_randomisation_setting">Whether each saved Wi-Fi network is joined with a random address or the real one. Ordinary apps are not given the list of saved networks, so they cannot read this.</string>
+
+    <string name="explain_id_attestation">The app asked the secure hardware in this phone to create a key and to sign a statement about the device. No permission is needed. The statement is the same for every app apart from the application ID, and it describes the model and its software state, not you. Apps such as banking apps send it to their server to check that the phone has not been modified.</string>
+    <string name="explain_id_attestation_verified_boot_state">Verified means the phone started an operating system signed by the device maker. SelfSigned means a system signed with a key the owner installed. Unverified means the bootloader is unlocked and anything may have been started.</string>
+    <string name="explain_id_attestation_device_locked">Whether the bootloader is locked. An unlocked bootloader lets the owner install another operating system, and some apps refuse to run when they see it.</string>
+    <string name="explain_id_attestation_verified_boot_key">A hash of the key that signed the running operating system. It is the same on every phone that runs the same official build family.</string>
+    <string name="explain_id_attestation_application_id">The package name, version and signing certificate hash of the app that asked for the attestation. This is how a server knows which app made the request.</string>
+    <string name="explain_id_attestation_root_match">The attestation is only worth trusting when its certificate chain ends in a key that Google publishes. This row compares the public key at the end of the chain with the Google keys known when this version of the app was built.</string>
+    <string name="explain_id_attestation_rkp">Newer phones receive short-lived attestation certificates from a Google server instead of keys installed in the factory. The extension marks such a chain.</string>
+    <string name="explain_id_attestation_feature_device_id">Whether the secure hardware can sign the IMEI and serial number into an attestation. Only system apps and device management apps may ask for that.</string>
+
+    <string name="explain_id_other_user_creation_time">When your user profile on this phone was created. For the main user that is close to the day the phone was set up or last factory reset. It is the same for every app, needs no permission, and is precise enough to help tell phones apart.</string>
+    <string name="explain_id_other_system_first_install_time">The first install time that Android records for its own system package. It is the same for every app and needs no permission.</string>
+    <string name="explain_id_other_boot_count">How many times the phone has been started since it was set up. It is the same for every app and goes up by one at each restart.</string>
+    <string name="explain_id_other_mediastore_version">A version string for the media database. It is the same for every app and changes when the media database is rebuilt or updated.</string>
+    <string name="explain_id_other_mediastore_generation">A counter that goes up each time a photo, video or other media file is added or changed. It is the same for every app and needs no permission.</string>
+    <string name="explain_id_other_input_device_descriptors">A stable hash that Android assigns to each built-in or connected input device, such as the touchscreen, buttons or a paired keyboard. The same hardware gives the same value for every app.</string>
+    <string name="explain_id_other_total_storage_bytes">The size of the data partition. It is the same on every phone of this model and storage size.</string>
+    <string name="explain_id_other_battery_design_capacity">The battery capacity the manufacturer declared for this model. It is the same on every phone of the model.</string>
+    <string name="explain_id_other_battery_charge_full_design">The design capacity as the kernel reports it. Most phones do not let ordinary apps read this file.</string>
+    <string name="explain_id_other_installed_packages">The apps this app is allowed to see. The exact set of installed apps is close to unique for each person. Apps that target Android 11 or later see only a filtered list unless they hold the permission to query all packages.</string>
+</resources>
