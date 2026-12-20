@@ -38,7 +38,7 @@ import java.net.NetworkInterface
 
 internal fun personalFields(context: Context): List<Field> =
     ringtoneFields(context) + appFields(context) + imeFields(context) + fontFields(context) +
-        accessibilityFields(context) + wallpaperFields(context) + ttsFields(context)
+        accessibilityFields(context) + wallpaperFields(context) + ttsFields(context) + accountFields(context)
 
 private fun ringtoneFields(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
@@ -245,4 +245,19 @@ private fun ttsFields(context: Context): List<Field> = listRows(
 ) {
     Settings.Secure.getString(context.contentResolver, Settings.Secure.TTS_DEFAULT_SYNTH)
         ?: FieldValue.Unavailable(context.getString(R.string.fp_not_set))
+}
+
+// Since API 26 getAccounts() only returns accounts whose authenticator shares this app's
+// signature, or that the user has made visible. The reference says the authenticator types
+// need no permission and, for targetSdk 34 or later, follow package visibility. They show
+// which account-providing apps are installed.
+private fun accountFields(context: Context): List<Field> {
+    val manager = AccountManager.get(context)
+    return listRows(
+        "fp.accounts.authenticator_types", context.getString(R.string.fp_accounts_types), "AccountManager.getAuthenticatorTypes()",
+        Stability.USER_CHANGEABLE, sensitive = true,
+    ) { manager.authenticatorTypes.map { it.type to it.packageName } } + field(
+        "fp.accounts.visible", context.getString(R.string.fp_accounts_visible), "AccountManager.getAccounts()",
+        stability = Stability.USER_CHANGEABLE, sensitive = true,
+    ) { manager.accounts.let { all -> "${all.size} visible to this app" + all.joinToString("") { ", ${it.type}" } } }
 }
