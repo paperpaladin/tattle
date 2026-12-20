@@ -195,4 +195,43 @@
     <string name="gnss_last_known_accuracy">Last known fix accuracy: %1$s</string>
     <string name="gnss_no_last_known">the provider has no cached fix</string>
     <string name="gnss_no_accuracy">the fix carries no accuracy</string>
+
+    <!-- USB -->
+    <string name="usb_feature_host">Feature: USB host</string>
+    <string name="usb_feature_accessory">Feature: USB accessory</string>
+    <string name="usb_devices_explanation_label">What attached USB devices reveal</string>
+    <string name="explain_usb_devices">Any app can list the USB devices plugged into the phone, with their vendor and product IDs and classes, with no permission. That shows a keyboard, a memory card reader, a headset or a camera. The manufacturer, product name and serial number are hidden until the user grants that one device in a system dialog. This app never asks for that grant, so those rows show the refusal.</string>
+    <string name="usb_devices_count">USB devices attached</string>
+    <string name="usb_device_row">%1$s (USB device %2$d)</string>
+    <string name="usb_dev_name">Device node name</string>
+    <string name="usb_dev_ids">Vendor and product ID</string>
+    <string name="usb_dev_class">Device class</string>
+    <string name="usb_dev_subclass">Device subclass</string>
+    <string name="usb_dev_protocol">Device protocol</string>
+    <string name="usb_dev_interfaces">Interface count</string>
+    <string name="usb_dev_interface_classes">Interface classes</string>
+    <string name="usb_dev_has_permission">This app has permission for it</string>
+    <string name="usb_dev_manufacturer">Manufacturer</string>
+    <string name="usb_dev_product">Product name</string>
+    <string name="usb_dev_serial">Serial number</string>
+    <string name="usb_dev_version">Version</string>
+    <string name="usb_accessories_count">USB accessories attached</string>
+    <string name="usb_accessory_row">%1$s (USB accessory %2$d)</string>
+    <string name="usb_acc_model">Model</string>
+    <string name="usb_acc_description">Description</string>
+    <string name="usb_acc_uri">URI</string>
+    <string name="usb_state_explanation_label">What the USB state broadcast reveals</string>
+    <string name="explain_usb_state">Android keeps the last USB state broadcast for any app to read with no permission. It says whether a cable is connected, which mode the phone is in (file transfer, photo transfer, tethering, MIDI, charging only), and whether ADB over USB is active. ADB is a developer tool that gives a computer control of the phone, so an app can tell that debugging is on.</string>
+    <string name="usb_state_none">no USB state broadcast has been sent since boot</string>
+    <string name="usb_state_no_extra">the broadcast has no %1$s extra</string>
+    <string name="usb_state_connected">USB connected</string>
+    <string name="usb_state_configured">USB configured</string>
+    <string name="usb_state_host_connected">USB host connected</string>
+    <string name="usb_state_unlocked">USB data unlocked</string>
+    <string name="usb_state_function">USB function: %1$s</string>
+    <string name="usb_state_functions_on">USB functions that are on</string>
+    <string name="usb_state_no_functions">no function is on</string>
+    <string name="usb_state_adb">ADB over USB active</string>
+    <string name="usb_state_extras">All extras of the broadcast</string>
+    <string name="usb_state_no_extras">the broadcast carries no extras</string>
 </resources>
