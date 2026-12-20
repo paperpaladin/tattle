@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <!-- Words inside the exported documents. The JSON keys are not translated. -->
+    <string name="export_doc_title">Tattle device report</string>
+    <string name="export_doc_exported_at">Exported</string>
+    <string name="export_doc_app">Tattle version</string>
+    <string name="export_doc_device">Device</string>
+    <string name="export_doc_android">Android</string>
+    <string name="export_doc_redaction">Redaction</string>
+    <string name="export_doc_level_full">Everything as shown</string>
+    <string name="export_doc_level_identifiers">Identifiers redacted</string>
+    <string name="export_doc_level_spec">Spec sheet only</string>
+    <string name="export_doc_label">Label</string>
+    <string name="export_doc_value">Value</string>
+    <string name="export_doc_access">Access</string>
+    <string name="export_doc_source">Source</string>
+    <string name="export_doc_stability">Stability</string>
+    <string name="export_doc_sensitive">Sensitive</string>
+    <string name="export_doc_search_hint">Search this report</string>
+    <string name="export_doc_marker">[redacted]</string>
+</resources>
