@@ -101,12 +101,6 @@ internal fun WithActivity(finish: Finish, content: @Composable (Activity) -> Uni
     if (activity == null) UnavailableFrame(stringResource(R.string.hwtest_no_activity), finish) else content(activity)
 }
 
-/** Runs [content] on API [sdk] or later, or says so and offers Skip. */
-@Composable
-internal fun FromSdk(sdk: Int, finish: Finish, content: @Composable () -> Unit) {
-    if (Build.VERSION.SDK_INT >= sdk) content() else UnavailableFrame(stringResource(R.string.hwtest_unsupported_before, sdk, Build.VERSION.SDK_INT), finish)
-}
-
 /**
  * Asks for [permission] through LocalGrant if it is not held, then runs [content]. LocalGrant gives no
  * answer back, so the outcome is read from the permission itself: granted when it appears, refused when

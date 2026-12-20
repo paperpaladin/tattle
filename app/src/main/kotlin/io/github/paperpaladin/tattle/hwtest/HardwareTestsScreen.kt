@@ -215,6 +215,11 @@ private fun RunTest(id: TestId, finish: Finish) {
         TestId.GNSS_FIRST_FIX -> GnssTest(finish)
         TestId.BIOMETRIC -> BiometricTest(finish)
         TestId.CHARGING -> ChargingTest(finish)
-        else -> UnavailableFrame(stringResource(R.string.hwtest_not_built), finish)
+        TestId.HEADPHONE_JACK -> HeadphoneJackTest(finish)
+        TestId.USB_OTG -> UsbOtgTest(finish)
+        TestId.NFC_TAG -> NfcTagTest(finish)
+        TestId.BLUETOOTH_SCAN -> BluetoothScanTest(finish)
+        TestId.WIFI_SCAN -> WifiScanTest(finish)
+        TestId.IR_EMIT -> IrEmitTest(finish)
     }
 }
