@@ -1,1 +1,1 @@
-First version: the field list with search, copy and share, and a small set of build values.
+First version. Device, system, CPU, GPU, memory, battery, display, sensors, cameras, audio, codecs, network, cellular, Bluetooth, NFC, GNSS, USB, settings, security, input and apps. Identifiers, fingerprint signals and browser fingerprints. Privacy exposure view and fingerprint lab. Live monitors, hardware tests, overlay, widgets and export. Optional Shizuku or root.

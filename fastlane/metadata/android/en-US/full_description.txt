@@ -8,4 +8,6 @@ It covers the device and its build, CPU, GPU, memory, storage, battery, display,
 
 No permission is requested at start. A row that needs one says which, and has a button to grant it so you can compare before and after.
 
-Not built yet: live graphs, hardware tests, export, widgets and the installed-app inventory.
+A privacy exposure view regroups every value by what an app needs to read it, and a fingerprint lab shows a hash, built only from values that need no permission, that stays the same after you reinstall the app.
+
+It also has live graphs of load, memory, battery and temperature, a set of hardware tests, a floating overlay, two home-screen widgets, and export to JSON, Markdown or HTML with identifiers removed by default. Shizuku and root are optional and off until you choose one.
