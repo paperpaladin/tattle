@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+@file:SuppressLint("InlinedApi")
+
 package io.github.paperpaladin.tattle.providers
 
+import android.annotation.SuppressLint
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.wifi.ScanResult

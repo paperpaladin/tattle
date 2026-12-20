@@ -2,4 +2,88 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
     <string name="section_network">Network</string>
+
+    <!-- Connectivity: networks -->
+    <string name="net_manager">Connectivity service</string>
+    <string name="net_no_manager">the system has no connectivity service</string>
+    <string name="net_none">none</string>
+    <string name="net_none_listed">none listed</string>
+    <string name="net_unspecified">unspecified</string>
+    <string name="net_granted">Granted to this app now.</string>
+    <string name="net_not_granted">Not granted to this app now.</string>
+    <string name="net_network_gone">the network disappeared before this value was read</string>
+    <string name="net_is_active">the default network</string>
+    <string name="net_not_active">not the default network</string>
+    <string name="net_no_active">no default network</string>
+
+    <string name="net_explain_addresses_label">About addresses and DNS</string>
+    <string name="explain_net_addresses">The IP addresses, routes, DNS servers, search domains and proxy of each network are readable by any app with only the normal ACCESS_NETWORK_STATE permission, granted at install. They show the home or office network you are on (a private address such as 192.168.1.20 and the router\'s address), your resolver (a public one such as 9.9.9.9 or your provider\'s) and sometimes a company domain. They are marked sensitive and left out of an export by default.</string>
+    <string name="net_explain_vpn_label">About VPN signals</string>
+    <string name="explain_net_vpn">An app can tell that a VPN is running with no VPN permission: a network with the VPN transport exists, its interface is usually called tun0 or similar, and on Android 11 and later the network\'s owner UID names the app that runs it. Some apps refuse to run, or change prices, when they see one. The system also reports a VPN network with the capabilities of the network under it.</string>
+    <string name="net_explain_bandwidth_label">About bandwidth estimates</string>
+    <string name="explain_net_bandwidth">From Android 12 the up and down figures are not a measurement. The documentation says they are the user\'s all-time weighted average throughput per carrier or Wi-Fi network, across all apps on the device. They are a history of how good this connection has been for you.</string>
+
+    <string name="net_networks_list">Network list</string>
+    <string name="net_networks_count">Number of networks</string>
+    <string name="net_networks_active">Default network</string>
+    <string name="net_networks_deprecation">About the network list</string>
+    <string name="explain_net_deprecated">getAllNetworks() has been deprecated since Android 12 (API 31) in favour of network callbacks, which would need a live registration. It still returns the list, and every network here comes from it.</string>
+
+    <!-- Per network -->
+    <string name="net_handle">Network handle</string>
+    <string name="net_transports">Transports</string>
+    <string name="net_capabilities">Capabilities present</string>
+    <string name="net_capabilities_absent">Capabilities absent</string>
+    <string name="net_capabilities_all">Capability numbers reported (including non-public ones)</string>
+    <string name="net_down_kbps">Downstream bandwidth estimate</string>
+    <string name="net_up_kbps">Upstream bandwidth estimate</string>
+    <string name="net_signal_strength">Signal strength</string>
+    <string name="net_specifier">Network specifier</string>
+    <string name="net_owner_uid">Owner UID</string>
+    <string name="net_subscription_ids">Subscription IDs</string>
+    <string name="net_enterprise_ids">Enterprise IDs</string>
+    <string name="net_transport_info">Transport info class</string>
+    <string name="net_no_wifi_info">the transport info is not a WifiInfo</string>
+    <string name="net_not_vpn">this is not a VPN network</string>
+    <string name="net_ti_ssid">SSID through transport info</string>
+    <string name="net_ti_bssid">BSSID through transport info</string>
+    <string name="net_ti_rssi">RSSI through transport info</string>
+    <string name="net_ti_redactions">Fields the system removed from the transport info</string>
+    <string name="net_ti_vpn_type">VPN type</string>
+    <string name="net_ti_vpn_session">VPN session ID</string>
+    <string name="net_multipath">Multipath preference</string>
+
+    <!-- Link properties -->
+    <string name="net_lp_interface">Interface name</string>
+    <string name="net_lp_addresses">Addresses with prefix length</string>
+    <string name="net_lp_routes">Routes</string>
+    <string name="net_lp_dns">DNS servers</string>
+    <string name="net_lp_private_dns_active">Private DNS active</string>
+    <string name="net_lp_private_dns_name">Private DNS server name</string>
+    <string name="net_lp_domains">Search domains</string>
+    <string name="net_lp_proxy">HTTP proxy</string>
+    <string name="net_lp_mtu">MTU</string>
+    <string name="net_mtu_default">not set, the interface default applies</string>
+    <string name="net_lp_dhcp_server">DHCP server address</string>
+    <string name="net_lp_nat64">NAT64 prefix</string>
+    <string name="net_lp_wol">Wake-on-LAN supported</string>
+    <string name="net_lp_eui64">IPv6 addresses that embed a MAC address</string>
+    <string name="net_lp_eui64_none">none of this network\'s link-local IPv6 addresses embeds a MAC address</string>
+
+    <!-- Device-wide -->
+    <string name="net_metered">Active network is metered</string>
+    <string name="net_data_saver">Data saver</string>
+    <string name="net_default_active">Default network is active (radio not idle)</string>
+    <string name="net_default_proxy">Default proxy</string>
+    <string name="net_watchlist">Network watchlist configuration hash</string>
+    <string name="net_airplane">Airplane mode</string>
+    <string name="net_local_network">Local network permission</string>
+    <string name="explain_net_local_network">An app that targets Android 17 (API 37) needs the runtime permission ACCESS_LOCAL_NETWORK to reach devices on the local network. An app that targets 36 or lower gets that access with INTERNET. This app declares neither and opens no sockets.</string>
+    <string name="net_vpn_transport">VPN networks present</string>
+    <string name="net_vpn_transport_value">Networks with the VPN transport: %1$d. The default network is a VPN: %2$s</string>
+    <string name="net_vpn_tun">VPN-style interface names</string>
+    <string name="net_vpn_no_tun">no tun, ppp or WireGuard style interface in any network</string>
+    <string name="net_vpn_always_on">Always-on VPN app</string>
+    <string name="net_vpn_always_on_none">not set, or the system hides the setting from apps</string>
+    <string name="net_vpn_lockdown">Always-on VPN lockdown</string>
 </resources>
