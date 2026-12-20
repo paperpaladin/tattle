@@ -6,6 +6,7 @@ import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.model.Field
 import io.github.paperpaladin.tattle.model.FieldValue
 import io.github.paperpaladin.tattle.model.Section
+import java.util.concurrent.Executors
 
 /** Every tab, in display order. Each provider is one file that returns List<Field>. */
 private val providers: List<Triple<String, Int, (Context) -> List<Field>>> = listOf(
@@ -27,9 +28,19 @@ private val providers: List<Triple<String, Int, (Context) -> List<Field>>> = lis
     Triple("web", R.string.section_web, ::webFingerprintFields),
 )
 
-/** Runs every provider in order. onSection is called as each one finishes, so the UI can show it early. */
-fun loadSections(context: Context, onSection: (Section) -> Unit = {}): List<Section> =
-    providers.map { (id, title, provider) -> section(context, id, title, provider).also(onSection) }
+/**
+ * Runs the providers four at a time, since they are independent and some wait on the system.
+ * onSection is still called in display order, as soon as a section and all those before it are ready.
+ */
+fun loadSections(context: Context, onSection: (Section) -> Unit = {}): List<Section> {
+    val pool = Executors.newFixedThreadPool(4)
+    try {
+        val pending = providers.map { (id, title, provider) -> pool.submit<Section> { section(context, id, title, provider) } }
+        return pending.map { it.get().also(onSection) }
+    } finally {
+        pool.shutdown()
+    }
+}
 
 // Each read already catches its own failure. This catches a provider that fails outside a read.
 private fun section(context: Context, id: String, title: Int, provider: (Context) -> List<Field>): Section {
