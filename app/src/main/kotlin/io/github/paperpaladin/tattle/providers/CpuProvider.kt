@@ -21,5 +21,5 @@ fun cpuFields(context: Context): List<Field> {
         cpuClusterField(context, cpuReadCores(indexes)) +
         cpuGlobalListFields() +
         indexes.flatMap(::cpuCoreFields) +
-        cpuLoadFields(context)
+        cpuLoadFields(context) + cpuAuditRows(context)
 }

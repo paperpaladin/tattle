@@ -60,5 +60,17 @@
     <string name="explain_battery_hardware_properties">The hardware properties service gives CPU temperatures and fan speeds, but only to a device owner or the current VR listener. An ordinary app is refused, and the refusal is the answer.</string>
     <string name="explain_battery_dropbox">The drop box holds the system\'s crash and error records, which name the apps that crashed. Reading it needs two permissions that an ordinary app cannot hold, so the app is refused.</string>
 
+    <!-- CPU -->
+    <string name="audit_headroom_cpu">CPU headroom</string>
+    <string name="audit_headroom_cpu_window">CPU headroom, accepted window range</string>
+    <string name="audit_headroom_cpu_interval">CPU headroom, shortest time between requests</string>
+    <string name="audit_headroom_tids">CPU headroom, most thread ids allowed</string>
+    <string name="audit_headroom_gpu">GPU headroom</string>
+    <string name="audit_headroom_gpu_window">GPU headroom, accepted window range</string>
+    <string name="audit_headroom_gpu_interval">GPU headroom, shortest time between requests</string>
+    <string name="audit_headroom_timeout">The system gave no answer within half a second.</string>
+    <string name="audit_headroom_nan">the system reports no value on this phone</string>
+    <string name="explain_cpu_headroom">Android 16 added an estimate of how much spare processor or graphics capacity the whole phone has, as a percentage. It is a phone-wide figure, available even though the app may not read /proc/stat. Games use it to adjust effects. Read repeatedly, it also shows when other apps are busy.</string>
+
     <!-- END -->
 </resources>
