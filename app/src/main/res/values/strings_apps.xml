@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <!-- The apps tab. Explanations are explain_<field id with dots as underscores>, or that of the nearest parent id. -->
+    <string name="section_apps">Apps</string>
+
+    <string name="apps_group_failed">Group %1$s could not be built</string>
+    <string name="apps_list">Installed packages</string>
+
+    <!-- Summary -->
+    <string name="apps_total">Packages visible to this app</string>
+    <string name="apps_user">User-installed packages</string>
+    <string name="apps_system">System packages</string>
+    <string name="apps_updated_system">System packages that have been updated</string>
+    <string name="apps_enabled">Enabled packages</string>
+    <string name="apps_disabled">Disabled packages</string>
+    <string name="apps_debuggable">Debuggable packages</string>
+    <string name="apps_test_only">Test-only packages</string>
+    <string name="apps_allow_backup">Packages that allow backup</string>
+    <string name="apps_cleartext">Packages that allow cleartext traffic</string>
+    <string name="apps_large_heap">Packages that ask for a large heap</string>
+    <string name="apps_split_apks">Packages installed as split APKs</string>
+    <string name="apps_instant">Instant apps</string>
+    <string name="apps_archived">Archived packages</string>
+    <string name="apps_stopped">Packages in a stopped state</string>
+    <string name="apps_shared_uid">Packages that use a shared user ID</string>
+    <string name="apps_shared_uid_distinct">Shared user IDs in use</string>
+    <string name="apps_target_sdk">Packages by target API level</string>
+    <string name="apps_install_source">Packages by installing package</string>
+    <string name="apps_frameworks">Packages by framework</string>
+    <string name="apps_dangerous">Dangerous permissions, most requested first</string>
+    <string name="apps_install_sessions">Installs in progress, visible to this app</string>
+    <string name="apps_coverage">What was read in full</string>
+    <string name="apps_hash_names">Installed-app list, package names</string>
+    <string name="apps_hash_versions">Installed-app list, package, version code and first install time</string>
+
+    <!-- One group of rows per package. %1$s is the package name. -->
+    <string name="app_row_identity">%1$s: identity</string>
+    <string name="app_row_sdk">%1$s: SDK levels and flags</string>
+    <string name="app_row_times">%1$s: install and update times</string>
+    <string name="app_row_source">%1$s: install source</string>
+    <string name="app_row_signing">%1$s: signing certificates</string>
+    <string name="app_row_files">%1$s: files and libraries</string>
+    <string name="app_row_framework">%1$s: framework</string>
+    <string name="app_row_permissions">%1$s: permissions</string>
+    <string name="app_row_components">%1$s: components</string>
+
+    <!-- Visibility -->
+    <string name="apps_vis_here">Packages this app can see, because it declares QUERY_ALL_PACKAGES</string>
+    <string name="apps_vis_self">Without the permission: this app itself</string>
+    <string name="apps_vis_installer">Without the permission: the package that installed this app</string>
+    <string name="apps_vis_no_installer">no installing package is recorded</string>
+    <string name="apps_vis_system">Without the permission: system packages, upper bound</string>
+    <string name="apps_vis_interacted">Without the permission: apps that have interacted with this app</string>
+    <string name="apps_vis_interacted_reason">no API lists these; the system decides it from past calls between the apps</string>
+    <string name="apps_vis_launcher">Packages with a launcher activity</string>
+    <string name="apps_vis_browser">Packages that open an https link</string>
+    <string name="apps_vis_share_text">Packages that accept shared text</string>
+    <string name="apps_vis_share_image">Packages that accept a shared image</string>
+    <string name="apps_vis_limit">What cannot be measured here</string>
+    <string name="apps_vis_limit_text">The exact list an app without QUERY_ALL_PACKAGES would see cannot be measured from an app that holds the permission, because every call here is answered as if for the full list. The rows above give the documented automatic rules and, for three common intents, how many packages an app that declared that intent in its queries element could see. A second build of this app without the permission would show the real filtered list.</string>
+
+    <!-- Trackers -->
+    <string name="apps_trackers">Tracker detection</string>
+    <string name="apps_trackers_reason">not included. The Exodus Privacy signature list is published under the Open Database License, which has share-alike terms that this app has not been checked against, and no other free list is bundled either</string>
+
+    <!-- Usage access -->
+    <string name="apps_usage_reason">needs the special access \"Usage access\", which the user turns on in Settings. It is not a runtime permission</string>
+    <string name="apps_usage_access">Usage access for this app</string>
+    <string name="apps_usage_fg_24h">Time in the foreground, last 24 hours, top 20</string>
+    <string name="apps_usage_fg_7d">Time in the foreground, last 7 days, top 20</string>
+    <string name="apps_usage_last_used">Last time used, last 7 days, 20 most recent</string>
+    <string name="apps_usage_events">Screen and lock screen events</string>
+    <string name="apps_usage_standby">Standby state of the busiest apps</string>
+    <string name="apps_usage_now">App in the foreground now</string>
+    <string name="apps_usage_storage">Storage used by each app, top 20</string>
+    <string name="apps_usage_net_wifi">Wi-Fi data used by each app, last 7 days, top 20</string>
+    <string name="apps_usage_net_mobile">Mobile data used by each app, last 7 days, top 20</string>
+
+    <!-- This app's own process -->
+    <string name="apps_self_bucket">Standby bucket of this app</string>
+    <string name="apps_self_inactive">This app is inactive</string>
+    <string name="apps_self_events">Usage events recorded for this app, last 24 hours</string>
+    <string name="apps_self_exits">Last process exits of this app</string>
+    <string name="apps_self_lmk">Low-memory kill reports supported</string>
+    <string name="apps_self_processes">Running app processes this app can see</string>
+    <string name="apps_self_services">Running services this app can see</string>
+    <string name="apps_self_tasks">Tasks of this app</string>
+
+    <!-- Explanations -->
+    <string name="explain_apps_summary">The list of installed apps is one of the strongest fingerprints on a phone, and it says a lot about the person: banking, health, dating, faith, politics, children and hobbies all show in the apps someone has. Since Android 11 an app sees the full list only if it declares QUERY_ALL_PACKAGES, which this app does. The counts here are not personal on their own, but they come from the same list.</string>
+    <string name="explain_apps_summary_hash_names">This hash and count are what a tracker would store to recognise this phone again: the same set of packages gives the same value. It changes whenever an app is installed or removed. The fingerprint tab has a related row for system and user apps separately.</string>
+    <string name="explain_apps_summary_hash_versions">Adding the version code and the first install time makes the value more specific. The first install time of an app is to the millisecond, so two phones with the same apps still differ.</string>
+    <string name="explain_app">Each group of rows describes one installed package. The whole list is personal data, so these rows are marked sensitive and are left out of an export by default. Reading the signing certificate, the install source and the file names of another app needs no permission beyond QUERY_ALL_PACKAGES. The data directory of another app is private and is never read.</string>
+    <string name="explain_apps_visibility">Android 11 filters the app list. An app without QUERY_ALL_PACKAGES sees itself, some system packages, the package that installed it, apps that have interacted with it, and whatever its own queries element in the manifest names. Many apps declare the launcher, browser or share intents there, and each of those shows most of the phone. This app holds the permission, so it cannot observe the filtered view.</string>
+    <string name="explain_apps_trackers">Counting the trackers inside each app needs a list of tracker code signatures. Bundling one needs a licence that allows it, so none is included. The rows for frameworks only read file names, which is a different and weaker signal.</string>
+    <string name="explain_apps_usage">Usage access is a special access that the user grants in Settings. With it an app learns how long and when each other app is used, how many times the screen was switched on, how large each app is and how much data it used. That is a record of daily habits, and it is the reason the access is not offered through an ordinary permission prompt. These rows are marked sensitive.</string>
+    <string name="explain_apps_self">These rows describe this app only and need no permission. Since Android 5.1 and 8.0 the lists of running processes and services show only the caller, so an ordinary app cannot see what else is running. The standby bucket and the exit reasons show how the system has been treating this app.</string>
+</resources>
