@@ -19,6 +19,7 @@ import java.security.KeyStore
 import java.security.SecureRandom
 import java.security.cert.X509Certificate
 import java.security.spec.ECGenParameterSpec
+import javax.security.auth.x500.X500Principal
 
 // Hardware key attestation. No permission is needed at any targetSdk: any app can generate a
 // key in AndroidKeyStore with an attestation challenge (API 24) and read what the secure
@@ -125,7 +126,10 @@ internal fun attestationFields(context: Context): List<Field> {
             id.packages.joinToString(", ") { "${it.name} ${it.version}" } + "; " + id.signatureDigests.joinToString(", ")
         },
         row("chain_length", R.string.id_att_chain_length, "KeyStore.getCertificateChain()") { it.chain.size },
-        row("root_subject", R.string.id_att_root_subject, "X509Certificate.getSubjectX500Principal()") { it.root.subjectX500Principal.name },
+        row("root_subject", R.string.id_att_root_subject, "X509Certificate.getSubjectX500Principal()") {
+            // Hardware roots are named by serial number alone, which getName() would print as a bare OID.
+            it.root.subjectX500Principal.getName(X500Principal.RFC2253, mapOf("2.5.4.5" to "serialNumber"))
+        },
         row("root_sha256", R.string.id_att_root_sha256, "SHA-256 of X509Certificate.getEncoded()") { sha256Hex(it.root.encoded) },
         row("root_key_sha256", R.string.id_att_root_key_sha256, "SHA-256 of X509Certificate.getPublicKey().getEncoded()") {
             sha256Hex(it.root.publicKey.encoded)
