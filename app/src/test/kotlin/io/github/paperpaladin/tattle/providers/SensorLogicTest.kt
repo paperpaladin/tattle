@@ -31,9 +31,10 @@ class SensorLogicTest {
     }
 
     @Test fun mixedUnitsStayInTheText() {
-        val (text, unit) = SensorLogic.formatValues(14, floatArrayOf(10f, 20f, 30f, 1f, 2f, 3f))
-        assertEquals("x 10 µT, y 20 µT, z 30 µT, bias x 1 µT, bias y 2 µT, bias z 3 µT", text)
+        val (text, unit) = SensorLogic.formatValues(11, floatArrayOf(0f, 0f, 0.5f, 0.8f, 0.1f))
+        assertEquals("x*sin 0, y*sin 0, z*sin 0.5, cos 0.8, accuracy 0.1 rad", text)
         assertNull(unit)
+        assertEquals("µT", SensorLogic.formatValues(14, FloatArray(6)).second)
     }
 
     @Test fun vendorTypeIsShownRaw() {
