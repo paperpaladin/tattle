@@ -52,12 +52,13 @@ internal fun TestFrame(
     modifier: Modifier = Modifier,
     note: () -> String? = { null },
     passEnabled: Boolean = true,
+    scroll: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(modifier.fillMaxSize().padding(16.dp)) {
         Text(instruction, style = MaterialTheme.typography.bodyMedium)
         Column(
-            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical = 12.dp),
+            Modifier.weight(1f).fillMaxWidth().then(if (scroll) Modifier.verticalScroll(rememberScrollState()) else Modifier).padding(vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
             content = content,
         )

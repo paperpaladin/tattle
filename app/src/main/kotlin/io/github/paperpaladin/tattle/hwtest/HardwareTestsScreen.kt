@@ -197,6 +197,9 @@ private fun RunTest(id: TestId, finish: Finish) {
         TestId.DISPLAY_GRADIENTS -> GradientsTest(finish)
         TestId.DISPLAY_DEAD_PIXELS -> DeadPixelTest(finish)
         TestId.DISPLAY_BURN_IN -> BurnInTest(finish)
+        TestId.TOUCH_MULTI -> MultiTouchTest(finish)
+        TestId.TOUCH_GRID -> GridTest(finish)
+        TestId.TOUCH_EDGES -> EdgesTest(finish)
         else -> UnavailableFrame(stringResource(R.string.hwtest_not_built), finish)
     }
 }

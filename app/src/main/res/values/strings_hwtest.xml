@@ -63,4 +63,17 @@
     <string name="hwtest_display_gradients_help">Tap to start, then tap through five ramps from black: grey across, grey down, then red, green and blue across. A smooth ramp is good. Clear steps or bands mean low colour depth or poor dithering.</string>
     <string name="hwtest_display_dead_help">Tap to start. A thin bright line crosses a black screen left to right, then top to bottom, then a dark line crosses a white screen the same two ways. Watch for dots or gaps as it passes. Tap again to finish early.</string>
     <string name="hwtest_display_burn_in_help">Tap to start. The screen turns mid-grey. Look for faint ghost images of the status bar, navigation bar, keyboard or anything left on screen for long periods. Tap again for the buttons.</string>
+
+    <string name="hwtest_touch_multi_help">Put as many fingers on the area below as you can, and move them. The count shows how many touches the screen reports at once.</string>
+    <string name="hwtest_touch_multi_readout">Down now: %1$d. Most at once: %2$d.</string>
+    <plurals name="hwtest_touch_points">
+        <item quantity="one">%d touch point</item>
+        <item quantity="other">%d touch points</item>
+    </plurals>
+    <string name="hwtest_touch_grid_help">Drag a finger over the grid until all %1$d cells are filled. The test passes by itself when the last cell is touched, so a cell that will not fill is a dead zone.</string>
+    <string name="hwtest_touch_grid_readout">Filled %1$d of %2$d.</string>
+    <string name="hwtest_touch_grid_note">all %1$d cells touched</string>
+    <string name="hwtest_touch_grid_partial">%1$d of %2$d cells touched</string>
+    <string name="hwtest_touch_edges_help">Tap each of the eight targets at the edges and corners of the screen. Tapped so far: %1$d of %2$d. The test passes by itself when all are tapped. Back leaves without a result.</string>
+    <string name="hwtest_touch_edges_note">%1$d of %2$d edge targets tapped</string>
 </resources>
