@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="section_battery">Battery and power</string>
+
+    <string name="bat_percent">Charge</string>
+    <string name="bat_level">Level, raw</string>
+    <string name="bat_scale">Level scale</string>
+    <string name="bat_status">Status</string>
+    <string name="bat_health">Health</string>
+    <string name="bat_plugged">Power source</string>
+    <string name="bat_voltage">Voltage</string>
+    <string name="bat_temperature">Temperature</string>
+    <string name="bat_technology">Technology</string>
+    <string name="bat_present">Battery present</string>
+    <string name="bat_low">Battery low</string>
+    <string name="bat_cycle_count">Charge cycles</string>
+    <string name="bat_charging_status">Charging policy, from the broadcast</string>
+    <string name="bat_capacity_level">Capacity level</string>
+    <string name="bat_extras">Every extra in the battery broadcast</string>
+
+    <string name="bat_prop_capacity">Charge, from BatteryManager</string>
+    <string name="bat_prop_charge_counter">Charge counter</string>
+    <string name="bat_prop_energy_counter">Energy counter</string>
+    <string name="bat_prop_status">Status, from BatteryManager</string>
+    <string name="bat_is_charging">Charging</string>
+    <string name="bat_charge_time">Time until full</string>
+    <string name="bat_current_now_raw">Current now, raw</string>
+    <string name="bat_current_now_guess">Current now, how it was read</string>
+    <string name="bat_current_now">Current now, normalised</string>
+    <string name="bat_current_avg_raw">Average current, raw</string>
+    <string name="bat_current_avg_guess">Average current, how it was read</string>
+    <string name="bat_current_avg">Average current, normalised</string>
+    <string name="bat_power">Power draw</string>
+
+    <string name="bat_manufacturing_date">Manufacturing date</string>
+    <string name="bat_first_usage_date">First usage date</string>
+    <string name="bat_charging_policy">Charging policy</string>
+    <string name="bat_state_of_health">State of health</string>
+    <string name="bat_serial_number">Battery serial number</string>
+    <string name="bat_part_status">Battery part status</string>
+
+    <string name="bat_design_capacity">Design capacity</string>
+    <string name="bat_design_capacity_key">Design capacity, by profile key</string>
+    <string name="bat_estimated_capacity">Estimated real capacity</string>
+    <string name="bat_estimated_health">Estimated capacity against design</string>
+
+    <string name="pow_save_mode">Battery saver on</string>
+    <string name="pow_interactive">Screen on and interactive</string>
+    <string name="pow_idle">Doze</string>
+    <string name="pow_light_idle">Light doze</string>
+    <string name="pow_ignoring_optimisations">This app exempt from battery optimisation</string>
+    <string name="pow_location_mode">Location in battery saver</string>
+    <string name="pow_low_power_standby">Low power standby on</string>
+    <string name="pow_exempt_standby">This app exempt from low power standby</string>
+    <string name="pow_sustained_performance">Sustained performance mode supported</string>
+    <string name="pow_discharge_prediction">Predicted time left</string>
+    <string name="pow_prediction_personalised">Prediction based on usage history</string>
+    <string name="pow_thermal_status">Thermal status</string>
+    <string name="pow_thermal_headroom">Thermal headroom</string>
+    <string name="pow_headroom_thresholds">Thermal headroom thresholds</string>
+</resources>
