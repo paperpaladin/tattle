@@ -39,6 +39,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -72,8 +73,10 @@ fun TattleApp(
 ) {
     var query by rememberSaveable { mutableStateOf("") }
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
-    val open = sections.firstOrNull { it.id == openId }
     val resources = LocalResources.current
+    // The exposure view is worked out from the finished sections, so it appears once loading ends.
+    val exposure = remember(sections, loading) { if (loading) emptyList() else exposureSections(sections, resources) }
+    val open = (exposure + sections).firstOrNull { it.id == openId }
     val context = LocalContext.current
     BackHandler(enabled = open != null || query.isNotEmpty()) {
         if (query.isNotEmpty()) query = "" else openId = null
@@ -111,29 +114,28 @@ fun TattleApp(
             when {
                 query.isNotBlank() -> FieldList(search(sections, query), showHeaders = true)
                 open != null -> GroupedFieldList(open)
-                else -> SectionList(sections, loading, amoled, onAmoled) { openId = it }
+                else -> SectionList(exposure, sections, loading, amoled, onAmoled) { openId = it }
             }
         }
     }
 }
 
 @Composable
-private fun SectionList(sections: List<Section>, loading: Boolean, amoled: Boolean, onAmoled: (Boolean) -> Unit, onOpen: (String) -> Unit) {
+private fun SectionList(
+    exposure: List<Section>,
+    sections: List<Section>,
+    loading: Boolean,
+    amoled: Boolean,
+    onAmoled: (Boolean) -> Unit,
+    onOpen: (String) -> Unit,
+) {
     LazyColumn(Modifier.fillMaxSize()) {
-        items(sections, key = { it.id }) { section ->
-            Row(
-                Modifier.fillMaxWidth().clickable { onOpen(section.id) }.padding(horizontal = 16.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(section.title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    section.fields.size.toString(),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            HorizontalDivider()
+        if (exposure.isNotEmpty()) {
+            item(key = "heading:exposure") { ListHeading(stringResource(R.string.exposure_heading)) }
+            items(exposure, key = { it.id }) { SectionRow(it, onOpen) }
+            item(key = "heading:sections") { ListHeading(stringResource(R.string.sections_heading)) }
         }
+        items(sections, key = { it.id }) { SectionRow(it, onOpen) }
         // Sections appear as their reads finish. Some, such as key attestation, take a few seconds.
         if (loading) item { CircularProgressIndicator(Modifier.padding(16.dp).size(20.dp), strokeWidth = 2.dp) }
         item {
@@ -146,6 +148,32 @@ private fun SectionList(sections: List<Section>, loading: Boolean, amoled: Boole
             }
         }
     }
+}
+
+@Composable
+private fun ListHeading(text: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.padding(start = 16.dp, top = 14.dp, end = 16.dp, bottom = 2.dp),
+    )
+}
+
+@Composable
+private fun SectionRow(section: Section, onOpen: (String) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clickable { onOpen(section.id) }.padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(section.title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+        Text(
+            section.fields.size.toString(),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+    HorizontalDivider()
 }
 
 @Composable
@@ -182,6 +210,10 @@ private fun GroupedFieldList(section: Section) {
     var expanded by rememberSaveable(section.id) { mutableStateOf(emptyList<String>()) }
     LazyColumn(Modifier.fillMaxSize()) {
         groups.forEach { (name, fields) ->
+            if (fields.size <= 3) {
+                items(fields, key = { "${section.id}:${it.id}" }) { FieldRow(it) }
+                return@forEach
+            }
             val open = name in expanded
             item(key = "group:$name") {
                 Row(
