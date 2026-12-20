@@ -78,6 +78,12 @@ Asked for only when you tap "Grant to reveal" in the section that uses it, and n
 | `ACCESS_MEDIA_LOCATION` | Whether the location stored in your photos is readable. |
 | `READ_CONTACTS`, `READ_CALENDAR`, `READ_CALL_LOG`, `READ_SMS` | How many contacts, calendars, call log entries and text messages there are. The app counts them and reads no entry. |
 
+Special access, which you switch on yourself in system settings and which is off until you do:
+
+| Access | Why |
+|---|---|
+| Usage access (`PACKAGE_USAGE_STATS`) | How long each app was in the foreground, per-app storage and data use, and unlock counts. The rows that need it have an "Open settings" button. |
+
 Until you grant one, its rows show what is hidden. After you grant it the section reloads, so you can compare before and after. Revoke it again in the system settings for the app.
 
 The app does not declare `HIGH_SAMPLING_RATE_SENSORS`, on purpose. Without it Android limits motion sensors to 200 Hz for apps built for Android 12 or later, and the sensor rows show that limit next to the rate that was asked for.

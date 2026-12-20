@@ -40,6 +40,12 @@
     <!-- The Google Services Framework ID. Absent on phones without Google services. -->
     <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
 
+    <!-- Special access, off until the user turns it on in system settings. Declaring this is what
+         lists the app under Usage access. It grants nothing by itself. -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
     <!-- Runtime permissions. Never requested at start; each is asked for only from its own section. -->
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <!-- Bluetooth scan mode and discovery state. The app never scans, so no location is derived. -->
