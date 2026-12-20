@@ -98,3 +98,12 @@ fun search(sections: List<Section>, query: String): List<Section> {
         if (hits.isEmpty()) null else section.copy(fields = hits)
     }
 }
+
+/**
+ * Fields split into groups by id prefix, in first-seen order, so a long section can be collapsed.
+ * The prefix is the first id segment, or the first two when every field shares the first.
+ */
+fun groupFields(fields: List<Field>): List<Pair<String, List<Field>>> {
+    val depth = if (fields.map { it.id.substringBefore('.') }.distinct().size > 1) 1 else 2
+    return fields.groupBy { it.id.split('.').take(depth).joinToString(".") }.toList()
+}

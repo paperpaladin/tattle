@@ -37,6 +37,15 @@ class FieldTest {
     @Test fun readMayReturnFieldValue() =
         assertEquals(FieldValue.NeedsPermission("p"), value { FieldValue.NeedsPermission("p") })
 
+    @Test fun groupsByFirstSegmentOrBySecondWhenAllShareTheFirst() {
+        fun f(id: String) = Field(id, id, FieldValue.Ok("v"), "s")
+        val mixed = listOf(f("prop.a"), f("build.x"), f("prop.b"))
+        assertEquals(listOf("prop", "build"), groupFields(mixed).map { it.first })
+        assertEquals(2, groupFields(mixed).first().second.size)
+        val shared = listOf(f("id.mac.wifi"), f("id.mac.bt"), f("id.android_id"))
+        assertEquals(listOf("id.mac", "id.android_id"), groupFields(shared).map { it.first })
+    }
+
     @Test fun searchMatchesLabelValueIdAndSource() {
         val a = Field("build.model", "Model", FieldValue.Ok("Pixel 9"), "Build.MODEL")
         val b = Field("build.serial", "Serial", FieldValue.Blocked("x"), "Build.getSerial()")
