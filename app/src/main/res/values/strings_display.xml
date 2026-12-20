@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="section_display">Display</string>
+
+    <string name="dp_on_display">%1$s, display %2$d</string>
+    <string name="dp_none">none</string>
+    <string name="dp_needs_36_1">needs Android 16 QPR2 (API 36.1) or later</string>
+
+    <string name="dp_displays">Displays visible to this app</string>
+    <string name="dp_displays_presentation">Presentation displays</string>
+    <string name="dp_displays_built_in">Built-in displays, including inactive ones</string>
+
+    <string name="dp_name">Display name</string>
+    <string name="dp_id">Display ID</string>
+    <string name="dp_valid">Display still valid</string>
+    <string name="dp_internal">Built into the device</string>
+    <string name="dp_flags">Display flags</string>
+    <string name="dp_state">Display state</string>
+    <string name="dp_rotation">Rotation</string>
+    <string name="dp_size">Application size</string>
+    <string name="dp_real_size">Real size</string>
+    <string name="dp_size_range">Application size range across rotations</string>
+    <string name="dp_density_dpi">Density</string>
+    <string name="dp_density">Density scale</string>
+    <string name="dp_xdpi">Horizontal pixel density</string>
+    <string name="dp_ydpi">Vertical pixel density</string>
+    <string name="dp_diagonal">Physical diagonal</string>
+    <string name="dp_no_dpi">the display reports no usable pixel density</string>
+    <string name="dp_aspect_ratio">Aspect ratio</string>
+</resources>
