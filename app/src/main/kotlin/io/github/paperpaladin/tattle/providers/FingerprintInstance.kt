@@ -32,7 +32,7 @@ import java.util.UUID
 private const val PROBE_ALIAS = "tattle_fingerprint_probe"
 private const val PROBE_FILE = "tattle_fingerprint_probe.tmp"
 
-internal fun instanceFields(context: Context): List<Field> = selfMadeFields(context)
+internal fun instanceFields(context: Context): List<Field> = selfMadeFields(context) + ownInstallFields(context)
 
 /** Writes a random value to a file, reads it back and deletes the file. Throws if any step fails. */
 private fun fileProbe(directory: File?): String {
@@ -98,5 +98,43 @@ private fun selfMadeFields(context: Context): List<Field> {
             "fp.instance.media_store_file", s(R.string.fp_instance_media_file), "ContentResolver.insert(MediaStore.Images or MediaStore.Downloads)",
             Access.RuntimePermission(Manifest.permission.READ_MEDIA_IMAGES), Stability.UNTIL_FACTORY_RESET,
         ) { FieldValue.Unavailable(s(R.string.fp_instance_media_reason)) },
+    )
+}
+
+private fun ownInstallFields(context: Context): List<Field> {
+    fun s(id: Int) = context.getString(id)
+    val pm = context.packageManager
+    val info = runCatching { pm.getPackageInfo(context.packageName, 0) }
+    return listOf(
+        // The path holds the Android user number: /data/user/0 for the owner, another number
+        // for a work profile, a second user or a cloned app.
+        field("fp.app.files_dir", s(R.string.fp_app_files_dir), "Context.getFilesDir()", stability = Stability.PER_INSTALL) {
+            context.filesDir.absolutePath
+        },
+        field("fp.app.uid", s(R.string.fp_app_uid), "Process.myUid()", stability = Stability.PER_INSTALL) {
+            val uid = Process.myUid()
+            "$uid (user ${uid / 100000}, app ${uid % 100000})"
+        },
+        // To the millisecond, this marks one install. It changes on reinstall.
+        field(
+            "fp.app.first_install_time", s(R.string.fp_app_first_install), "PackageManager.getPackageInfo(own package).firstInstallTime",
+            stability = Stability.PER_INSTALL, sensitive = true,
+        ) { info.getOrThrow().firstInstallTime.let { "${Instant.ofEpochMilli(it)} ($it ms)" } },
+        field("fp.app.last_update_time", s(R.string.fp_app_last_update), "PackageManager.getPackageInfo(own package).lastUpdateTime") {
+            info.getOrThrow().lastUpdateTime.let { "${Instant.ofEpochMilli(it)} ($it ms)" }
+        },
+        // Null when installed with adb or a file manager that does not name itself.
+        field(
+            "fp.app.installer", s(R.string.fp_app_installer),
+            if (Build.VERSION.SDK_INT >= 30) "PackageManager.getInstallSourceInfo(own package)" else "PackageManager.getInstallerPackageName(own package)",
+            stability = Stability.PER_INSTALL,
+        ) {
+            val installer = if (Build.VERSION.SDK_INT >= 30) {
+                pm.getInstallSourceInfo(context.packageName).installingPackageName
+            } else {
+                pm.getInstallerPackageName(context.packageName)
+            }
+            installer ?: FieldValue.Unavailable(s(R.string.fp_app_no_installer))
+        },
     )
 }
