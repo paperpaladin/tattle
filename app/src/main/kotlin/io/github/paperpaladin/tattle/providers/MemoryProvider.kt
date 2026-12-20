@@ -23,6 +23,7 @@ fun memoryFields(context: Context): List<Field> {
         ramFields(context),
         processMemoryFields(context),
         meminfoFields(meminfo),
+        swapFields(context, meminfo),
     ).flatten()
 }
 
