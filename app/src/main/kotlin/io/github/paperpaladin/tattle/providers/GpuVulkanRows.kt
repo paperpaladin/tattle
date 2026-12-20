@@ -96,7 +96,7 @@ private fun gpuVulkanDeviceFields(context: Context, d: GpuVkDevice): List<Field>
 
     val drv = "vkGetPhysicalDeviceProperties2 with VkPhysicalDeviceDriverProperties (Vulkan 1.2 or VK_KHR_driver_properties), $NATIVE"
     fun driver(key: String, text: (String) -> String = { it }) = v["driver.status"]?.let { FieldValue.Unavailable(it) }
-        ?: text(v[key] ?: error("the report has no driver.$key"))
+        ?: text(v["driver.$key"] ?: error("the report has no driver.$key"))
     out += field("$id.driver.id", label(R.string.gpu_vk_dev_driver_id), "$drv (driverID)") {
         driver("id") { GpuLogic.driverIdText(it.toInt()) }
     }
