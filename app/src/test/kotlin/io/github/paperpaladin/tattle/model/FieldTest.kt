@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.paperpaladin.tattle.model
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class FieldTest {
+    private fun value(minSdk: Int = 0, sdkInt: Int = 37, read: () -> Any?) =
+        field("t.id", "Label", "source()", minSdk = minSdk, sdkInt = sdkInt, read = read).value
+
+    @Test fun okValue() = assertEquals(FieldValue.Ok("Pixel"), value { "Pixel" })
+
+    @Test fun nullIsUnavailable() = assertEquals(FieldValue.Unavailable("null"), value { null })
+
+    @Test fun emptyIsUnavailable() {
+        assertEquals(FieldValue.Unavailable("empty"), value { "" })
+        assertEquals(FieldValue.Unavailable("empty"), value { emptyArray<String>() })
+    }
+
+    @Test fun arrayIsJoined() = assertEquals(FieldValue.Ok("arm64-v8a, x86_64"), value { arrayOf("arm64-v8a", "x86_64") })
+
+    @Test fun exceptionIsBlockedWithExactText() = assertEquals(
+        FieldValue.Blocked("java.lang.SecurityException: getSerial: no access"),
+        value { throw SecurityException("getSerial: no access") },
+    )
+
+    @Test fun errorIsBlockedToo() = assertEquals(
+        FieldValue.Blocked("java.lang.NoSuchMethodError: gone"),
+        value { throw NoSuchMethodError("gone") },
+    )
+
+    @Test fun olderSdkIsUnsupportedAndReadIsNotRun() = assertEquals(
+        FieldValue.Unsupported(31),
+        value(minSdk = 31, sdkInt = 26) { error("must not run") },
+    )
+
+    @Test fun readMayReturnFieldValue() =
+        assertEquals(FieldValue.NeedsPermission("p"), value { FieldValue.NeedsPermission("p") })
+
+    @Test fun searchMatchesLabelValueIdAndSource() {
+        val a = Field("build.model", "Model", FieldValue.Ok("Pixel 9"), "Build.MODEL")
+        val b = Field("build.serial", "Serial", FieldValue.Blocked("x"), "Build.getSerial()")
+        val sections = listOf(Section("device", "Device", listOf(a, b)), Section("other", "Other", listOf(b)))
+        assertEquals(listOf(a), search(sections, "pixel").single().fields)
+        assertEquals(2, search(sections, "getserial").size)
+        assertEquals(emptyList<Section>(), search(sections, "nothing"))
+        assertEquals(sections, search(sections, "  "))
+    }
+}
