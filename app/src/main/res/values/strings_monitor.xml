@@ -23,7 +23,21 @@
     <string name="monitor_ram">Memory in use</string>
     <string name="monitor_ram_now">%1$s used of %2$s, %3$s available</string>
     <string name="monitor_swap">Swap in use</string>
-    <string name="monitor_swap_now">of %1$s swap</string>
+    <string name="monitor_swap_now">%1$s used of %2$s</string>
+
+    <string name="monitor_power">Battery power, positive while charging</string>
+    <string name="monitor_power_now">%1$s, battery at %2$s, %3$s</string>
+    <string name="monitor_charging">charging</string>
+    <string name="monitor_discharging">not charging</string>
+    <string name="monitor_charge_unknown">charge state unknown</string>
+    <string name="monitor_current">Battery current, positive while charging</string>
+    <string name="monitor_current_now">%1$s (raw reading %2$d)</string>
+    <string name="monitor_voltage">Battery voltage</string>
+    <string name="monitor_battery_temp">Battery temperature</string>
+    <string name="monitor_zones">Thermal zone temperatures</string>
+    <string name="monitor_zones_now">Hottest: %1$s at %2$s (%3$d zones readable)</string>
+    <string name="monitor_thermal_status">Thermal status</string>
+    <string name="monitor_headroom">Thermal headroom</string>
 
     <!-- Reasons a value is missing, shown in place of a graph. -->
     <string name="monitor_reason_first_reading">Needs two readings a second apart, so it shows from the next tick.</string>

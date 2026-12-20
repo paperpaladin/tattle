@@ -30,6 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.paperpaladin.tattle.R
+import io.github.paperpaladin.tattle.providers.BatteryLogic
 import io.github.paperpaladin.tattle.providers.CpuLogic
 import io.github.paperpaladin.tattle.providers.MemoryLogic
 import kotlinx.coroutines.CancellationException
@@ -37,6 +38,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import java.util.Locale
+import kotlin.math.roundToInt
 
 private val WINDOWS = listOf(60, 120, 300)
 
@@ -109,6 +111,8 @@ fun MonitorScreen() {
         }
         cpuGroup(view)
         memoryGroup(view)
+        batteryGroup(view)
+        thermalGroup(view)
     }
 }
 
@@ -214,8 +218,77 @@ private fun LazyListScope.memoryGroup(view: View) {
         val used = if (total == null || total == 0L) view.samples.line { null } else view.samples.line { it.swapUsed }
         Metric(
             stringResource(R.string.monitor_swap), view, SampleKey.SWAP, listOf(used), { MemoryLogic.humanBytes(it.toLong()) },
-            current = total?.takeIf { it > 0 }?.let { stringResource(R.string.monitor_swap_now, MemoryLogic.humanBytes(it)) },
+            current = total?.takeIf { it > 0 }?.let { size ->
+                view.samples.lastOrNull()?.swapUsed?.let { stringResource(R.string.monitor_swap_now, MemoryLogic.humanBytes(it), MemoryLogic.humanBytes(size)) }
+            },
             fixedRange = total?.takeIf { it > 0 }?.let { 0f..it.toFloat() },
+        )
+    }
+}
+
+private fun LazyListScope.batteryGroup(view: View) {
+    item {
+        val last = view.samples.lastOrNull()
+        val state = when (last?.charging) {
+            true -> stringResource(R.string.monitor_charging)
+            false -> stringResource(R.string.monitor_discharging)
+            null -> stringResource(R.string.monitor_charge_unknown)
+        }
+        val percent = last?.batteryPercent?.let { number(it.toFloat(), "%", 0) } ?: "?"
+        Metric(
+            stringResource(R.string.monitor_power), view, SampleKey.POWER, listOf(view.samples.line { it.powerW }),
+            { number(it, "W", 2) }, fromZero = false,
+            current = last?.powerW?.let { stringResource(R.string.monitor_power_now, number(it.toFloat(), "W", 2), percent, state) },
+        )
+    }
+    item {
+        val raw = view.samples.lastOrNull()?.currentRaw
+        Metric(
+            stringResource(R.string.monitor_current), view, SampleKey.CURRENT, listOf(view.samples.line { it.currentMa }),
+            { number(it, "mA", 0) }, fromZero = false,
+            current = view.samples.lastOrNull()?.currentMa?.let {
+                stringResource(R.string.monitor_current_now, number(it.toFloat(), "mA", 0), raw ?: 0)
+            },
+        )
+    }
+    item {
+        Metric(
+            stringResource(R.string.monitor_voltage), view, SampleKey.VOLTAGE, listOf(view.samples.line { it.voltageMv?.div(1000f) }),
+            { number(it, "V", 3) }, fromZero = false,
+        )
+    }
+    item {
+        Metric(
+            stringResource(R.string.monitor_battery_temp), view, SampleKey.BATTERY_TEMP, listOf(view.samples.line { it.batteryC }),
+            { number(it, "°C") }, fromZero = false,
+        )
+    }
+}
+
+private fun LazyListScope.thermalGroup(view: View) {
+    item {
+        val last = view.samples.lastOrNull()
+        // ponytail: zones are matched across samples by name, so two zones with one name draw as one line.
+        val names = last?.zones?.map { it.name }?.distinct().orEmpty()
+        val hottest = last?.zones?.maxByOrNull { it.celsius }
+        Metric(
+            stringResource(R.string.monitor_zones), view, SampleKey.ZONES,
+            names.map { name -> view.samples.line { s -> s.zones.firstOrNull { it.name == name }?.celsius } },
+            { number(it, "°C") }, fromZero = false, colors = view.ramp(names.size), thin = true,
+            current = hottest?.let { stringResource(R.string.monitor_zones_now, it.name, number(it.celsius.toFloat(), "°C"), last.zones.size) },
+        )
+    }
+    item {
+        Metric(
+            stringResource(R.string.monitor_thermal_status), view, SampleKey.THERMAL_STATUS,
+            listOf(view.samples.line { it.thermalStatus }), { BatteryLogic.thermalStatusName(it.roundToInt()) },
+            fixedRange = 0f..6f,
+        )
+    }
+    item {
+        Metric(
+            stringResource(R.string.monitor_headroom), view, SampleKey.HEADROOM, listOf(view.samples.line { it.thermalHeadroom }),
+            { number(it, "of the severe throttling point", 2) },
         )
     }
 }
