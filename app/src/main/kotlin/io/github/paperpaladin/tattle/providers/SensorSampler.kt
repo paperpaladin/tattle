@@ -71,6 +71,11 @@ internal fun sensorTakeSnapshot(
         val handler = Handler(thread.looper)
         for (sensor in sensors) {
             if (sensor in skip) continue
+            // Seen on a Galaxy Note9: registerListener returns false for these, with no reason given.
+            if (sensor.reportingMode == Sensor.REPORTING_MODE_ONE_SHOT) {
+                refused[sensor] = "a one-shot sensor takes no listener: it fires once, through requestTriggerSensor"
+                continue
+            }
             try {
                 if (!manager.registerListener(callback, sensor, SensorManager.SENSOR_DELAY_FASTEST, handler)) {
                     refused[sensor] = "registerListener returned false"
