@@ -85,4 +85,22 @@
     <string name="hwtest_buttons_source_window">window</string>
     <string name="hwtest_buttons_source_compose">Compose</string>
     <string name="hwtest_buttons_note_volume">volume up %1$s, volume down %2$s</string>
+
+    <string name="hwtest_audio_left">Left speaker only</string>
+    <string name="hwtest_audio_right">Right speaker only</string>
+    <string name="hwtest_audio_both">Both speakers</string>
+    <string name="hwtest_audio_speakers_help">Each button plays a 440 Hz tone for 1.5 seconds on the named side. A phone with one speaker plays the same tone for each. Pass if the sound comes from the right place and is clean.</string>
+    <string name="hwtest_audio_no_earpiece">Skipped: Android lists no built-in earpiece on this device.</string>
+    <string name="hwtest_audio_earpiece_help">Hold the phone to your ear and press play. The tone goes through the voice-call stream. Pass if you hear it quietly from the earpiece at the top, not from the loudspeaker.</string>
+    <string name="hwtest_audio_play_earpiece">Play through the earpiece</string>
+    <string name="hwtest_audio_route_set">Communication device set to the built-in earpiece.</string>
+    <string name="hwtest_audio_route_none">Android 12 or later lists no earpiece among the communication devices, so the routing was left alone.</string>
+    <string name="hwtest_audio_route_refused">Android refused to set the earpiece as the communication device.</string>
+    <string name="hwtest_audio_route_old">Before Android 12 there is no call to choose the earpiece, so only the voice-call stream and the call audio mode were used.</string>
+    <string name="hwtest_audio_no_inputs">Skipped: Android lists no audio input devices.</string>
+    <string name="hwtest_audio_mics_help">Each input is recorded for three seconds, then played back through the speaker. Speak or tap near the phone while recording. The recording is kept in memory only and dropped when you leave. The level is the loudest sample, as a percentage of full scale.</string>
+    <string name="hwtest_audio_record_device">Record from %1$s %2$s</string>
+    <string name="hwtest_audio_recording">Recording for three seconds, then playing back.</string>
+    <string name="hwtest_audio_recorded">Recorded. Loudest sample %1$d%% of full scale.</string>
+    <string name="hwtest_audio_mics_note">%1$d of %2$d inputs recorded</string>
 </resources>

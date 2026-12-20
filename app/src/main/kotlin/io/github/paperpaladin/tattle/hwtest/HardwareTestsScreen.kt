@@ -201,6 +201,9 @@ private fun RunTest(id: TestId, finish: Finish) {
         TestId.TOUCH_GRID -> GridTest(finish)
         TestId.TOUCH_EDGES -> EdgesTest(finish)
         TestId.BUTTONS -> ButtonsTest(finish)
+        TestId.AUDIO_SPEAKERS -> SpeakersTest(finish)
+        TestId.AUDIO_EARPIECE -> EarpieceTest(finish)
+        TestId.AUDIO_MICROPHONES -> MicrophonesTest(finish)
         else -> UnavailableFrame(stringResource(R.string.hwtest_not_built), finish)
     }
 }
