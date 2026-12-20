@@ -61,4 +61,45 @@ internal object BatteryLogic {
     fun oneDecimal(value: Double): String = String.format(Locale.ROOT, "%.1f", value)
 
     fun threeDecimals(value: Double): String = String.format(Locale.ROOT, "%.3f", value)
+
+    /** EXTRA_PLUGGED is a bit mask, so more than one source can be named. 0 means on battery. */
+    fun pluggedName(plugged: Int): String {
+        if (plugged == 0) return "not plugged in (0)"
+        val names = listOf(1 to "AC", 2 to "USB", 4 to "wireless", 8 to "dock")
+            .filter { plugged and it.first != 0 }.map { it.second }
+        val rest = plugged and 15.inv()
+        return (names + if (rest != 0) listOf("unknown bits $rest") else emptyList()).joinToString(" + ") + " ($plugged)"
+    }
+
+    /** BatteryManager.BATTERY_STATUS_*, which start at 1. */
+    fun statusName(status: Int): String = named(status, 1, "unknown", "charging", "discharging", "not charging", "full")
+
+    /** BatteryManager.BATTERY_HEALTH_*, which start at 1. */
+    fun healthName(health: Int): String =
+        named(health, 1, "unknown", "good", "overheat", "dead", "over voltage", "unspecified failure", "cold")
+
+    /** PowerManager.THERMAL_STATUS_*, which start at 0. */
+    fun thermalStatusName(status: Int): String =
+        named(status, 0, "none", "light", "moderate", "severe", "critical", "emergency", "shutdown")
+
+    /** PowerManager.LOCATION_MODE_*, which start at 0. */
+    fun locationModeName(mode: Int): String = named(
+        mode, 0, "no change", "GPS disabled when screen off", "all location disabled when screen off",
+        "foreground only", "requests throttled when screen off",
+    )
+
+    /** BatteryManager.BATTERY_CAPACITY_LEVEL_*: -1 is unsupported, then 0 to 5. */
+    fun capacityLevelName(level: Int): String =
+        named(level, -1, "unsupported", "unknown", "critical", "low", "normal", "high", "full")
+
+    /**
+     * Charging policy codes. These are system API constants in AOSP's BatteryManager
+     * (CHARGING_POLICY_*), not in the public reference, so the names are not confirmed there.
+     */
+    fun chargingPolicyName(policy: Int): String =
+        named(policy, 1, "default", "adaptive, always on", "adaptive, on AC", "adaptive, long life")
+
+    // Every code is shown with its number, so a code this list does not know is still readable.
+    private fun named(code: Int, first: Int, vararg names: String): String =
+        "${names.getOrNull(code - first) ?: "unrecognised"} ($code)"
 }

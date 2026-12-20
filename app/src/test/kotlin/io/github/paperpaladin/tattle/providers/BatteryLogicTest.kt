@@ -65,4 +65,32 @@ class BatteryLogicTest {
         assertEquals("30.5", BatteryLogic.oneDecimal(30.5))
         assertEquals("-1.900", BatteryLogic.threeDecimals(-1.9))
     }
+
+    @Test fun pluggedNames() {
+        assertEquals("not plugged in (0)", BatteryLogic.pluggedName(0))
+        assertEquals("AC (1)", BatteryLogic.pluggedName(1))
+        assertEquals("USB (2)", BatteryLogic.pluggedName(2))
+        assertEquals("wireless (4)", BatteryLogic.pluggedName(4))
+        assertEquals("dock (8)", BatteryLogic.pluggedName(8))
+        assertEquals("USB + dock (10)", BatteryLogic.pluggedName(10))
+        assertEquals("AC + unknown bits 16 (17)", BatteryLogic.pluggedName(17))
+    }
+
+    @Test fun codeNames() {
+        assertEquals("charging (2)", BatteryLogic.statusName(2))
+        assertEquals("full (5)", BatteryLogic.statusName(5))
+        assertEquals("unrecognised (0)", BatteryLogic.statusName(0))
+        assertEquals("good (2)", BatteryLogic.healthName(2))
+        assertEquals("cold (7)", BatteryLogic.healthName(7))
+        assertEquals("unrecognised (8)", BatteryLogic.healthName(8))
+        assertEquals("none (0)", BatteryLogic.thermalStatusName(0))
+        assertEquals("shutdown (6)", BatteryLogic.thermalStatusName(6))
+        assertEquals("unrecognised (-1)", BatteryLogic.thermalStatusName(-1))
+        assertEquals("no change (0)", BatteryLogic.locationModeName(0))
+        assertEquals("requests throttled when screen off (4)", BatteryLogic.locationModeName(4))
+        assertEquals("unsupported (-1)", BatteryLogic.capacityLevelName(-1))
+        assertEquals("full (5)", BatteryLogic.capacityLevelName(5))
+        assertEquals("default (1)", BatteryLogic.chargingPolicyName(1))
+        assertEquals("unrecognised (0)", BatteryLogic.chargingPolicyName(0))
+    }
 }
