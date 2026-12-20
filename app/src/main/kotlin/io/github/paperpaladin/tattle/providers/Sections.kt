@@ -13,6 +13,7 @@ private val providers: List<Triple<String, Int, (Context) -> List<Field>>> = lis
     Triple("system", R.string.section_system, ::systemFields),
     Triple("battery", R.string.section_battery, ::batteryFields),
     Triple("identifiers", R.string.section_identifiers, ::identifierFields),
+    Triple("web", R.string.section_web, ::webFingerprintFields),
 )
 
 /** Runs every provider in order. onSection is called as each one finishes, so the UI can show it early. */
