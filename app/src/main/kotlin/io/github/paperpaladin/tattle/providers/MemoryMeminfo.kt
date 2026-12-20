@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.paperpaladin.tattle.providers
+
+import io.github.paperpaladin.tattle.model.Field
+import io.github.paperpaladin.tattle.model.FieldValue
+import io.github.paperpaladin.tattle.model.Stability
+import io.github.paperpaladin.tattle.model.field
+
+/**
+ * /proc/meminfo as one row per line, in bytes. The system tab shows the same file as raw
+ * text; this is the parsed form. The label is the kernel's own name for the value.
+ */
+internal fun meminfoFields(meminfo: Result<List<MemoryLogic.MeminfoEntry>>): List<Field> {
+    val entries = meminfo.getOrElse {
+        return listOf(field("memory.meminfo", "/proc/meminfo", "/proc/meminfo") { throw it })
+    }
+    if (entries.isEmpty()) {
+        return listOf(field("memory.meminfo", "/proc/meminfo", "/proc/meminfo") { FieldValue.Unavailable("no line could be parsed") })
+    }
+    return entries.map { entry ->
+        // MemTotal is the same number as totalMem above.
+        val stability = if (entry.name == "MemTotal") Stability.PERMANENT_HARDWARE else null
+        field("memory.meminfo.${MemoryLogic.meminfoId(entry.name)}", entry.name, "/proc/meminfo", stability = stability) {
+            if (entry.bytes) bytesValue(entry.value) else entry.value
+        }
+    }
+}

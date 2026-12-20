@@ -8,6 +8,7 @@ import io.github.paperpaladin.tattle.model.Field
 import io.github.paperpaladin.tattle.model.FieldValue
 import io.github.paperpaladin.tattle.model.Stability
 import io.github.paperpaladin.tattle.model.field
+import java.io.File
 
 /**
  * Tab 6, memory and storage. The RAM and storage rows need no permission. The counts of
@@ -16,9 +17,12 @@ import io.github.paperpaladin.tattle.model.field
  * in a comment, the developer.android.com reference, in December 2026.
  */
 fun memoryFields(context: Context): List<Field> {
+    // Each file is read once and serves several rows. If a read fails, each of its rows shows that failure.
+    val meminfo = runCatching { MemoryLogic.parseMeminfo(File("/proc/meminfo").readText()) }
     return listOf(
         ramFields(context),
         processMemoryFields(context),
+        meminfoFields(meminfo),
     ).flatten()
 }
 
