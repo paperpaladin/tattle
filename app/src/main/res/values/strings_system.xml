@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="section_system">System and software</string>
+
+    <string name="sys_android_version">Android version</string>
+    <string name="sys_api_level">API level</string>
+    <string name="sys_patch_os">Security patch, OS</string>
+    <string name="sys_patch_vendor">Security patch, vendor</string>
+    <string name="sys_patch_props">All security patch properties</string>
+    <string name="sys_play_system_update">Google Play system update</string>
+
+    <string name="sys_uname_sysname">Kernel name</string>
+    <string name="sys_uname_nodename">Kernel node name</string>
+    <string name="sys_uname_release">Kernel release</string>
+    <string name="sys_uname_version">Kernel build</string>
+    <string name="sys_uname_machine">Kernel architecture</string>
+    <string name="sys_os_version">Kernel version seen by Java</string>
+    <string name="sys_page_size">Memory page size</string>
+    <string name="sys_clk_tck">Clock ticks per second</string>
+
+    <string name="sys_java_properties">Java system properties</string>
+    <string name="sys_icu">ICU version</string>
+    <string name="sys_unicode">Unicode version</string>
+    <string name="sys_cldr">CLDR version</string>
+    <string name="sys_tzdata">Time zone data version</string>
+    <string name="sys_emoji">Emoji support level</string>
+
+    <string name="sys_webview_package">WebView package</string>
+    <string name="sys_webview_version">WebView version</string>
+    <string name="sys_webview_user_agent">WebView default user agent</string>
+
+    <string name="sys_security_providers">Security providers</string>
+    <string name="sys_tls_supported">TLS protocols supported</string>
+    <string name="sys_tls_default">TLS protocols enabled by default</string>
+    <string name="sys_cipher_suites">TLS cipher suites</string>
+    <string name="sys_ca_user">User-installed CA certificates</string>
+    <string name="sys_ca_system">System CA certificates</string>
+
+    <string name="sys_treble">Treble enabled</string>
+    <string name="sys_vndk">VNDK version</string>
+    <string name="sys_ab_update">A/B updates</string>
+    <string name="sys_slot_suffix">Active slot</string>
+    <string name="sys_virtual_ab">Virtual A/B</string>
+    <string name="sys_dynamic_partitions">Dynamic partitions</string>
+    <string name="sys_gsi_running">Dynamic System Update image running</string>
+    <string name="sys_system_vs_vendor">System and vendor image device</string>
+    <string name="sys_zygote">Zygote configuration</string>
+    <string name="sys_abis_32">32-bit ABIs</string>
+    <string name="sys_process_64">This process is 64-bit</string>
+
+    <string name="sys_uptime_elapsed">Time since boot</string>
+    <string name="sys_uptime_awake">Time awake since boot</string>
+    <string name="sys_uptime_deep_sleep">Time in deep sleep since boot</string>
+    <string name="sys_boot_time">Boot time</string>
+    <string name="sys_boot_count">Boot count</string>
+    <string name="sys_proc_uptime">Kernel uptime</string>
+    <string name="sys_boot_id">Boot ID</string>
+
+    <string name="sys_root_summary">Root and modification signals</string>
+    <string name="sys_root_su">su binaries</string>
+    <string name="sys_root_magisk_files">Magisk and KernelSU paths</string>
+    <string name="sys_root_magisk_mounts">Magisk and KernelSU mounts</string>
+    <string name="sys_root_magisk_package">Magisk app</string>
+    <string name="sys_root_build_tags">Build tags</string>
+    <string name="sys_root_debuggable">Debuggable build</string>
+    <string name="sys_root_secure">Secure build</string>
+    <string name="sys_root_verified_boot">Verified boot state</string>
+    <string name="sys_root_flash_locked">Bootloader locked</string>
+    <string name="sys_root_vbmeta_state">Verified boot device state</string>
+    <string name="sys_root_selinux_file">SELinux mode, from file</string>
+    <string name="sys_root_selinux_command">SELinux mode, from getenforce</string>
+
+    <string name="sys_modules">Mainline modules</string>
+    <string name="sys_apex">APEX packages</string>
+    <string name="sys_features">System features</string>
+    <string name="sys_feature_gles">OpenGL ES version</string>
+    <string name="sys_library_names">Shared library names</string>
+    <string name="sys_libraries">Shared libraries</string>
+    <string name="sys_permission_groups">Permission groups</string>
+    <string name="sys_permissions">Defined permissions</string>
+
+    <string name="sys_hosts_custom">Hosts entries other than localhost</string>
+</resources>
