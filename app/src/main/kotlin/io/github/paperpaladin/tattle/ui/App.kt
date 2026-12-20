@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.ui
 
+import android.annotation.SuppressLint
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -186,6 +187,7 @@ private fun FieldRow(field: Field) {
             color = if (field.value is FieldValue.Ok) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error,
         )
         if (expanded) {
+            explanation(context, field.id)?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
             Text(stringResource(R.string.detail_source, field.source), style = small, color = muted)
             Text(stringResource(R.string.detail_id, field.id), style = small, color = muted)
             (field.access.permission())?.let { Text(stringResource(R.string.detail_needs, it), style = small, color = muted) }
@@ -226,6 +228,18 @@ private fun Access.permission(): String? = when (this) {
     is Access.RuntimePermission -> name
     is Access.SpecialAccess -> name
     else -> null
+}
+
+/** The string explain_<id with dots as underscores>, or that of the nearest parent id. */
+@SuppressLint("DiscouragedApi")
+private fun explanation(context: Context, id: String): String? {
+    var key = id
+    while (key.isNotEmpty()) {
+        val res = context.resources.getIdentifier("explain_" + key.replace('.', '_'), "string", context.packageName)
+        if (res != 0) return context.getString(res)
+        key = key.substringBeforeLast('.', "")
+    }
+    return null
 }
 
 fun FieldValue.text(res: Resources): String = when (this) {
