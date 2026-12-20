@@ -1,0 +1,84 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// DEPRECATION: the subtype locale, USE_FINGERPRINT and TTS_DEFAULT_SYNTH are deprecated and still what fingerprinting code reads.
+// InlinedApi: USE_BIOMETRIC is a plain string and is only checked on the releases that know it.
+@file:Suppress("DEPRECATION", "InlinedApi")
+
+package io.github.paperpaladin.tattle.providers
+
+import android.Manifest
+import android.accessibilityservice.AccessibilityServiceInfo
+import android.accounts.AccountManager
+import android.annotation.SuppressLint
+import android.app.KeyguardManager
+import android.app.WallpaperManager
+import android.app.admin.DevicePolicyManager
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ApplicationInfo
+import android.graphics.fonts.SystemFonts
+import android.hardware.biometrics.BiometricManager
+import android.media.RingtoneManager
+import android.os.Build
+import android.provider.Settings
+import android.speech.tts.TextToSpeech
+import android.telephony.TelephonyManager
+import android.view.accessibility.AccessibilityManager
+import android.view.inputmethod.InputMethodInfo
+import android.view.inputmethod.InputMethodManager
+import io.github.paperpaladin.tattle.R
+import io.github.paperpaladin.tattle.model.Access
+import io.github.paperpaladin.tattle.model.Field
+import io.github.paperpaladin.tattle.model.FieldValue
+import io.github.paperpaladin.tattle.model.Stability
+import io.github.paperpaladin.tattle.model.field
+import java.net.NetworkInterface
+
+// What the user has chosen, installed or set up. These values differ from person to person
+// on the same model, which is why fingerprinting code collects them. All are tagged sensitive.
+
+internal fun personalFields(context: Context): List<Field> = ringtoneFields(context)
+
+private fun ringtoneFields(context: Context): List<Field> {
+    fun s(id: Int) = context.getString(id)
+    val kinds = listOf(
+        Triple("ringtone", RingtoneManager.TYPE_RINGTONE, R.string.fp_ringtone_ringtone),
+        Triple("notification", RingtoneManager.TYPE_NOTIFICATION, R.string.fp_ringtone_notification),
+        Triple("alarm", RingtoneManager.TYPE_ALARM, R.string.fp_ringtone_alarm),
+    )
+    val defaults = kinds.flatMap { (key, type, label) ->
+        val uri = runCatching { RingtoneManager.getActualDefaultRingtoneUri(context, type) }
+        val name = key.uppercase()
+        listOf(
+            // The URI of a sound the user picked carries its title and media ID.
+            field(
+                "fp.ringtone.default.$key.uri", context.getString(R.string.fp_ringtone_uri, s(label)),
+                "RingtoneManager.getActualDefaultRingtoneUri(TYPE_$name)", stability = Stability.USER_CHANGEABLE, sensitive = true,
+            ) { uri.getOrThrow() ?: FieldValue.Unavailable(s(R.string.fp_not_set)) },
+            field(
+                "fp.ringtone.default.$key.title", context.getString(R.string.fp_ringtone_title, s(label)),
+                "RingtoneManager.getRingtone(uri).getTitle()", stability = Stability.USER_CHANGEABLE, sensitive = true,
+            ) {
+                val sound = uri.getOrThrow() ?: return@field FieldValue.Unavailable(s(R.string.fp_not_set))
+                withTimeout { RingtoneManager.getRingtone(context, sound)?.getTitle(context) }
+            },
+        )
+    }
+    // The reference notes that the list differs depending on READ_EXTERNAL_STORAGE. Without it
+    // the built-in sounds are listed, which vary by maker and OS build.
+    val list = listRows(
+        "fp.ringtone.list", s(R.string.fp_ringtone_list), "RingtoneManager.setType(TYPE_ALL), getCursor()",
+        sensitive = true,
+    ) {
+        withTimeout {
+            val cursor = RingtoneManager(context).apply { setType(RingtoneManager.TYPE_ALL) }.cursor
+            // The manager is not kept, so its cursor is closed here.
+            cursor.use {
+                generateSequence { if (it.moveToNext()) it else null }.map { row ->
+                    row.getString(RingtoneManager.TITLE_COLUMN_INDEX).orEmpty() to
+                        "${row.getString(RingtoneManager.URI_COLUMN_INDEX)}/${row.getLong(RingtoneManager.ID_COLUMN_INDEX)}"
+                }.toList()
+            }
+        }
+    }
+    return defaults + list
+}
