@@ -34,6 +34,7 @@ fun memoryFields(context: Context): List<Field> {
         encryptionFields(context, props),
         storageTypeFields(context, mounts, props),
         removableStorageFields(context, mounts),
+        mediaCountFields(context),
     ).flatten()
 }
 
