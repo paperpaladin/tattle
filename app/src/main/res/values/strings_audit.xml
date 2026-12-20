@@ -107,5 +107,22 @@
     <string name="audit_connection_owner_invalid">no owner found for the test connection</string>
     <string name="explain_net_connection_owner_uid">Android can say which app owns a given network connection, but only to a VPN app. An ordinary app is refused. The row asks about a connection that does not exist, so that nothing real is looked up. The refusal is the point: other apps\' connections are closed to this one.</string>
 
+    <!-- Storage and personal data -->
+    <string name="audit_recent_volumes">Storage volumes seen recently</string>
+    <string name="audit_owner_packages">Apps that saved the newest 200 pictures</string>
+    <string name="audit_owner_none">no owner name came back for %1$d pictures</string>
+    <string name="audit_profile_contact">Contacts in the owner\'s own contact card</string>
+    <string name="audit_sim_contacts">Contacts stored on the SIM</string>
+    <string name="audit_calendar_accounts">Accounts that own calendars</string>
+    <string name="audit_call_locations">Call log entries with a location</string>
+    <string name="audit_blocked_numbers">Blocked numbers</string>
+    <string name="audit_blocked_numbers_cannot">This app cannot read the blocked list. Only the default phone app and the system can.</string>
+    <string name="audit_voicemail">Voicemails</string>
+    <string name="audit_user_dictionary">Words in the personal dictionary</string>
+    <string name="audit_carriers">Mobile network access point entries</string>
+    <string name="explain_storage_recent_volumes">Android remembers storage volumes that were attached lately, including memory cards and USB drives that have since been removed. Their names often say what they were used for.</string>
+    <string name="explain_media_owner_packages">Every picture records which app saved it. With a media permission and the package visibility this app declares, the names come back, and they show which camera, messaging and editing apps the person uses. Android 14 hides the name when the owner is not visible to the caller.</string>
+    <string name="explain_media_provider">Android has more shared data providers than contacts and calendars: the owner\'s own contact card, SIM contacts, calendar accounts, call log locations, blocked numbers, voicemail, the personal dictionary and the mobile access point list. The ones behind a runtime permission show a grant button. The others are asked anyway, and the refusal is shown. Only a row count or a name of an account is read, never a message, number or word.</string>
+
     <!-- END -->
 </resources>

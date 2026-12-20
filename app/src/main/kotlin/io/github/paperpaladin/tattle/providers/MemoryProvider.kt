@@ -37,6 +37,7 @@ fun memoryFields(context: Context): List<Field> {
         mediaCountFields(context),
         personalCountFields(context),
         callSmsCountFields(context),
+        memoryAuditRows(context),
     ).flatten()
 }
 
