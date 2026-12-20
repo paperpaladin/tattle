@@ -39,6 +39,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -56,8 +57,17 @@ import io.github.paperpaladin.tattle.model.Section
 import io.github.paperpaladin.tattle.model.groupFields
 import io.github.paperpaladin.tattle.model.search
 
+/** Asks the system for one runtime permission. Set by the activity; a row calls it from "Grant to reveal". */
+val LocalGrant = staticCompositionLocalOf<(String) -> Unit> { {} }
+
 @Composable
-fun TattleApp(sections: List<Section>, loading: Boolean, amoled: Boolean, onAmoled: (Boolean) -> Unit) {
+fun TattleApp(
+    sections: List<Section>,
+    loading: Boolean,
+    amoled: Boolean,
+    onAmoled: (Boolean) -> Unit,
+    onRefresh: () -> Unit,
+) {
     var query by rememberSaveable { mutableStateOf("") }
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
     val open = sections.firstOrNull { it.id == openId }
@@ -77,6 +87,7 @@ fun TattleApp(sections: List<Section>, loading: Boolean, amoled: Boolean, onAmol
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.weight(1f).padding(horizontal = 4.dp),
                     )
+                    if (open == null) TextButton(onClick = onRefresh, enabled = !loading) { Text(stringResource(R.string.refresh)) }
                     if (open != null) {
                         TextButton(onClick = { copy(context, open.title, open.asText(resources), false) }) {
                             Text(stringResource(R.string.copy))
@@ -228,6 +239,11 @@ private fun FieldRow(field: Field) {
             fontFamily = FontFamily.Monospace,
             color = if (field.value is FieldValue.Ok) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error,
         )
+        // Nothing is granted at start. The row shows what is hidden until the user asks for it here.
+        (field.value as? FieldValue.NeedsPermission)?.let { need ->
+            val grant = LocalGrant.current
+            TextButton(onClick = { grant(need.permission) }) { Text(stringResource(R.string.grant_to_reveal)) }
+        }
         if (expanded) {
             explanation(context, field.id)?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
             Text(stringResource(R.string.detail_source, field.source), style = small, color = muted)

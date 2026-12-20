@@ -3,15 +3,21 @@ package io.github.paperpaladin.tattle
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import io.github.paperpaladin.tattle.model.Section
 import io.github.paperpaladin.tattle.providers.loadSections
+import io.github.paperpaladin.tattle.ui.LocalGrant
 import io.github.paperpaladin.tattle.ui.TattleApp
 import io.github.paperpaladin.tattle.ui.TattleTheme
 import kotlinx.coroutines.Dispatchers
@@ -26,14 +32,30 @@ class MainActivity : ComponentActivity() {
             var amoled by remember { mutableStateOf(prefs.getBoolean("amoled", false)) }
             var sections by remember { mutableStateOf(emptyList<Section>()) }
             var loading by remember { mutableStateOf(true) }
-            LaunchedEffect(Unit) {
-                withContext(Dispatchers.Default) { loadSections(applicationContext) { sections = sections + it } }
+            var reload by remember { mutableIntStateOf(0) }
+            LaunchedEffect(reload) {
+                loading = true
+                val first = reload == 0
+                // The first load shows sections as they arrive. A reload keeps the old rows until the new ones are ready.
+                val fresh = withContext(Dispatchers.Default) {
+                    loadSections(applicationContext) { if (first) sections = sections + it }
+                }
+                sections = fresh
                 loading = false
             }
+            val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+                if (granted) reload++ else Toast.makeText(this, R.string.not_granted, Toast.LENGTH_LONG).show()
+            }
             TattleTheme(amoled) {
-                TattleApp(sections, loading, amoled) {
-                    amoled = it
-                    prefs.edit().putBoolean("amoled", it).apply()
+                CompositionLocalProvider(LocalGrant provides { permission.launch(it) }) {
+                    TattleApp(
+                        sections, loading, amoled,
+                        onAmoled = {
+                            amoled = it
+                            prefs.edit().putBoolean("amoled", it).apply()
+                        },
+                        onRefresh = { reload++ },
+                    )
                 }
             }
         }

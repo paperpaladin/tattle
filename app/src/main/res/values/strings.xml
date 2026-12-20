@@ -11,6 +11,9 @@
     <string name="no_matches">No field matches.</string>
     <string name="amoled">Black background in dark mode</string>
     <string name="provider_failed">Section failed to load</string>
+    <string name="refresh">Refresh</string>
+    <string name="grant_to_reveal">Grant to reveal</string>
+    <string name="not_granted">Not granted. If no prompt appeared, Android has stopped asking; change it in the system settings for this app.</string>
     <string name="group_closed">%1$d, tap to show</string>
     <string name="group_open">%1$d, tap to hide</string>
     <string name="no_interfaces_without_internet">the system returned no interface list. This app has no INTERNET permission, and Android needs it to list network interfaces. An app that has INTERNET can read them.</string>
