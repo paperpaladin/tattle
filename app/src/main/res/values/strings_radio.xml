@@ -234,4 +234,39 @@
     <string name="usb_state_adb">ADB over USB active</string>
     <string name="usb_state_extras">All extras of the broadcast</string>
     <string name="usb_state_no_extras">the broadcast carries no extras</string>
+
+    <!-- UWB, Thread, Ethernet, infrared -->
+    <string name="uwb_explanation_label">What ultra-wideband reveals</string>
+    <string name="explain_uwb">Ultra-wideband measures the distance and direction to another device to within centimetres. Whether the phone has the chip is public, with no permission. Using it needs the Nearby devices permission, and the platform API is closed to ordinary apps. Android 16 added a ranging API with a capabilities query, shown below.</string>
+    <string name="uwb_feature">Feature: ultra-wideband</string>
+    <string name="uwb_api">Platform ultra-wideband API</string>
+    <string name="uwb_api_reason">android.uwb is a system API. An ordinary app cannot call it, so only the feature flag and the permission state are shown</string>
+    <string name="uwb_permission">Permission for ultra-wideband ranging</string>
+    <string name="ranging_permission">Permission for ranging (Android 16)</string>
+    <string name="ranging_technologies">Ranging technologies and their state</string>
+    <string name="ranging_none">the ranging service listed no technologies</string>
+    <string name="ranging_no_uwb">the phone has no ultra-wideband ranging</string>
+    <string name="ranging_no_cs">the phone has no Bluetooth channel sounding</string>
+    <string name="ranging_no_rtt">the phone has no Wi-Fi round trip time ranging</string>
+    <string name="ranging_uwb_distance">UWB distance measurement</string>
+    <string name="ranging_uwb_azimuth">UWB azimuth angle</string>
+    <string name="ranging_uwb_elevation">UWB elevation angle</string>
+    <string name="ranging_uwb_background">UWB ranging in the background</string>
+    <string name="ranging_uwb_channels">UWB channels supported</string>
+    <string name="ranging_uwb_min_interval">UWB minimum ranging interval</string>
+    <string name="ranging_cs_levels">Channel sounding security levels</string>
+    <string name="ranging_rtt_periodic">Wi-Fi round trip time periodic ranging hardware</string>
+    <string name="ranging_source">Where the ranging rows come from</string>
+    <string name="ranging_source_value">One capabilities callback of android.ranging, registered for the shared window and then unregistered. The same callback is the only public signal for Bluetooth channel sounding and distance measurement, which have no query on the Bluetooth adapter.</string>
+    <string name="thread_feature">Feature: Thread network</string>
+    <string name="thread_api">Thread network API</string>
+    <string name="thread_api_reason">android.net.thread is a system API. An ordinary app reads only the feature flag. Whether a network uses the Thread transport is read with the other networks</string>
+    <string name="ethernet_feature">Feature: Ethernet</string>
+    <string name="ir_no_service">the system has no infrared service</string>
+    <string name="ir_no_emitter">the phone has no infrared emitter</string>
+    <string name="ir_no_ranges">the emitter listed no carrier frequency ranges</string>
+    <string name="ir_feature">Feature: consumer infrared</string>
+    <string name="ir_permission">Permission to transmit infrared</string>
+    <string name="ir_emitter">Infrared emitter present</string>
+    <string name="ir_carriers">Infrared carrier frequency ranges</string>
 </resources>
