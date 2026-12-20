@@ -131,6 +131,40 @@ internal val webSignals: List<WebSignal> = listOf(
     WebSignal("web.canvas.repeatable", R.string.web_canvas_repeatable, "canvas.toDataURL() === canvas.toDataURL() for two identical drawings"),
     WebSignal("web.canvas.winding", R.string.web_canvas_winding, "context.isPointInPath(5, 5, \"evenodd\") === false", changeable),
     WebSignal("web.canvas.text_width", R.string.web_canvas_text_width, "context.measureText(\"Sphinx of black quartz, judge my vow\").width at 23px serif", changeable),
+
+    WebSignal("web.webgl.vendor", R.string.web_webgl_vendor, "gl.getParameter(gl.VENDOR)", changeable),
+    WebSignal("web.webgl.renderer", R.string.web_webgl_renderer, "gl.getParameter(gl.RENDERER)", changeable),
+    WebSignal(
+        "web.webgl.unmasked_vendor", R.string.web_webgl_unmasked_vendor,
+        "gl.getParameter(gl.getExtension(\"WEBGL_debug_renderer_info\").UNMASKED_VENDOR_WEBGL)", hardware,
+    ),
+    WebSignal(
+        "web.webgl.unmasked_renderer", R.string.web_webgl_unmasked_renderer,
+        "gl.getParameter(gl.getExtension(\"WEBGL_debug_renderer_info\").UNMASKED_RENDERER_WEBGL)", hardware,
+    ),
+    WebSignal("web.webgl.version", R.string.web_webgl_version, "gl.getParameter(gl.VERSION)", changeable),
+    WebSignal("web.webgl.shading_language_version", R.string.web_webgl_shading_language_version, "gl.getParameter(gl.SHADING_LANGUAGE_VERSION)", changeable),
+    WebSignal("web.webgl.extensions", R.string.web_webgl_extensions, "gl.getSupportedExtensions()", changeable),
+    WebSignal("web.webgl.extensions_hash", R.string.web_webgl_extensions_hash, "SHA-256 of gl.getSupportedExtensions().join(\", \")", changeable, sensitive = true, hash = true),
+    WebSignal("web.webgl.max_texture_size", R.string.web_webgl_max_texture_size, "gl.getParameter(gl.MAX_TEXTURE_SIZE)", hardware),
+    WebSignal("web.webgl.max_viewport_dims", R.string.web_webgl_max_viewport_dims, "gl.getParameter(gl.MAX_VIEWPORT_DIMS)", hardware),
+    WebSignal("web.webgl.aliased_line_width_range", R.string.web_webgl_aliased_line_width_range, "gl.getParameter(gl.ALIASED_LINE_WIDTH_RANGE)", hardware),
+    WebSignal("web.webgl.aliased_point_size_range", R.string.web_webgl_aliased_point_size_range, "gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE)", hardware),
+    WebSignal("web.webgl.max_renderbuffer_size", R.string.web_webgl_max_renderbuffer_size, "gl.getParameter(gl.MAX_RENDERBUFFER_SIZE)", hardware),
+    WebSignal(
+        "web.webgl.max_anisotropy", R.string.web_webgl_max_anisotropy,
+        "gl.getParameter(gl.getExtension(\"EXT_texture_filter_anisotropic\").MAX_TEXTURE_MAX_ANISOTROPY_EXT)", hardware,
+    ),
+    WebSignal("web.webgl.limits", R.string.web_webgl_limits, "gl.getParameter() for each named limit", hardware),
+    WebSignal("web.webgl.precision", R.string.web_webgl_precision, "gl.getShaderPrecisionFormat(shaderType, precisionType): rangeMin/rangeMax/precision", hardware),
+    WebSignal("web.webgl.antialias", R.string.web_webgl_antialias, "gl.getContextAttributes().antialias", changeable),
+    WebSignal("web.webgl.scene_hash", R.string.web_webgl_scene_hash, "SHA-256 of gl.canvas.toDataURL() after drawing a shaded quad", changeable, sensitive = true, hash = true),
+
+    WebSignal("web.webgl2.available", R.string.web_webgl2_available, "!!canvas.getContext(\"webgl2\")", changeable),
+    WebSignal("web.webgl2.version", R.string.web_webgl2_version, "gl2.getParameter(gl2.VERSION)", changeable),
+    WebSignal("web.webgl2.max_3d_texture_size", R.string.web_webgl2_max_3d_texture_size, "gl2.getParameter(gl2.MAX_3D_TEXTURE_SIZE)", hardware),
+    WebSignal("web.webgl2.max_samples", R.string.web_webgl2_max_samples, "gl2.getParameter(gl2.MAX_SAMPLES)", hardware),
+    WebSignal("web.webgl2.extensions", R.string.web_webgl2_extensions, "gl2.getSupportedExtensions()", changeable),
 )
 
 fun webFingerprintFields(context: Context): List<Field> {

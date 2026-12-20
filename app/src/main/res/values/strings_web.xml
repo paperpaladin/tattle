@@ -73,4 +73,31 @@
     <string name="web_canvas_winding">Even-odd fill rule supported</string>
     <string name="web_canvas_text_width">Measured width of a test sentence</string>
     <string name="explain_web_canvas">The page draws text, an emoji and shapes on a hidden canvas and reads the image back. The pixels depend on the fonts, the graphics chip and driver, and the browser version, so the hash of the image is the same on each visit and often differs between phone models. No permission is needed. Only the hash is shown here, not the image. If the same drawing gives a different image each time, the browser is adding noise to resist this.</string>
+
+    <string name="web_webgl_vendor">WebGL vendor</string>
+    <string name="web_webgl_renderer">WebGL renderer</string>
+    <string name="web_webgl_unmasked_vendor">Graphics chip vendor (unmasked)</string>
+    <string name="web_webgl_unmasked_renderer">Graphics chip model (unmasked)</string>
+    <string name="web_webgl_version">WebGL version</string>
+    <string name="web_webgl_shading_language_version">Shading language version</string>
+    <string name="web_webgl_extensions">WebGL extensions</string>
+    <string name="web_webgl_extensions_hash">WebGL extensions, SHA-256</string>
+    <string name="web_webgl_max_texture_size">Maximum texture size</string>
+    <string name="web_webgl_max_viewport_dims">Maximum viewport size</string>
+    <string name="web_webgl_aliased_line_width_range">Line width range</string>
+    <string name="web_webgl_aliased_point_size_range">Point size range</string>
+    <string name="web_webgl_max_renderbuffer_size">Maximum renderbuffer size</string>
+    <string name="web_webgl_max_anisotropy">Maximum anisotropic filtering</string>
+    <string name="web_webgl_limits">Other WebGL limits</string>
+    <string name="web_webgl_precision">Shader number precision</string>
+    <string name="web_webgl_antialias">Anti-aliasing in use</string>
+    <string name="web_webgl_scene_hash">WebGL rendering fingerprint</string>
+    <string name="explain_web_webgl">WebGL lets a page draw with the graphics chip. No permission is needed. The unmasked vendor and renderer usually name the exact chip, which narrows down the phone model. The limits and extensions depend on the chip and its driver. The rendering fingerprint is the hash of a small scene drawn off screen, which differs between chips and drivers in the same way the canvas fingerprint does.</string>
+
+    <string name="web_webgl2_available">WebGL 2 available</string>
+    <string name="web_webgl2_version">WebGL 2 version</string>
+    <string name="web_webgl2_max_3d_texture_size">Maximum 3D texture size</string>
+    <string name="web_webgl2_max_samples">Maximum anti-aliasing samples</string>
+    <string name="web_webgl2_extensions">WebGL 2 extensions</string>
+    <string name="explain_web_webgl2">The newer version of WebGL. Whether it exists, and its limits and extensions, depend on the graphics chip and driver. No permission is needed.</string>
 </resources>

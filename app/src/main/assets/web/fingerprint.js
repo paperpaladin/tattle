@@ -304,6 +304,135 @@ signal("web.canvas.text_width", function () {
   return g.measureText("Sphinx of black quartz, judge my vow").width;
 });
 
+// ---- WebGL ----
+
+var gl = once(function () {
+  var canvas = document.createElement("canvas");
+  canvas.width = 128;
+  canvas.height = 128;
+  var options = { preserveDrawingBuffer: true };
+  var context = canvas.getContext("webgl", options) || canvas.getContext("experimental-webgl", options);
+  if (!context) throw new Absent("canvas.getContext('webgl') returned null");
+  return context;
+});
+
+var gl2 = once(function () {
+  var context = document.createElement("canvas").getContext("webgl2");
+  if (!context) throw new Absent("canvas.getContext('webgl2') returned null");
+  return context;
+});
+
+function parameterSignal(id, context, name) {
+  signal(id, function () {
+    var g = context();
+    return g.getParameter(g[name]);
+  });
+}
+
+function parameterList(g, names) {
+  return names.map(function (name) { return name + "=" + text(g.getParameter(g[name])); });
+}
+
+function debugInfo() {
+  return need(gl().getExtension("WEBGL_debug_renderer_info"), "gl.getExtension('WEBGL_debug_renderer_info')");
+}
+
+parameterSignal("web.webgl.vendor", gl, "VENDOR");
+parameterSignal("web.webgl.renderer", gl, "RENDERER");
+signal("web.webgl.unmasked_vendor", function () { return gl().getParameter(debugInfo().UNMASKED_VENDOR_WEBGL); });
+signal("web.webgl.unmasked_renderer", function () { return gl().getParameter(debugInfo().UNMASKED_RENDERER_WEBGL); });
+parameterSignal("web.webgl.version", gl, "VERSION");
+parameterSignal("web.webgl.shading_language_version", gl, "SHADING_LANGUAGE_VERSION");
+signal("web.webgl.extensions", function () { return gl().getSupportedExtensions(); });
+// The same list again. Kotlin hashes this copy.
+signal("web.webgl.extensions_hash", function () { return gl().getSupportedExtensions(); });
+parameterSignal("web.webgl.max_texture_size", gl, "MAX_TEXTURE_SIZE");
+parameterSignal("web.webgl.max_viewport_dims", gl, "MAX_VIEWPORT_DIMS");
+parameterSignal("web.webgl.aliased_line_width_range", gl, "ALIASED_LINE_WIDTH_RANGE");
+parameterSignal("web.webgl.aliased_point_size_range", gl, "ALIASED_POINT_SIZE_RANGE");
+parameterSignal("web.webgl.max_renderbuffer_size", gl, "MAX_RENDERBUFFER_SIZE");
+signal("web.webgl.max_anisotropy", function () {
+  var ext = need(gl().getExtension("EXT_texture_filter_anisotropic"), "gl.getExtension('EXT_texture_filter_anisotropic')");
+  return gl().getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT);
+});
+signal("web.webgl.limits", function () {
+  return parameterList(gl(), [
+    "MAX_CUBE_MAP_TEXTURE_SIZE", "MAX_VERTEX_ATTRIBS", "MAX_VERTEX_UNIFORM_VECTORS",
+    "MAX_FRAGMENT_UNIFORM_VECTORS", "MAX_VARYING_VECTORS", "MAX_TEXTURE_IMAGE_UNITS",
+    "MAX_VERTEX_TEXTURE_IMAGE_UNITS", "MAX_COMBINED_TEXTURE_IMAGE_UNITS",
+    "RED_BITS", "GREEN_BITS", "BLUE_BITS", "ALPHA_BITS", "DEPTH_BITS", "STENCIL_BITS"
+  ]);
+});
+signal("web.webgl.precision", function () {
+  var g = gl();
+  var lines = [];
+  ["VERTEX_SHADER", "FRAGMENT_SHADER"].forEach(function (shader) {
+    ["LOW_FLOAT", "MEDIUM_FLOAT", "HIGH_FLOAT", "LOW_INT", "MEDIUM_INT", "HIGH_INT"].forEach(function (kind) {
+      var format = g.getShaderPrecisionFormat(g[shader], g[kind]);
+      lines.push(shader + " " + kind + "=" + format.rangeMin + "/" + format.rangeMax + "/" + format.precision);
+    });
+  });
+  return lines;
+});
+signal("web.webgl.antialias", function () { return need(gl().getContextAttributes(), "gl.getContextAttributes()").antialias; });
+
+function compileShader(g, type, source) {
+  var shader = g.createShader(type);
+  g.shaderSource(shader, source);
+  g.compileShader(shader);
+  if (!g.getShaderParameter(shader, g.COMPILE_STATUS)) {
+    throw new Error("shader did not compile: " + g.getShaderInfoLog(shader));
+  }
+  return shader;
+}
+
+// A tilted quad shaded with sin, cos and fract. GPUs and drivers round these differently
+// and anti-alias the slanted edges differently.
+signal("web.webgl.scene_hash", function () {
+  var g = gl();
+  var program = g.createProgram();
+  g.attachShader(program, compileShader(g, g.VERTEX_SHADER,
+    "attribute vec2 corner;" +
+    "varying vec2 place;" +
+    "void main() {" +
+    "  place = corner;" +
+    "  float c = cos(0.37);" +
+    "  float s = sin(0.37);" +
+    "  gl_Position = vec4(corner.x * c - corner.y * s, corner.x * s + corner.y * c, 0.0, 1.0);" +
+    "}"));
+  g.attachShader(program, compileShader(g, g.FRAGMENT_SHADER,
+    "precision mediump float;" +
+    "varying vec2 place;" +
+    "void main() {" +
+    "  float r = sin(place.x * 12.9 + place.y * 4.1) * 0.5 + 0.5;" +
+    "  float gr = cos(place.y * 7.3 - place.x * 3.1) * 0.5 + 0.5;" +
+    "  float b = fract(place.x * place.y * 5.7 + 0.3);" +
+    "  gl_FragColor = vec4(r, gr, b, 1.0);" +
+    "}"));
+  g.linkProgram(program);
+  if (!g.getProgramParameter(program, g.LINK_STATUS)) {
+    throw new Error("program did not link: " + g.getProgramInfoLog(program));
+  }
+  g.useProgram(program);
+  g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
+  g.bufferData(g.ARRAY_BUFFER, new Float32Array([-0.7, -0.6, 0.65, -0.7, -0.6, 0.7, 0.7, 0.55]), g.STATIC_DRAW);
+  var corner = g.getAttribLocation(program, "corner");
+  g.enableVertexAttribArray(corner);
+  g.vertexAttribPointer(corner, 2, g.FLOAT, false, 0, 0);
+  g.clearColor(0.1, 0.2, 0.3, 1.0);
+  g.clear(g.COLOR_BUFFER_BIT);
+  g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+  return g.canvas.toDataURL();
+});
+
+signal("web.webgl2.available", function () {
+  return !!document.createElement("canvas").getContext("webgl2");
+});
+parameterSignal("web.webgl2.version", gl2, "VERSION");
+parameterSignal("web.webgl2.max_3d_texture_size", gl2, "MAX_3D_TEXTURE_SIZE");
+parameterSignal("web.webgl2.max_samples", gl2, "MAX_SAMPLES");
+signal("web.webgl2.extensions", function () { return gl2().getSupportedExtensions(); });
+
 // ---- report ----
 
 Promise.all(pending).then(function () {
