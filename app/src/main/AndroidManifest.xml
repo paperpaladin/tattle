@@ -27,6 +27,8 @@
     <!-- Runtime permissions. Never requested at start; each is asked for only from its own section. -->
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
+    <!-- The few camera details Android hides until this is granted. No camera is ever opened for them. -->
+    <uses-permission android:name="android.permission.CAMERA" />
     <!-- Step counter and step detector readings. -->
     <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
     <!-- Heart rate sensor reading: BODY_SENSORS up to Android 15, the health permission from Android 16. -->
@@ -54,6 +56,22 @@
     <!-- The call log and SMS permissions must not hide the app from tablets without telephony. -->
     <uses-feature
         android:name="android.hardware.telephony"
+        android:required="false" />
+    <!-- Declaring CAMERA must not hide the app from devices without one. -->
+    <uses-feature
+        android:name="android.hardware.camera.any"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.flash"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.front"
         android:required="false" />
 
     <application

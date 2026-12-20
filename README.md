@@ -45,6 +45,7 @@ Asked for only when you tap "Grant to reveal" in the section that uses it, and n
 |---|---|
 | `BLUETOOTH_CONNECT` | The Bluetooth adapter name on Android 12 and later. |
 | `READ_PHONE_NUMBERS` | The phone number of each SIM. |
+| `CAMERA` | The camera details Android hides until it is granted. The section reads camera descriptions only and never opens a camera. |
 | `ACTIVITY_RECOGNITION` | The step counter and step detector readings. |
 | `BODY_SENSORS` (Android 15 and earlier), `android.permission.health.READ_HEART_RATE` (Android 16 and later) | The heart rate sensor reading, on devices that have one. |
 | `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO`, `READ_MEDIA_AUDIO` (`READ_EXTERNAL_STORAGE` on Android 12 and earlier) | How many photos, videos and audio files an app with this permission can see. The app counts them and reads no file. |
