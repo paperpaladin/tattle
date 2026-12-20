@@ -457,3 +457,61 @@ Still declared as `normal` in the framework manifest. `annotations.zip` restrict
 ### 4.5 What needs no permission at all
 
 For contrast, the documentation read in this audit confirms that these need nothing: `ANDROID_ID`, the next alarm, camera availability callbacks, enabled and installed accessibility services, audio description and high-contrast preferences, the security state bundle, factory reset protection state, virtual devices, the MMS user agent, own-UID health statistics, own-package storage and network statistics, network country and SIM carrier ID (https://developer.android.com/reference/android/telephony/TelephonyManager). Sources for the others are in part 1.
+
+## 5. Not checked
+
+### 5.1 Pages that failed or were only partly read
+
+| Page | What happened | Consequence |
+|---|---|---|
+| https://developer.android.com/reference/android/adservices/topics/TopicsManager | HTTP 404 | Topics permission, enrolment and API details in part 1 row 4 rest on `api-versions.xml` and the Privacy Sandbox overview only |
+| https://developer.android.com/about/versions/15/behavior-changes-15 | The fetch tool returned verbatim text for about 39,900 of 50,070 characters, stopping in the `Configuration` section. The rest came back as a tool summary that described unrelated content | Any targetSdk 35 change in the last fifth of the page is missing from part 3 |
+| https://developer.android.com/about/versions/15/features | Verbatim text for about 39,900 of 66,835 characters; the remainder was a tool summary | The satellite, NFC observe mode, Health Connect data type and Privacy Sandbox statements for Android 15 are from the summary and need re-reading |
+| https://source.android.com/docs/core/interaction/sensors/sensor-types | Verbatim text for 39,918 of 48,562 characters. The heart rate permission statement is in the verbatim part | The last sensor sections (after the wake-up gesture) were not read |
+| https://support.google.com/googleplay/android-developer/answer/6048248 | Article body read; navigation footer truncated | None expected |
+
+All other pages named in this document returned in full. Six were read directly: the Android 8.0 changes page, both Android 9 pages and the three Android 10 pages. The rest were read by fetch helpers that returned extracts and short quotations; those quotations were not opened a second time.
+
+### 5.2 Pages linked from the ones read and not opened
+
+- Android 11: `/about/versions/11/privacy/data-access-auditing`, `/about/versions/11/privacy/package-visibility-use-cases`, `/about/versions/11/reference/compat-framework-changes`, `/about/versions/11/non-sdk-11`.
+- Android 12: `/about/versions/12/non-sdk-12`, `/topic/performance/app-hibernation`, `/training/permissions/explaining-access` (toggles and indicators), `/topic/performance/performance-class`, `/guide/topics/connectivity/companion-device-pairing`.
+- Android 13 and 14: `/about/versions/13/features/nearby-wifi-devices-permission`, `/about/versions/14/changes/fgs-types-required`, `/about/versions/14/changes/data-safety`, `/about/versions/14/changes/schedule-exact-alarms`, `/about/versions/13/changes/fgs-manager`.
+- Android 15 and 16: `/about/versions/15/changes/foreground-service-types`, `/guide/practices/page-sizes`, `/privacy-and-security/risks/intent-redirection`.
+- Android 17: `/about/versions/17/changes/bg-audio`, `/about/versions/17/changes/messagequeue`, `/about/versions/17/features/contact-picker`, `/about/versions/17/release-notes`, `/privacy-and-security/security-config` (domain encryption and certificate transparency).
+- Non-SDK interfaces: the per-release `hiddenapi-flags.csv` lists were not downloaded, so no hidden member the inventory plans to reach by reflection (for example `PowerProfile`) was checked against its list.
+- Guides: `/training/permissions/requesting`, `/guide/topics/manifest/queries-element`, `/training/package-visibility/use-cases` and `/testing`, `/develop/sensors-and-location/location/permissions/runtime`, `/develop/sensors-and-location/sensors/sensors_position`, `/health-and-fitness/health-connect/data-types-legacy`, the Health Connect read-data guide, `source.android.com/docs/core/connect/wifi-mac-randomization` (implementation page), `source.android.com/docs/core/connect/uicc` (carrier privileges), `source.android.com/docs/core/permissions/perms-allowlist`.
+- Google: the `AdvertisingIdClient.Info` reference, the Play policy pages for `QUERY_ALL_PACKAGES` and for health permissions, and the Privacy Sandbox status and timeline pages.
+
+### 5.3 Areas not covered
+
+- Feature overview pages for Android 10, 11 and 14 were not read; only behaviour-change and privacy pages were. New readable APIs announced only on those pages will be missing unless the `api-versions.xml` pass caught them.
+- The Android 8.0 background execution limits page was not opened; part 3 relies on the summary inside the 8.0 changes page. The 8.1 page read is the API overview; 8.1 has no separate behaviour-changes page that was found.
+- No separate per-version security page was read on source.android.com (the "security enhancements" series). SELinux policy changes that block `/proc` and `/sys` paths are documented there, if anywhere, and this is why rows 13 and 14 of part 2 stay unresolved.
+- The `Manifest.permission` reference page was checked for 21 constants only. All other protection levels are from the framework manifest in `android.jar`, which is the platform's own declaration but is the 37.2 state; a permission whose level changed between releases is not flagged.
+- Protection levels of permissions defined outside the framework manifest were not found: the Health Connect `android.permission.health.*` set, the AdServices `ACCESS_ADSERVICES_*` set and `READ_GSERVICES`.
+- The special permissions guide names only exact alarms, all-files access and overlays. No complete documented list of special app access (usage access, notification listener, accessibility, Do Not Disturb access, write settings, install unknown apps, picture-in-picture, device admin, VPN, default roles) was found on the pages read, so the "special access" tier is not fully documented here. The framework manifest marks these as `appop`: `PACKAGE_USAGE_STATS`, `SYSTEM_ALERT_WINDOW`, `WRITE_SETTINGS`, `REQUEST_INSTALL_PACKAGES`, `MANAGE_EXTERNAL_STORAGE`, `MANAGE_MEDIA`, `SCHEDULE_EXACT_ALARM`, `USE_FULL_SCREEN_INTENT`, `POST_PROMOTED_NOTIFICATIONS`, `FOREGROUND_SERVICE_SPECIAL_USE`, `TURN_SCREEN_ON`, `INTERACT_ACROSS_PROFILES`, `MANAGE_ONGOING_CALLS`, `MEDIA_ROUTING_CONTROL`, `SMS_FINANCIAL_TRANSACTIONS`, `USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER`, `LOADER_USAGE_STATS`, `WRITE_SYSTEM_PREFERENCES`, `ACCESS_HID`, `MANAGE_PERIPHERAL_CUSTOMIZATION`, `MANAGE_CONTACTS` (37.2), `MANAGE_ASSISTANT_AUDIO` (37.2), `INSTANT_APP_FOREGROUND_SERVICE`.
+- The runtime (dangerous) permission list was extracted from the framework manifest (43 public constants) but is not tabulated in this document, because the task asked for the normal list. It includes three the inventory does not mention: `ACCESS_LOCAL_NETWORK` (37.0), `RANGING` (36) and `READ_MEDIA_VISUAL_USER_SELECTED` (34, mentioned in the inventory only as "partial").
+
+### 5.4 Limits of the `api-versions.xml` pass
+
+Classes examined for getters and constants: every class whose name ends in `Manager` in `android.adservices.*` (ad ID, app set ID, topics only), `android.app`, `android.app.usage`, `android.app.role`, `android.app.admin`, `android.app.blob`, `android.app.people`, `android.app.time`, `android.companion` and `android.companion.virtual`, `android.credentials`, `android.devicelock`, `android.health.connect` (manager and permission constants), `android.net`, `android.net.wifi`, `.aware`, `.rtt`, `.p2p`, `android.bluetooth` (adapter, device, manager, A2DP, codec classes), `android.nfc`, `android.ranging`, `android.os`, `android.os.health`, `android.os.storage`, `android.os.ext`, `android.telephony` (manager, subscription, service state, signal, carrier config, SMS, UICC, euicc, ims, satellite), `android.telecom.TelecomManager`, `android.hardware` (sensor, display, input, lights, usb, biometrics, hid, serial), `android.location`, `android.media` (audio manager and device classes, routers, DRM, CAS, session, MIDI, TV input, quality), `android.view` (display, input device, window manager, accessibility, autofill, content capture, input method, text services, translation), `android.content.pm` (package manager, installer, launcher apps, cross-profile, domain verification), `android.content` (clipboard, resolver, restrictions), `android.accounts`, `android.security` and its sub-packages, `android.service.persistentdata`, `android.provider.Settings` and the names of the top-level `android.provider` contracts, `android.os.Build`.
+
+Not examined, or examined by name only:
+
+- Column constants inside the `android.provider` contracts (`ContactsContract`, `CalendarContract`, `CallLog`, `Telephony`, `MediaStore`, `DocumentsContract`, `PeopleContract` 37.2, `ContactsPickerSessionContract` 37.0, `E2eeContactKeysManager` 35). Only the contract names were listed.
+- `android.hardware.camera2` and `android.media.MediaCodecInfo`, because the inventory already covers them in detail. New characteristics keys added since the inventory was written were not diffed.
+- `android.adservices.adselection`, `customaudience`, `measurement`, `ondevicepersonalization`, `signals`; `android.app.appsearch`, `android.app.appfunctions`, `android.app.contentsafety`, `android.app.privatecompute`, `android.app.sdksandbox` (one getter only), `android.app.job`.
+- `android.telephony.PhoneNumberManager` (36.1), `TelephonyScanManager`, `android.telephony.mbms`, `.data`, `.gsm`, `.cdma`; the individual `TelephonyCallback` listener permissions.
+- `android.media.metrics`, `android.media.projection`, `android.media.tv.ad` and `.interactive`, `android.media.audiofx`.
+- `android.net.ipsec.ike`, `android.net.eap`, `android.net.vcn` (manager only), `android.net.nsd` (two classes), `android.net.http`.
+- `android.service.*` (only the notification listener), `android.speech`, `android.print`, `android.se.omapi`, `android.view.textclassifier`, `android.view.displayhash`, `android.webkit`, `android.graphics`, `android.opengl`, `android.icu`, `android.system`, `java.*`.
+- Sticky and unprotected broadcasts were not enumerated from `broadcast_actions.txt`.
+
+`api-versions.xml` proves existence only. For every row in part 1 whose source is `api-versions.xml` alone, the access needed is unknown until the call is made on a device. No emulator was run and nothing was built for this audit, as instructed.
+
+### 5.5 Cross-checks that were done
+
+- `annotations.zip` against the reference pages: the permission statements for `getDataNetworkType`, `getDeviceSoftwareVersion`, `getSupportedRadioAccessFamily`, `getCarrierRestrictionStatus`, `getCallState`, `isAdvancedProtectionEnabled`, `getSystemGrammaticalGender` and the three `BiometricManager` methods agree between the two sources.
+- Framework manifest against the reference page: 14 normal permissions, `ACCESS_LOCAL_NETWORK` (dangerous), `BATTERY_STATS` (`signature|privileged|development`) and `PACKAGE_USAGE_STATS` (`signature|privileged|development|appop|retailDemo`) agree.
+- `api-versions.xml` against the reference pages: API levels for the members in part 1 rows 9, 22, 23, 25 to 28, 33, 34, 38 and 39 agree.
