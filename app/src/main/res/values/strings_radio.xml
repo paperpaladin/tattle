@@ -71,4 +71,46 @@
     <string name="bt_scan_discovering">Discovery running</string>
     <string name="bt_scan_discoverable_timeout">Discoverable timeout</string>
     <string name="bt_scan_no_timeout">no timeout set</string>
+
+    <!-- NFC -->
+    <string name="nfc_no_adapter">this device has no NFC adapter</string>
+    <string name="nfc_no_card_emulation">no card emulation: the device has no NFC adapter</string>
+    <string name="nfc_feature_nfc">Feature: NFC</string>
+    <string name="nfc_feature_hce">Feature: host card emulation</string>
+    <string name="nfc_feature_hcef">Feature: host card emulation, NFC-F</string>
+    <string name="nfc_feature_uicc">Feature: off-host card emulation, SIM card</string>
+    <string name="nfc_feature_ese">Feature: off-host card emulation, embedded secure element</string>
+    <string name="nfc_feature_beam">Feature: Android Beam (removed in Android 14)</string>
+    <string name="nfc_adapter_present">NFC adapter present</string>
+    <string name="nfc_adapter_enabled">NFC switched on</string>
+    <string name="nfc_secure_supported">Secure NFC supported</string>
+    <string name="nfc_secure_enabled">Secure NFC switched on</string>
+    <string name="nfc_reader_option_supported">Reader option supported</string>
+    <string name="nfc_reader_option_enabled">Reader option switched on</string>
+    <string name="nfc_observe_supported">Observe mode supported</string>
+    <string name="nfc_observe_enabled">Observe mode switched on</string>
+    <string name="nfc_tag_intent_allowed">Tag intents allowed</string>
+    <string name="nfc_tag_intent_pref">Per-app tag intent preference supported</string>
+    <string name="nfc_power_saving_supported">NFC power saving mode supported</string>
+    <string name="nfc_exit_frames_supported">Exit frames supported</string>
+    <string name="nfc_reader_annotation_supported">Reader mode annotation supported</string>
+    <string name="nfc_antenna_device_size">Device size for the NFC antenna map</string>
+    <string name="nfc_antenna_foldable">Device is foldable (NFC antenna map)</string>
+    <string name="nfc_antenna_positions">NFC antenna positions</string>
+    <string name="nfc_no_antenna_info">the system gave no antenna information</string>
+    <string name="nfc_no_antennas">the antenna list is empty</string>
+    <string name="nfc_payment_foreground">Payment category allows a foreground app to choose</string>
+    <string name="nfc_payment_selection">Payment selection mode</string>
+    <string name="nfc_other_selection">Other category selection mode</string>
+    <string name="nfc_this_app_default">This app is the default payment service</string>
+    <string name="nfc_euicc">Card emulation through the eSIM chip supported</string>
+    <string name="nfc_default_subscription">Default NFC subscription ID</string>
+    <string name="nfc_payment_explanation_label">What the payment app reveals</string>
+    <string name="explain_nfc_payment">The default payment service is the wallet app the user pays with in shops. Reading its name, the application IDs it answers to and the route it uses needs only a normal permission, NFC_PREFERRED_PAYMENT_INFO, which is granted at install with no prompt. Without that line in the manifest the three reads below fail with a security exception, which is what an app without it receives.</string>
+    <string name="nfc_payment_description">Default payment service: description</string>
+    <string name="nfc_payment_aids">Default payment service: application IDs</string>
+    <string name="nfc_payment_route">Default payment service: route</string>
+    <string name="nfc_omapi_feature">OMAPI secure element feature: %1$s</string>
+    <string name="nfc_omapi_readers">OMAPI readers</string>
+    <string name="nfc_omapi_none">the OMAPI service listed no readers</string>
 </resources>
