@@ -38,7 +38,7 @@ import java.net.NetworkInterface
 
 internal fun personalFields(context: Context): List<Field> =
     ringtoneFields(context) + appFields(context) + imeFields(context) + fontFields(context) +
-        accessibilityFields(context) + wallpaperFields(context)
+        accessibilityFields(context) + wallpaperFields(context) + ttsFields(context)
 
 private fun ringtoneFields(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
@@ -226,4 +226,23 @@ private fun wallpaperFields(context: Context): List<Field> {
             ).joinToString(", ") { hex(context.getColor(it)) }
         },
     )
+}
+
+// The engines are found by their service intent, which needs package visibility. Nothing is
+// bound and no engine is started.
+@SuppressLint("QueryPermissionsNeeded")
+private fun ttsFields(context: Context): List<Field> = listRows(
+    "fp.tts.engines", context.getString(R.string.fp_tts_engines),
+    "PackageManager.queryIntentServices(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE)",
+    Stability.USER_CHANGEABLE, sensitive = true, Access.NormalPermission(Manifest.permission.QUERY_ALL_PACKAGES),
+) {
+    context.packageManager.queryIntentServices(Intent(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE), 0).map {
+        it.serviceInfo.packageName to it.serviceInfo.name
+    }
+} + field(
+    "fp.tts.default", context.getString(R.string.fp_tts_default), "Settings.Secure.TTS_DEFAULT_SYNTH",
+    stability = Stability.USER_CHANGEABLE, sensitive = true,
+) {
+    Settings.Secure.getString(context.contentResolver, Settings.Secure.TTS_DEFAULT_SYNTH)
+        ?: FieldValue.Unavailable(context.getString(R.string.fp_not_set))
 }
