@@ -6,6 +6,7 @@ import android.bluetooth.BluetoothClass
 import android.bluetooth.BluetoothDevice
 import android.bluetooth.BluetoothProfile
 import android.bluetooth.BluetoothStatusCodes
+import android.location.GnssCapabilities
 import android.location.GnssStatus
 import android.nfc.cardemulation.CardEmulation
 import android.ranging.RangingCapabilities
@@ -303,6 +304,14 @@ fun gnssLocationModeName(mode: Int): String = when (mode) {
     2 -> "battery saving"
     3 -> "high accuracy"
     else -> radioUnknown(mode)
+}
+
+/** The three-state answer of GnssCapabilities.hasAccumulatedDeltaRange() and similar. */
+fun gnssCapabilityName(state: Int): String = when (state) {
+    GnssCapabilities.CAPABILITY_SUPPORTED -> "supported"
+    GnssCapabilities.CAPABILITY_UNSUPPORTED -> "not supported"
+    GnssCapabilities.CAPABILITY_UNKNOWN -> "unknown, the chip did not say"
+    else -> radioUnknown(state)
 }
 
 fun gnssProviderAccuracyName(accuracy: Int): String = when (accuracy) {

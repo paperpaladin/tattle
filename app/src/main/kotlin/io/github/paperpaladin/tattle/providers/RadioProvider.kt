@@ -54,7 +54,8 @@ fun radioFields(context: Context): List<Field> {
     }
     return radioGroup(context, "bt.features") { btFeatureFields(context) } +
         radioGroup(context, "bt.connect") { btConnectFields(context, live) } +
-        radioGroup(context, "nfc") { nfcFields(context, live) }
+        radioGroup(context, "nfc") { nfcFields(context, live) } +
+        radioGroup(context, "gnss") { gnssFields(context, live) }
 }
 
 /** A group that throws while its rows are built becomes one Blocked row instead of losing the whole section. */

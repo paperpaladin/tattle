@@ -96,6 +96,8 @@ class RadioLogicTest {
         assertEquals("car dock", radioDockStateName(2))
         assertEquals("a=1; b=[1,2]", radioDumpExtras(mapOf("b" to intArrayOf(1, 2), "a" to 1)))
         assertEquals("fine", gnssProviderAccuracyName(1))
+        assertEquals("not supported", gnssCapabilityName(2))
+        assertEquals("supported", gnssCapabilityName(1))
         assertEquals("high accuracy", gnssLocationModeName(3))
     }
 }
