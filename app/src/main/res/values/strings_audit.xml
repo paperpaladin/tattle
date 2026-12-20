@@ -202,5 +202,9 @@
     <string name="explain_apps_audit_media_sessions">Which app is playing media, and the title, is open only to an app that the user made a notification listener. An ordinary app is refused, and the refusal is shown.</string>
     <string name="explain_apps_audit_process">Facts about this app\'s own process: when it started, whether it is isolated, and runtime counters. The runtime counters show how much the garbage collector has worked, which differs between phones.</string>
 
+    <!-- Display, fixes to existing rows -->
+    <string name="explain_display_0_size">The size of the app\'s window area, without the system bars. It is deprecated since Android 11. Android 12 changed how the values behave for an app that is not fully resizable, so this number can differ from the real size below. The supported route is a window metrics call. Neither number needs a permission.</string>
+    <string name="explain_display_0_real_size">The full size of the screen in pixels, including the system bars. It is deprecated since Android 12, which constrains the value for an app that is not fully resizable. On a phone it follows the current rotation, and it follows a size set with the debug bridge. If it differs from the application size above, the difference is the system bars and the cutout.</string>
+
     <!-- END -->
 </resources>
