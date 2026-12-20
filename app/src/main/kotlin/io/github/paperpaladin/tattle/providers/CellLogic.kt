@@ -189,3 +189,9 @@ private val numberSources = listOf(1 to "network signalling", 2 to "SIM", 4 to "
 
 fun cellEmergencySources(mask: Int): String =
     if (mask == 0) "none" else numberSources.filter { mask and it.first != 0 }.joinToString(", ") { it.second }
+
+/** A TelephonyManager.NETWORK_TYPE_BITMASK_* value as network type names. Bit n - 1 is network type n. */
+fun cellNetworkTypeMask(mask: Long): String {
+    if (mask == 0L) return "none (0)"
+    return (1..20).filter { mask and (1L shl (it - 1)) != 0L }.joinToString(", ") { cellNetworkTypeName(it) }
+}

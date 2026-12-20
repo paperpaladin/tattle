@@ -41,4 +41,5 @@ import io.github.paperpaladin.tattle.model.Field
  * location calls (fine location, 29), serial and IMEI (29). Everything else depends only on the Android version.
  */
 fun cellularFields(context: Context): List<Field> =
-    cellBasicFields(context) + cellSignalFields(context)
+    cellBasicFields(context) + cellSignalFields(context) + cellBasicPhoneStateFields(context) +
+        cellPhoneStateFields(context)

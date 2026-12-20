@@ -75,6 +75,12 @@ class CellLogicTest {
         assertEquals("SIM, default", cellEmergencySources(18))
     }
 
+    @Test fun networkTypeMask() {
+        // GPRS (1) | LTE (4096) | NR (524288)
+        assertEquals("GPRS, LTE, NR (5G)", cellNetworkTypeMask(1L or 4096L or 524288L))
+        assertEquals("none (0)", cellNetworkTypeMask(0))
+    }
+
     @Test fun ims() {
         assertEquals("subscription inactive", cellImsReasonName(5))
         assertEquals("Wi-Fi preferred", cellWifiCallingModeName(2))
