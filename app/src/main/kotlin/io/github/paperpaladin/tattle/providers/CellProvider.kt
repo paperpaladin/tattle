@@ -42,4 +42,5 @@ import io.github.paperpaladin.tattle.model.Field
  */
 fun cellularFields(context: Context): List<Field> =
     cellBasicFields(context) + cellSignalFields(context) + cellBasicPhoneStateFields(context) +
-        cellPhoneStateFields(context)
+        cellPhoneStateFields(context) + cellSubscriptionFields(context) +
+        cellServiceFields(context) + cellCellInfoFields(context)
