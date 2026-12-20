@@ -44,7 +44,7 @@ internal fun codecSummaryRows(context: Context, descs: List<CodecDesc>): List<Fi
     }
     for (h in codecHdrRows(descs)) {
         rows += field(
-            "codec.summary.hdr_${h.name.lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_')}", context.getString(R.string.codec_summary_hdr, h.name),
+            "codec.summary.hdr_${h.name.lowercase().replace("+", " plus").replace(Regex("[^a-z0-9]+"), "_").trim('_')}", context.getString(R.string.codec_summary_hdr, h.name),
             "$LIST, getCapabilitiesForType().profileLevels: ${h.derivation}; ${hardwareSource()}", stability = Stability.PERMANENT_HARDWARE,
         ) { codecHdrText(h) }
     }
