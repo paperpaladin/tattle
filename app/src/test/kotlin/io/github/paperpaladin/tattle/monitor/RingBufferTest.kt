@@ -26,6 +26,15 @@ class RingBufferTest {
         assertEquals(3, b.size)
     }
 
+    @Test fun clearEmptiesAndRestartsOrder() {
+        val b = RingBuffer<Int>(2)
+        (1..3).forEach(b::append)
+        b.clear()
+        assertTrue(b.snapshot().isEmpty())
+        b.append(7); b.append(8); b.append(9)
+        assertEquals(listOf(8, 9), b.snapshot())
+    }
+
     @Test fun snapshotIsACopy() {
         val b = RingBuffer<Int>(2)
         b.append(1)

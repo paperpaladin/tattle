@@ -19,6 +19,11 @@ internal class RingBuffer<T>(private val capacity: Int) {
         }
     }
 
+    fun clear() {
+        items.clear()
+        start = 0
+    }
+
     /** The elements from oldest to newest, as a copy. */
     @Suppress("UNCHECKED_CAST")
     fun snapshot(): List<T> = List(items.size) { items[(start + it) % items.size] as T }
