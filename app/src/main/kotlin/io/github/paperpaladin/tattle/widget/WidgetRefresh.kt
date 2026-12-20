@@ -2,10 +2,12 @@
 package io.github.paperpaladin.tattle.widget
 
 import android.content.Context
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.glance.GlanceId
 import androidx.glance.action.ActionParameters
 import androidx.glance.appwidget.action.ActionCallback
-import androidx.glance.appwidget.updateAll
+import androidx.glance.appwidget.GlanceAppWidgetManager
+import androidx.glance.appwidget.state.updateAppWidgetState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -23,14 +25,21 @@ class WidgetTapCallback : ActionCallback {
 }
 
 internal object WidgetRefresh {
+    private val RefreshedKey = longPreferencesKey("refreshed")
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     /** Redraws the widgets, if any are on the home screen. A failure leaves the old values showing. */
     suspend fun updateAll(context: Context) {
         val app = context.applicationContext
         try {
-            SmallWidget().updateAll(app)
-            ConfigurableWidget().updateAll(app)
+            val manager = GlanceAppWidgetManager(app)
+            for (widget in listOf(SmallWidget(), ConfigurableWidget())) {
+                for (id in manager.getGlanceIds(widget.javaClass)) {
+                    // The change of state is what makes a widget drawn moments ago read its values again.
+                    updateAppWidgetState(app, id) { it[RefreshedKey] = System.currentTimeMillis() }
+                    widget.update(app, id)
+                }
+            }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
