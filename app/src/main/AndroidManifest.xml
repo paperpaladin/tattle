@@ -16,6 +16,9 @@
     <uses-permission
         android:name="android.permission.BLUETOOTH"
         android:maxSdkVersion="30" />
+    <!-- Whether a fingerprint or face is enrolled. USE_FINGERPRINT is the older name for the same read. -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
     <!-- Without this the advertising ID reads as all zeros on Android 13 and later. -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
     <!-- The Google Services Framework ID. Absent on phones without Google services. -->

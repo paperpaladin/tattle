@@ -33,6 +33,7 @@ Granted at install, without a prompt:
 | `QUERY_ALL_PACKAGES` | The app inventory is a feature, and it is how the app tells whether Google Play services is installed. |
 | `ACCESS_WIFI_STATE` | Wi-Fi state. Without it the Wi-Fi MAC read fails outright and you cannot see the placeholder address an ordinary app is given. |
 | `BLUETOOTH` (Android 11 and earlier only) | The Bluetooth adapter name on those versions. |
+| `USE_BIOMETRIC`, `USE_FINGERPRINT` | Whether a fingerprint or face is enrolled, which any app that declares these can ask. The app never shows a biometric prompt for this. |
 | `com.google.android.gms.permission.AD_ID` | Reading the advertising ID. Without it Android 13 and later return an ID of all zeros. The app declares it to show what any app that declares it can read. The ID is displayed on screen and goes nowhere. |
 | `com.google.android.providers.gsf.permission.READ_GSERVICES` | Reading the Google Services Framework ID. |
 
