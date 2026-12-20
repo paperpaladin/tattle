@@ -39,7 +39,7 @@ import java.net.NetworkInterface
 internal fun personalFields(context: Context): List<Field> =
     ringtoneFields(context) + appFields(context) + imeFields(context) + fontFields(context) +
         accessibilityFields(context) + wallpaperFields(context) + ttsFields(context) + accountFields(context) +
-        telephonyFields(context) + addressFields(context)
+        telephonyFields(context) + addressFields(context) + securityFields(context)
 
 private fun ringtoneFields(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
@@ -301,3 +301,62 @@ private fun addressFields(context: Context): List<Field> = listOf(
         }.sorted()
     },
 )
+
+private fun encryptionName(status: Int): String = when (status) {
+    DevicePolicyManager.ENCRYPTION_STATUS_UNSUPPORTED -> "unsupported"
+    DevicePolicyManager.ENCRYPTION_STATUS_INACTIVE -> "inactive"
+    DevicePolicyManager.ENCRYPTION_STATUS_ACTIVATING -> "activating"
+    DevicePolicyManager.ENCRYPTION_STATUS_ACTIVE -> "active"
+    DevicePolicyManager.ENCRYPTION_STATUS_ACTIVE_DEFAULT_KEY -> "active, default key"
+    DevicePolicyManager.ENCRYPTION_STATUS_ACTIVE_PER_USER -> "active, per user"
+    else -> "unknown"
+} + " ($status)"
+
+private fun biometricName(result: Int): String = when (result) {
+    BiometricManager.BIOMETRIC_SUCCESS -> "enrolled and usable"
+    BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED -> "none enrolled"
+    BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE -> "no hardware"
+    BiometricManager.BIOMETRIC_ERROR_HW_UNAVAILABLE -> "hardware unavailable"
+    BiometricManager.BIOMETRIC_ERROR_SECURITY_UPDATE_REQUIRED -> "security update required"
+    else -> "other"
+} + " ($result)"
+
+/** Screen lock and biometric enrolment. The answers are yes or no. No biometric data is readable. */
+private fun securityFields(context: Context): List<Field> {
+    fun s(id: Int) = context.getString(id)
+    val keyguard = context.getSystemService(KeyguardManager::class.java)
+    val biometric = Access.NormalPermission(Manifest.permission.USE_BIOMETRIC)
+    fun strength(key: String, label: Int, name: String, authenticators: Int) = field(
+        "fp.security.biometric.$key", s(label), "BiometricManager.canAuthenticate($name)", biometric,
+        Stability.USER_CHANGEABLE, sensitive = true, minSdk = 30,
+    ) { biometricName(context.getSystemService(BiometricManager::class.java).canAuthenticate(authenticators)) }
+    return listOf(
+        field(
+            "fp.security.device_secure", s(R.string.fp_security_device_secure), "KeyguardManager.isDeviceSecure(), isKeyguardSecure()",
+            stability = Stability.USER_CHANGEABLE, sensitive = true,
+        ) { "PIN, pattern or password set: ${keyguard.isDeviceSecure}; keyguard secure, which also counts a locked SIM: ${keyguard.isKeyguardSecure}" },
+        // FingerprintManager was deprecated in API 28 and is gone from the API 37 SDK, so it is
+        // reached by reflection. Older fingerprinting libraries call it through the support
+        // library. USE_FINGERPRINT is a normal permission, deprecated in API 28 for USE_BIOMETRIC.
+        field(
+            "fp.security.fingerprint", s(R.string.fp_security_fingerprint),
+            "Context.getSystemService(\"fingerprint\"): FingerprintManager.isHardwareDetected(), hasEnrolledFingerprints(), by reflection",
+            Access.NormalPermission(Manifest.permission.USE_FINGERPRINT), Stability.USER_CHANGEABLE, sensitive = true,
+        ) {
+            val manager = context.getSystemService("fingerprint") ?: return@field "no fingerprint service"
+            fun ask(method: String) = manager.javaClass.getMethod(method).invoke(manager) as Boolean
+            when {
+                !ask("isHardwareDetected") -> "no fingerprint sensor"
+                ask("hasEnrolledFingerprints") -> "sensor present, fingerprints enrolled"
+                else -> "sensor present, none enrolled"
+            }
+        },
+        strength("strong", R.string.fp_security_biometric_strong, "BIOMETRIC_STRONG", BiometricManager.Authenticators.BIOMETRIC_STRONG),
+        strength("weak", R.string.fp_security_biometric_weak, "BIOMETRIC_WEAK", BiometricManager.Authenticators.BIOMETRIC_WEAK),
+        strength("credential", R.string.fp_security_credential, "DEVICE_CREDENTIAL", BiometricManager.Authenticators.DEVICE_CREDENTIAL),
+        // Written for device admin apps, but the reference states no permission and fingerprinting code calls it.
+        field("fp.security.encryption_status", s(R.string.fp_security_encryption), "DevicePolicyManager.getStorageEncryptionStatus()") {
+            encryptionName(context.getSystemService(DevicePolicyManager::class.java).storageEncryptionStatus)
+        },
+    )
+}
