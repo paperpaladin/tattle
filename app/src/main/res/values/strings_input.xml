@@ -5,7 +5,6 @@
          underscores>, or that of the nearest parent id. -->
     <string name="section_input">Input and haptics</string>
     <string name="input_group_failed">Group %1$s could not be built</string>
-    <string name="input_no_service">the system has no such service</string>
     <string name="input_not_public">not part of the public SDK in platform 37.2, so an ordinary app cannot read it</string>
     <string name="input_not_alphabetic">only asked for devices with an alphabetic keyboard</string>
     <string name="input_label">%1$s: %2$s</string>
