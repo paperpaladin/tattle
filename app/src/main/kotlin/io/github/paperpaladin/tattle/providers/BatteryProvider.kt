@@ -27,7 +27,8 @@ fun batteryFields(context: Context): List<Field> {
             ?: throw IllegalStateException("no sticky ACTION_BATTERY_CHANGED broadcast")
     }
     return stickyFields(context, sticky) +
-        batteryManagerFields(context, sticky)
+        batteryManagerFields(context, sticky) +
+        batteryCapacityFields(context, sticky)
 }
 
 private const val CHANGED = "Intent.ACTION_BATTERY_CHANGED"
