@@ -16,7 +16,7 @@
     <string name="monitor_start">Start sampling</string>
 
     <string name="monitor_cpu_freq">CPU core frequencies, each against its own maximum</string>
-    <string name="monitor_cpu_freq_now">%1$s MHz on the fastest core now (%2$d of %3$d cores readable)</string>
+    <string name="monitor_cpu_freq_now">%1$s MHz on the fastest core now (cores readable: %2$d of %3$d)</string>
     <string name="monitor_cpu_self">CPU load of this app</string>
     <string name="monitor_cpu_system">CPU load of the whole system</string>
 
@@ -35,7 +35,7 @@
     <string name="monitor_voltage">Battery voltage</string>
     <string name="monitor_battery_temp">Battery temperature</string>
     <string name="monitor_zones">Thermal zone temperatures</string>
-    <string name="monitor_zones_now">Hottest: %1$s at %2$s (%3$d zones readable)</string>
+    <string name="monitor_zones_now">Hottest: %1$s at %2$s (zones readable: %3$d)</string>
     <string name="monitor_thermal_status">Thermal status</string>
     <string name="monitor_headroom">Thermal headroom</string>
 
@@ -51,7 +51,7 @@
     <string name="monitor_tasks_own">This app\'s processes</string>
     <string name="monitor_tasks_process">%1$s (pid %2$d): %3$s, %4$s proportional memory</string>
     <string name="monitor_tasks_unknown">unknown</string>
-    <string name="monitor_tasks_threads">%1$d threads in this process</string>
+    <string name="monitor_tasks_threads">Threads in this process: %1$d</string>
     <string name="monitor_tasks_others">Since Android 5.1 an app cannot list other apps\' processes, and since Android 7 the workarounds that once did it no longer work. The full process list needs Shizuku or root, which is a later milestone.</string>
     <string name="monitor_tasks_recent">Apps used in the last ten minutes</string>
     <string name="monitor_tasks_usage_off">Usage access would show recently used apps here. It is a special access you turn on in system settings.</string>
