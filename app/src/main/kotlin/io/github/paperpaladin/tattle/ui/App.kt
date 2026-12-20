@@ -59,6 +59,7 @@ import io.github.paperpaladin.tattle.model.FieldValue
 import io.github.paperpaladin.tattle.model.Section
 import io.github.paperpaladin.tattle.model.groupFields
 import io.github.paperpaladin.tattle.model.search
+import io.github.paperpaladin.tattle.monitor.MonitorScreen
 
 /** Asks the system for one runtime permission. Set by the activity; a row calls it from "Grant to reveal". */
 val LocalGrant = staticCompositionLocalOf<(String) -> Unit> { {} }
@@ -77,8 +78,10 @@ fun TattleApp(
     // The exposure view is worked out from the finished sections, so it appears once loading ends.
     val exposure = remember(sections, loading) { if (loading) emptyList() else exposureSections(sections, resources) }
     val open = (exposure + sections).firstOrNull { it.id == openId }
+    // A tool is a screen of its own, not a list of fields. Its id starts with "tool.".
+    val tool = openId?.takeIf { it.startsWith("tool.") }
     val context = LocalContext.current
-    BackHandler(enabled = open != null || query.isNotEmpty()) {
+    BackHandler(enabled = open != null || tool != null || query.isNotEmpty()) {
         if (query.isNotEmpty()) query = "" else openId = null
     }
 
@@ -86,13 +89,13 @@ fun TattleApp(
         topBar = {
             Column(Modifier.statusBarsPadding().padding(horizontal = 12.dp, vertical = 4.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (open != null) TextButton(onClick = { openId = null }) { Text(stringResource(R.string.back)) }
+                    if (open != null || tool != null) TextButton(onClick = { openId = null }) { Text(stringResource(R.string.back)) }
                     Text(
-                        open?.title ?: stringResource(R.string.app_name),
+                        open?.title ?: stringResource(if (tool == TOOL_MONITOR) R.string.monitor_title else R.string.app_name),
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.weight(1f).padding(horizontal = 4.dp),
                     )
-                    if (open == null) TextButton(onClick = onRefresh, enabled = !loading) { Text(stringResource(R.string.refresh)) }
+                    if (open == null && tool == null) TextButton(onClick = onRefresh, enabled = !loading) { Text(stringResource(R.string.refresh)) }
                     if (open != null) {
                         TextButton(onClick = { copy(context, open.title, open.asText(resources), false) }) {
                             Text(stringResource(R.string.copy))
@@ -100,18 +103,21 @@ fun TattleApp(
                         TextButton(onClick = { share(context, open) }) { Text(stringResource(R.string.share)) }
                     }
                 }
-                OutlinedTextField(
-                    value = query,
-                    onValueChange = { query = it },
-                    placeholder = { Text(stringResource(R.string.search_hint)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                if (tool == null) {
+                    OutlinedTextField(
+                        value = query,
+                        onValueChange = { query = it },
+                        placeholder = { Text(stringResource(R.string.search_hint)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
             }
         },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
+                tool == TOOL_MONITOR -> MonitorScreen()
                 query.isNotBlank() -> FieldList(search(sections, query), showHeaders = true)
                 open != null -> GroupedFieldList(open)
                 else -> SectionList(exposure, sections, loading, amoled, onAmoled) { openId = it }
@@ -130,6 +136,8 @@ private fun SectionList(
     onOpen: (String) -> Unit,
 ) {
     LazyColumn(Modifier.fillMaxSize()) {
+        item(key = "heading:tools") { ListHeading(stringResource(R.string.tools_heading)) }
+        item(key = TOOL_MONITOR) { ToolRow(stringResource(R.string.monitor_title)) { onOpen(TOOL_MONITOR) } }
         if (exposure.isNotEmpty()) {
             item(key = "heading:exposure") { ListHeading(stringResource(R.string.exposure_heading)) }
             items(exposure, key = { it.id }) { SectionRow(it, onOpen) }
@@ -158,6 +166,18 @@ private fun ListHeading(text: String) {
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier.padding(start = 16.dp, top = 14.dp, end = 16.dp, bottom = 2.dp),
     )
+}
+
+private const val TOOL_MONITOR = "tool.monitor"
+
+@Composable
+private fun ToolRow(title: String, onOpen: () -> Unit) {
+    Text(
+        title,
+        Modifier.fillMaxWidth().clickable(onClick = onOpen).padding(horizontal = 16.dp, vertical = 12.dp),
+        style = MaterialTheme.typography.bodyLarge,
+    )
+    HorizontalDivider()
 }
 
 @Composable

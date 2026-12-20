@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
+    <string name="tools_heading">Tools</string>
     <string name="exposure_heading">Privacy exposure</string>
     <string name="sections_heading">Everything, by subject</string>
     <string name="exposure_about">About this group</string>
