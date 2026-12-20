@@ -113,6 +113,8 @@ fun MonitorScreen() {
         memoryGroup(view)
         batteryGroup(view)
         thermalGroup(view)
+        networkGroup(view)
+        deviceGroup(view)
     }
 }
 
@@ -136,6 +138,7 @@ private fun Metric(
     fixedRange: ClosedFloatingPointRange<Float>? = null,
     colors: List<Color> = view.colors,
     thin: Boolean = false,
+    legend: List<String> = emptyList(),
 ) {
     val values = series.flatten()
     val range = fixedRange ?: MonitorLogic.axisRange(values, fromZero)
@@ -154,6 +157,11 @@ private fun Metric(
                 series, range, view.window, "$title, $now", colors,
                 strokeWidth = if (thin) 1.dp else 1.5.dp,
             )
+            if (legend.isNotEmpty()) {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    legend.forEachIndexed { i, name -> Text(name, style = MaterialTheme.typography.bodySmall, color = colors[i % colors.size]) }
+                }
+            }
             Text(
                 stringResource(R.string.monitor_min_max, format(values.filterNotNull().min()), format(values.filterNotNull().max()), view.window),
                 style = MaterialTheme.typography.bodySmall,
@@ -289,6 +297,47 @@ private fun LazyListScope.thermalGroup(view: View) {
         Metric(
             stringResource(R.string.monitor_headroom), view, SampleKey.HEADROOM, listOf(view.samples.line { it.thermalHeadroom }),
             { number(it, "of the severe throttling point", 2) },
+        )
+    }
+}
+
+private fun LazyListScope.networkGroup(view: View) {
+    val bytes = { v: Float -> MemoryLogic.humanBytes(v.toLong()) + "/s" }
+    item {
+        val last = view.samples.lastOrNull()
+        Metric(
+            stringResource(R.string.monitor_net), view, SampleKey.NET,
+            listOf(view.samples.line { it.rxBps }, view.samples.line { it.txBps }), bytes,
+            legend = listOf(stringResource(R.string.monitor_receive), stringResource(R.string.monitor_send)),
+            current = if (last?.rxBps != null && last.txBps != null) {
+                stringResource(R.string.monitor_net_now, bytes(last.rxBps.toFloat()), bytes(last.txBps.toFloat()))
+            } else null,
+        )
+    }
+    item {
+        val last = view.samples.lastOrNull()
+        Metric(
+            stringResource(R.string.monitor_mobile), view, SampleKey.MOBILE,
+            listOf(view.samples.line { it.mobileRxBps }, view.samples.line { it.mobileTxBps }), bytes,
+            legend = listOf(stringResource(R.string.monitor_receive), stringResource(R.string.monitor_send)),
+            current = if (last?.mobileRxBps != null && last.mobileTxBps != null) {
+                stringResource(R.string.monitor_net_now, bytes(last.mobileRxBps.toFloat()), bytes(last.mobileTxBps.toFloat()))
+            } else null,
+        )
+    }
+}
+
+private fun LazyListScope.deviceGroup(view: View) {
+    item {
+        Metric(
+            stringResource(R.string.monitor_gpu), view, SampleKey.GPU, listOf(view.samples.line { it.gpuHz?.div(1_000_000.0) }),
+            { number(it, "MHz", 0) },
+        )
+    }
+    item {
+        Metric(
+            stringResource(R.string.monitor_refresh), view, SampleKey.REFRESH, listOf(view.samples.line { it.refreshHz }),
+            { number(it, "Hz", 0) }, fromZero = false,
         )
     }
 }

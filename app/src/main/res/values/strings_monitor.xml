@@ -39,6 +39,14 @@
     <string name="monitor_thermal_status">Thermal status</string>
     <string name="monitor_headroom">Thermal headroom</string>
 
+    <string name="monitor_net">Network throughput, all interfaces</string>
+    <string name="monitor_mobile">Network throughput, mobile data</string>
+    <string name="monitor_receive">Receive</string>
+    <string name="monitor_send">Send</string>
+    <string name="monitor_net_now">Receive %1$s, send %2$s</string>
+    <string name="monitor_gpu">GPU frequency</string>
+    <string name="monitor_refresh">Display refresh rate</string>
+
     <!-- Reasons a value is missing, shown in place of a graph. -->
     <string name="monitor_reason_first_reading">Needs two readings a second apart, so it shows from the next tick.</string>
     <string name="monitor_reason_unsupported">The device reports this as not supported.</string>
