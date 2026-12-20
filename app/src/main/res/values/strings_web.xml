@@ -121,4 +121,17 @@
     <string name="web_fonts_hash">Fonts detected, SHA-256</string>
     <string name="web_fonts_candidates">Fonts tested for</string>
     <string name="explain_web_fonts">A page cannot list your fonts, but it can test for each one: it measures a line of text in a named font and compares the width with the same text in a default font. No permission is needed. Phone makers ship their own fonts, so the set that is present points to the brand and sometimes the Android version. Tattle tests a fixed list. A real script may test several hundred.</string>
+
+    <string name="web_speech_voices">Text-to-speech voices</string>
+    <string name="explain_web_speech">The voices the browser offers for reading text aloud. No permission is needed. The list depends on the installed speech engine and the voice data downloaded for your languages.</string>
+
+    <string name="web_media_devices_list">Cameras, microphones and speakers</string>
+    <string name="explain_web_media_devices">The list of media devices the browser reports. Without camera or microphone permission the names are hidden, but a page can still count how many devices of each kind there are. Tattle shows exactly what is returned and does not ask for either permission.</string>
+
+    <string name="web_codecs_can_play_type">Playable media types</string>
+    <string name="web_codecs_media_source">Streamable media types</string>
+    <string name="explain_web_codecs">Which audio and video formats the browser says it can play. No permission is needed. The answers depend on the browser version and on the decoders in the phone, so they help to tell models and versions apart.</string>
+
+    <string name="web_keyboard_layout">Keyboard layout</string>
+    <string name="explain_web_keyboard">On desktop browsers a page can ask which character each physical key produces, which shows the keyboard layout and so the likely language or country. Android browsers usually do not offer this, and the row then says so.</string>
 </resources>

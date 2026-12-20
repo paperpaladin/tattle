@@ -191,6 +191,12 @@ internal val webSignals: List<WebSignal> = listOf(
     WebSignal("web.fonts.detected", R.string.web_fonts_detected, "context.measureText(sample).width for each candidate family, compared with monospace, sans-serif and serif", changeable),
     WebSignal("web.fonts.hash", R.string.web_fonts_hash, "SHA-256 of the detected font families joined with \", \"", changeable, sensitive = true, hash = true),
     WebSignal("web.fonts.candidates", R.string.web_fonts_candidates, "the fixed list in fingerprint.js"),
+
+    WebSignal("web.speech.voices", R.string.web_speech_voices, "speechSynthesis.getVoices()", changeable),
+    WebSignal("web.media_devices.list", R.string.web_media_devices_list, "navigator.mediaDevices.enumerateDevices()", changeable),
+    WebSignal("web.codecs.can_play_type", R.string.web_codecs_can_play_type, "document.createElement(\"video\").canPlayType(type)", changeable),
+    WebSignal("web.codecs.media_source", R.string.web_codecs_media_source, "MediaSource.isTypeSupported(type)", changeable),
+    WebSignal("web.keyboard.layout", R.string.web_keyboard_layout, "navigator.keyboard.getLayoutMap()", changeable),
 )
 
 fun webFingerprintFields(context: Context): List<Field> {

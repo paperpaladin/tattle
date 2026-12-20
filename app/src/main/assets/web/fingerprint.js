@@ -556,6 +556,60 @@ signal("web.fonts.detected", function () { return detectedFonts(); });
 signal("web.fonts.hash", function () { return detectedFonts(); });
 signal("web.fonts.candidates", function () { return FONT_CANDIDATES; });
 
+// ---- voices, media devices, codecs, keyboard ----
+
+signal("web.speech.voices", function () {
+  var synth = need(window.speechSynthesis, "window.speechSynthesis");
+  function list() {
+    return synth.getVoices().map(function (voice) {
+      return voice.name + " (" + voice.lang + (voice.localService ? ", local)" : ", remote)");
+    });
+  }
+  var now = list();
+  if (now.length > 0) return now;
+  // The list is often filled a moment after the first call.
+  return new Promise(function (resolve) {
+    synth.onvoiceschanged = function () { resolve(list()); };
+    setTimeout(function () { resolve(list()); }, 1000);
+  });
+});
+
+signal("web.media_devices.list", function () {
+  return need(navigator.mediaDevices, "navigator.mediaDevices").enumerateDevices().then(function (devices) {
+    return devices.map(function (device) {
+      return device.kind +
+        (device.label ? " \"" + device.label + "\"" : " (label hidden)") +
+        (device.deviceId ? " (has device ID)" : " (no device ID)");
+    });
+  });
+});
+
+var MEDIA_TYPES = [
+  "video/mp4; codecs=\"avc1.42E01E\"", "video/mp4; codecs=\"avc1.640028\"",
+  "video/mp4; codecs=\"hev1.1.6.L93.B0\"", "video/mp4; codecs=\"av01.0.05M.08\"",
+  "video/webm; codecs=\"vp8\"", "video/webm; codecs=\"vp9\"", "video/webm; codecs=\"av01.0.05M.08\"",
+  "video/ogg; codecs=\"theora\"", "video/3gpp", "application/vnd.apple.mpegurl",
+  "audio/mpeg", "audio/mp4; codecs=\"mp4a.40.2\"", "audio/mp4; codecs=\"ac-3\"", "audio/mp4; codecs=\"ec-3\"",
+  "audio/ogg; codecs=\"vorbis\"", "audio/ogg; codecs=\"opus\"", "audio/webm; codecs=\"opus\"",
+  "audio/flac", "audio/wav; codecs=\"1\"", "audio/aac", "audio/amr"
+];
+
+signal("web.codecs.can_play_type", function () {
+  var video = document.createElement("video");
+  return MEDIA_TYPES.map(function (type) { return type + " = " + (video.canPlayType(type) || "no"); });
+});
+signal("web.codecs.media_source", function () {
+  var source = need(window.MediaSource, "window.MediaSource");
+  return MEDIA_TYPES.map(function (type) { return type + " = " + (source.isTypeSupported(type) ? "yes" : "no"); });
+});
+
+signal("web.keyboard.layout", function () {
+  var keys = ["KeyQ", "KeyW", "KeyY", "KeyZ", "KeyA", "KeyM", "Semicolon", "Minus", "BracketLeft", "Backquote"];
+  return need(navigator.keyboard, "navigator.keyboard").getLayoutMap().then(function (map) {
+    return keys.map(function (key) { return key + "=" + map.get(key); });
+  });
+});
+
 // ---- report ----
 
 Promise.all(pending).then(function () {
