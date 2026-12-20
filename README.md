@@ -49,6 +49,9 @@ Granted at install, without a prompt:
 | `READ_BASIC_PHONE_STATE` | Network type, SIM card details and similar values. Android has granted this silently since version 13, so the app shows what it unlocks. |
 | `ACCESS_WIFI_STATE` | Wi-Fi state. Without it the Wi-Fi MAC read fails outright and you cannot see the placeholder address an ordinary app is given. |
 | `BLUETOOTH` (Android 11 and earlier only) | The Bluetooth adapter name on those versions. |
+| `REQUEST_PASSWORD_COMPLEXITY` | How strong the screen lock is (none, low, medium or high), which any app that declares this can ask. |
+| `QUERY_ADVANCED_PROTECTION_MODE` | Whether Advanced Protection is switched on (Android 16 and later). |
+| `READ_NEARBY_STREAMING_POLICY` | The device policy on streaming apps and notifications to nearby devices. |
 | `NFC`, `NFC_PREFERRED_PAYMENT_INFO` | NFC state, and the description of the default payment app. |
 | `TRANSMIT_IR` | The carrier frequencies of an infrared emitter, where there is one. The app never transmits. |
 | `USE_BIOMETRIC`, `USE_FINGERPRINT` | Whether a fingerprint or face is enrolled, which any app that declares these can ask. The app never shows a biometric prompt for this. |
