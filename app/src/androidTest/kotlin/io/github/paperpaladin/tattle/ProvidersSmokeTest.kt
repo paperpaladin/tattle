@@ -18,20 +18,26 @@ class ProvidersSmokeTest {
         val sections = loadSections(context)
         assertTrue(sections.isNotEmpty())
         val ids = HashSet<String>()
+        // Every problem is collected, so one run shows them all.
+        val problems = ArrayList<String>()
+        var count = 0
         // Logged in batches: Android throttles an app that writes thousands of single lines.
         val batch = StringBuilder()
         for (section in sections) for (field in section.fields) {
             val text = field.value.text(context.resources)
+            count++
             batch.append(field.id).append('=').append(text.take(300).replace('\n', ' ')).append('\n')
             if (batch.length > 3000) {
                 Log.i("TattleSmoke", batch.toString()) // read back by scripts/emulator-matrix.sh
                 batch.setLength(0)
             }
-            assertTrue("blank value: ${field.id}", text.isNotBlank())
-            assertTrue("blank label: ${field.id}", field.label.isNotBlank())
-            assertTrue("duplicate id: ${field.id}", ids.add(field.id))
+            if (text.isBlank()) problems += "blank value: ${field.id}"
+            if (field.label.isBlank()) problems += "blank label: ${field.id}"
+            if (!ids.add(field.id)) problems += "duplicate id: ${field.id}"
         }
         Log.i("TattleSmoke", batch.toString())
-        Log.i("TattleSmoke", "smoke.total=${ids.size}") // lets the script prove no line was lost
+        Log.i("TattleSmoke", "smoke.total=$count") // lets the script prove no line was lost
+        for (chunk in problems.chunked(20)) Log.e("TattleSmokeProblem", chunk.joinToString("\n"))
+        assertTrue("${problems.size} problems, first: ${problems.take(15)}", problems.isEmpty())
     }
 }

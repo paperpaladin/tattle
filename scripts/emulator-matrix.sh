@@ -57,6 +57,8 @@ for api in "$@"; do
     gradle_exit=$?
     $adb logcat -d -v tag -s TattleSmoke:I </dev/null | sed -n 's/^I\/TattleSmoke: *//p' | tr -d '\r' >"$out/$api.fields.txt"
     # Gradle's exit code alone is not proof: the test must also have logged its fields.
+    $adb logcat -d -v tag -s TattleSmokeProblem:E </dev/null | sed -n 's/^E\/TattleSmokeProblem: *//p' | tr -d '\r' >"$out/$api.problems.txt"
+    [ -s "$out/$api.problems.txt" ] && sed "s/^/API $api: /" "$out/$api.problems.txt" | head -40
     # The test logs how many fields it saw. The capture must hold exactly that many.
     total=$(sed -n 's/^smoke\.total=//p' "$out/$api.fields.txt")
     sed -i '/^smoke\.total=/d' "$out/$api.fields.txt"
