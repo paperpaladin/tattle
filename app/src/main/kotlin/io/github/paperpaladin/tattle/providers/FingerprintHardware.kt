@@ -36,7 +36,7 @@ import kotlin.math.min
 
 internal fun hardwareFields(context: Context): List<Field> =
     displayFields(context) + memoryFields(context) + sensorFields(context) + cameraFields(context) +
-        codecFields(context) + inputFields(context) + audioFields(context)
+        codecFields(context) + inputFields(context) + audioFields(context) + batteryFields(context)
 
 private fun displayFields(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
@@ -189,4 +189,59 @@ private fun audioFields(context: Context): List<Field> {
                 "${d.productName} (type ${d.type})" to if (d.isSink) "output" else "input"
             }.distinct()
         }
+}
+
+private fun healthName(health: Int): String = when (health) {
+    BatteryManager.BATTERY_HEALTH_GOOD -> "good"
+    BatteryManager.BATTERY_HEALTH_OVERHEAT -> "overheat"
+    BatteryManager.BATTERY_HEALTH_DEAD -> "dead"
+    BatteryManager.BATTERY_HEALTH_OVER_VOLTAGE -> "over voltage"
+    BatteryManager.BATTERY_HEALTH_UNSPECIFIED_FAILURE -> "unspecified failure"
+    BatteryManager.BATTERY_HEALTH_COLD -> "cold"
+    else -> "unknown"
+} + " ($health)"
+
+/**
+ * Battery values that change slowly. The design capacity is in the identifiers tab
+ * (id.other.battery_design_capacity). Level, voltage and temperature belong to the battery tab.
+ */
+private fun batteryFields(context: Context): List<Field> {
+    fun s(id: Int) = context.getString(id)
+    // A sticky broadcast: passing no receiver returns the last value and registers nothing.
+    val sticky = runCatching {
+        context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED)) ?: error("no sticky ACTION_BATTERY_CHANGED broadcast")
+    }
+    val manager = context.getSystemService(BatteryManager::class.java)
+    val source = "ACTION_BATTERY_CHANGED"
+    return listOf(
+        field("fp.battery.health", s(R.string.fp_battery_health), "$source, EXTRA_HEALTH", stability = Stability.USER_CHANGEABLE) {
+            healthName(sticky.getOrThrow().getIntExtra(BatteryManager.EXTRA_HEALTH, -1))
+        },
+        field("fp.battery.technology", s(R.string.fp_battery_technology), "$source, EXTRA_TECHNOLOGY") {
+            sticky.getOrThrow().getStringExtra(BatteryManager.EXTRA_TECHNOLOGY)
+        },
+        field(
+            "fp.battery.cycle_count", s(R.string.fp_battery_cycles), "$source, EXTRA_CYCLE_COUNT",
+            stability = Stability.USER_CHANGEABLE, minSdk = 34,
+        ) {
+            val cycles = sticky.getOrThrow().getIntExtra(BatteryManager.EXTRA_CYCLE_COUNT, -1)
+            if (cycles < 0) FieldValue.Unavailable(s(R.string.fp_not_reported)) else cycles
+        },
+        // Charge counter divided by the level estimates the present full capacity, which falls as
+        // the battery ages. The unit is µAh in the reference. Some devices report another unit.
+        field(
+            "fp.battery.estimated_capacity", s(R.string.fp_battery_estimated),
+            "BatteryManager.getIntProperty(BATTERY_PROPERTY_CHARGE_COUNTER) / (EXTRA_LEVEL / EXTRA_SCALE)",
+            stability = Stability.USER_CHANGEABLE,
+        ) {
+            val counter = manager.getIntProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER)
+            val level = sticky.getOrThrow().getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
+            val scale = sticky.getOrThrow().getIntExtra(BatteryManager.EXTRA_SCALE, -1)
+            if (counter <= 0 || level <= 0 || scale <= 0) {
+                FieldValue.Unavailable(s(R.string.fp_not_reported))
+            } else {
+                FieldValue.Ok((counter.toLong() * scale / level / 1000).toString(), "mAh, from charge counter $counter at level $level/$scale")
+            }
+        },
+    )
 }
