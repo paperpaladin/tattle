@@ -239,5 +239,6 @@ fun identifierFields(context: Context): List<Field> {
         },
     )
 
-    return findings + scoped + mediaDrmFields(context) + gmsFields(context) + blocked + macs + attestationFields(context) + other
+    return findings + scoped + mediaDrmFields(context) + gmsFields(context) + blocked + macs + attestationFields(context) + other +
+        identifiersAuditRows(context)
 }
