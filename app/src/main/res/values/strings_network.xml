@@ -120,4 +120,62 @@
     <string name="net_traffic_uid_tx_bytes">Sent by this app</string>
     <string name="net_traffic_uid_rx_packets">Packets received by this app</string>
     <string name="net_traffic_uid_tx_packets">Packets sent by this app</string>
+
+    <!-- Wi-Fi: state and connection -->
+    <string name="wifi_manager">Wi-Fi service</string>
+    <string name="wifi_no_manager">the system has no Wi-Fi service</string>
+    <string name="wifi_no_connection_info">the system returned no connection info</string>
+    <string name="wifi_not_connected">not connected to a Wi-Fi network</string>
+    <string name="wifi_unknown_speed">the system does not report this speed</string>
+    <string name="wifi_explain_label">About the Wi-Fi name and address</string>
+    <string name="explain_wifi_ssid">The name (SSID) and the access point address (BSSID) of the Wi-Fi network you are on say where you are: the BSSID of one router is a location that public databases map to a street. Android therefore gives them only to an app that holds the location permission, with location switched on. Without that, this app gets the placeholders "&lt;unknown ssid&gt;" and 02:00:00:00:00:00. The first row of each pair is what this app receives now. The second row asks for location and shows what an app with that permission would receive. The two apply on Android 10 and later; on Android 8 and 9 the coarse location permission was enough.</string>
+    <string name="wifi_enabled">Wi-Fi enabled</string>
+    <string name="wifi_state">Wi-Fi state</string>
+    <string name="wifi_ssid">SSID as this app receives it</string>
+    <string name="wifi_ssid_revealed">SSID with location granted</string>
+    <string name="wifi_bssid">BSSID as this app receives it</string>
+    <string name="wifi_bssid_revealed">BSSID with location granted</string>
+    <string name="wifi_placeholder_location_off">still the placeholder: location is switched off, and Android needs both the permission and location on</string>
+    <string name="wifi_placeholder_not_connected">still the placeholder: this device is not connected to a Wi-Fi network, or the system withholds it</string>
+    <string name="wifi_supplicant">Connection state</string>
+    <string name="wifi_network_id">Saved network ID</string>
+    <string name="wifi_hidden_ssid">Hidden network</string>
+    <string name="wifi_rssi">Signal strength (RSSI)</string>
+    <string name="wifi_level">Signal level</string>
+    <string name="wifi_level_value">%1$d of %2$d</string>
+    <string name="wifi_link_speed">Link speed</string>
+    <string name="wifi_tx_speed">Transmit link speed</string>
+    <string name="wifi_rx_speed">Receive link speed</string>
+    <string name="wifi_max_tx_speed">Maximum supported transmit speed</string>
+    <string name="wifi_max_rx_speed">Maximum supported receive speed</string>
+    <string name="wifi_frequency">Frequency</string>
+    <string name="wifi_channel">Channel</string>
+    <string name="wifi_band">Band</string>
+    <string name="wifi_channel_width">Channel width</string>
+    <string name="wifi_channel_width_reason">Android gives an app the channel width only for scan results, not for the connected network</string>
+    <string name="wifi_standard">Wi-Fi standard</string>
+    <string name="wifi_security">Security type</string>
+    <string name="wifi_restricted">Restricted network</string>
+    <string name="wifi_subscription">Subscription ID</string>
+    <string name="wifi_ip">IP address of this device</string>
+    <string name="wifi_redactions">Fields the system removed from this info</string>
+    <string name="wifi_mlo_mac">Access point MLD address (Wi-Fi 7)</string>
+    <string name="wifi_mlo_link_id">Access point MLO link ID</string>
+    <string name="wifi_mlo_affiliated">Affiliated MLO links</string>
+    <string name="wifi_mlo_associated">Associated MLO links</string>
+    <string name="wifi_no_mlo">not a multi-link connection</string>
+    <string name="wifi_pp_fqdn">Passpoint FQDN</string>
+    <string name="wifi_pp_provider">Passpoint provider name</string>
+    <string name="wifi_pp_unique_id">Passpoint unique ID</string>
+    <string name="wifi_no_passpoint">not a Passpoint network</string>
+
+    <!-- Wi-Fi: DHCP -->
+    <string name="wifi_no_dhcp">the system returned no DHCP info</string>
+    <string name="wifi_dhcp_ip">Leased address</string>
+    <string name="wifi_dhcp_gateway">Gateway</string>
+    <string name="wifi_dhcp_netmask">Netmask</string>
+    <string name="wifi_dhcp_dns1">First DNS server</string>
+    <string name="wifi_dhcp_dns2">Second DNS server</string>
+    <string name="wifi_dhcp_server">DHCP server</string>
+    <string name="wifi_dhcp_lease">Lease duration</string>
 </resources>

@@ -3,7 +3,9 @@ package io.github.paperpaladin.tattle.providers
 
 import android.content.Context
 import android.content.pm.PackageManager
+import android.net.wifi.WifiManager
 import androidx.annotation.ChecksSdkIntAtLeast
+import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.model.Access
 import io.github.paperpaladin.tattle.model.Field
 import io.github.paperpaladin.tattle.model.FieldValue
@@ -34,7 +36,18 @@ import io.github.paperpaladin.tattle.model.field
  * need them show "Grant to reveal".
  */
 fun networkFields(context: Context): List<Field> =
-    netConnectivityFields(context) + netInterfaceFields(context) + netTrafficFields(context)
+    netConnectivityFields(context) + netInterfaceFields(context) + netTrafficFields(context) + wifiFields(context)
+
+/** Every Wi-Fi group. The application context is used because WifiManager leaks an Activity context before Android 7. */
+internal fun wifiFields(context: Context): List<Field> {
+    val wm = context.applicationContext.getSystemService(WifiManager::class.java)
+        ?: return listOf(
+            field("wifi.manager", context.getString(R.string.wifi_manager), "Context.getSystemService(WifiManager.class)") {
+                FieldValue.Unavailable(context.getString(R.string.wifi_no_manager))
+            },
+        )
+    return wifiConnectionFields(context, wm) + wifiDhcpFields(context, wm)
+}
 
 internal const val NET_STATE = "android.permission.ACCESS_NETWORK_STATE"
 internal const val WIFI_STATE = "android.permission.ACCESS_WIFI_STATE"
