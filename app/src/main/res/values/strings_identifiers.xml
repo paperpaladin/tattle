@@ -131,7 +131,7 @@
     <string name="explain_id_other_user_creation_time">When your user profile on this phone was created. For the main user that is close to the day the phone was set up or last factory reset. It is the same for every app, needs no permission, and is precise enough to help tell phones apart.</string>
     <string name="explain_id_other_system_first_install_time">The first install time that Android records for its own system package. It is the same for every app and needs no permission.</string>
     <string name="explain_id_other_boot_count">How many times the phone has been started since it was set up. It is the same for every app and goes up by one at each restart.</string>
-    <string name="explain_id_other_mediastore_version">A version string for the media database. It is the same for every app and changes when the media database is rebuilt or updated.</string>
+    <string name="explain_id_other_mediastore_version">A version string for the media database. It used to be the same for every app, which made it a tracking value. For apps built for Android 16 or later, such as this one, each app is given its own.</string>
     <string name="explain_id_other_mediastore_generation">A counter that goes up each time a photo, video or other media file is added or changed. It is the same for every app and needs no permission.</string>
     <string name="explain_id_other_input_device_descriptors">A stable hash that Android assigns to each built-in or connected input device, such as the touchscreen, buttons or a paired keyboard. The same hardware gives the same value for every app.</string>
     <string name="explain_id_other_total_storage_bytes">The size of the data partition. It is the same on every phone of this model and storage size.</string>

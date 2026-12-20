@@ -182,8 +182,9 @@ fun identifierFields(context: Context): List<Field> {
             stability = Stability.PER_BOOT, sensitive = true,
         ) { Settings.Global.getInt(context.contentResolver, Settings.Global.BOOT_COUNT) },
         field(
-            "id.other.mediastore_version", s(R.string.id_mediastore_version), "MediaStore.getVersion()",
-            stability = Stability.UNTIL_FACTORY_RESET, sensitive = true,
+            // For targetSdk 36 and later the platform makes this unique to each app, to stop fingerprinting.
+            "id.other.mediastore_version", s(R.string.id_mediastore_version), "MediaStore.getVersion(), per app for targetSdk 36+",
+            stability = Stability.PER_INSTALL, sensitive = true,
         ) { MediaStore.getVersion(context) },
         field(
             "id.other.mediastore_generation", s(R.string.id_mediastore_generation), "MediaStore.getGeneration(VOLUME_EXTERNAL)",
