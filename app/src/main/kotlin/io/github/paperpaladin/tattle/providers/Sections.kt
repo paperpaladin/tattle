@@ -11,6 +11,7 @@ import io.github.paperpaladin.tattle.model.Section
 private val providers: List<Triple<String, Int, (Context) -> List<Field>>> = listOf(
     Triple("device", R.string.section_device, ::deviceFields),
     Triple("system", R.string.section_system, ::systemFields),
+    Triple("cpu", R.string.section_cpu, ::cpuFields),
     Triple("memory", R.string.section_memory, ::memoryFields),
     Triple("battery", R.string.section_battery, ::batteryFields),
     Triple("display", R.string.section_display, ::displayFields),
