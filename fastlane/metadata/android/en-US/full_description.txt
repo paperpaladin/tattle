@@ -4,4 +4,8 @@ Every value is labelled with what an ordinary installed app needs in order to re
 
 The app has no INTERNET permission. It cannot send anything anywhere.
 
-This is an early version. It shows a small set of build values with search, copy and share. More sections follow.
+It covers the device and its build, CPU, GPU, memory, storage, battery, display, sensors, cameras, audio, media codecs, networks, Wi-Fi, cellular, Bluetooth, NFC, GNSS and USB. It also shows the identifiers an app can read, the signals fingerprinting code collects, and what a web page can compute about the phone.
+
+No permission is requested at start. A row that needs one says which, and has a button to grant it so you can compare before and after.
+
+Not built yet: live graphs, hardware tests, export, widgets and the installed-app inventory.
