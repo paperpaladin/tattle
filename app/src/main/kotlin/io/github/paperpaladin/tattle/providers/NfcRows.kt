@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.providers
 
+import android.annotation.SuppressLint
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
@@ -78,10 +79,10 @@ internal fun nfcFields(context: Context, live: RadioLive): List<Field> {
         adapterResult.getOrThrow()?.isTagIntentAppPreferenceSupported ?: noAdapter
     }
     rows += field("nfc.power_saving.supported", s(R.string.nfc_power_saving_supported), "NfcAdapter.isPowerSavingModeSupported(), API 36.1", minSdk = 36) {
-        adapterResult.getOrThrow()?.isPowerSavingModeSupported ?: noAdapter
+        adapterResult.getOrThrow()?.let(::nfcPowerSaving) ?: noAdapter
     }
     rows += field("nfc.exit_frames.supported", s(R.string.nfc_exit_frames_supported), "NfcAdapter.isExitFramesSupported(), API 36.1", minSdk = 36) {
-        adapterResult.getOrThrow()?.isExitFramesSupported ?: noAdapter
+        adapterResult.getOrThrow()?.let(::nfcExitFrames) ?: noAdapter
     }
     rows += field(
         "nfc.reader_mode_annotation.supported", s(R.string.nfc_reader_annotation_supported),
@@ -168,3 +169,11 @@ internal fun nfcFields(context: Context, live: RadioLive): List<Field> {
     }
     return rows
 }
+
+// Platform 36.1 added these two. Lint only knows the major level, so each call is isolated here. The rows are gated at
+// API 36 and a release without the method shows the NoSuchMethodError it throws.
+@SuppressLint("NewApi")
+private fun nfcPowerSaving(a: NfcAdapter) = a.isPowerSavingModeSupported
+
+@SuppressLint("NewApi")
+private fun nfcExitFrames(a: NfcAdapter) = a.isExitFramesSupported

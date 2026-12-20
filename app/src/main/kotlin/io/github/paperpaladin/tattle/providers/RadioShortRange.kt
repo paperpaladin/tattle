@@ -4,6 +4,7 @@ package io.github.paperpaladin.tattle.providers
 import android.content.Context
 import android.content.pm.PackageManager
 import android.hardware.ConsumerIrManager
+import androidx.annotation.RequiresApi
 import android.ranging.RangingCapabilities
 import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.model.Access
@@ -48,6 +49,7 @@ internal fun radioShortRangeFields(context: Context, live: RadioLive): List<Fiel
     }
 
     // android.ranging capabilities, API 36. A null snapshot means nothing arrived in the shared window.
+    @RequiresApi(36)
     fun ranging(read: (RangingCapabilities) -> Any?): Any? {
         live.rangingSkip?.let { return FieldValue.Unavailable(it) }
         live.rangingError?.let { throw it }

@@ -223,12 +223,14 @@ private fun radioProxy(
  * the callback runs on the private thread, and the readers are read and the service shut down after the wait.
  */
 private fun radioStartOmapi(context: Context, handler: Handler, live: RadioLive, latch: CountDownLatch): (() -> Unit)? {
-    val hasFeature = listOf("ese", "sd", "uicc").any { context.packageManager.hasSystemFeature("android.hardware.se.omapi.$it") }
-    when {
-        Build.VERSION.SDK_INT < 28 -> live.omapiSkip = "OMAPI is API 28"
-        !hasFeature -> live.omapiSkip = "no android.hardware.se.omapi.* feature declared"
+    if (Build.VERSION.SDK_INT < 28) {
+        live.omapiSkip = "OMAPI is API 28"
+        latch.countDown()
+        return null
     }
-    if (live.omapiSkip != null) {
+    val hasFeature = listOf("ese", "sd", "uicc").any { context.packageManager.hasSystemFeature("android.hardware.se.omapi.$it") }
+    if (!hasFeature) {
+        live.omapiSkip = "no android.hardware.se.omapi.* feature declared"
         latch.countDown()
         return null
     }
