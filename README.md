@@ -45,12 +45,16 @@ Asked for only when you tap "Grant to reveal" in the section that uses it, and n
 |---|---|
 | `BLUETOOTH_CONNECT` | The Bluetooth adapter name on Android 12 and later. |
 | `READ_PHONE_NUMBERS` | The phone number of each SIM. |
+| `ACTIVITY_RECOGNITION` | The step counter and step detector readings. |
+| `BODY_SENSORS` (Android 15 and earlier), `android.permission.health.READ_HEART_RATE` (Android 16 and later) | The heart rate sensor reading, on devices that have one. |
 | `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO`, `READ_MEDIA_AUDIO` (`READ_EXTERNAL_STORAGE` on Android 12 and earlier) | How many photos, videos and audio files an app with this permission can see. The app counts them and reads no file. |
 | `READ_MEDIA_VISUAL_USER_SELECTED` | Lets you choose "selected photos only", so the app can show what partial access looks like. |
 | `ACCESS_MEDIA_LOCATION` | Whether the location stored in your photos is readable. |
 | `READ_CONTACTS`, `READ_CALENDAR`, `READ_CALL_LOG`, `READ_SMS` | How many contacts, calendars, call log entries and text messages there are. The app counts them and reads no entry. |
 
 Until you grant one, its rows show what is hidden. After you grant it the section reloads, so you can compare before and after. Revoke it again in the system settings for the app.
+
+The app does not declare `HIGH_SAMPLING_RATE_SENSORS`, on purpose. Without it Android limits motion sensors to 200 Hz for apps built for Android 12 or later, and the sensor rows show that limit next to the rate that was asked for.
 
 The Google-tied values are read with plain Binder and ContentResolver calls. The app contains no Google library. On a phone without Google services they show as not present.
 

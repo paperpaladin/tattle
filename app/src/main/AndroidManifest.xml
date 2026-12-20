@@ -27,6 +27,13 @@
     <!-- Runtime permissions. Never requested at start; each is asked for only from its own section. -->
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
+    <!-- Step counter and step detector readings. -->
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <!-- Heart rate sensor reading: BODY_SENSORS up to Android 15, the health permission from Android 16. -->
+    <uses-permission
+        android:name="android.permission.BODY_SENSORS"
+        android:maxSdkVersion="35" />
+    <uses-permission android:name="android.permission.health.READ_HEART_RATE" />
     <!-- Counts of photos, videos and audio files. Counts only, never the files. -->
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
