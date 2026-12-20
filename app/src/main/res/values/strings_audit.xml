@@ -88,5 +88,12 @@
     <string name="explain_audio_routes">The system keeps a list of places sound can go: the speaker, wired and Bluetooth headsets, and cast targets. The names often include what the person called their headset or speaker. No permission is needed to read the list, and the selected route says what is connected right now.</string>
     <string name="explain_audio_tv">On a television Android also records whether parental controls are on, which content ratings are blocked and which picture options are enabled. The parental control state says whether a child uses the device. On a phone these rows are mostly empty.</string>
 
+    <!-- Codec -->
+    <string name="audit_cas_plugins">Conditional access plugins</string>
+    <string name="audit_drm_engines">Legacy DRM engines</string>
+    <string name="audit_drm_support">Legacy DRM support entries</string>
+    <string name="explain_codec_cas">A television conditional access plugin decodes scrambled broadcasts. The list depends on the maker and the hardware, so it adds to the fingerprint beside the DRM systems.</string>
+    <string name="explain_codec_drm_client">Older Android versions had their own DRM framework. The engines it lists are chosen by the maker and add to the fingerprint.</string>
+
     <!-- END -->
 </resources>

@@ -43,6 +43,7 @@ fun codecFields(context: Context): List<Field> {
         stability = Stability.PERMANENT_HARDWARE,
     ) { FingerprintHash.listSummary(codecFingerprintEntries(descs)) }
     fields += codecRelatedRows(context, data)
+    fields += codecAuditRows(context)
     for (c in data) {
         fields += codecIdentityRows(context, c)
         if (c.isAlias) continue
