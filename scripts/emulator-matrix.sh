@@ -50,7 +50,9 @@ for api in "$@"; do
     # Android 8 refuses the test runner's install if the app is already there.
     $adb uninstall io.github.paperpaladin.tattle.debug </dev/null >/dev/null
 
-    $adb logcat -c
+    # The default buffer drops lines when thousands of fields are logged at once.
+    $adb logcat -G 16M </dev/null
+    $adb logcat -c </dev/null
     ANDROID_SERIAL=emulator-5580 ./gradlew -q connectedDebugAndroidTest >"$out/$api.test.log" 2>&1
     gradle_exit=$?
     $adb logcat -d -v tag -s TattleSmoke:I </dev/null | sed -n 's/^I\/TattleSmoke: *//p' | tr -d '\r' >"$out/$api.fields.txt"
