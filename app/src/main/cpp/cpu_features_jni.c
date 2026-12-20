@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Returns what google/cpu_features detects, as key=value lines, for the architecture this
 // library was built for. Keys: "arch", "feature.<name>" (0 or 1) and a few info values.
+// The library keeps each flag in a signed one-bit field, which reads as -1 when set, hence "!= 0".
 #include <jni.h>
 #include <stdio.h>
 
@@ -45,7 +46,7 @@ Java_io_github_paperpaladin_tattle_providers_CpuNative_nativeFeatures(JNIEnv *en
     number("", "revision", i.revision);
     for (int f = 0; f < AARCH64_LAST_; f++)
         number("feature.", GetAarch64FeaturesEnumName((Aarch64FeaturesEnum)f),
-               GetAarch64FeaturesEnumValue(&i.features, (Aarch64FeaturesEnum)f));
+               GetAarch64FeaturesEnumValue(&i.features, (Aarch64FeaturesEnum)f) != 0);
 #elif defined(CPU_FEATURES_ARCH_ARM)
     line("", "arch", "arm");
     ArmInfo i = GetArmInfo();
@@ -56,7 +57,7 @@ Java_io_github_paperpaladin_tattle_providers_CpuNative_nativeFeatures(JNIEnv *en
     number("", "revision", i.revision);
     for (int f = 0; f < ARM_LAST_; f++)
         number("feature.", GetArmFeaturesEnumName((ArmFeaturesEnum)f),
-               GetArmFeaturesEnumValue(&i.features, (ArmFeaturesEnum)f));
+               GetArmFeaturesEnumValue(&i.features, (ArmFeaturesEnum)f) != 0);
 #elif defined(CPU_FEATURES_ARCH_X86)
     line("", "arch", "x86");
     X86Info i = GetX86Info();
@@ -68,7 +69,7 @@ Java_io_github_paperpaladin_tattle_providers_CpuNative_nativeFeatures(JNIEnv *en
     number("", "stepping", i.stepping);
     for (int f = 0; f < X86_LAST_; f++)
         number("feature.", GetX86FeaturesEnumName((X86FeaturesEnum)f),
-               GetX86FeaturesEnumValue(&i.features, (X86FeaturesEnum)f));
+               GetX86FeaturesEnumValue(&i.features, (X86FeaturesEnum)f) != 0);
 #else
     line("", "arch", "unsupported");
 #endif
