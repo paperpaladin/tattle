@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="elevated_title">Elevated access</string>
+    <string name="section_elevated">Elevated</string>
+
+    <!-- Controls -->
+    <string name="elevated_summary">Some values are hidden from ordinary apps. With Shizuku or root, this app can run a fixed set of read-only commands to show them. Only the user chooses to switch this on.</string>
+    <string name="elevated_mode_off">Off</string>
+    <string name="elevated_mode_off_text">Nothing elevated runs. This is the default.</string>
+    <string name="elevated_mode_shizuku">Shizuku</string>
+    <string name="elevated_mode_shizuku_text">Runs the commands as the shell user, through the Shizuku app, which you start and grant permission to yourself.</string>
+    <string name="elevated_mode_root">Root</string>
+    <string name="elevated_mode_root_text">Runs the commands as root with su. Your root manager may ask each time.</string>
+    <string name="elevated_shizuku_heading">Shizuku</string>
+    <string name="elevated_shizuku_not_installed">Not installed.</string>
+    <string name="elevated_shizuku_not_running">Installed, but its service is not running. Start it from the Shizuku app.</string>
+    <string name="elevated_shizuku_no_permission">Running (version %1$s, as %2$s), but this app has no permission yet.</string>
+    <string name="elevated_shizuku_ready">Ready (version %1$s, as %2$s).</string>
+    <string name="elevated_shizuku_uid_root">root</string>
+    <string name="elevated_shizuku_uid_shell">shell</string>
+    <string name="elevated_shizuku_uid_other">uid %1$d</string>
+    <string name="elevated_shizuku_unknown_version">unknown</string>
+    <string name="elevated_grant">Grant</string>
+    <string name="elevated_refresh">Check again</string>
+    <string name="elevated_grant_failed">Asking Shizuku for permission failed: %1$s</string>
+    <string name="elevated_grant_result">Permission %1$s.</string>
+    <string name="elevated_grant_granted">granted</string>
+    <string name="elevated_grant_denied">denied</string>
+    <string name="elevated_root_heading">Root</string>
+    <string name="elevated_root_test">Test</string>
+    <string name="elevated_root_testing">Running id…</string>
+    <string name="elevated_root_test_hint">Runs the command id once, through the mode that is switched on.</string>
+    <string name="elevated_root_test_output">Output: %1$s</string>
+    <string name="elevated_root_test_failed">Failed: %1$s</string>
+    <string name="elevated_note">Nothing elevated runs while this is Off. The values appear in the Elevated section after a refresh.</string>
+
+    <!-- Rows when access is off -->
+    <string name="elevated_status">Elevated access</string>
+    <string name="elevated_status_off">Off. Nothing elevated has been run. To switch it on, open Tools, then Elevated access.</string>
+    <string name="elevated_status_on">On, through %1$s. Each row below says which command it ran.</string>
+    <string name="elevated_via_shizuku">Shizuku</string>
+    <string name="elevated_via_root">root</string>
+    <string name="elevated_shizuku_installed">Shizuku app</string>
+    <string name="elevated_shizuku_installed_yes">Installed, version %1$s</string>
+    <string name="elevated_shizuku_installed_no">Not installed</string>
+    <string name="elevated_shizuku_running">Shizuku service</string>
+    <string name="elevated_shizuku_running_yes">Running, API version %1$s, as %2$s</string>
+    <string name="elevated_shizuku_running_no">Not running</string>
+    <string name="elevated_shizuku_permission">Shizuku permission for this app</string>
+    <string name="elevated_shizuku_permission_granted">Granted</string>
+    <string name="elevated_shizuku_permission_not_granted">Not granted</string>
+    <string name="elevated_shizuku_permission_unknown">Unknown, the Shizuku service is not running</string>
+    <string name="elevated_su_binary">su binary</string>
+    <string name="elevated_su_found">Found: %1$s</string>
+    <string name="elevated_su_missing">No su file in the PATH or the usual directories. This is a file check only; su was not run, and SELinux can hide a file that exists.</string>
+
+    <!-- getprop -->
+    <string name="elevated_getprop_summary">Properties, elevated against own read</string>
+    <string name="elevated_getprop_summary_value">%1$d properties through the elevated read, %2$d through the app\'s own getprop, %3$d only through the elevated read.</string>
+    <string name="elevated_getprop_own_failed">%1$d properties through the elevated read. The app\'s own getprop could not be read (%2$s), so no comparison is made.</string>
+    <string name="elevated_getprop_only">Property only the elevated read shows</string>
+
+    <!-- CPU, thermal, GPU -->
+    <string name="elevated_cpu_total">System-wide CPU load</string>
+    <string name="elevated_cpu_core">CPU load, %1$s</string>
+    <string name="elevated_cpu_value">%1$s over %2$d ms</string>
+    <string name="elevated_thermal_summary">Thermal zones</string>
+    <string name="elevated_thermal_count">%1$d zones</string>
+    <string name="elevated_thermal_zone">Thermal zone %1$s (%2$s)</string>
+    <string name="elevated_gpu_summary">GPU sysfs files</string>
+    <string name="elevated_gpu_count">%1$d of %2$d files read</string>
+    <string name="elevated_gpu_file">GPU file %1$s</string>
+
+    <!-- Identifiers -->
+    <string name="elevated_id_imei">IMEI, slot %1$d, service call</string>
+    <string name="elevated_id_imsi">IMSI, service call</string>
+    <string name="elevated_id_iccid">SIM serial (ICCID), service call</string>
+    <string name="elevated_id_number">Phone number, service call</string>
+    <string name="elevated_id_code_unknown">The transaction code for Android %1$s (SDK %2$d) is not known to the app, so it does not guess.</string>
+    <string name="elevated_id_null">The service returned no value (no SIM, no such slot, or the value is not available).</string>
+    <string name="elevated_id_dumpsys">dumpsys iphonesubinfo, first lines</string>
+    <string name="elevated_id_serial">Serial number, getprop %1$s</string>
+    <string name="elevated_id_android_id">ANDROID_ID, shell\'s view, settings get</string>
+
+    <!-- settings and features -->
+    <string name="elevated_settings_summary">settings list %1$s</string>
+    <string name="elevated_settings_summary_value">%1$d keys in the table, %2$d that the app\'s own read cannot return.</string>
+    <string name="elevated_settings_key">%1$s: %2$s</string>
+    <string name="elevated_features_summary">pm list features</string>
+    <string name="elevated_features_value">%1$d features through the elevated read, %2$d through the app\'s own list.</string>
+    <string name="elevated_features_only">Features only the elevated read shows</string>
+    <string name="elevated_none">none</string>
+
+    <!-- dumpsys and ps -->
+    <string name="elevated_dumpsys_size">dumpsys %1$s</string>
+    <string name="elevated_dumpsys_size_value">%1$d bytes, %2$d lines.%3$s</string>
+    <string name="elevated_dumpsys_limited">The read stops at the first %1$d lines.</string>
+    <string name="elevated_dumpsys_cut">The output was cut at the size limit.</string>
+    <string name="elevated_dumpsys_value">dumpsys %1$s: %2$s</string>
+    <string name="elevated_dumpsys_none">Nothing recognisable in this output.</string>
+    <string name="elevated_ps_summary">Running processes</string>
+    <string name="elevated_ps_count">%1$d processes</string>
+    <string name="elevated_ps_top">Process %1$d by memory: %2$s</string>
+    <string name="elevated_ps_top_value">%1$d MB resident, pid %2$d, user %3$s</string>
+    <string name="elevated_budget_spent">The 15 second budget for this section was spent before this command could run.</string>
+</resources>
