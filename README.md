@@ -47,6 +47,10 @@ Every value is one record with the same parts:
 
 Tap a row to see these details. Long-press a row to copy its value. Long sections are split into groups that open when tapped. A row that needs a permission shows a "Grant to reveal" button.
 
+## Battery current
+
+Android says the battery current is in microamperes and positive while charging. Phones differ on both, so the app guesses the unit and the sign, says how it guessed, and lets you set them yourself under Tools, App settings.
+
 ## Shizuku and root
 
 Both are optional and off until you choose one under Tools, Elevated access. With either on, an Elevated section shows what an ordinary app cannot read: the full system-wide CPU load, thermal zones, the properties and settings that are hidden from apps, the hardware identifiers, and the list of running processes. Every such value is tagged "via Shizuku" or "via root". Nothing elevated runs while the choice is Off, and the rest of the app works the same without it.
