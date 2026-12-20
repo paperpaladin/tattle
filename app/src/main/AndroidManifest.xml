@@ -46,6 +46,11 @@
         android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
 
+    <!-- The live monitor samples once a second in a foreground service, only while a monitor is on screen. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- The foreground service type for it: no standard type fits a device-load sampler. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
     <!-- Runtime permissions. Never requested at start; each is asked for only from its own section. -->
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <!-- Bluetooth scan mode and discovery state. The app never scans, so no location is derived. -->
@@ -156,5 +161,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Samples device load, battery and temperature once a second. Started and stopped by the monitor screen. -->
+        <service
+            android:name=".monitor.MonitorService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="samples device load, battery and temperature once a second while a monitor is on screen" />
+        </service>
     </application>
 </manifest>
