@@ -32,6 +32,7 @@ fun memoryFields(context: Context): List<Field> {
         environmentFields(context),
         filesystemFields(context, mounts),
         encryptionFields(context, props),
+        storageTypeFields(context, mounts, props),
     ).flatten()
 }
 
