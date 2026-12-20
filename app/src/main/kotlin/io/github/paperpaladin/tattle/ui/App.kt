@@ -53,6 +53,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import io.github.paperpaladin.tattle.R
+import io.github.paperpaladin.tattle.elevated.ElevatedControls
 import io.github.paperpaladin.tattle.export.ExportScreen
 import io.github.paperpaladin.tattle.hwtest.HardwareTestsScreen
 import io.github.paperpaladin.tattle.model.Access
@@ -100,6 +101,7 @@ fun TattleApp(
                                 TOOL_EXPORT -> R.string.export_title
                                 TOOL_OVERLAY -> R.string.overlay_title
                                 TOOL_HWTEST -> R.string.hwtest_title
+                                TOOL_ELEVATED -> R.string.elevated_title
                                 else -> R.string.app_name
                             },
                         ),
@@ -132,6 +134,7 @@ fun TattleApp(
                 tool == TOOL_EXPORT -> ExportScreen(sections)
                 tool == TOOL_OVERLAY -> OverlayControls()
                 tool == TOOL_HWTEST -> HardwareTestsScreen()
+                tool == TOOL_ELEVATED -> ElevatedControls()
                 query.isNotBlank() -> FieldList(search(sections, query), showHeaders = true)
                 open != null -> GroupedFieldList(open)
                 else -> SectionList(exposure, sections, loading, amoled, onAmoled) { openId = it }
@@ -154,6 +157,7 @@ private fun SectionList(
         item(key = TOOL_MONITOR) { ToolRow(stringResource(R.string.monitor_title)) { onOpen(TOOL_MONITOR) } }
         item(key = TOOL_HWTEST) { ToolRow(stringResource(R.string.hwtest_title)) { onOpen(TOOL_HWTEST) } }
         item(key = TOOL_OVERLAY) { ToolRow(stringResource(R.string.overlay_title)) { onOpen(TOOL_OVERLAY) } }
+        item(key = TOOL_ELEVATED) { ToolRow(stringResource(R.string.elevated_title)) { onOpen(TOOL_ELEVATED) } }
         // Export needs the finished sections, so it appears once loading ends.
         if (!loading) item(key = TOOL_EXPORT) { ToolRow(stringResource(R.string.export_title)) { onOpen(TOOL_EXPORT) } }
         if (exposure.isNotEmpty()) {
@@ -190,6 +194,7 @@ private const val TOOL_MONITOR = "tool.monitor"
 private const val TOOL_EXPORT = "tool.export"
 private const val TOOL_OVERLAY = "tool.overlay"
 private const val TOOL_HWTEST = "tool.hwtest"
+private const val TOOL_ELEVATED = "tool.elevated"
 
 @Composable
 private fun ToolRow(title: String, onOpen: () -> Unit) {
