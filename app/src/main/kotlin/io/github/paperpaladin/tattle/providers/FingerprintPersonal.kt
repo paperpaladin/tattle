@@ -36,7 +36,7 @@ import java.net.NetworkInterface
 // What the user has chosen, installed or set up. These values differ from person to person
 // on the same model, which is why fingerprinting code collects them. All are tagged sensitive.
 
-internal fun personalFields(context: Context): List<Field> = ringtoneFields(context) + appFields(context)
+internal fun personalFields(context: Context): List<Field> = ringtoneFields(context) + appFields(context) + imeFields(context)
 
 private fun ringtoneFields(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
@@ -103,4 +103,40 @@ private fun appFields(context: Context): List<Field> {
             FingerprintHash.listSummary(apps.getOrThrow().filter { it.flags and system == 0 }.map { it.packageName })
         },
     )
+}
+
+private fun subtypeLocales(imm: InputMethodManager, ime: InputMethodInfo): List<String> =
+    imm.getEnabledInputMethodSubtypeList(ime, true).map { st -> st.languageTag.ifEmpty { st.locale }.ifEmpty { "any" } + " " + st.mode }
+
+/**
+ * Keyboards. The subtypes of the enabled keyboards are the languages the user types in.
+ * The lists follow package visibility, so an app without QUERY_ALL_PACKAGES may see fewer.
+ */
+private fun imeFields(context: Context): List<Field> {
+    fun s(id: Int) = context.getString(id)
+    val imm = context.getSystemService(InputMethodManager::class.java)
+    val enabled = runCatching { imm.enabledInputMethodList }
+    return listOf(
+        field(
+            "fp.ime.default", s(R.string.fp_ime_default), "Settings.Secure.DEFAULT_INPUT_METHOD",
+            stability = Stability.USER_CHANGEABLE, sensitive = true,
+        ) { Settings.Secure.getString(context.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD) },
+        field(
+            "fp.ime.enabled", s(R.string.fp_ime_enabled), "InputMethodManager.getEnabledInputMethodList()",
+            stability = Stability.USER_CHANGEABLE, sensitive = true,
+        ) { FingerprintHash.listSummary(enabled.getOrThrow().map { it.id }) },
+        field(
+            "fp.ime.subtype_locales", s(R.string.fp_ime_subtype_locales),
+            "InputMethodManager.getEnabledInputMethodSubtypeList(): getLanguageTag(), getMode()",
+            stability = Stability.USER_CHANGEABLE, sensitive = true,
+        ) { enabled.getOrThrow().flatMap { subtypeLocales(imm, it) }.distinct().sorted() },
+    ) + listRows(
+        "fp.ime.installed", s(R.string.fp_ime_installed), "InputMethodManager.getInputMethodList()",
+        Stability.USER_CHANGEABLE, sensitive = true,
+    ) {
+        val on = enabled.getOrThrow().mapTo(HashSet()) { it.id }
+        imm.inputMethodList.map { ime ->
+            ime.id to if (ime.id in on) "enabled: ${subtypeLocales(imm, ime).joinToString(", ")}" else "installed, not enabled"
+        }
+    }
 }
