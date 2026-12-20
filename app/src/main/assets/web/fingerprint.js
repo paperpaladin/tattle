@@ -610,6 +610,72 @@ signal("web.keyboard.layout", function () {
   });
 });
 
+// ---- battery, network, storage, permissions ----
+
+var battery = once(function () {
+  return need(navigator.getBattery, "navigator.getBattery").call(navigator);
+});
+
+function batterySignal(id, property) {
+  signal(id, function () { return battery().then(function (manager) { return manager[property]; }); });
+}
+
+batterySignal("web.battery.charging", "charging");
+batterySignal("web.battery.level", "level");
+batterySignal("web.battery.charging_time", "chargingTime");
+batterySignal("web.battery.discharging_time", "dischargingTime");
+
+function connectionSignal(id, property) {
+  signal(id, function () { return need(navigator.connection, "navigator.connection")[property]; });
+}
+
+connectionSignal("web.connection.effective_type", "effectiveType");
+connectionSignal("web.connection.downlink", "downlink");
+connectionSignal("web.connection.rtt", "rtt");
+connectionSignal("web.connection.save_data", "saveData");
+connectionSignal("web.connection.type", "type");
+
+var storageEstimate = once(function () {
+  return need(navigator.storage, "navigator.storage").estimate();
+});
+
+signal("web.storage.quota", function () { return storageEstimate().then(function (e) { return e.quota; }); });
+signal("web.storage.usage", function () { return storageEstimate().then(function (e) { return e.usage; }); });
+// Reading a storage object can itself throw when storage is switched off, so each is tried alone.
+signal("web.storage.apis", function () {
+  return ["localStorage", "sessionStorage", "indexedDB", "caches", "openDatabase"].map(function (name) {
+    try {
+      var value = window[name];
+      return name + "=" + (value === undefined || value === null ? String(value) : "present");
+    } catch (err) {
+      return name + "=" + String(err);
+    }
+  });
+});
+
+signal("web.permissions.states", function () {
+  var permissions = need(navigator.permissions, "navigator.permissions");
+  var names = [
+    "geolocation", "notifications", "camera", "microphone", "persistent-storage", "midi",
+    "clipboard-read", "clipboard-write", "accelerometer", "gyroscope", "magnetometer",
+    "background-sync", "payment-handler", "screen-wake-lock", "storage-access", "local-fonts",
+    "window-management"
+  ];
+  return Promise.all(names.map(function (name) {
+    var query;
+    try {
+      query = permissions.query({ name: name });
+    } catch (err) {
+      query = Promise.reject(err);
+    }
+    // A name the engine does not know is rejected with a TypeError. That is shown as the answer.
+    return query.then(
+      function (status) { return name + "=" + status.state; },
+      function (err) { return name + "=" + (err && err.name ? err.name : String(err)); }
+    );
+  }));
+});
+
 // ---- report ----
 
 Promise.all(pending).then(function () {

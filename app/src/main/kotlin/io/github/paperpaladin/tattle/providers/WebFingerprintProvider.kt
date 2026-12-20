@@ -197,6 +197,23 @@ internal val webSignals: List<WebSignal> = listOf(
     WebSignal("web.codecs.can_play_type", R.string.web_codecs_can_play_type, "document.createElement(\"video\").canPlayType(type)", changeable),
     WebSignal("web.codecs.media_source", R.string.web_codecs_media_source, "MediaSource.isTypeSupported(type)", changeable),
     WebSignal("web.keyboard.layout", R.string.web_keyboard_layout, "navigator.keyboard.getLayoutMap()", changeable),
+
+    WebSignal("web.battery.charging", R.string.web_battery_charging, "(await navigator.getBattery()).charging"),
+    WebSignal("web.battery.level", R.string.web_battery_level, "(await navigator.getBattery()).level"),
+    WebSignal("web.battery.charging_time", R.string.web_battery_charging_time, "(await navigator.getBattery()).chargingTime"),
+    WebSignal("web.battery.discharging_time", R.string.web_battery_discharging_time, "(await navigator.getBattery()).dischargingTime"),
+
+    WebSignal("web.connection.effective_type", R.string.web_connection_effective_type, "navigator.connection.effectiveType"),
+    WebSignal("web.connection.downlink", R.string.web_connection_downlink, "navigator.connection.downlink"),
+    WebSignal("web.connection.rtt", R.string.web_connection_rtt, "navigator.connection.rtt"),
+    WebSignal("web.connection.save_data", R.string.web_connection_save_data, "navigator.connection.saveData"),
+    WebSignal("web.connection.type", R.string.web_connection_type, "navigator.connection.type"),
+
+    WebSignal("web.storage.quota", R.string.web_storage_quota, "(await navigator.storage.estimate()).quota"),
+    WebSignal("web.storage.usage", R.string.web_storage_usage, "(await navigator.storage.estimate()).usage"),
+    WebSignal("web.storage.apis", R.string.web_storage_apis, "window.localStorage, sessionStorage, indexedDB, caches, openDatabase", changeable),
+
+    WebSignal("web.permissions.states", R.string.web_permissions_states, "(await navigator.permissions.query({name})).state", changeable),
 )
 
 fun webFingerprintFields(context: Context): List<Field> {

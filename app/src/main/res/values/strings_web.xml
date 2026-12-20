@@ -134,4 +134,25 @@
 
     <string name="web_keyboard_layout">Keyboard layout</string>
     <string name="explain_web_keyboard">On desktop browsers a page can ask which character each physical key produces, which shows the keyboard layout and so the likely language or country. Android browsers usually do not offer this, and the row then says so.</string>
+
+    <string name="web_battery_charging">Battery charging</string>
+    <string name="web_battery_level">Battery level (0 to 1)</string>
+    <string name="web_battery_charging_time">Seconds until charged</string>
+    <string name="web_battery_discharging_time">Seconds until empty</string>
+    <string name="explain_web_battery">The Battery Status API. Where a browser has it, a page can read the charge level and whether the phone is charging, without a permission. The values change all the time, so they are not part of the combined fingerprint, but for a short while they can link two visits made from the same phone.</string>
+
+    <string name="web_connection_effective_type">Effective connection type</string>
+    <string name="web_connection_downlink">Estimated downlink (Mbit/s)</string>
+    <string name="web_connection_rtt">Estimated round trip (ms)</string>
+    <string name="web_connection_save_data">Data saver requested</string>
+    <string name="web_connection_type">Connection type</string>
+    <string name="explain_web_connection">The Network Information API gives a page a rough description of your connection: whether it behaves like 4G or slower, an estimated speed, and on some browsers whether it is Wi-Fi or mobile data. No permission is needed. Tattle has no internet access, so the speed estimates here may be defaults.</string>
+
+    <string name="web_storage_quota">Storage quota (bytes)</string>
+    <string name="web_storage_usage">Storage used (bytes)</string>
+    <string name="web_storage_apis">Storage features</string>
+    <string name="explain_web_storage">How much data the browser would let this page store, and which storage features exist. No permission is needed. The quota is worked out from the storage space on the phone, so it gives a rough idea of its size. A WebView has local storage switched off unless the app turns it on, which is what Tattle shows.</string>
+
+    <string name="web_permissions_states">Permission states</string>
+    <string name="explain_web_permissions">A page can ask whether each permission is granted, denied or would prompt, without causing a prompt. The pattern of answers, and which permission names the browser recognises at all, differ between browsers and between users. A name the browser does not know is shown with the error it returned.</string>
 </resources>
