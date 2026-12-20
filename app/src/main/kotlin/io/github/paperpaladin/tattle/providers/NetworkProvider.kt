@@ -46,7 +46,8 @@ internal fun wifiFields(context: Context): List<Field> {
                 FieldValue.Unavailable(context.getString(R.string.wifi_no_manager))
             },
         )
-    return wifiConnectionFields(context, wm) + wifiDhcpFields(context, wm)
+    return wifiConnectionFields(context, wm) + wifiDhcpFields(context, wm) + wifiSupportFields(context, wm) +
+        wifiSettingFields(context, wm)
 }
 
 internal const val NET_STATE = "android.permission.ACCESS_NETWORK_STATE"
