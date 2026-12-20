@@ -34,7 +34,8 @@ import kotlin.math.min
 // Hardware values. They are the same on every unit of a model, so one of them says little,
 // but together they name the model and its storage and memory variant. None needs a permission.
 
-internal fun hardwareFields(context: Context): List<Field> = displayFields(context) + memoryFields(context) + sensorFields(context)
+internal fun hardwareFields(context: Context): List<Field> =
+    displayFields(context) + memoryFields(context) + sensorFields(context) + cameraFields(context)
 
 private fun displayFields(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
@@ -109,5 +110,36 @@ private fun sensorFields(context: Context): List<Field> = listRows(
     // The driver version is left out so that an OS update is less likely to change the hash.
     context.getSystemService(SensorManager::class.java).getSensorList(Sensor.TYPE_ALL).map {
         it.name to "${it.vendor}, ${it.stringType}, max range ${it.maximumRange}, resolution ${it.resolution}, power ${it.power} mA"
+    }
+}
+
+private fun facingName(facing: Int?): String = when (facing) {
+    CameraCharacteristics.LENS_FACING_FRONT -> "front"
+    CameraCharacteristics.LENS_FACING_BACK -> "back"
+    CameraCharacteristics.LENS_FACING_EXTERNAL -> "external"
+    else -> "unknown"
+}
+
+// From API 29 some keys need the CAMERA permission (CameraCharacteristics.getKeysNeedingPermission()).
+// The ones read here are documented as available without it. A missing key shows as null.
+private fun cameraFields(context: Context): List<Field> = listRows(
+    "fp.cameras", context.getString(R.string.fp_cameras),
+    "CameraManager.getCameraIdList(), getCameraCharacteristics(): LENS_FACING, SENSOR_ORIENTATION, " +
+        "SENSOR_INFO_PIXEL_ARRAY_SIZE, SENSOR_INFO_PHYSICAL_SIZE, LENS_INFO_AVAILABLE_FOCAL_LENGTHS, INFO_SUPPORTED_HARDWARE_LEVEL, FLASH_INFO_AVAILABLE",
+    Stability.PERMANENT_HARDWARE,
+) {
+    // The camera service is another process. A report against one fingerprinting library says the call can hang.
+    withTimeout {
+        val manager = context.getSystemService(CameraManager::class.java)
+        manager.cameraIdList.map { id ->
+            val c = manager.getCameraCharacteristics(id)
+            "camera $id" to "${facingName(c.get(CameraCharacteristics.LENS_FACING))}, " +
+                "orientation ${c.get(CameraCharacteristics.SENSOR_ORIENTATION)}, " +
+                "pixel array ${c.get(CameraCharacteristics.SENSOR_INFO_PIXEL_ARRAY_SIZE)}, " +
+                "sensor ${c.get(CameraCharacteristics.SENSOR_INFO_PHYSICAL_SIZE)} mm, " +
+                "focal lengths ${c.get(CameraCharacteristics.LENS_INFO_AVAILABLE_FOCAL_LENGTHS)?.joinToString("/")} mm, " +
+                "hardware level ${c.get(CameraCharacteristics.INFO_SUPPORTED_HARDWARE_LEVEL)}, " +
+                "flash ${c.get(CameraCharacteristics.FLASH_INFO_AVAILABLE)}"
+        }
     }
 }
