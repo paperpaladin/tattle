@@ -76,8 +76,8 @@ dependencies {
     implementation(libs.core)
     implementation(libs.serialization.json)
     // Home-screen widgets (Apache-2.0). Pulls in WorkManager and DataStore, which it needs for its own updates.
+    // Its default theme is already Material 3 with wallpaper colours, so glance-material3 is not used.
     implementation(libs.glance.appwidget)
-    implementation(libs.glance.material3)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.junit)
