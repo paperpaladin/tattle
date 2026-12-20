@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- The only page Tattle ever loads in a WebView. It shows nothing and loads nothing but the script next to it. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tattle browser fingerprint</title>
+<script>
+// If fingerprint.js stops with an uncaught error, report it instead of leaving the app to time out.
+window.onerror = function (message, source, line) {
+  if (typeof TattleBridge !== "undefined") TattleBridge.failed(message + " (line " + line + ")");
+};
+</script>
+</head>
+<body>
+<script src="fingerprint.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.paperpaladin.tattle.providers
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.os.Handler
+import android.os.Looper
+import android.webkit.JavascriptInterface
+import android.webkit.RenderProcessGoneDetail
+import android.webkit.WebResourceError
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import io.github.paperpaladin.tattle.R
+import io.github.paperpaladin.tattle.model.Field
+import io.github.paperpaladin.tattle.model.FieldValue
+import io.github.paperpaladin.tattle.model.Stability
+import io.github.paperpaladin.tattle.model.field
+import io.github.paperpaladin.tattle.model.toFieldValue
+import java.io.ByteArrayInputStream
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.TimeoutException
+import java.util.concurrent.atomic.AtomicReference
+import org.json.JSONObject
+import org.json.JSONTokener
+
+// Tab: browser fingerprint. Every id starts with "web.".
+//
+// The values are computed by assets/web/fingerprint.js inside an offscreen WebView. A website
+// needs no permission for any of them, and neither does an app that embeds a WebView, so
+// every row is Access.None. The WebView loads the bundled page and nothing else: the app
+// has no INTERNET permission, network loads are switched off in the settings, and the
+// WebViewClient answers every request outside the asset folder with an empty response.
+//
+// What the page sees is what a WebView with default settings and JavaScript switched on
+// sees. DOM storage is left off, as it is by default, so localStorage reads as null here
+// although a browser has it. The WebView is never attached to a window, so the page is
+// reported as hidden.
+
+private const val ASSET_FOLDER = "file:///android_asset/web/"
+private const val PAGE_URL = ASSET_FOLDER + "fingerprint.html"
+private const val PAGE_TIMEOUT_SECONDS = 10L
+
+/** One row of the tab. source is the JavaScript expression. hash rows show the SHA-256 of what the page returned. */
+internal class WebSignal(
+    val id: String,
+    val label: Int,
+    val source: String,
+    val stability: Stability? = null,
+    val sensitive: Boolean = false,
+    val hash: Boolean = false,
+)
+
+/** What the page reported for one signal: a value, a reason it is not available, or an error. */
+internal class WebResult(val v: String? = null, val u: String? = null, val e: String? = null)
+
+/** The results of one page run. timeout is set when the page had to be cut off before every signal finished. */
+private class PageRun(val results: Map<String, WebResult>, val timeout: TimeoutException?)
+
+// A row has a stability when it is the same on every visit, which makes it a fingerprint
+// input. hardware: fixed by the device. changeable: follows a setting, the installed fonts
+// or the WebView version, so it can change, but rarely does.
+private val hardware = Stability.PERMANENT_HARDWARE
+private val changeable = Stability.USER_CHANGEABLE
+
+/** Every signal, in display order. The ids must match the signal() calls in fingerprint.js. */
+internal val webSignals: List<WebSignal> = listOf(
+    WebSignal("web.context.location", R.string.web_context_location, "location.href"),
+    WebSignal("web.context.secure", R.string.web_context_secure, "window.isSecureContext"),
+    WebSignal("web.context.visibility", R.string.web_context_visibility, "document.visibilityState"),
+)
+
+fun webFingerprintFields(context: Context): List<Field> {
+    // One page run serves every row. If it fails, each row shows that failure.
+    val page = runCatching { runFingerprintPage(context) }
+    return webSignals.map { signal ->
+        field(signal.id, context.getString(signal.label), signal.source, stability = signal.stability, sensitive = signal.sensitive) {
+            val run = page.getOrThrow()
+            val result = run.results[signal.id]
+            // After a timeout, a signal that had finished is still shown. The others show the timeout.
+            if (result == null && run.timeout != null) throw run.timeout
+            webValue(result, signal.hash)
+        }
+    }
+}
+
+/** Maps what the page reported for one signal to a FieldValue. A missing result is shown, not hidden. */
+internal fun webValue(result: WebResult?, hash: Boolean): FieldValue = when {
+    result == null -> FieldValue.Unavailable("the page returned no result for this signal")
+    result.e != null -> FieldValue.Blocked(result.e)
+    result.u != null -> FieldValue.Unavailable(result.u)
+    hash && !result.v.isNullOrEmpty() -> FieldValue.Ok(sha256Hex(result.v.toByteArray()))
+    else -> toFieldValue(result.v)
+}
+
+private fun parseWebResults(json: String): Map<String, WebResult> {
+    val root = JSONObject(json)
+    return root.keys().asSequence().associateWith { id ->
+        val o = root.getJSONObject(id)
+        fun text(key: String) = if (o.has(key)) o.getString(key) else null
+        WebResult(text("v"), text("u"), text("e"))
+    }
+}
+
+private class Bridge(private val onDone: (Result<String>) -> Unit) {
+    // Called by the page, on a WebView thread, with every result as one JSON object.
+    @JavascriptInterface
+    fun done(json: String) = onDone(Result.success(json))
+
+    // Called by the page if its script stops with an uncaught error.
+    @JavascriptInterface
+    fun failed(message: String) = onDone(Result.failure(IllegalStateException("the page script failed: $message")))
+}
+
+/**
+ * Loads the bundled page in a WebView on the main thread and waits for its JSON. Must be
+ * called from a background thread. Throws what went wrong: no WebView provider installed,
+ * a page error, or a TimeoutException after ten seconds. If the page is still waiting for
+ * some signals at that point but can be asked for the ones it has, those are returned
+ * together with the TimeoutException.
+ */
+// JavaScript is switched on for this one WebView. It only ever loads the page bundled in
+// assets/web, navigation away from it is cancelled, and every other request is refused.
+@SuppressLint("SetJavaScriptEnabled")
+private fun runFingerprintPage(context: Context): PageRun {
+    check(Looper.myLooper() != Looper.getMainLooper()) { "the fingerprint page cannot be awaited on the main thread" }
+    val latch = CountDownLatch(1)
+    val outcome = AtomicReference<Result<String>>()
+    fun finish(result: Result<String>) {
+        if (outcome.compareAndSet(null, result)) latch.countDown()
+    }
+
+    val main = Handler(Looper.getMainLooper())
+    var webView: WebView? = null // only touched on the main thread
+    main.post {
+        try {
+            // Throws here if the device has no WebView provider.
+            val view = WebView(context)
+            webView = view
+            view.settings.javaScriptEnabled = true
+            view.settings.blockNetworkLoads = true
+            view.settings.allowFileAccess = false // file:///android_asset stays readable
+            view.settings.allowContentAccess = false
+            view.settings.setGeolocationEnabled(false)
+            view.webViewClient = object : WebViewClient() {
+                override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
+                    if (request.url.toString().startsWith(ASSET_FOLDER)) {
+                        null // let the WebView read the bundled file
+                    } else {
+                        WebResourceResponse("text/plain", "utf-8", ByteArrayInputStream(ByteArray(0)))
+                    }
+
+                override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = true
+
+                override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
+                    if (request.isForMainFrame) {
+                        finish(Result.failure(IllegalStateException("page load failed: ${error.errorCode} ${error.description}")))
+                    }
+                }
+
+                // Returning true keeps the app alive if the WebView renderer process dies.
+                override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+                    finish(Result.failure(IllegalStateException("the WebView renderer process ended (crashed: ${detail.didCrash()})")))
+                    return true
+                }
+            }
+            view.addJavascriptInterface(Bridge(::finish), "TattleBridge")
+            // Never shown. The size gives the page a viewport like a full-screen one.
+            val metrics = context.resources.displayMetrics
+            view.layout(0, 0, metrics.widthPixels, metrics.heightPixels)
+            view.loadUrl(PAGE_URL)
+        } catch (t: Throwable) {
+            finish(Result.failure(t))
+        }
+    }
+    val timeout = if (latch.await(PAGE_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
+        null
+    } else {
+        TimeoutException("the fingerprint page did not finish within $PAGE_TIMEOUT_SECONDS s")
+    }
+    if (timeout != null) {
+        // Ask the page for what it has so far. No answer within a second means it is stuck.
+        val asked = CountDownLatch(1)
+        main.post {
+            try {
+                webView?.evaluateJavascript("JSON.stringify(results)") { quoted ->
+                    // The answer is a JSON string literal that holds the JSON text.
+                    (JSONTokener(quoted).nextValue() as? String)?.let { finish(Result.success(it)) }
+                    asked.countDown()
+                }
+            } catch (t: Throwable) {
+                asked.countDown()
+            }
+        }
+        asked.await(1, TimeUnit.SECONDS)
+    }
+    main.post { webView?.destroy() }
+    val json = outcome.get() ?: throw (timeout ?: IllegalStateException("the page finished without a result"))
+    return PageRun(parseWebResults(json.getOrThrow()), timeout)
+}

@@ -1,0 +1,139 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Tattle: the values a web page can read to fingerprint a browser.
+//
+// This script runs only inside the page bundled with the app. It makes no network request.
+// Every signal is registered with signal(id, read). Its result is one of
+//   {v: text}    the value, as text
+//   {u: reason}  the API is not there, or returned undefined or null
+//   {e: error}   the read threw, was rejected, or did not finish in time
+// and the whole set goes back to Kotlin as one JSON object, keyed by field id.
+//
+// All of this code was written for Tattle. Nothing is copied from a fingerprinting library.
+// The techniques are public. Sources that were read, and what came from each:
+//
+// - P. Laperdrix, N. Bielova, B. Baudry, G. Avoine, "Browser Fingerprinting: A survey",
+//   https://arxiv.org/abs/1905.01051 (read at ar5iv.labs.arxiv.org/html/1905.01051).
+//   The overall list of attributes: user agent, platform, plugins and MIME types, screen
+//   size and colour depth, cookies and storage support, time zone, Do Not Track, font
+//   lists, canvas rendering, WebGL vendor and renderer, AudioContext, battery status, and
+//   tests of which JavaScript features an engine supports. It credits canvas
+//   fingerprinting to Mowery and Shacham ("Pixel Perfect", 2012), and the attribute set to
+//   Eckersley (Panopticlick, 2010) and Laperdrix et al. (AmIUnique, 2016).
+// - S. Englehardt, A. Narayanan, "Online Tracking: A 1-million-site Measurement and
+//   Analysis" (2016), sections 6.2, 6.4 and 6.5,
+//   https://www.cs.princeton.edu/~arvindn/publications/OpenWPM_1_million_site_tracking_measurement.pdf
+//   Font detection by setting a canvas font and measuring text width. Audio fingerprinting
+//   by sending an OscillatorNode through a DynamicsCompressorNode in an
+//   OfflineAudioContext and reducing the rendered samples to one value. Reading every
+//   BatteryManager property.
+// - W3C, "Mitigating Browser Fingerprinting in Web Specifications",
+//   https://www.w3.org/TR/fingerprinting-guidance/
+//   Media device enumeration (count and kind are visible without permission, labels are
+//   not), storage, and client hints as fingerprinting surface.
+// - MDN, NavigatorUAData.getHighEntropyValues(): the list of hint names.
+//   https://developer.mozilla.org/en-US/docs/Web/API/NavigatorUAData/getHighEntropyValues
+// - MDN, WEBGL_debug_renderer_info: the two unmasked constants.
+//   https://developer.mozilla.org/en-US/docs/Web/API/WEBGL_debug_renderer_info
+// - MDN, GPUAdapterInfo: its properties and how to reach it from an adapter.
+//   https://developer.mozilla.org/en-US/docs/Web/API/GPUAdapterInfo
+//
+// The remaining signals (media queries, Intl samples, speech voices, codecs, keyboard
+// layout, network information, permissions, Math results, error text, eval length, the
+// list of globals) came from the project brief and are plain property reads. No source
+// was read for them.
+//
+// The syntax is kept to what an old WebView understands (no async functions, optional
+// chaining or object spread), because a syntax error would lose every signal at once.
+
+"use strict";
+
+var SIGNAL_TIMEOUT_MS = 3000;
+var results = {};
+var pending = [];
+
+// Thrown when an API is missing, so the row says "not available" instead of showing a TypeError.
+function Absent(reason) {
+  this.reason = reason;
+}
+
+function need(value, name) {
+  if (value === undefined || value === null) throw new Absent(name + " is " + value);
+  return value;
+}
+
+function text(x) {
+  if (typeof x === "string") return x;
+  if (ArrayBuffer.isView(x)) x = Array.prototype.slice.call(x);
+  if (Array.isArray(x)) return x.map(text).join(", ");
+  if (typeof x === "object") return JSON.stringify(x);
+  return String(x);
+}
+
+function toResult(x) {
+  if (x === undefined || x === null) return { u: String(x) };
+  return { v: text(x) };
+}
+
+function toFailure(err) {
+  if (err instanceof Absent) return { u: err.reason };
+  return { e: String(err) };
+}
+
+function withTimeout(promise) {
+  return new Promise(function (resolve, reject) {
+    var timer = setTimeout(function () {
+      reject(new Error("no result after " + SIGNAL_TIMEOUT_MS + " ms"));
+    }, SIGNAL_TIMEOUT_MS);
+    promise.then(
+      function (x) { clearTimeout(timer); resolve(x); },
+      function (err) { clearTimeout(timer); reject(err); }
+    );
+  });
+}
+
+// Registers one signal. read may return a value or a promise, and may throw.
+function signal(id, read) {
+  var outcome;
+  try {
+    outcome = read();
+  } catch (err) {
+    results[id] = toFailure(err);
+    return;
+  }
+  if (!outcome || typeof outcome.then !== "function") {
+    results[id] = toResult(outcome);
+    return;
+  }
+  pending.push(withTimeout(outcome).then(
+    function (x) { results[id] = toResult(x); },
+    function (err) { results[id] = toFailure(err); }
+  ));
+}
+
+// Runs fn at most once and replays its value or its exception to every caller.
+function once(fn) {
+  var done = false, value, error;
+  return function () {
+    if (!done) {
+      done = true;
+      try { value = fn(); } catch (err) { error = err; }
+    }
+    if (error) throw error;
+    return value;
+  };
+}
+
+// ---- The page itself ----
+
+signal("web.context.location", function () { return location.href; });
+signal("web.context.secure", function () { return window.isSecureContext; });
+signal("web.context.visibility", function () { return document.visibilityState; });
+
+// ---- report ----
+
+Promise.all(pending).then(function () {
+  // Without the bridge (the file opened in a desktop browser) the result is only kept here.
+  window.tattleResults = results;
+  if (typeof TattleBridge !== "undefined") TattleBridge.done(JSON.stringify(results));
+});

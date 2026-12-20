@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <!-- Tab: browser fingerprint. Labels are web_*, explanations are explain_<field id with dots as underscores>. -->
+    <string name="section_web">Browser</string>
+
+    <string name="explain_web">Read by JavaScript inside a WebView, from a page bundled with this app. Nothing is sent anywhere. Any website you open, and any app that shows web content, can read the same value without asking for a permission.</string>
+
+    <string name="web_context_location">Address of the bundled page</string>
+    <string name="web_context_secure">Page counts as a secure context</string>
+    <string name="web_context_visibility">Page visibility</string>
+    <string name="explain_web_context">Describes the page that Tattle uses to compute this tab. It is loaded from inside the app, not from the internet. Some browser features only exist in a secure context, which for a website means HTTPS. If this page does not count as one, several rows below show as not available although a normal HTTPS website could read them.</string>
+</resources>
