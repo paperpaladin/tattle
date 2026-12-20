@@ -217,6 +217,26 @@ signal("web.media.monochrome", function () {
   throw new Absent("no value of the media feature monochrome from 0 to 16 matches");
 });
 
+// ---- time and locale ----
+
+function dateOptions() {
+  return need(window.Intl, "Intl").DateTimeFormat().resolvedOptions();
+}
+
+// A fixed instant, so the sample shows the formatting rules and not the current time.
+var SAMPLE_DATE = new Date(Date.UTC(2021, 1, 3, 16, 5, 6));
+
+signal("web.intl.time_zone", function () { return dateOptions().timeZone; });
+signal("web.intl.locale", function () { return dateOptions().locale; });
+signal("web.intl.calendar", function () { return dateOptions().calendar; });
+signal("web.intl.numbering_system", function () { return dateOptions().numberingSystem; });
+signal("web.intl.hour_cycle", function () {
+  return need(window.Intl, "Intl").DateTimeFormat(undefined, { hour: "numeric" }).resolvedOptions().hourCycle;
+});
+signal("web.intl.timezone_offset", function () { return new Date().getTimezoneOffset(); });
+signal("web.intl.number_sample", function () { return (1234567.891).toLocaleString(); });
+signal("web.intl.date_sample", function () { return SAMPLE_DATE.toLocaleString(); });
+
 // ---- report ----
 
 Promise.all(pending).then(function () {

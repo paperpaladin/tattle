@@ -117,6 +117,15 @@ internal val webSignals: List<WebSignal> = listOf(
     WebSignal("web.media.any_pointer", R.string.web_media_any_pointer, "matchMedia(\"(any-pointer: fine)\").matches", changeable),
     WebSignal("web.media.inverted_colors", R.string.web_media_inverted_colors, "matchMedia(\"(inverted-colors: inverted)\").matches", changeable),
     WebSignal("web.media.monochrome", R.string.web_media_monochrome, "matchMedia(\"(monochrome: 0)\").matches", hardware),
+
+    WebSignal("web.intl.time_zone", R.string.web_intl_time_zone, "Intl.DateTimeFormat().resolvedOptions().timeZone", changeable),
+    WebSignal("web.intl.locale", R.string.web_intl_locale, "Intl.DateTimeFormat().resolvedOptions().locale", changeable),
+    WebSignal("web.intl.calendar", R.string.web_intl_calendar, "Intl.DateTimeFormat().resolvedOptions().calendar", changeable),
+    WebSignal("web.intl.numbering_system", R.string.web_intl_numbering_system, "Intl.DateTimeFormat().resolvedOptions().numberingSystem", changeable),
+    WebSignal("web.intl.hour_cycle", R.string.web_intl_hour_cycle, "Intl.DateTimeFormat(undefined, {hour: \"numeric\"}).resolvedOptions().hourCycle", changeable),
+    WebSignal("web.intl.timezone_offset", R.string.web_intl_timezone_offset, "new Date().getTimezoneOffset()"),
+    WebSignal("web.intl.number_sample", R.string.web_intl_number_sample, "(1234567.891).toLocaleString()", changeable),
+    WebSignal("web.intl.date_sample", R.string.web_intl_date_sample, "new Date(Date.UTC(2021, 1, 3, 16, 5, 6)).toLocaleString()", changeable),
 )
 
 fun webFingerprintFields(context: Context): List<Field> {

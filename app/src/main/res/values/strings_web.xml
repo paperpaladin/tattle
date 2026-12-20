@@ -57,4 +57,14 @@
     <string name="web_media_inverted_colors">Inverted colours</string>
     <string name="web_media_monochrome">Monochrome bits per pixel</string>
     <string name="explain_web_media">Answers to CSS media queries. A page can test them without a permission. They show display abilities, such as wide colour and HDR, and some of your system settings, such as dark theme, reduced motion and high contrast. Accessibility settings are used by few people, so they make a visitor easier to tell apart.</string>
+
+    <string name="web_intl_time_zone">Time zone</string>
+    <string name="web_intl_locale">Formatting locale</string>
+    <string name="web_intl_calendar">Calendar</string>
+    <string name="web_intl_numbering_system">Numbering system</string>
+    <string name="web_intl_hour_cycle">Hour cycle</string>
+    <string name="web_intl_timezone_offset">Minutes behind UTC now</string>
+    <string name="web_intl_number_sample">Number formatting sample</string>
+    <string name="web_intl_date_sample">Date formatting sample</string>
+    <string name="explain_web_intl">Time zone and regional formatting. No permission is needed. The time zone gives your rough region even when your network address is hidden, for example behind a VPN, and the formatting shows the region set in the phone settings.</string>
 </resources>
