@@ -123,4 +123,25 @@
     <string name="audio_cfg_silenced">Silenced by the system</string>
     <string name="audio_cfg_effects">Effects on the recording</string>
     <string name="audio_cfg_client_effects">Effects the app attached</string>
+
+    <!-- Spatializer, offload, direct playback, surround -->
+    <string name="audio_sp_available">Spatializer available</string>
+    <string name="audio_sp_enabled">Spatializer enabled</string>
+    <string name="audio_sp_level">Immersive audio level</string>
+    <string name="audio_sp_head_tracker">Head tracker available</string>
+    <string name="audio_sp_masks">Channel layouts the spatializer accepts</string>
+    <string name="audio_sp_can">Can be spatialized</string>
+    <string name="audio_off_supported">Offloaded playback supported</string>
+    <string name="audio_off_level">Playback offload support</string>
+    <string name="audio_dir_support">Direct playback support</string>
+    <string name="audio_dir_profiles">Direct playback profiles</string>
+    <string name="audio_mixer">Supported mixer attributes</string>
+    <string name="audio_sur_hdmi">HDMI audio outputs</string>
+    <string name="audio_sur_encodings">Encodings the HDMI output accepts</string>
+    <string name="audio_sur_no_hdmi">no HDMI audio output is attached</string>
+    <string name="audio_sur_not_listed">not in the list the HDMI output reports</string>
+    <string name="audio_sur_atmos">Dolby Atmos over HDMI</string>
+    <string name="audio_sur_truehd">Dolby TrueHD over HDMI</string>
+    <string name="audio_sur_dts">DTS formats over HDMI</string>
+    <string name="audio_sur_enabled">Surround formats switched on</string>
 </resources>
