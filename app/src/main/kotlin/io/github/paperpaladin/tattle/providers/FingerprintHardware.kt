@@ -34,7 +34,7 @@ import kotlin.math.min
 // Hardware values. They are the same on every unit of a model, so one of them says little,
 // but together they name the model and its storage and memory variant. None needs a permission.
 
-internal fun hardwareFields(context: Context): List<Field> = displayFields(context) + memoryFields(context)
+internal fun hardwareFields(context: Context): List<Field> = displayFields(context) + memoryFields(context) + sensorFields(context)
 
 private fun displayFields(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
@@ -99,4 +99,15 @@ private fun memoryFields(context: Context): List<Field> {
             )
         },
     )
+}
+
+private fun sensorFields(context: Context): List<Field> = listRows(
+    "fp.sensors", context.getString(R.string.fp_sensors),
+    "SensorManager.getSensorList(TYPE_ALL): getName(), getVendor(), getStringType(), getMaximumRange(), getResolution(), getPower()",
+    Stability.PERMANENT_HARDWARE,
+) {
+    // The driver version is left out so that an OS update is less likely to change the hash.
+    context.getSystemService(SensorManager::class.java).getSensorList(Sensor.TYPE_ALL).map {
+        it.name to "${it.vendor}, ${it.stringType}, max range ${it.maximumRange}, resolution ${it.resolution}, power ${it.power} mA"
+    }
 }
