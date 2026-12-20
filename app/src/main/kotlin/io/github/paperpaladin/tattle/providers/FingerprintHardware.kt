@@ -36,7 +36,7 @@ import kotlin.math.min
 
 internal fun hardwareFields(context: Context): List<Field> =
     displayFields(context) + memoryFields(context) + sensorFields(context) + cameraFields(context) +
-        codecFields(context)
+        codecFields(context) + inputFields(context)
 
 private fun displayFields(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
@@ -154,5 +154,16 @@ private fun codecFields(context: Context): List<Field> = listRows(
         MediaCodecList(MediaCodecList.ALL_CODECS).codecInfos.map {
             it.name to "${if (it.isEncoder) "encoder" else "decoder"} ${it.supportedTypes.sorted().joinToString("/")}"
         }
+    }
+}
+
+// The identifiers tab shows the descriptor of each input device. Fingerprinting code reads the name and vendor ID.
+private fun inputFields(context: Context): List<Field> = listRows(
+    "fp.input.devices", context.getString(R.string.fp_input_devices),
+    "InputDevice.getDeviceIds(), getDevice(): getName(), getVendorId(), getProductId(), getSources()",
+    Stability.PERMANENT_HARDWARE,
+) {
+    InputDevice.getDeviceIds().toList().mapNotNull(InputDevice::getDevice).map {
+        it.name to "vendor ${it.vendorId}, product ${it.productId}, sources 0x${Integer.toHexString(it.sources)}"
     }
 }
