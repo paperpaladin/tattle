@@ -61,6 +61,7 @@ import io.github.paperpaladin.tattle.model.Section
 import io.github.paperpaladin.tattle.model.groupFields
 import io.github.paperpaladin.tattle.model.search
 import io.github.paperpaladin.tattle.monitor.MonitorScreen
+import io.github.paperpaladin.tattle.overlay.OverlayControls
 
 /** Asks the system for one runtime permission. Set by the activity; a row calls it from "Grant to reveal". */
 val LocalGrant = staticCompositionLocalOf<(String) -> Unit> { {} }
@@ -96,6 +97,7 @@ fun TattleApp(
                             when (tool) {
                                 TOOL_MONITOR -> R.string.monitor_title
                                 TOOL_EXPORT -> R.string.export_title
+                                TOOL_OVERLAY -> R.string.overlay_title
                                 else -> R.string.app_name
                             },
                         ),
@@ -126,6 +128,7 @@ fun TattleApp(
             when {
                 tool == TOOL_MONITOR -> MonitorScreen()
                 tool == TOOL_EXPORT -> ExportScreen(sections)
+                tool == TOOL_OVERLAY -> OverlayControls()
                 query.isNotBlank() -> FieldList(search(sections, query), showHeaders = true)
                 open != null -> GroupedFieldList(open)
                 else -> SectionList(exposure, sections, loading, amoled, onAmoled) { openId = it }
@@ -146,6 +149,7 @@ private fun SectionList(
     LazyColumn(Modifier.fillMaxSize()) {
         item(key = "heading:tools") { ListHeading(stringResource(R.string.tools_heading)) }
         item(key = TOOL_MONITOR) { ToolRow(stringResource(R.string.monitor_title)) { onOpen(TOOL_MONITOR) } }
+        item(key = TOOL_OVERLAY) { ToolRow(stringResource(R.string.overlay_title)) { onOpen(TOOL_OVERLAY) } }
         // Export needs the finished sections, so it appears once loading ends.
         if (!loading) item(key = TOOL_EXPORT) { ToolRow(stringResource(R.string.export_title)) { onOpen(TOOL_EXPORT) } }
         if (exposure.isNotEmpty()) {
@@ -180,6 +184,7 @@ private fun ListHeading(text: String) {
 
 private const val TOOL_MONITOR = "tool.monitor"
 private const val TOOL_EXPORT = "tool.export"
+private const val TOOL_OVERLAY = "tool.overlay"
 
 @Composable
 private fun ToolRow(title: String, onOpen: () -> Unit) {
