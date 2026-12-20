@@ -115,6 +115,7 @@ fun MonitorScreen() {
         thermalGroup(view)
         networkGroup(view)
         deviceGroup(view)
+        item { TasksPanel() }
     }
 }
 

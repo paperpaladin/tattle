@@ -47,6 +47,24 @@
     <string name="monitor_gpu">GPU frequency</string>
     <string name="monitor_refresh">Display refresh rate</string>
 
+    <string name="monitor_tasks">Tasks</string>
+    <string name="monitor_tasks_own">This app\'s processes</string>
+    <string name="monitor_tasks_process">%1$s (pid %2$d): %3$s, %4$s proportional memory</string>
+    <string name="monitor_tasks_unknown">unknown</string>
+    <string name="monitor_tasks_threads">%1$d threads in this process</string>
+    <string name="monitor_tasks_others">Since Android 5.1 an app cannot list other apps\' processes, and since Android 7 the workarounds that once did it no longer work. The full process list needs Shizuku or root, which is a later milestone.</string>
+    <string name="monitor_tasks_recent">Apps used in the last ten minutes</string>
+    <string name="monitor_tasks_usage_off">Usage access would show recently used apps here. It is a special access you turn on in system settings.</string>
+    <string name="monitor_tasks_none">No app was used in the last ten minutes.</string>
+    <string name="monitor_tasks_recent_row">%1$s, last used %2$s</string>
+    <string name="monitor_imp_foreground">foreground</string>
+    <string name="monitor_imp_foreground_service">foreground service</string>
+    <string name="monitor_imp_visible">visible</string>
+    <string name="monitor_imp_perceptible">perceptible</string>
+    <string name="monitor_imp_service">background service</string>
+    <string name="monitor_imp_cached">cached</string>
+    <string name="monitor_imp_other">other importance</string>
+
     <!-- Reasons a value is missing, shown in place of a graph. -->
     <string name="monitor_reason_first_reading">Needs two readings a second apart, so it shows from the next tick.</string>
     <string name="monitor_reason_unsupported">The device reports this as not supported.</string>
