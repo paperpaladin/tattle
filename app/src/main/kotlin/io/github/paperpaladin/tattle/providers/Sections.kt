@@ -10,6 +10,8 @@ import io.github.paperpaladin.tattle.model.Section
 /** Every tab, in display order. Each provider is one file that returns List<Field>. */
 fun loadSections(context: Context): List<Section> = listOf(
     section(context, "device", R.string.section_device, ::deviceFields),
+    section(context, "system", R.string.section_system, ::systemFields),
+    section(context, "identifiers", R.string.section_identifiers, ::identifierFields),
 )
 
 // Each read already catches its own failure. This catches a provider that fails outside a read.
