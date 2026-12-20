@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+// InlinedApi: the RoundedCorner positions are plain ints and are only passed on API 31 and later.
+@file:Suppress("InlinedApi")
+
 package io.github.paperpaladin.tattle.providers
 
 import android.graphics.Insets
