@@ -7,4 +7,34 @@
     <string name="audio_no_manager">the system has no audio service</string>
     <string name="audio_row">%1$s (%2$s)</string>
     <string name="audio_none">none</string>
+
+    <!-- Devices -->
+    <string name="audio_output">output</string>
+    <string name="audio_input">input</string>
+    <string name="audio_any">not fixed (any)</string>
+    <string name="audio_empty_name">the system gave an empty name</string>
+    <string name="audio_address_empty">empty, the system returned no address to this app</string>
+    <string name="audio_device_tag">device %1$d, %2$s, %3$s</string>
+    <string name="audio_devices_count">Audio devices</string>
+    <string name="audio_devices_outputs">Output devices</string>
+    <string name="audio_devices_inputs">Input devices</string>
+    <string name="audio_devices_bluetooth">Bluetooth audio devices connected</string>
+    <string name="audio_devices_explanation_label">What the device names reveal</string>
+    <string name="explain_audio_devices">The product name of an audio device is the name its owner gave it. For connected Bluetooth headphones that is the name set on the headphones, often a person\'s own name. Any app can read this list with no permission at all, including no Bluetooth permission. The list also shows whether wired headphones, a USB sound card or an HDMI display are attached. The device names here are marked sensitive and are left out of an export by default.</string>
+    <string name="audio_dev_type">Type</string>
+    <string name="audio_dev_product">Product name</string>
+    <string name="audio_dev_address">Address</string>
+    <string name="audio_dev_id">Id</string>
+    <string name="audio_dev_direction">Direction</string>
+    <string name="audio_dev_rates">Sample rates</string>
+    <string name="audio_dev_counts">Channel counts</string>
+    <string name="audio_dev_masks">Channel masks</string>
+    <string name="audio_dev_index_masks">Channel index masks</string>
+    <string name="audio_dev_encodings">Encodings</string>
+    <string name="audio_dev_profiles">Audio profiles</string>
+    <string name="audio_dev_descriptors">Audio descriptors</string>
+    <string name="audio_descriptor_value">standard %1$d, encapsulation %2$d, bytes %3$s</string>
+    <string name="audio_dev_encap_modes">Encapsulation modes</string>
+    <string name="audio_dev_encap_meta">Encapsulation metadata types</string>
+    <string name="audio_dev_layout">Speaker layout</string>
 </resources>
