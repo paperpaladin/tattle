@@ -11,7 +11,20 @@ android {
         version = release(37) { minorApiLevel = 2 }
     }
 
+    // Pinned so the native build is repeatable. Both are installed offline; nothing is downloaded.
+    ndkVersion = "29.0.14206865"
+
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.31.6"
+        }
+    }
+
     defaultConfig {
+        ndk {
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
+        }
         applicationId = "io.github.paperpaladin.tattle"
         minSdk = 26
         targetSdk = 37
