@@ -207,6 +207,11 @@ private fun RunTest(id: TestId, finish: Finish) {
         TestId.VIBRATION -> VibrationTest(finish)
         TestId.TORCH -> TorchTest(finish)
         TestId.CAMERAS -> CamerasTest(finish)
+        TestId.SENSOR_PROXIMITY -> ProximityTest(finish)
+        TestId.SENSOR_LIGHT -> LightTest(finish)
+        TestId.SENSOR_COMPASS -> CompassTest(finish)
+        TestId.SENSOR_ACCELEROMETER -> AccelerometerTest(finish)
+        TestId.SENSOR_GYROSCOPE -> GyroscopeTest(finish)
         else -> UnavailableFrame(stringResource(R.string.hwtest_not_built), finish)
     }
 }

@@ -133,4 +133,41 @@
     <string name="hwtest_cameras_error">The camera reported error %1$s (%2$d).</string>
     <string name="hwtest_cameras_no_size">This camera lists no preview sizes.</string>
     <string name="hwtest_cameras_note">%1$d of %2$d camera ids streamed a preview</string>
+
+    <string name="hwtest_sensor_missing">Skipped: this device has no sensor of this type.</string>
+    <string name="hwtest_sensor_error">Skipped: the sensor could not be registered (%1$s).</string>
+    <string name="hwtest_sensor_waiting">Waiting for the first reading.</string>
+    <string name="hwtest_hold">Within the limit for %1$d ms</string>
+
+    <string name="hwtest_proximity_help">Cover the top of the phone with your hand, then take it away. The test passes by itself once both the near and far states have been seen.</string>
+    <string name="hwtest_proximity_value">Reading %1$.1f, maximum range %2$.1f. Near is any reading below the maximum.</string>
+    <string name="hwtest_proximity_seen">Near: %1$s. Far: %2$s.</string>
+    <string name="hwtest_proximity_note">near and far both seen</string>
+
+    <string name="hwtest_light_help">Move the phone between a dark place and a bright one, or cover the sensor and then uncover it. The test passes by itself when the highest reading is at least %1$d times the lowest, each plus one lux. The graph is logarithmic.</string>
+    <string name="hwtest_light_value">%1$s lux</string>
+    <string name="hwtest_light_range">Lowest %1$s lux, highest %2$s lux, factor %3$s</string>
+    <string name="hwtest_light_graph">Light level over the last readings, logarithmic</string>
+    <string name="hwtest_light_note">changed from %1$s to %2$s lux</string>
+
+    <string name="hwtest_compass_help">Wave the phone in a figure-eight, turning it through all its axes, until the accuracy reads high. Then turn on the spot and check the heading follows. Pass if it does.</string>
+    <string name="hwtest_compass_heading">Heading %1$s degrees from magnetic north</string>
+    <string name="hwtest_compass_no_heading">No rotation vector sensor, so no heading.</string>
+    <string name="hwtest_compass_accuracy">Magnetometer accuracy: %1$s (%2$d)</string>
+    <string name="hwtest_compass_field">Field strength %1$s microtesla</string>
+    <string name="hwtest_compass_note">magnetometer accuracy %1$s (%2$d)</string>
+    <string name="hwtest_accuracy_unreliable">unreliable</string>
+    <string name="hwtest_accuracy_low">low</string>
+    <string name="hwtest_accuracy_medium">medium</string>
+    <string name="hwtest_accuracy_high">high</string>
+    <string name="hwtest_accuracy_unknown">not reported yet</string>
+
+    <string name="hwtest_accel_help">Lay the phone still on a table. The test passes by itself when the acceleration magnitude stays within %2$.1f m/s2 of %1$.2f m/s2 for %3$.0f second.</string>
+    <string name="hwtest_accel_value">%1$s m/s2</string>
+    <string name="hwtest_accel_axes">x %1$s, y %2$s, z %3$s</string>
+    <string name="hwtest_accel_note">magnitude %1$s m/s2 at rest</string>
+
+    <string name="hwtest_gyro_help">Lay the phone still on a table. The test passes by itself when the rotation rate stays under %1$.2f rad/s for %2$.0f second.</string>
+    <string name="hwtest_gyro_value">%1$s rad/s</string>
+    <string name="hwtest_gyro_note">%1$s rad/s at rest</string>
 </resources>
