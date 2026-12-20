@@ -38,7 +38,8 @@ import java.net.NetworkInterface
 
 internal fun personalFields(context: Context): List<Field> =
     ringtoneFields(context) + appFields(context) + imeFields(context) + fontFields(context) +
-        accessibilityFields(context) + wallpaperFields(context) + ttsFields(context) + accountFields(context)
+        accessibilityFields(context) + wallpaperFields(context) + ttsFields(context) + accountFields(context) +
+        telephonyFields(context)
 
 private fun ringtoneFields(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
@@ -260,4 +261,30 @@ private fun accountFields(context: Context): List<Field> {
         "fp.accounts.visible", context.getString(R.string.fp_accounts_visible), "AccountManager.getAccounts()",
         stability = Stability.USER_CHANGEABLE, sensitive = true,
     ) { manager.accounts.let { all -> "${all.size} visible to this app" + all.joinToString("") { ", ${it.type}" } } }
+}
+
+// The reference lists no permission for these getters, only telephony features. A device
+// without the feature may throw, which the row shows. The SIM operator stays the same while
+// roaming, so it tells the home country and carrier.
+private fun telephonyFields(context: Context): List<Field> {
+    val telephony = context.getSystemService(TelephonyManager::class.java)
+    fun row(key: String, label: Int, getter: String, read: () -> Any?) = field(
+        "fp.telephony.$key", context.getString(label), "TelephonyManager.$getter()",
+        stability = Stability.USER_CHANGEABLE, sensitive = true,
+    ) { read() ?: FieldValue.Unavailable(context.getString(R.string.fp_not_reported)) }
+    return listOf(
+        row("sim_operator", R.string.fp_tel_sim_operator, "getSimOperator") { telephony.simOperator.ifEmpty { null } },
+        row("sim_operator_name", R.string.fp_tel_sim_operator_name, "getSimOperatorName") { telephony.simOperatorName.ifEmpty { null } },
+        row("sim_country", R.string.fp_tel_sim_country, "getSimCountryIso") { telephony.simCountryIso.ifEmpty { null } },
+        row("network_operator", R.string.fp_tel_network_operator, "getNetworkOperator") { telephony.networkOperator.ifEmpty { null } },
+        row("network_operator_name", R.string.fp_tel_network_operator_name, "getNetworkOperatorName") {
+            telephony.networkOperatorName.ifEmpty { null }
+        },
+        row("network_country", R.string.fp_tel_network_country, "getNetworkCountryIso") { telephony.networkCountryIso.ifEmpty { null } },
+        row("phone_type", R.string.fp_tel_phone_type, "getPhoneType") { telephony.phoneType },
+        row("sim_state", R.string.fp_tel_sim_state, "getSimState") { telephony.simState },
+        row("carrier_id", R.string.fp_tel_carrier_id, "getSimCarrierId, getSimCarrierIdName") {
+            if (Build.VERSION.SDK_INT >= 28) "${telephony.simCarrierId} ${telephony.simCarrierIdName ?: ""}".trim() else FieldValue.Unsupported(28)
+        },
+    )
 }
