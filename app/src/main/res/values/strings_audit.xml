@@ -12,5 +12,30 @@
     <string name="explain_build_sdk_extensions">Since Android 11 parts of the system are updated through Google Play system updates, and each update raises an extension version. The set of versions is not the same on every phone of one model, because it depends on which updates arrived and when. Any app can read it with no permission, so together with the other build values it narrows a phone down.</string>
     <string name="explain_build_backported_fix_status">Android 16 QPR2 added a way for an app to ask whether a given security issue is fixed on this build, including by a backported patch that does not change the patch level. It needs the identifier of the issue.</string>
 
+    <!-- Identifiers -->
+    <string name="audit_empty">empty</string>
+    <string name="audit_adservices_state">Ad services enabled</string>
+    <string name="audit_adservices_ad_id">Advertising ID, platform route</string>
+    <string name="audit_adservices_app_set">App set ID, platform route</string>
+    <string name="audit_adservices_topics">Topics (interest categories)</string>
+    <string name="audit_adservices_no_answer">The ad services module gave no answer within half a second.</string>
+    <string name="audit_gms_app_set">App set ID, Google Play services route</string>
+    <string name="audit_gms_app_set_reason">Google documents this ID only through its App Set ID library, which this app does not contain. Whether it can be read over plain Binder without the library is not established, so no read is attempted.</string>
+    <string name="audit_module_hash">Updatable module hash</string>
+    <string name="audit_net_property">Network property %1$s</string>
+    <string name="audit_net_property_empty">not set, or hidden from apps</string>
+    <string name="audit_att_device_brand">Attested brand</string>
+    <string name="audit_att_device_device">Attested device name</string>
+    <string name="audit_att_device_product">Attested product</string>
+    <string name="audit_att_device_manufacturer">Attested manufacturer</string>
+    <string name="audit_att_device_model">Attested model</string>
+    <string name="audit_att_device_absent">not in the certificate</string>
+    <string name="explain_id_adservices">Android has a platform route to the advertising ID, the app set ID and a list of interest categories, built into the system instead of Google Play services. Each call is asynchronous and goes to the ad services module. The advertising ID call needs a permission that the ad services module defines, which this app does not declare, so on most phones the answer here is a refusal. That is the point of the row: it shows what a normal app gets. The advertising ID route is being withdrawn, and Android documents the Topics API as deprecated and scheduled for removal.</string>
+    <string name="explain_id_adservices_app_set_id">An identifier shared by every app of one developer on the phone, meant to replace the advertising ID for analytics. It resets when no app of the set has used it for a long time, and so it can link your apps to each other.</string>
+    <string name="explain_id_adservices_gms_app_set_id">Google Play services offers the same kind of identifier through a library. This app has no Google library, so the row says why nothing is read.</string>
+    <string name="explain_id_keystore_module_hash">A hash of the exact set of updatable system modules installed. It changes with Google Play system updates, so two phones of one model on different update days show different values.</string>
+    <string name="explain_id_net_property">Android once put the phone\'s name and DNS servers in these properties. From Android 8 they are empty for ordinary apps. An empty row is the evidence that the old route is closed.</string>
+    <string name="explain_id_attestation_device">The certificate for a hardware key can carry the phone\'s brand, device, product, manufacturer and model, signed by the secure hardware. Unlike the build strings, a modified or emulated phone cannot change them. A server that asks for this certificate learns the real model.</string>
+
     <!-- END -->
 </resources>

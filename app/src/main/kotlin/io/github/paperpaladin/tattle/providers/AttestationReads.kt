@@ -9,6 +9,7 @@ import android.security.keystore.KeyProperties
 import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.model.Field
 import io.github.paperpaladin.tattle.model.FieldValue
+import io.github.paperpaladin.tattle.model.Stability
 import io.github.paperpaladin.tattle.model.field
 import java.security.KeyFactory
 import java.security.KeyPairGenerator
@@ -147,5 +148,60 @@ internal fun attestationFields(context: Context): List<Field> {
             "id.attestation.strongbox", s(R.string.id_att_strongbox),
             "PackageManager.hasSystemFeature(FEATURE_STRONGBOX_KEYSTORE)", minSdk = 28,
         ) { context.packageManager.hasSystemFeature(PackageManager.FEATURE_STRONGBOX_KEYSTORE) },
-    )
+    ) + attestationDevicePropertyRows(context)
+}
+
+private const val PROPS_ALIAS = "tattle_attestation_props_probe"
+
+// AuthorizationList tags that setDevicePropertiesAttestationIncluded(true) (API 31) puts in the certificate.
+private val deviceProperties = listOf(
+    Triple("brand", 710, R.string.audit_att_device_brand),
+    Triple("device", 711, R.string.audit_att_device_device),
+    Triple("product", 712, R.string.audit_att_device_product),
+    Triple("manufacturer", 716, R.string.audit_att_device_manufacturer),
+    Triple("model", 717, R.string.audit_att_device_model),
+)
+
+/**
+ * The attested device properties. A second key is made for them, so a phone that refuses the request
+ * only loses these rows and not the ones above. The tags are read from the raw extension, since the
+ * parser above keeps only the values this app showed first.
+ */
+private fun attestDeviceProperties(): Map<Int, String> {
+    val keyStore = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+    try {
+        val challenge = ByteArray(16).also { SecureRandom().nextBytes(it) }
+        val generator = KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_EC, "AndroidKeyStore")
+        generator.initialize(
+            KeyGenParameterSpec.Builder(PROPS_ALIAS, KeyProperties.PURPOSE_SIGN)
+                .setAlgorithmParameterSpec(ECGenParameterSpec("secp256r1"))
+                .setDigests(KeyProperties.DIGEST_SHA256)
+                .setAttestationChallenge(challenge)
+                .setDevicePropertiesAttestationIncluded(true)
+                .build(),
+        )
+        generator.generateKeyPair()
+        val leaf = keyStore.getCertificateChain(PROPS_ALIAS)?.first() as? X509Certificate
+            ?: throw IllegalStateException("KeyStore.getCertificateChain() returned null")
+        val wrapped = leaf.getExtensionValue(KEY_DESCRIPTION_OID)
+            ?: throw IllegalStateException("The leaf certificate has no extension $KEY_DESCRIPTION_OID")
+        val fields = parseDer(parseDer(wrapped).content).children
+        val lists = listOf(fields[7], fields[6]) // hardware-enforced first, then software-enforced
+        return deviceProperties.mapNotNull { (_, tag, _) ->
+            lists.firstNotNullOfOrNull { it.tagged(tag)?.explicit()?.content }?.let { tag to String(it, Charsets.UTF_8) }
+        }.toMap()
+    } finally {
+        runCatching { keyStore.deleteEntry(PROPS_ALIAS) }
+    }
+}
+
+private fun attestationDevicePropertyRows(context: Context): List<Field> {
+    val result = runCatching { attestDeviceProperties() }
+    return deviceProperties.map { (name, tag, label) ->
+        field(
+            "id.attestation.device_$name", context.getString(label),
+            "KeyGenParameterSpec.Builder.setDevicePropertiesAttestationIncluded(true), AuthorizationList tag $tag",
+            stability = Stability.PERMANENT_HARDWARE, minSdk = 31,
+        ) { result.getOrThrow()[tag] ?: FieldValue.Unavailable(context.getString(R.string.audit_att_device_absent)) }
+    }
 }
