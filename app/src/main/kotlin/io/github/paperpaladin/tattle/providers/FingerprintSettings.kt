@@ -87,7 +87,7 @@ private val SETTINGS: List<Triple<String, String, String?>> = listOf(
     Triple(SYSTEM, Settings.System.TEXT_SHOW_PASSWORD, "TEXT_SHOW_PASSWORD"),
 )
 
-internal fun settingsFields(context: Context): List<Field> = localeFields(context) + settingRows(context)
+internal fun settingsFields(context: Context): List<Field> = localeFields(context) + timeFields(context) + settingRows(context)
 
 private fun settingRows(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
@@ -162,5 +162,23 @@ private fun localeFields(context: Context): List<Field> {
             "fp.locale.mcc_mnc", s(R.string.fp_locale_mcc_mnc), "Configuration.mcc, Configuration.mnc",
             stability = Stability.USER_CHANGEABLE, sensitive = true,
         ) { "mcc ${config.mcc}, mnc ${config.mnc}" },
+    )
+}
+
+private fun timeFields(context: Context): List<Field> {
+    fun s(id: Int) = context.getString(id)
+    val zone = TimeZone.getDefault()
+    return listOf(
+        field("fp.time.zone", s(R.string.fp_time_zone), "TimeZone.getDefault().getID()", stability = Stability.USER_CHANGEABLE, sensitive = true) {
+            zone.id
+        },
+        field(
+            "fp.time.zone_name", s(R.string.fp_time_zone_name), "TimeZone.getDefault().getDisplayName(), getOffset(now)",
+            stability = Stability.USER_CHANGEABLE, sensitive = true,
+        ) { "${zone.displayName}, ${zone.getOffset(System.currentTimeMillis()) / 60000} minutes from UTC now" },
+        field(
+            "fp.time.hour_format", s(R.string.fp_time_hour_format), "DateFormat.is24HourFormat()",
+            stability = Stability.USER_CHANGEABLE, sensitive = true,
+        ) { if (DateFormat.is24HourFormat(context)) "24-hour" else "12-hour" },
     )
 }
