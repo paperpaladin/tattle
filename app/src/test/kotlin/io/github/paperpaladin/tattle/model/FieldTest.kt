@@ -45,9 +45,14 @@ class FieldTest {
         val shared = listOf(f("id.mac.wifi"), f("id.mac.bt"), f("id.android_id"))
         assertEquals(listOf("id.mac", "id.android_id"), groupFields(shared).map { it.first })
         // A group over the limit is split one level deeper; a small one is left whole.
-        val big = listOf(f("settings.global.a"), f("settings.global.b"), f("settings.secure.c"), f("locale.x"))
+        val big = listOf(
+            f("settings.global.a"), f("settings.global.b"), f("settings.secure.c"), f("settings.secure.d"), f("locale.x"),
+        )
         assertEquals(listOf("settings.global", "settings.secure", "locale"), groupFields(big, splitAbove = 2).map { it.first })
-        assertEquals(listOf("settings", "locale"), groupFields(big, splitAbove = 3).map { it.first })
+        assertEquals(listOf("settings", "locale"), groupFields(big, splitAbove = 4).map { it.first })
+        // Single rows are not each given a group of their own.
+        val flat = listOf(f("permissions.a"), f("permissions.b"), f("permissions.c"), f("other.x"))
+        assertEquals(listOf("permissions", "other"), groupFields(flat, splitAbove = 2).map { it.first })
     }
 
     @Test fun searchMatchesLabelValueIdAndSource() {
