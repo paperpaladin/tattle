@@ -151,6 +151,10 @@
     <uses-feature
         android:name="android.hardware.wifi"
         android:required="false" />
+    <!-- CompanionDeviceManager refuses an app that does not declare this, even to count its own associations. -->
+    <uses-feature
+        android:name="android.software.companion_device_setup"
+        android:required="false" />
     <!-- Declaring RECORD_AUDIO must not hide the app from devices without a microphone. -->
     <uses-feature
         android:name="android.hardware.microphone"
