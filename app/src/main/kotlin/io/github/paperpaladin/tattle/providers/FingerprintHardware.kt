@@ -35,7 +35,8 @@ import kotlin.math.min
 // but together they name the model and its storage and memory variant. None needs a permission.
 
 internal fun hardwareFields(context: Context): List<Field> =
-    displayFields(context) + memoryFields(context) + sensorFields(context) + cameraFields(context)
+    displayFields(context) + memoryFields(context) + sensorFields(context) + cameraFields(context) +
+        codecFields(context)
 
 private fun displayFields(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
@@ -140,6 +141,18 @@ private fun cameraFields(context: Context): List<Field> = listRows(
                 "focal lengths ${c.get(CameraCharacteristics.LENS_INFO_AVAILABLE_FOCAL_LENGTHS)?.joinToString("/")} mm, " +
                 "hardware level ${c.get(CameraCharacteristics.INFO_SUPPORTED_HARDWARE_LEVEL)}, " +
                 "flash ${c.get(CameraCharacteristics.FLASH_INFO_AVAILABLE)}"
+        }
+    }
+}
+
+// The full capabilities of each codec belong to the audio and media tab. A tracker keeps the hash.
+private fun codecFields(context: Context): List<Field> = listRows(
+    "fp.codecs", context.getString(R.string.fp_codecs),
+    "MediaCodecList(ALL_CODECS).getCodecInfos(): getName(), isEncoder(), getSupportedTypes()", rows = false,
+) {
+    withTimeout {
+        MediaCodecList(MediaCodecList.ALL_CODECS).codecInfos.map {
+            it.name to "${if (it.isEncoder) "encoder" else "decoder"} ${it.supportedTypes.sorted().joinToString("/")}"
         }
     }
 }
