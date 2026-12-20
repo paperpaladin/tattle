@@ -39,7 +39,7 @@ import java.net.NetworkInterface
 internal fun personalFields(context: Context): List<Field> =
     ringtoneFields(context) + appFields(context) + imeFields(context) + fontFields(context) +
         accessibilityFields(context) + wallpaperFields(context) + ttsFields(context) + accountFields(context) +
-        telephonyFields(context)
+        telephonyFields(context) + addressFields(context)
 
 private fun ringtoneFields(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
@@ -288,3 +288,16 @@ private fun telephonyFields(context: Context): List<Field> {
         },
     )
 }
+
+// Local addresses. The identifiers tab shows the hardware address of each interface
+// (id.mac.network_interfaces). An interface named tun or ppp usually means a VPN is up.
+private fun addressFields(context: Context): List<Field> = listOf(
+    field(
+        "fp.net.addresses", context.getString(R.string.fp_net_addresses), "NetworkInterface.getNetworkInterfaces(), getInetAddresses()",
+        stability = Stability.USER_CHANGEABLE, sensitive = true,
+    ) {
+        NetworkInterface.getNetworkInterfaces().toList().filter { it.isUp }.map { nic ->
+            "${nic.name}=${nic.inetAddresses.toList().joinToString(" ") { it.hostAddress.orEmpty() }}"
+        }.sorted()
+    },
+)
