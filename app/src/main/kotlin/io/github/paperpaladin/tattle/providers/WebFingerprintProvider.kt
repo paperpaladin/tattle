@@ -95,6 +95,28 @@ internal val webSignals: List<WebSignal> = listOf(
     WebSignal("web.nav.online", R.string.web_nav_online, "navigator.onLine"),
     WebSignal("web.nav.plugins_count", R.string.web_nav_plugins_count, "navigator.plugins.length", changeable),
     WebSignal("web.nav.mime_types_count", R.string.web_nav_mime_types_count, "navigator.mimeTypes.length", changeable),
+
+    WebSignal("web.screen.width", R.string.web_screen_width, "screen.width", hardware),
+    WebSignal("web.screen.height", R.string.web_screen_height, "screen.height", hardware),
+    WebSignal("web.screen.avail_width", R.string.web_screen_avail_width, "screen.availWidth", changeable),
+    WebSignal("web.screen.avail_height", R.string.web_screen_avail_height, "screen.availHeight", changeable),
+    WebSignal("web.screen.color_depth", R.string.web_screen_color_depth, "screen.colorDepth", hardware),
+    WebSignal("web.screen.pixel_depth", R.string.web_screen_pixel_depth, "screen.pixelDepth", hardware),
+    WebSignal("web.screen.device_pixel_ratio", R.string.web_screen_device_pixel_ratio, "window.devicePixelRatio", changeable),
+    WebSignal("web.screen.orientation", R.string.web_screen_orientation, "screen.orientation.type, screen.orientation.angle"),
+
+    WebSignal("web.media.color_scheme", R.string.web_media_color_scheme, "matchMedia(\"(prefers-color-scheme: dark)\").matches", changeable),
+    WebSignal("web.media.reduced_motion", R.string.web_media_reduced_motion, "matchMedia(\"(prefers-reduced-motion: reduce)\").matches", changeable),
+    WebSignal("web.media.contrast", R.string.web_media_contrast, "matchMedia(\"(prefers-contrast: more)\").matches", changeable),
+    WebSignal("web.media.forced_colors", R.string.web_media_forced_colors, "matchMedia(\"(forced-colors: active)\").matches", changeable),
+    WebSignal("web.media.color_gamut", R.string.web_media_color_gamut, "matchMedia(\"(color-gamut: p3)\").matches", hardware),
+    WebSignal("web.media.dynamic_range", R.string.web_media_dynamic_range, "matchMedia(\"(dynamic-range: high)\").matches", hardware),
+    WebSignal("web.media.hover", R.string.web_media_hover, "matchMedia(\"(hover: hover)\").matches", hardware),
+    WebSignal("web.media.any_hover", R.string.web_media_any_hover, "matchMedia(\"(any-hover: hover)\").matches", changeable),
+    WebSignal("web.media.pointer", R.string.web_media_pointer, "matchMedia(\"(pointer: coarse)\").matches", hardware),
+    WebSignal("web.media.any_pointer", R.string.web_media_any_pointer, "matchMedia(\"(any-pointer: fine)\").matches", changeable),
+    WebSignal("web.media.inverted_colors", R.string.web_media_inverted_colors, "matchMedia(\"(inverted-colors: inverted)\").matches", changeable),
+    WebSignal("web.media.monochrome", R.string.web_media_monochrome, "matchMedia(\"(monochrome: 0)\").matches", hardware),
 )
 
 fun webFingerprintFields(context: Context): List<Field> {

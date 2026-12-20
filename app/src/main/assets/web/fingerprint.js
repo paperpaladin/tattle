@@ -170,6 +170,53 @@ signal("web.nav.ua_data.high_entropy", function () {
   });
 });
 
+// ---- screen and media queries ----
+
+signal("web.screen.width", function () { return screen.width; });
+signal("web.screen.height", function () { return screen.height; });
+signal("web.screen.avail_width", function () { return screen.availWidth; });
+signal("web.screen.avail_height", function () { return screen.availHeight; });
+signal("web.screen.color_depth", function () { return screen.colorDepth; });
+signal("web.screen.pixel_depth", function () { return screen.pixelDepth; });
+signal("web.screen.device_pixel_ratio", function () { return window.devicePixelRatio; });
+signal("web.screen.orientation", function () {
+  var o = need(screen.orientation, "screen.orientation");
+  return o.type + ", " + o.angle + " degrees";
+});
+
+// The first listed value of a media feature that matches. A feature the engine does not
+// know matches none of its values.
+function media(feature, values) {
+  need(window.matchMedia, "window.matchMedia");
+  for (var i = 0; i < values.length; i++) {
+    if (matchMedia("(" + feature + ": " + values[i] + ")").matches) return values[i];
+  }
+  throw new Absent("no value of the media feature " + feature + " matches, so the engine does not support it");
+}
+
+function mediaSignal(id, feature, values) {
+  signal(id, function () { return media(feature, values); });
+}
+
+mediaSignal("web.media.color_scheme", "prefers-color-scheme", ["dark", "light"]);
+mediaSignal("web.media.reduced_motion", "prefers-reduced-motion", ["reduce", "no-preference"]);
+mediaSignal("web.media.contrast", "prefers-contrast", ["more", "less", "custom", "no-preference"]);
+mediaSignal("web.media.forced_colors", "forced-colors", ["active", "none"]);
+mediaSignal("web.media.color_gamut", "color-gamut", ["rec2020", "p3", "srgb"]);
+mediaSignal("web.media.dynamic_range", "dynamic-range", ["high", "standard"]);
+mediaSignal("web.media.hover", "hover", ["hover", "none"]);
+mediaSignal("web.media.any_hover", "any-hover", ["hover", "none"]);
+mediaSignal("web.media.pointer", "pointer", ["fine", "coarse", "none"]);
+mediaSignal("web.media.any_pointer", "any-pointer", ["fine", "coarse", "none"]);
+mediaSignal("web.media.inverted_colors", "inverted-colors", ["inverted", "none"]);
+signal("web.media.monochrome", function () {
+  need(window.matchMedia, "window.matchMedia");
+  for (var bits = 0; bits <= 16; bits++) {
+    if (matchMedia("(monochrome: " + bits + ")").matches) return bits;
+  }
+  throw new Absent("no value of the media feature monochrome from 0 to 16 matches");
+});
+
 // ---- report ----
 
 Promise.all(pending).then(function () {

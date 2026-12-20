@@ -33,4 +33,28 @@
     <string name="explain_web_nav">Properties of the navigator object. A website reads them without a permission. Together they give the browser and its version, the operating system, your languages, and a rough idea of the processor and memory. That narrows down the phone model and separates you from visitors with other settings.</string>
     <string name="explain_web_nav_user_agent">The text a browser sends with every request and also shows to scripts. It names the browser version and the Android version, and in a WebView often the phone model and build as well. No permission is needed.</string>
     <string name="explain_web_nav_ua_data">User agent client hints, the newer replacement for the user agent text. The basic values are given to every page. The detailed values, which can include the exact browser version, the Android version and the phone model, are given to a script that asks for them. No permission is needed.</string>
+
+    <string name="web_screen_width">Screen width (CSS pixels)</string>
+    <string name="web_screen_height">Screen height (CSS pixels)</string>
+    <string name="web_screen_avail_width">Available width</string>
+    <string name="web_screen_avail_height">Available height</string>
+    <string name="web_screen_color_depth">Colour depth (bits)</string>
+    <string name="web_screen_pixel_depth">Pixel depth (bits)</string>
+    <string name="web_screen_device_pixel_ratio">Device pixel ratio</string>
+    <string name="web_screen_orientation">Orientation</string>
+    <string name="explain_web_screen">The size and density of the screen as a web page sees them. No permission is needed. The combination of width, height and pixel ratio is shared by few phone models, and the pixel ratio also changes with the display size setting.</string>
+
+    <string name="web_media_color_scheme">Prefers colour scheme</string>
+    <string name="web_media_reduced_motion">Prefers reduced motion</string>
+    <string name="web_media_contrast">Prefers contrast</string>
+    <string name="web_media_forced_colors">Forced colours</string>
+    <string name="web_media_color_gamut">Colour gamut</string>
+    <string name="web_media_dynamic_range">Dynamic range</string>
+    <string name="web_media_hover">Main input can hover</string>
+    <string name="web_media_any_hover">Any input can hover</string>
+    <string name="web_media_pointer">Main pointer accuracy</string>
+    <string name="web_media_any_pointer">Most accurate pointer</string>
+    <string name="web_media_inverted_colors">Inverted colours</string>
+    <string name="web_media_monochrome">Monochrome bits per pixel</string>
+    <string name="explain_web_media">Answers to CSS media queries. A page can test them without a permission. They show display abilities, such as wide colour and HDR, and some of your system settings, such as dark theme, reduced motion and high contrast. Accessibility settings are used by few people, so they make a visitor easier to tell apart.</string>
 </resources>
