@@ -228,6 +228,16 @@
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
             </intent-filter>
         </activity>
+        <!-- Receives the binder from Shizuku when the user has switched Shizuku access on. Copied from the
+             Shizuku-API README (github.com/RikkaApps/Shizuku-API, read for 13.1.5). The permission keeps
+             ordinary apps out; only the Shizuku server holds it. Nothing runs through it while access is Off. -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
         <!-- Hands one exported report from cache/exports to the app the user picks in the share sheet. -->
         <provider
             android:name="androidx.core.content.FileProvider"
