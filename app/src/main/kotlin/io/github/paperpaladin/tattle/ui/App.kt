@@ -2,6 +2,7 @@
 package io.github.paperpaladin.tattle.ui
 
 import android.annotation.SuppressLint
+import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -9,6 +10,7 @@ import android.content.Intent
 import android.content.res.Resources
 import android.os.Build
 import android.os.PersistableBundle
+import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -239,6 +241,10 @@ private fun FieldRow(field: Field) {
             fontFamily = FontFamily.Monospace,
             color = if (field.value is FieldValue.Ok) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error,
         )
+        // Special access is switched on in system settings, not through a permission dialog.
+        specialAccessAction(field)?.let { action ->
+            TextButton(onClick = { openSettings(context, action) }) { Text(stringResource(R.string.open_settings)) }
+        }
         // Nothing is granted at start. The row shows what is hidden until the user asks for it here.
         (field.value as? FieldValue.NeedsPermission)?.let { need ->
             val grant = LocalGrant.current
@@ -318,6 +324,24 @@ private fun copy(context: Context, label: String, text: String, sensitive: Boole
     context.getSystemService(ClipboardManager::class.java).setPrimaryClip(clip)
     // Android 13 and later show their own confirmation.
     if (Build.VERSION.SDK_INT < 33) Toast.makeText(context, R.string.copied, Toast.LENGTH_SHORT).show()
+}
+
+/** The settings screen for a row that is waiting on special access, or null when there is nothing to open. */
+private fun specialAccessAction(field: Field): String? {
+    val access = field.access as? Access.SpecialAccess ?: return null
+    if (field.value is FieldValue.Ok) return null
+    return when (access.name) {
+        "Usage access" -> Settings.ACTION_USAGE_ACCESS_SETTINGS
+        else -> null
+    }
+}
+
+private fun openSettings(context: Context, action: String) {
+    try {
+        context.startActivity(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    } catch (e: ActivityNotFoundException) {
+        Toast.makeText(context, e.toString(), Toast.LENGTH_LONG).show()
+    }
 }
 
 private fun share(context: Context, section: Section) {
