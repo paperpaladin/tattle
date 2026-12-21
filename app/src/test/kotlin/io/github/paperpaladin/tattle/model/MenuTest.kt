@@ -16,4 +16,17 @@ class MenuTest {
         assertEquals(Area.HARDWARE, areaOf("battery"))
         assertEquals(Area.PRIVACY, areaOf("apps"))
     }
+
+    @Test
+    fun groupHeadingsAreNamedAndAnUnknownPrefixStaysReadable() {
+        assertEquals("GPU · Vulkan", groupTitle("gpu.vk"))
+        assertEquals("Thermal", groupTitle("thermal"))
+        assertEquals("Camera · 0", groupTitle("camera.0"))
+        assertEquals("GPU · Vulkan · dev0", groupTitle("gpu.vk.dev0"))
+        assertEquals("Vulkan · dev0", groupTitle("gpu.vk.dev0", dropHead = true))
+        assertEquals("Freq", groupTitle("gpu.freq", dropHead = true))
+        assertEquals("Thermal", groupTitle("thermal", dropHead = true))
+        assertEquals("com.example.mail", groupTitle("app.com.example.mail"))
+        assertEquals("New thing · some part", groupTitle("new_thing.some_part"))
+    }
 }

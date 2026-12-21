@@ -34,6 +34,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -47,6 +48,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -67,6 +69,7 @@ import io.github.paperpaladin.tattle.model.Field
 import io.github.paperpaladin.tattle.model.FieldValue
 import io.github.paperpaladin.tattle.model.Section
 import io.github.paperpaladin.tattle.model.groupFields
+import io.github.paperpaladin.tattle.model.groupTitle
 import io.github.paperpaladin.tattle.model.search
 import io.github.paperpaladin.tattle.monitor.MonitorScreen
 import io.github.paperpaladin.tattle.overlay.OverlayControls
@@ -136,10 +139,10 @@ fun TattleApp(
                         IconButton(onClick = onRefresh, enabled = !loading) { Icon(painterResource(R.drawable.ic_refresh), stringResource(R.string.refresh)) }
                     }
                     if (open != null) {
-                        TextButton(onClick = { copy(context, open.title, open.asText(resources), false) }) {
-                            Text(stringResource(R.string.copy))
+                        IconButton(onClick = { copy(context, open.title, open.asText(resources), false) }) {
+                            Icon(painterResource(R.drawable.ic_content_copy), stringResource(R.string.copy))
                         }
-                        TextButton(onClick = { share(context, open) }) { Text(stringResource(R.string.share)) }
+                        IconButton(onClick = { share(context, open) }) { Icon(painterResource(R.drawable.ic_ios_share), stringResource(R.string.share)) }
                     }
                 }
                 if (tool == null && searching) {
@@ -206,6 +209,8 @@ private fun GroupedFieldList(section: Section) {
         return
     }
     var expanded by rememberSaveable(section.id) { mutableStateOf(emptyList<String>()) }
+    // In a section about one thing, such as the GPU, the headings need not repeat it.
+    val sameHead = groups.map { it.first.substringBefore('.') }.distinct().size == 1
     LazyColumn(Modifier.fillMaxSize()) {
         groups.forEach { (name, fields) ->
             if (fields.size <= 3) {
@@ -214,26 +219,28 @@ private fun GroupedFieldList(section: Section) {
             }
             val open = name in expanded
             item(key = "group:$name") {
-                Row(
-                    Modifier.fillMaxWidth()
-                        .clickable { expanded = if (open) expanded - name else expanded + name }
-                        .padding(horizontal = 16.dp, vertical = 9.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                Surface(
+                    onClick = { expanded = if (open) expanded - name else expanded + name },
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
                 ) {
-                    Text(
-                        name,
-                        Modifier.weight(1f),
-                        style = MaterialTheme.typography.labelLarge,
-                        fontFamily = FontFamily.Monospace,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                    Text(
-                        stringResource(if (open) R.string.group_open else R.string.group_closed, fields.size),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    Row(Modifier.padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(groupTitle(name, dropHead = sameHead), style = MaterialTheme.typography.titleSmall)
+                            Text(
+                                stringResource(R.string.menu_count, fields.size),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Icon(
+                            painterResource(R.drawable.ic_expand_more),
+                            stringResource(if (open) R.string.group_open else R.string.group_closed),
+                            Modifier.rotate(if (open) 180f else 0f),
+                        )
+                    }
                 }
-                HorizontalDivider()
             }
             if (open) items(fields, key = { "${section.id}:${it.id}" }) { FieldRow(it) }
         }
