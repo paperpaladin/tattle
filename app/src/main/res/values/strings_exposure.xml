@@ -3,7 +3,6 @@
 <resources>
     <string name="tools_heading">Tools</string>
     <string name="exposure_heading">Privacy exposure</string>
-    <string name="sections_heading">Everything, by subject</string>
     <string name="exposure_about">About this group</string>
     <string name="exposure_source">Built from the values in the other sections. Nothing extra is read.</string>
 

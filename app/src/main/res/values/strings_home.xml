@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_device">Device</string>
+    <string name="nav_privacy">Privacy</string>
+    <string name="nav_tools">Tools</string>
+    <string name="area_device">Device and system</string>
+    <string name="area_hardware">Hardware</string>
+    <string name="area_connectivity">Connectivity</string>
+    <string name="area_privacy">What an app can read, by subject</string>
+    <string name="area_advanced">Results from elevated access</string>
+    <string name="menu_count">%1$d values</string>
+    <string name="privacy_intro">What an app can learn about this phone, sorted by what it must be allowed first. Nothing leaves the phone: Tattle has no Internet permission.</string>
+    <string name="search">Search</string>
+
+    <string name="dash_cpu">CPU</string>
+    <string name="dash_cpu_cores">%1$d cores</string>
+    <string name="dash_cpu_clock">of top clock speed, averaged over %1$d cores</string>
+    <string name="dash_cpu_no_clock">This device does not report how fast its cores are running.</string>
+    <string name="dash_cpu_mhz">%1$d MHz</string>
+    <string name="dash_battery">Battery</string>
+    <string name="dash_memory">Memory</string>
+    <string name="dash_memory_of">used of %1$s</string>
+    <string name="dash_storage">Storage</string>
+    <string name="dash_storage_free">free of %1$s</string>
+    <string name="dash_network">Network</string>
+    <string name="dash_network_down">coming in</string>
+    <string name="dash_network_up">%1$s going out</string>
+    <string name="dash_android">Android %1$s, API %2$d</string>
+    <string name="dash_patch">Security patch %1$s</string>
+    <string name="dash_waiting">Reading…</string>
+
+    <string name="tool_monitor_hint">Graphs of every live reading over time</string>
+    <string name="tool_hwtest_hint">Check the screen, touch, speakers, sensors and radios</string>
+    <string name="tool_overlay_hint">A small floating readout over other apps</string>
+    <string name="tool_elevated_hint">Extra readings through Shizuku or root</string>
+    <string name="tool_export_hint">Save or share a report as JSON, Markdown or HTML</string>
+    <string name="tool_settings_hint">Battery current unit and sign</string>
+</resources>

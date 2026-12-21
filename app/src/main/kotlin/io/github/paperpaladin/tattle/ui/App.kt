@@ -28,16 +28,18 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -45,12 +47,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.elevated.ElevatedControls
@@ -78,6 +84,8 @@ fun TattleApp(
 ) {
     var query by rememberSaveable { mutableStateOf("") }
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
+    var page by rememberSaveable { mutableIntStateOf(0) }
+    var searching by rememberSaveable { mutableStateOf(false) }
     val resources = LocalResources.current
     // The exposure view is worked out from the finished sections, so it appears once loading ends.
     val exposure = remember(sections, loading) { if (loading) emptyList() else exposureSections(sections, resources) }
@@ -85,15 +93,23 @@ fun TattleApp(
     // A tool is a screen of its own, not a list of fields. Its id starts with "tool.".
     val tool = openId?.takeIf { it.startsWith("tool.") }
     val context = LocalContext.current
-    BackHandler(enabled = open != null || tool != null || query.isNotEmpty()) {
-        if (query.isNotEmpty()) query = "" else openId = null
+    val home = open == null && tool == null
+    // Back closes the search, then the open section or tool, then returns to the dashboard.
+    BackHandler(enabled = !home || searching || page != 0) {
+        when {
+            searching -> { searching = false; query = "" }
+            !home -> openId = null
+            else -> page = 0
+        }
     }
 
     Scaffold(
         topBar = {
             Column(Modifier.statusBarsPadding().padding(horizontal = 12.dp, vertical = 4.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (open != null || tool != null) TextButton(onClick = { openId = null }) { Text(stringResource(R.string.back)) }
+                    if (!home) {
+                        IconButton(onClick = { openId = null }) { Icon(painterResource(R.drawable.ic_arrow_back), stringResource(R.string.back)) }
+                    }
                     Text(
                         open?.title ?: stringResource(
                             when (tool) {
@@ -106,10 +122,19 @@ fun TattleApp(
                                 else -> R.string.app_name
                             },
                         ),
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.titleLarge,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f).padding(horizontal = 4.dp),
                     )
-                    if (open == null && tool == null) TextButton(onClick = onRefresh, enabled = !loading) { Text(stringResource(R.string.refresh)) }
+                    if (tool == null) {
+                        IconButton(onClick = { searching = !searching; if (!searching) query = "" }) {
+                            Icon(painterResource(R.drawable.ic_search), stringResource(R.string.search))
+                        }
+                    }
+                    if (home) {
+                        IconButton(onClick = onRefresh, enabled = !loading) { Icon(painterResource(R.drawable.ic_refresh), stringResource(R.string.refresh)) }
+                    }
                     if (open != null) {
                         TextButton(onClick = { copy(context, open.title, open.asText(resources), false) }) {
                             Text(stringResource(R.string.copy))
@@ -117,17 +142,21 @@ fun TattleApp(
                         TextButton(onClick = { share(context, open) }) { Text(stringResource(R.string.share)) }
                     }
                 }
-                if (tool == null) {
+                if (tool == null && searching) {
+                    // The field takes the keyboard as soon as the search opens.
+                    val focus = remember { FocusRequester() }
+                    LaunchedEffect(Unit) { focus.requestFocus() }
                     OutlinedTextField(
                         value = query,
                         onValueChange = { query = it },
                         placeholder = { Text(stringResource(R.string.search_hint)) },
                         singleLine = true,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().focusRequester(focus),
                     )
                 }
             }
         },
+        bottomBar = { if (home && !searching) HomeBar(page) { page = it } },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
@@ -139,91 +168,10 @@ fun TattleApp(
                 tool == TOOL_SETTINGS -> AppSettingsScreen()
                 query.isNotBlank() -> FieldList(search(sections, query), showHeaders = true)
                 open != null -> GroupedFieldList(open)
-                else -> SectionList(exposure, sections, loading, amoled, onAmoled) { openId = it }
+                else -> HomePage(page, exposure, sections, loading, amoled, onAmoled) { openId = it }
             }
         }
     }
-}
-
-@Composable
-private fun SectionList(
-    exposure: List<Section>,
-    sections: List<Section>,
-    loading: Boolean,
-    amoled: Boolean,
-    onAmoled: (Boolean) -> Unit,
-    onOpen: (String) -> Unit,
-) {
-    LazyColumn(Modifier.fillMaxSize()) {
-        item(key = "heading:tools") { ListHeading(stringResource(R.string.tools_heading)) }
-        item(key = TOOL_MONITOR) { ToolRow(stringResource(R.string.monitor_title)) { onOpen(TOOL_MONITOR) } }
-        item(key = TOOL_HWTEST) { ToolRow(stringResource(R.string.hwtest_title)) { onOpen(TOOL_HWTEST) } }
-        item(key = TOOL_OVERLAY) { ToolRow(stringResource(R.string.overlay_title)) { onOpen(TOOL_OVERLAY) } }
-        item(key = TOOL_ELEVATED) { ToolRow(stringResource(R.string.elevated_title)) { onOpen(TOOL_ELEVATED) } }
-        item(key = TOOL_SETTINGS) { ToolRow(stringResource(R.string.settings_title)) { onOpen(TOOL_SETTINGS) } }
-        // Export needs the finished sections, so it appears once loading ends.
-        if (!loading) item(key = TOOL_EXPORT) { ToolRow(stringResource(R.string.export_title)) { onOpen(TOOL_EXPORT) } }
-        if (exposure.isNotEmpty()) {
-            item(key = "heading:exposure") { ListHeading(stringResource(R.string.exposure_heading)) }
-            items(exposure, key = { it.id }) { SectionRow(it, onOpen) }
-            item(key = "heading:sections") { ListHeading(stringResource(R.string.sections_heading)) }
-        }
-        items(sections, key = { it.id }) { SectionRow(it, onOpen) }
-        // Sections appear as their reads finish. Some, such as key attestation, take a few seconds.
-        if (loading) item { CircularProgressIndicator(Modifier.padding(16.dp).size(20.dp), strokeWidth = 2.dp) }
-        item {
-            Row(
-                Modifier.fillMaxWidth().clickable { onAmoled(!amoled) }.padding(horizontal = 16.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(stringResource(R.string.amoled), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                Switch(checked = amoled, onCheckedChange = onAmoled)
-            }
-        }
-    }
-}
-
-@Composable
-private fun ListHeading(text: String) {
-    Text(
-        text,
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 16.dp, top = 14.dp, end = 16.dp, bottom = 2.dp),
-    )
-}
-
-private const val TOOL_MONITOR = "tool.monitor"
-private const val TOOL_EXPORT = "tool.export"
-private const val TOOL_OVERLAY = "tool.overlay"
-private const val TOOL_HWTEST = "tool.hwtest"
-private const val TOOL_ELEVATED = "tool.elevated"
-private const val TOOL_SETTINGS = "tool.settings"
-
-@Composable
-private fun ToolRow(title: String, onOpen: () -> Unit) {
-    Text(
-        title,
-        Modifier.fillMaxWidth().clickable(onClick = onOpen).padding(horizontal = 16.dp, vertical = 12.dp),
-        style = MaterialTheme.typography.bodyLarge,
-    )
-    HorizontalDivider()
-}
-
-@Composable
-private fun SectionRow(section: Section, onOpen: (String) -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().clickable { onOpen(section.id) }.padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(section.title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-        Text(
-            section.fields.size.toString(),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
-    HorizontalDivider()
 }
 
 @Composable
@@ -322,6 +270,9 @@ private fun FieldRow(field: Field) {
             style = MaterialTheme.typography.bodyMedium,
             fontFamily = FontFamily.Monospace,
             color = if (field.value is FieldValue.Ok) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error,
+            // A long value, such as a list of 200 properties, is cut to a few lines until the row is tapped.
+            maxLines = if (expanded) Int.MAX_VALUE else 4,
+            overflow = TextOverflow.Ellipsis,
         )
         // Special access is switched on in system settings, not through a permission dialog.
         specialAccessAction(field)?.let { action ->
