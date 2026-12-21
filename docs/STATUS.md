@@ -70,6 +70,14 @@ Things seen and left alone:
 - A value the system returns as null shows as "Unavailable: null", for example the SIM rows with no SIM.
 - `MediaDrm.getMaxSecurityLevel()` shows as 6. It is a constant to pass to `openSession`, not the phone's level, as the code comment says. The label could say so.
 
+## The home pages
+
+The flat list of every tool and section was replaced by four pages behind a bottom bar: a dashboard, Device, Privacy and Tools. `model/Menu.kt` files each section under a subject area, and a section it does not know goes on the Tools page, so a new one is never lost. The dashboard (`ui/Dashboard.kt`) uses the monitor's `Sampler` directly, once a second while the page is on screen, with no service and no notification.
+
+Checked on the Android 16 emulator only, in light and dark: all four pages, a section opened from a card, the search, a tool, and Back through each. The phone was not attached. The emulator reports 1 and 2 kHz as its core clocks, which the dashboard takes as no reading, so the CPU graph and the per-core cells have not been seen with real values.
+
+Not done: inside a long section the groups are still headed by raw id prefixes such as `gpu.gl`.
+
 ## What was never checked
 
 - Android 17.
