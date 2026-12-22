@@ -12,7 +12,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
-/** Wallpaper colours on Android 12 and later, the stock Material 3 palette before that. */
+/** Wallpaper colours on Android 12 and later. Before that, a palette built on the launcher icon's green. */
+private val Green = Color(0xFF7CF29A)
+private val OlderDark = darkColorScheme(
+    primary = Green, onPrimary = Color(0xFF003918), primaryContainer = Color(0xFF00522A), onPrimaryContainer = Color(0xFF98F7B3),
+    secondaryContainer = Color(0xFF24402E), onSecondaryContainer = Color(0xFFC8EFD0),
+)
+private val OlderLight = lightColorScheme(
+    primary = Color(0xFF006D36), onPrimary = Color.White, primaryContainer = Color(0xFF98F7B3), onPrimaryContainer = Color(0xFF00210C),
+    secondaryContainer = Color(0xFFD3E8D6), onSecondaryContainer = Color(0xFF0E1F13),
+)
+
 @Composable
 fun TattleTheme(amoled: Boolean, content: @Composable () -> Unit) {
     val dark = isSystemInDarkTheme()
@@ -21,8 +31,8 @@ fun TattleTheme(amoled: Boolean, content: @Composable () -> Unit) {
     var scheme = when {
         dynamic && dark -> dynamicDarkColorScheme(context)
         dynamic -> dynamicLightColorScheme(context)
-        dark -> darkColorScheme()
-        else -> lightColorScheme()
+        dark -> OlderDark
+        else -> OlderLight
     }
     if (dark && amoled) {
         scheme = scheme.copy(
