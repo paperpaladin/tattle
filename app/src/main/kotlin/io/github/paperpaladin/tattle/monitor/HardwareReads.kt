@@ -76,9 +76,13 @@ internal class HardwareReads(private val app: Context) {
     }
     private val zoneNames = HashMap<Int, String>()
 
+    // A zone the system refuses stays refused, and every further try is one more denial in the system log.
+    private val refusedZones = HashSet<Int>()
+    private var zoneRefusal: Exception? = null
+
     fun zones(log: ReadLog): List<ZoneTemp> = log.read(SampleKey.ZONES) {
         var firstFailure: Exception? = null
-        val out = zoneIndexes.mapNotNull { n ->
+        val out = zoneIndexes.filter { it !in refusedZones }.mapNotNull { n ->
             try {
                 val dir = "/sys/class/thermal/thermal_zone$n"
                 val name = zoneNames[n] ?: (runCatching { File("$dir/type").readText().trim() }.getOrNull().orEmpty()
@@ -86,11 +90,15 @@ internal class HardwareReads(private val app: Context) {
                 val text = File("$dir/temp").readText()
                 ZoneTemp(name, BatteryLogic.thermalZoneCelsius(text) ?: throw Unreadable(s(R.string.monitor_reason_parse)))
             } catch (e: Exception) {
+                if (e.message?.contains("EACCES") == true) {
+                    refusedZones += n
+                    if (zoneRefusal == null) zoneRefusal = e
+                }
                 if (firstFailure == null) firstFailure = e
                 null
             }
         }
-        if (out.isEmpty()) throw firstFailure ?: Unreadable(s(R.string.monitor_reason_no_path))
+        if (out.isEmpty()) throw firstFailure ?: zoneRefusal ?: Unreadable(s(R.string.monitor_reason_no_path))
         out
     }.orEmpty()
 
