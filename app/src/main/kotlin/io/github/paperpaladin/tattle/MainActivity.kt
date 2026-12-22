@@ -23,6 +23,7 @@ import io.github.paperpaladin.tattle.ui.TattleApp
 import io.github.paperpaladin.tattle.ui.TattleTheme
 import io.github.paperpaladin.tattle.widget.WidgetRefresh
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.job
 import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
@@ -40,7 +41,10 @@ class MainActivity : ComponentActivity() {
                 val first = reload == 0
                 // The first load shows sections as they arrive. A reload keeps the old rows until the new ones are ready.
                 val fresh = withContext(Dispatchers.Default) {
-                    loadSections(applicationContext) { if (first) sections = sections + it }
+                    // A reload cancels this, but the reads already under way run to their end. Once cancelled
+                    // they must add nothing: a section listed twice is a duplicate key, which stops the list.
+                    val job = coroutineContext.job
+                    loadSections(applicationContext) { if (first && job.isActive) sections = sections + it }
                 }
                 sections = fresh
                 loading = false
