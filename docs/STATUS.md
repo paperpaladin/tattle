@@ -78,6 +78,12 @@ Checked on the Android 16 emulator in light and dark, and the dashboard and the 
 
 Inside a long section the groups are cards headed by names from `groupTitle` in `model/Menu.kt`, such as "Vulkan · dev0" for `gpu.vk.dev0`. A prefix it does not know is shown as it is, with underscores as spaces.
 
+## Random-input runs
+
+`adb shell monkey` was run against the app on the Android 8 and Android 16 emulators: 20,000 events on the first and 16,000 on the second, with rotations, and no crash on either. The Android 16 run showed that every rotation read all the sections again, 35 times in the part of the log that was kept. The activity now handles rotation, theme and size changes itself, and a rotation or a switch between light and dark was then seen to leave the load count at one and the open section open.
+
+Reading the new home code found five more faults, all fixed and each then seen working on the Android 16 emulator: a search inside a section searched every section; a card tapped with the search open and empty left Back needing two presses; the back arrow left a section's search text behind; the dashboard's charging state was read once and went stale; and the dashboard's reading loop had nothing to catch a failure.
+
 ## What was never checked
 
 - Android 17.
