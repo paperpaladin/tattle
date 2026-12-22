@@ -78,6 +78,10 @@ Checked on the Android 16 emulator in light and dark, and the dashboard and the 
 
 Inside a long section the groups are cards headed by names from `groupTitle` in `model/Menu.kt`, such as "Vulkan · dev0" for `gpu.vk.dev0`. A prefix it does not know is shown as it is, with underscores as spaces.
 
+On 2026-12-22 the bottom bar gave way to six tabs under the title: Dashboard, Hardware, System, Network, Privacy and Tools. The choice came from mock-ups kept outside the repository in `/home/x/tattle-ui-mocks`. The phone's name card moved from the dashboard to the System tab. Without wallpaper colours (before Android 12) the app now uses a palette built on the icon's green.
+
+The Hardware tab opens with a drawing of a phone whose six labels open their sections (`ui/Diagram.kt`). It cannot be a picture of each model: no phone tells an app where its parts are. So the outline takes the screen's proportions, the dot sits where the system reports the camera cut-out, the figures beside the labels are read from the phone, and the chip and battery are drawn where there is room, which a line under the drawing says. A tablet or an opened fold is drawn as an upright phone. Seen on the Android 16 emulator in portrait and landscape; not on a real phone, and not on a screen with no cut-out or with two.
+
 ## Random-input runs
 
 `adb shell monkey` was run against the app on the Android 8 and Android 16 emulators: 20,000 events on the first and 16,000 on the second, with rotations, and no crash on either. The Android 16 run showed that every rotation read all the sections again, 35 times in the part of the log that was kept. The activity now handles rotation, theme and size changes itself, and a rotation or a switch between light and dark was then seen to leave the load count at one and the open section open.

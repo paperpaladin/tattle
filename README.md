@@ -20,7 +20,7 @@ In development. Everything below is built. How far each part has been checked is
 - Tools: live monitors with a task panel, hardware tests, a floating overlay, export, and optional Shizuku or root access
 - Two home-screen widgets
 
-The app opens on a dashboard: the phone's name, then live cards for the processor, battery, memory, storage and network, read once a second while the page is on screen. A bar along the bottom leads to three more pages: Device, with a card for each subject; Privacy, with the exposure view; and Tools.
+The app opens on a dashboard: live cards for the processor, battery, memory, storage and network, read once a second while the page is on screen. Tabs under the title lead to five more pages: Hardware, which opens with a labelled drawing of the phone; System; Network; Privacy, with the exposure view; and Tools.
 
 What has been checked, all on emulators for Android 8, 10, 12, 13 and 16:
 
