@@ -1,0 +1,33 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.paperpaladin.tattle.ui
+
+import androidx.compose.ui.geometry.Offset
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class DiagramTest {
+    @Test fun `a centred punch hole lands in the middle near the top`() {
+        val s = screenShape(1080, 2400, 540f, 60f)
+        assertEquals(0.45f, s.aspect, 0.001f)
+        assertEquals(Offset(0.5f, 0.025f), s.cutout)
+    }
+
+    @Test fun `a corner cut-out keeps its side`() = assertEquals(0.1f, screenShape(1440, 2960, 144f, 70f).cutout!!.x, 0.001f)
+
+    @Test fun `a phone on its side is drawn upright with the cut-out back at the top`() {
+        // A top-left punch hole, as each sideways rotation reports it.
+        for (s in listOf(screenShape(2340, 1080, 60f, 1000f, 1), screenShape(2340, 1080, 2280f, 80f, 3))) {
+            assertEquals(1080f / 2340, s.aspect, 0.001f)
+            assertEquals(80f / 1080, s.cutout!!.x, 0.001f)
+            assertEquals(60f / 2340, s.cutout!!.y, 0.001f)
+        }
+        assertEquals(Offset(0.5f, 0.025f), screenShape(1080, 2400, 540f, 2340f, 2).cutout)
+    }
+
+    @Test fun `no cut-out and no screen size still give a phone`() {
+        assertNull(screenShape(1080, 1920, null, null).cutout)
+        assertEquals(0.46f, screenShape(0, 0, 5f, 5f).aspect, 0.001f)
+        assertNull(screenShape(0, 0, 5f, 5f).cutout)
+    }
+}

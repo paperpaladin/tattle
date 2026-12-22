@@ -1,0 +1,184 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.paperpaladin.tattle.ui
+
+import android.app.ActivityManager
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.hardware.camera2.CameraManager
+import android.os.BatteryManager
+import android.os.Build
+import android.util.DisplayMetrics
+import android.view.Display
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import io.github.paperpaladin.tattle.R
+import java.util.Locale
+
+/** What the drawing takes from this phone: the screen's width over its height, and where the camera cut-out sits (0 to 1 each way). */
+internal data class ScreenShape(val aspect: Float, val cutout: Offset?)
+
+/**
+ * Pure, so it can be tested: the screen's shape and a cut-out's centre as a share of the screen, both
+ * turned back to the way the phone is normally held. [rotation] is Surface.ROTATION_*: 0, 1 (90°),
+ * 2 (180°) or 3 (270°), and the sizes and the centre are as reported in that rotation. Zero sizes give a plain phone.
+ */
+internal fun screenShape(widthPx: Int, heightPx: Int, cutoutCentreX: Float?, cutoutCentreY: Float?, rotation: Int = 0): ScreenShape {
+    if (widthPx <= 0 || heightPx <= 0) return ScreenShape(0.46f, null)
+    val turned = rotation == 1 || rotation == 3
+    val w = if (turned) heightPx else widthPx
+    val h = if (turned) widthPx else heightPx
+    val cutout = if (cutoutCentreX == null || cutoutCentreY == null) null else {
+        val (x, y) = when (rotation) {
+            1 -> heightPx - cutoutCentreY to cutoutCentreX
+            2 -> widthPx - cutoutCentreX to heightPx - cutoutCentreY
+            3 -> cutoutCentreY to widthPx - cutoutCentreX
+            else -> cutoutCentreX to cutoutCentreY
+        }
+        Offset((x / w).coerceIn(0f, 1f), (y / h).coerceIn(0f, 1f))
+    }
+    return ScreenShape(w.toFloat() / h, cutout)
+}
+
+@Suppress("DEPRECATION") // getRealMetrics is the one call that gives the whole screen on every version from 26.
+private fun shapeOf(display: Display?): ScreenShape {
+    if (display == null) return screenShape(0, 0, null, null)
+    val m = DisplayMetrics().also(display::getRealMetrics)
+    val rect = if (Build.VERSION.SDK_INT >= 29) display.cutout?.boundingRects?.firstOrNull() else null
+    return screenShape(m.widthPixels, m.heightPixels, rect?.exactCenterX(), rect?.exactCenterY(), display.rotation)
+}
+
+private class Facts(val display: String, val chip: String, val memory: String, val battery: String, val cameras: Int)
+
+@Suppress("DEPRECATION")
+private fun facts(context: Context, display: Display?): Facts {
+    val m = DisplayMetrics().also { display?.getRealMetrics(it) }
+    val screen = if (display == null) "" else String.format(Locale.ROOT, "%d × %d\n%.0f Hz", m.widthPixels, m.heightPixels, display.refreshRate)
+    val soc = (if (Build.VERSION.SDK_INT >= 31) Build.SOC_MODEL else null)?.takeIf { it.isNotBlank() && it != Build.UNKNOWN } ?: Build.HARDWARE
+    val ram = ActivityManager.MemoryInfo().also { context.getSystemService(ActivityManager::class.java)?.getMemoryInfo(it) }.totalMem
+    val charge = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))?.let {
+        val level = it.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
+        val scale = it.getIntExtra(BatteryManager.EXTRA_SCALE, -1)
+        if (level >= 0 && scale > 0) "${level * 100 / scale}%" else null
+    }.orEmpty()
+    val cameras = try { context.getSystemService(CameraManager::class.java)?.cameraIdList?.size ?: 0 } catch (e: Exception) { 0 }
+    return Facts(screen, soc, String.format(Locale.ROOT, "%.1f GiB", ram / 1073741824.0), charge, cameras)
+}
+
+/**
+ * A drawing of a phone with six parts labelled; a label opens its section. The outline has this
+ * screen's proportions and the dot is where the system says the camera cut-out is. The chip and the
+ * battery are drawn where there is room: no phone tells an app where its parts are.
+ */
+@Composable
+internal fun PhoneDiagram(onOpen: (String) -> Unit) {
+    val context = LocalContext.current
+    val display = LocalView.current.display
+    val shape = remember(display?.rotation) { shapeOf(display) }
+    val f = remember(display?.rotation) { facts(context, display) }
+    val line = MaterialTheme.colorScheme.primary
+    val lead = MaterialTheme.colorScheme.outline
+    Column(Modifier.padding(bottom = 12.dp)) {
+        Row(Modifier.fillMaxWidth().height(232.dp)) {
+            Labels(
+                Alignment.End,
+                listOf(
+                    Triple("display", stringResource(R.string.diagram_display), f.display),
+                    Triple("memory", stringResource(R.string.diagram_memory), f.memory),
+                    Triple("network", stringResource(R.string.diagram_radios), stringResource(R.string.diagram_radios_sub)),
+                ),
+                Modifier.weight(1f), onOpen,
+            )
+            Canvas(Modifier.width(132.dp).fillMaxHeight()) {
+                val w = size.width
+                val h = size.height
+                val ph = h * 0.92f
+                // ponytail: a tablet or an opened fold is drawn as an upright phone, narrowed to leave room for the
+                // labels' lines. A wide drawing would need its own layout; add one when a tablet user asks.
+                val pw = (ph * shape.aspect).coerceIn(ph * 0.38f, w - 36.dp.toPx())
+                val left = (w - pw) / 2
+                val top = (h - ph) / 2
+                val thin = Stroke(1.5.dp.toPx())
+                drawRoundRect(line, Offset(left, top), Size(pw, ph), CornerRadius(14.dp.toPx()), style = Stroke(2.dp.toPx()))
+                val dot = Offset(left + pw * (shape.cutout?.x ?: 0.5f), (top + ph * (shape.cutout?.y ?: 0f)).coerceAtLeast(top + 9.dp.toPx()))
+                drawCircle(line, 3.5.dp.toPx(), dot)
+                val chip = Size(pw * 0.6f, pw * 0.4f)
+                drawRoundRect(line, Offset((w - chip.width) / 2, (h - chip.height) / 2), chip, CornerRadius(4.dp.toPx()), style = thin)
+                val cell = Size(pw * 0.5f, ph * 0.14f)
+                drawRoundRect(
+                    line, Offset((w - cell.width) / 2, h * 5 / 6 - cell.height / 2), cell, CornerRadius(4.dp.toPx()),
+                    style = Stroke(1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 3.dp.toPx()))),
+                )
+                fun lead(from: Offset, to: Offset) = drawLine(lead, from, to, 1.dp.toPx())
+                // The labels sit at a sixth, a half and five sixths of the height, on each side.
+                lead(Offset(dot.x, dot.y + 3.5.dp.toPx()), Offset(dot.x, h / 6)); lead(Offset(dot.x, h / 6), Offset(w, h / 6))
+                lead(Offset((w + chip.width) / 2, h / 2), Offset(w, h / 2))
+                lead(Offset((w + cell.width) / 2, h * 5 / 6), Offset(w, h * 5 / 6))
+                lead(Offset(left, h / 6), Offset(0f, h / 6))
+                lead(Offset((w - chip.width) / 2, h / 2), Offset(0f, h / 2))
+                lead(Offset(left, h * 5 / 6), Offset(0f, h * 5 / 6))
+            }
+            Labels(
+                Alignment.Start,
+                listOf(
+                    Triple("camera", stringResource(R.string.diagram_camera), if (f.cameras > 0) pluralStringResource(R.plurals.diagram_cameras, f.cameras, f.cameras) else ""),
+                    Triple("cpu", stringResource(R.string.diagram_chip), f.chip),
+                    Triple("battery", stringResource(R.string.diagram_battery), f.battery),
+                ),
+                Modifier.weight(1f), onOpen,
+            )
+        }
+        Text(
+            stringResource(R.string.diagram_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+        )
+    }
+}
+
+@Composable
+private fun Labels(side: Alignment.Horizontal, items: List<Triple<String, String, String>>, modifier: Modifier, onOpen: (String) -> Unit) {
+    Column(modifier.fillMaxHeight(), verticalArrangement = Arrangement.SpaceAround, horizontalAlignment = side) {
+        items.forEach { (id, title, sub) ->
+            Column(
+                Modifier.clip(RoundedCornerShape(12.dp)).clickable { onOpen(id) }.padding(horizontal = 8.dp, vertical = 6.dp),
+                horizontalAlignment = side,
+            ) {
+                Text(title, style = MaterialTheme.typography.labelLarge)
+                Text(sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    textAlign = if (side == Alignment.End) TextAlign.End else TextAlign.Start,
+                )
+            }
+        }
+    }
+}
