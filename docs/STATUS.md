@@ -125,7 +125,7 @@ To check on a Pixel with GrapheneOS, starting with `scripts/device-check.sh`:
 
 - Run everything on a Pixel with GrapheneOS, and on Android 17.
 - Judge the hardware tests by eye and ear.
-- A release signing key, then a signed release and the F-Droid metadata file. The repository has no public URL yet, which that file needs.
+- A release signing key, which the owner makes and keeps (the command is in `scripts/sign-release.sh`, which then signs a release with it), its fingerprint in the README, then a signed release and the F-Droid metadata file. The repository has no public URL yet, which that file needs.
 - Foldable posture needs `androidx.window` and an Activity context.
 - A clipboard "read on tap" button. The provider deliberately reads only clipboard metadata.
 - The visibility toggle in the Apps section, showing what an app without `QUERY_ALL_PACKAGES` would see. It needs a second build without the permission.
