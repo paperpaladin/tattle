@@ -39,7 +39,6 @@ import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.monitor.LineGraph
 import io.github.paperpaladin.tattle.monitor.MonitorLogic
 import io.github.paperpaladin.tattle.monitor.Sample
-import io.github.paperpaladin.tattle.monitor.SampleKey
 import io.github.paperpaladin.tattle.monitor.Sampler
 import io.github.paperpaladin.tattle.widget.SmallData
 import io.github.paperpaladin.tattle.widget.WidgetReads
@@ -163,7 +162,8 @@ private fun CpuCard(samples: List<Sample>, now: Sample?, onClick: () -> Unit) {
             Small(stringResource(R.string.dash_waiting))
         } else if (current == null) {
             Big(stringResource(R.string.dash_cpu_cores, now.coreKhz.size))
-            Small(now.reasons[SampleKey.CORES] ?: stringResource(R.string.dash_cpu_no_clock))
+            // The exception behind a missing clock is in the CPU section and the live monitors, not on the first page.
+            Small(stringResource(R.string.dash_cpu_no_clock))
         } else {
             val text = stringResource(R.string.dash_cpu_clock, now.coreKhz.size)
             Big("${(current * 100).toInt()}%")

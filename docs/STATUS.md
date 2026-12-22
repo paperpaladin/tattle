@@ -74,9 +74,9 @@ Things seen and left alone:
 
 The flat list of every tool and section was replaced by four pages behind a bottom bar: a dashboard, Device, Privacy and Tools. `model/Menu.kt` files each section under a subject area, and a section it does not know goes on the Tools page, so a new one is never lost. The dashboard (`ui/Dashboard.kt`) uses the monitor's `Sampler` directly, once a second while the page is on screen, with no service and no notification.
 
-Checked on the Android 16 emulator only, in light and dark: all four pages, a section opened from a card, the search, a tool, and Back through each. The phone was not attached. The emulator reports 1 and 2 kHz as its core clocks, which the dashboard takes as no reading, so the CPU graph and the per-core cells have not been seen with real values.
+Checked on the Android 16 emulator in light and dark, and the dashboard and the pages on the Android 10 emulator: all four pages, a section opened from a card, the search, a tool, and Back through each. The phone was not attached. The emulator reports 1 and 2 kHz as its core clocks, which the dashboard takes as no reading, so the CPU graph and the per-core cells have not been seen with real values.
 
-Not done: inside a long section the groups are still headed by raw id prefixes such as `gpu.gl`.
+Inside a long section the groups are cards headed by names from `groupTitle` in `model/Menu.kt`, such as "Vulkan · dev0" for `gpu.vk.dev0`. A prefix it does not know is shown as it is, with underscores as spaces.
 
 ## What was never checked
 
