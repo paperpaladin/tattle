@@ -135,7 +135,7 @@ internal fun HomePage(
 
 // Sections appear as their reads finish. Some, such as key attestation, take a few seconds.
 @Composable
-private fun Loading() = CircularProgressIndicator(Modifier.padding(16.dp).size(20.dp), strokeWidth = 2.dp)
+internal fun Loading() = CircularProgressIndicator(Modifier.padding(16.dp).size(20.dp), strokeWidth = 2.dp)
 
 @Composable
 internal fun Heading(text: String) {

@@ -167,7 +167,9 @@ fun TattleApp(
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
                 tool == TOOL_MONITOR -> MonitorScreen()
-                tool == TOOL_EXPORT -> ExportScreen(sections)
+                // After the app was killed in the background it comes back here while the sections are still
+                // being read. An export made then would be a partial report that looks complete.
+                tool == TOOL_EXPORT -> if (loading) Loading() else ExportScreen(sections)
                 tool == TOOL_OVERLAY -> OverlayControls()
                 tool == TOOL_HWTEST -> HardwareTestsScreen()
                 tool == TOOL_ELEVATED -> ElevatedControls()
