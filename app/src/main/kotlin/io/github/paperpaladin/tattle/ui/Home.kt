@@ -67,7 +67,8 @@ internal fun HomeBar(page: Int, onPage: (Int) -> Unit) {
                 selected = page == index,
                 onClick = { onPage(index) },
                 icon = { Icon(painterResource(icon), contentDescription = null) },
-                label = { Text(stringResource(label)) },
+                // One line at any font size: a label that wraps pushes the bar taller and breaks mid-word.
+                label = { Text(stringResource(label), maxLines = 1, softWrap = false) },
             )
         }
     }
@@ -197,7 +198,7 @@ internal fun WideCard(icon: Int, title: String, subtitle: String, onClick: () ->
                     subtitle,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
+                    maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
