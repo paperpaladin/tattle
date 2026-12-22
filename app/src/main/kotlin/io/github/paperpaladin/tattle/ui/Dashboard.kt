@@ -2,6 +2,7 @@
 package io.github.paperpaladin.tattle.ui
 
 import android.os.Build
+import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -42,6 +43,7 @@ import io.github.paperpaladin.tattle.monitor.Sample
 import io.github.paperpaladin.tattle.monitor.Sampler
 import io.github.paperpaladin.tattle.widget.SmallData
 import io.github.paperpaladin.tattle.widget.WidgetReads
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -65,10 +67,19 @@ internal fun Dashboard(onOpen: (String) -> Unit) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             withContext(Dispatchers.Default) {
                 val sampler = Sampler(context)
-                // Storage does not move by the second: it is read when the page appears.
-                slow = WidgetReads.small(context)
+                var tick = 0
                 while (true) {
-                    samples = (samples + sampler.sample()).takeLast(WINDOW)
+                    // Storage and the charging state do not move by the second: they are read every tenth time.
+                    if (tick++ % 10 == 0) slow = WidgetReads.small(context)
+                    // Each read inside catches its own failure. This is for one that does not, on a phone not yet seen:
+                    // the page then keeps its last readings and does not take the app down.
+                    try {
+                        samples = (samples + sampler.sample()).takeLast(WINDOW)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        Log.w("Tattle", "dashboard sample failed", e)
+                    }
                     delay(1000)
                 }
             }

@@ -111,7 +111,10 @@ fun TattleApp(
             Column(Modifier.statusBarsPadding().padding(horizontal = 12.dp, vertical = 4.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (!home) {
-                        IconButton(onClick = { openId = null }) { Icon(painterResource(R.drawable.ic_arrow_back), stringResource(R.string.back)) }
+                        // Leaving a section ends a search made inside it.
+                        IconButton(onClick = { openId = null; searching = false; query = "" }) {
+                            Icon(painterResource(R.drawable.ic_arrow_back), stringResource(R.string.back))
+                        }
                     }
                     Text(
                         open?.title ?: stringResource(
@@ -169,9 +172,14 @@ fun TattleApp(
                 tool == TOOL_HWTEST -> HardwareTestsScreen()
                 tool == TOOL_ELEVATED -> ElevatedControls()
                 tool == TOOL_SETTINGS -> AppSettingsScreen()
-                query.isNotBlank() -> FieldList(search(sections, query), showHeaders = true)
+                // Inside a section the search stays in it. From a home page it covers every section.
+                query.isNotBlank() -> FieldList(search(if (open != null) listOf(open) else sections, query), showHeaders = open == null)
                 open != null -> GroupedFieldList(open)
-                else -> HomePage(page, exposure, sections, loading, amoled, onAmoled) { openId = it }
+                else -> HomePage(page, exposure, sections, loading, amoled, onAmoled) {
+                    // A card tapped while the search field is open and empty: the search is over.
+                    searching = false
+                    openId = it
+                }
             }
         }
     }

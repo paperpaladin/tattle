@@ -89,7 +89,6 @@ fun MonitorScreen() {
     LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         item {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                Text(stringResource(R.string.monitor_title), style = MaterialTheme.typography.titleLarge)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.monitor_window), style = MaterialTheme.typography.labelLarge)
                     for (seconds in WINDOWS) {
