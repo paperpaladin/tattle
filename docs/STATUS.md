@@ -84,6 +84,10 @@ Inside a long section the groups are cards headed by names from `groupTitle` in 
 
 Reading the new home code found five more faults, all fixed and each then seen working on the Android 16 emulator: a search inside a section searched every section; a card tapped with the search open and empty left Back needing two presses; the back arrow left a section's search text behind; the dashboard's charging state was read once and went stale; and the dashboard's reading loop had nothing to catch a failure.
 
+A second pass on 2026-12-22 looked at a small screen with the font at 150 % and 200 %, at the app being killed in the background and opened again, and at a refresh pressed during the first load. It found and fixed four more faults: the first bar label ("Dashboard", now "Home") broke in the middle of the word; a thermal zone the system refuses was tried again every second, each try adding a denial to the system log; the export screen could be reached while the sections were still loading after a restore, and would then write a partial report; and a first load cancelled by a refresh could go on adding sections. After a background kill the app comes back to the section or tool that was open.
+
+Two things looked like faults and were not. The count on "Device and build" changes between launches because Android's own running system properties come and go. A battery power of thousands of watts came from the random-input run changing the app's battery unit setting.
+
 ## What was never checked
 
 - Android 17.
