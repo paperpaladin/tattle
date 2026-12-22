@@ -87,10 +87,9 @@ internal fun Dashboard(onOpen: (String) -> Unit) {
     }
     val now = samples.lastOrNull()
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 16.dp, top = 4.dp, end = 16.dp, bottom = 16.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        WideCardHeader(onOpen)
         CpuCard(samples, now) { onOpen("cpu") }
         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             BatteryCard(now, slow, Modifier.weight(1f).fillMaxHeight()) { onOpen("battery") }
@@ -105,9 +104,9 @@ internal fun Dashboard(onOpen: (String) -> Unit) {
 }
 
 @Composable
-private fun WideCardHeader(onOpen: (String) -> Unit) {
+internal fun DeviceHeader(onOpen: (String) -> Unit) {
     val name = remember { listOf(Build.MANUFACTURER, Build.MODEL).joinToString(" ") { it.replaceFirstChar(Char::uppercase) } }
-    Surface(onClick = { onOpen("device") }, shape = CardShape, color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.fillMaxWidth()) {
+    Surface(onClick = { onOpen("device") }, shape = CardShape, color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(painterResource(R.drawable.ic_smartphone), null, Modifier.size(32.dp), tint = MaterialTheme.colorScheme.onPrimaryContainer)
             Column(Modifier.padding(start = 16.dp)) {

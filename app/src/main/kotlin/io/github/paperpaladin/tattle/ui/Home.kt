@@ -23,14 +23,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
+import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -49,32 +50,26 @@ internal const val TOOL_ELEVATED = "tool.elevated"
 internal const val TOOL_SETTINGS = "tool.settings"
 
 internal val CardShape = RoundedCornerShape(20.dp)
-private val PagePadding = PaddingValues(start = 16.dp, top = 4.dp, end = 16.dp, bottom = 16.dp)
+private val PagePadding = PaddingValues(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 16.dp)
 
-private val PAGES = listOf(
-    R.string.nav_dashboard to R.drawable.ic_dashboard,
-    R.string.nav_device to R.drawable.ic_smartphone,
-    R.string.nav_privacy to R.drawable.ic_shield,
-    R.string.nav_tools to R.drawable.ic_handyman,
-)
+private val TABS = listOf(R.string.tab_dashboard, R.string.tab_hardware, R.string.tab_system, R.string.tab_network, R.string.tab_privacy, R.string.tab_tools)
 
-/** The bar along the bottom that switches between the four home pages. */
+/** The row of tabs under the title that switches between the home pages. It scrolls sideways when they do not all fit. */
 @Composable
-internal fun HomeBar(page: Int, onPage: (Int) -> Unit) {
-    NavigationBar {
-        PAGES.forEachIndexed { index, (label, icon) ->
-            NavigationBarItem(
+internal fun HomeTabs(page: Int, onPage: (Int) -> Unit) {
+    ScrollableTabRow(selectedTabIndex = page, edgePadding = 0.dp, containerColor = Color.Transparent) {
+        TABS.forEachIndexed { index, label ->
+            Tab(
                 selected = page == index,
                 onClick = { onPage(index) },
-                icon = { Icon(painterResource(icon), contentDescription = null) },
-                // One line at any font size: a label that wraps pushes the bar taller and breaks mid-word.
-                label = { Text(stringResource(label), maxLines = 1, softWrap = false) },
+                unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                text = { Text(stringResource(label), maxLines = 1, softWrap = false) },
             )
         }
     }
 }
 
-/** One of the four home pages. [onOpen] takes a section id or a tool id. */
+/** One of the home pages, by its tab. [onOpen] takes a section id or a tool id. */
 @Composable
 internal fun HomePage(
     page: Int,
@@ -89,12 +84,20 @@ internal fun HomePage(
     when (page) {
         0 -> Dashboard(onOpen)
         1 -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PagePadding) {
-            area(R.string.area_device, groups[Area.DEVICE], onOpen)
-            area(R.string.area_hardware, groups[Area.HARDWARE], onOpen)
-            area(R.string.area_connectivity, groups[Area.CONNECTIVITY], onOpen)
+            item { PhoneDiagram(onOpen) }
+            area(null, groups[Area.HARDWARE], onOpen)
             if (loading) item { Loading() }
         }
         2 -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PagePadding) {
+            item { DeviceHeader(onOpen) }
+            area(null, groups[Area.DEVICE], onOpen)
+            if (loading) item { Loading() }
+        }
+        3 -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PagePadding) {
+            area(null, groups[Area.CONNECTIVITY], onOpen)
+            if (loading) item { Loading() }
+        }
+        4 -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PagePadding) {
             item {
                 Text(
                     stringResource(R.string.privacy_intro),
@@ -147,10 +150,10 @@ internal fun Heading(text: String) {
     )
 }
 
-/** A heading and its sections as cards, two across. Nothing when the area has no section yet. */
-private fun LazyListScope.area(title: Int, sections: List<Section>?, onOpen: (String) -> Unit) {
+/** A heading, if one is given, and its sections as cards, two across. Nothing when the area has no section yet. */
+private fun LazyListScope.area(title: Int?, sections: List<Section>?, onOpen: (String) -> Unit) {
     if (sections.isNullOrEmpty()) return
-    item(key = "area:$title") { Heading(stringResource(title)) }
+    if (title != null) item(key = "area:$title") { Heading(stringResource(title)) }
     items(sections.chunked(2), key = { it.first().id }) { pair ->
         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             pair.forEach { section ->

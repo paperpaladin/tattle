@@ -1,13 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
-    <string name="nav_dashboard">Home</string>
-    <string name="nav_device">Device</string>
-    <string name="nav_privacy">Privacy</string>
-    <string name="nav_tools">Tools</string>
-    <string name="area_device">Device and system</string>
-    <string name="area_hardware">Hardware</string>
-    <string name="area_connectivity">Connectivity</string>
+    <string name="tab_dashboard">Dashboard</string>
+    <string name="tab_hardware">Hardware</string>
+    <string name="tab_system">System</string>
+    <string name="tab_network">Network</string>
+    <string name="tab_privacy">Privacy</string>
+    <string name="tab_tools">Tools</string>
+    <string name="diagram_display">Display</string>
+    <string name="diagram_memory">Memory</string>
+    <string name="diagram_radios">Radios</string>
+    <string name="diagram_radios_sub">Wi-Fi, mobile,\nBluetooth</string>
+    <string name="diagram_camera">Camera</string>
+    <string name="diagram_chip">Chip</string>
+    <string name="diagram_battery">Battery</string>
+    <plurals name="diagram_cameras">
+        <item quantity="one">%1$d camera</item>
+        <item quantity="other">%1$d cameras</item>
+    </plurals>
+    <string name="diagram_note">A general drawing. The screen\'s shape and the camera cut-out are this phone\'s; the inside is not to scale.</string>
     <string name="area_privacy">What an app can read, by subject</string>
     <string name="area_advanced">Results from elevated access</string>
     <string name="menu_count">%1$d values</string>

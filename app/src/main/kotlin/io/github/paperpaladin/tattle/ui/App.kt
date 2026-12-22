@@ -160,9 +160,9 @@ fun TattleApp(
                         modifier = Modifier.fillMaxWidth().focusRequester(focus),
                     )
                 }
+                if (home && !searching) HomeTabs(page) { page = it }
             }
         },
-        bottomBar = { if (home && !searching) HomeBar(page) { page = it } },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
