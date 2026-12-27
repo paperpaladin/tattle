@@ -91,7 +91,7 @@ fun shizukuBlocker(state: ShizukuState): String? = when {
 private object ShizukuConnection {
     private val lock = Any()
     @Volatile private var service: IElevatedService? = null
-    private var connection: android.content.ServiceConnection? = null
+    @Volatile private var connection: android.content.ServiceConnection? = null
     private var args: Shizuku.UserServiceArgs? = null
 
     fun alive(): IElevatedService? = service?.takeIf { it.asBinder().isBinderAlive }
@@ -104,11 +104,14 @@ private object ShizukuConnection {
             val latch = CountDownLatch(1)
             val newConnection = object : android.content.ServiceConnection {
                 override fun onServiceConnected(name: ComponentName, binder: IBinder?) {
+                    // A late call from a connection already dropped after its timeout must not replace the live one.
+                    if (connection !== this) return
                     service = if (binder != null && binder.pingBinder()) IElevatedService.Stub.asInterface(binder) else null
                     latch.countDown()
                 }
 
                 override fun onServiceDisconnected(name: ComponentName) {
+                    if (connection !== this) return
                     service = null // Shizuku or its service died; the next command binds again
                 }
             }
@@ -158,12 +161,14 @@ internal fun runViaShizuku(context: Context, command: String, timeoutMs: Long): 
     shizukuBlocker(state)?.let { return ElevatedResult.failed(it) }
     var lastError: Throwable? = null
     // One retry: the first attempt may find a connection whose binder died since the last command.
-    repeat(2) {
+    // Only a connection failure is retried; any other error is about the command, and running it again would not help.
+    for (attempt in 0 until 2) {
         try {
             val service = ShizukuConnection.connect(context, 5000)
             return decodeServiceResult(service.run(command, timeoutMs))
         } catch (t: Throwable) {
             lastError = t
+            if (t !is android.os.RemoteException && t !is IllegalStateException) break
             ShizukuConnection.drop()
         }
     }
