@@ -3,6 +3,7 @@
 // library was built for. Keys: "arch", "feature.<name>" (0 or 1) and a few info values.
 // The library keeps each flag in a signed one-bit field, which reads as -1 when set, hence "!= 0".
 #include <jni.h>
+#include <pthread.h>
 #include <stdio.h>
 
 #include "cpu_features_macros.h"
@@ -19,6 +20,8 @@
 
 static char out[OUT_SIZE];
 static size_t used;
+// One call at a time: two sections loading at once would otherwise write into the same buffer.
+static pthread_mutex_t out_lock = PTHREAD_MUTEX_INITIALIZER;
 
 static void line(const char *prefix, const char *key, const char *value) {
     if (used >= OUT_SIZE) return;
@@ -35,6 +38,7 @@ static void number(const char *prefix, const char *key, int value) {
 JNIEXPORT jstring JNICALL
 Java_io_github_paperpaladin_tattle_providers_CpuNative_nativeFeatures(JNIEnv *env, jobject self) {
     (void)self;
+    pthread_mutex_lock(&out_lock);
     used = 0;
     out[0] = '\0';
 #if defined(CPU_FEATURES_ARCH_AARCH64)
@@ -73,5 +77,7 @@ Java_io_github_paperpaladin_tattle_providers_CpuNative_nativeFeatures(JNIEnv *en
 #else
     line("", "arch", "unsupported");
 #endif
-    return (*env)->NewStringUTF(env, out);
+    jstring result = (*env)->NewStringUTF(env, out);
+    pthread_mutex_unlock(&out_lock);
+    return result;
 }
