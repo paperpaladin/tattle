@@ -240,11 +240,13 @@ private suspend fun recordAndPlay(hold: MicHolder, device: AudioDeviceInfo): Int
         .setBufferSizeInBytes(minimum * 2)
         .build()
     hold.recorder = recorder
-    // setPreferredDevice is a request: it returns false when the route cannot be made.
-    check(recorder.setPreferredDevice(device)) { "setPreferredDevice returned false for ${audioDeviceTypeName(device.type)}" }
     val samples = ShortArray(rate * RECORD_MS / 1000)
     var read = 0
+    // Everything after the recorder exists is inside the try, so a refused route also releases it.
+    // Outside, the microphone stayed open, and the next device's recording dropped the only reference to it.
     try {
+        // setPreferredDevice is a request: it returns false when the route cannot be made.
+        check(recorder.setPreferredDevice(device)) { "setPreferredDevice returned false for ${audioDeviceTypeName(device.type)}" }
         recorder.startRecording()
         while (read < samples.size && !hold.closed) {
             val n = recorder.read(samples, read, samples.size - read)
