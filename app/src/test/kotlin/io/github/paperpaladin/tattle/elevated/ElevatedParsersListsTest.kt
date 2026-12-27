@@ -60,6 +60,17 @@ class ElevatedParsersListsTest {
     }
 
     @Test
+    fun thermalServiceTabIndentedWithASensorThatHasNoReading() {
+        // As Android prints it: tab-indented entries, and NaN for a sensor that reports nothing.
+        val text = "Thermal Status: 0\nCurrent temperatures from HAL:\n" +
+            "\tTemperature{mValue=NaN, mType=0, mName=cpu0, mStatus=0}\n" +
+            "\tTemperature{mValue=1.0E-5, mType=1, mName=gpu, mStatus=0}\n" +
+            "\tTemperature{mValue=31.2, mType=2, mName=battery, mStatus=0}\n" +
+            "Current cooling devices from HAL:\n"
+        assertEquals(listOf(Triple("gpu", 1.0E-5, 0), Triple("battery", 31.2, 0)), parseDumpsysThermal(text).temperatures)
+    }
+
+    @Test
     fun cpuInfoLoadAndTopFive() {
         val text = """
             Load: 4.52 / 4.10 / 3.87

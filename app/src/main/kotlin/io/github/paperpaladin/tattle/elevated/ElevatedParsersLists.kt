@@ -51,7 +51,8 @@ fun parseDumpsysBattery(text: String): List<Pair<String, String>> {
 /** The thermal status and each temperature from `dumpsys thermalservice`. */
 data class ThermalDump(val status: String?, val temperatures: List<Triple<String, Double, Int>>)
 
-private val temperatureEntry = Regex("""Temperature\{mValue=(-?[\d.]+), mType=(\d+), mName=([^,}]+), mStatus=(\d+)\}""")
+// The value is a Java float as text: "36.5", "1.0E-5", or "NaN" for a sensor with no reading.
+private val temperatureEntry = Regex("""Temperature\{mValue=(-?[\d.]+(?:E-?\d+)?|NaN), mType=(\d+), mName=([^,}]+), mStatus=(\d+)\}""")
 
 /**
  * "Thermal Status: 0" and, under "Current temperatures from HAL:", one line per sensor. Sensors are returned as
@@ -65,8 +66,10 @@ fun parseDumpsysThermal(text: String): ThermalDump {
         if (line.contains("Current temperatures from HAL")) { inHal = true; continue }
         if (!inHal) continue
         val m = temperatureEntry.find(line)
-        if (m != null) temps.add(Triple(m.groupValues[3], m.groupValues[1].toDouble(), m.groupValues[4].toInt()))
-        else if (line.isNotBlank() && !line.startsWith(" ")) break
+        // A sensor with no reading is left out. Android indents the entries with a tab, so any indented line
+        // belongs to the list; before, an unmatched one ended it and every sensor after it was lost.
+        if (m != null) m.groupValues[1].toDoubleOrNull()?.takeUnless { it.isNaN() }?.let { temps.add(Triple(m.groupValues[3], it, m.groupValues[4].toInt())) }
+        else if (line.isNotBlank() && !line[0].isWhitespace()) break
         else if (line.trim().endsWith(":") && temps.isNotEmpty()) break
     }
     return ThermalDump(status, temps)
