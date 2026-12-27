@@ -83,6 +83,11 @@ fun runProcess(argv: List<String>, timeoutMs: Long, capBytes: Int = OUTPUT_CAP_B
         // A killed command can leave a grandchild holding the pipe open, so the join is bounded.
         outThread.join(500)
         errThread.join(500)
+        if (!finished) {
+            // Closing the pipes ends a reader still blocked on that grandchild, so neither thread nor descriptor is left behind.
+            runCatching { process.inputStream.close() }
+            runCatching { process.errorStream.close() }
+        }
         val note = if (out.second) "\n[output cut at $capBytes bytes]" else ""
         if (!finished) {
             ElevatedResult(out.first + note, err.first, null, "timed out after $timeoutMs ms and was stopped", out.second)
