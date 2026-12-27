@@ -96,8 +96,9 @@ internal fun cameraLiveFields(context: Context, manager: CameraManager, ids: Lis
         }
         latch.await(CALLBACK_WAIT_MS, TimeUnit.MILLISECONDS)
     } finally {
-        if (registerTorch) manager.unregisterTorchCallback(torchCallback)
-        if (registerAvailability) manager.unregisterAvailabilityCallback(availabilityCallback)
+        // Each guarded, so a refusal cannot leave the thread running.
+        if (registerTorch) runCatching { manager.unregisterTorchCallback(torchCallback) }
+        if (registerAvailability) runCatching { manager.unregisterAvailabilityCallback(availabilityCallback) }
         thread.quitSafely()
     }
 
