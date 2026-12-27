@@ -7,6 +7,7 @@
     <string name="copy">Copy</string>
     <string name="share">Share</string>
     <string name="copied">Copied</string>
+    <string name="copy_too_large">This section is too large to copy. Share sends it as a file instead.</string>
     <string name="search_hint">Search every field</string>
     <string name="no_matches">No field matches.</string>
     <string name="amoled">Black background in dark mode</string>

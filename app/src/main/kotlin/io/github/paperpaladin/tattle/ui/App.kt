@@ -63,6 +63,13 @@ import androidx.compose.ui.unit.dp
 import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.elevated.ElevatedControls
 import io.github.paperpaladin.tattle.export.ExportScreen
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CancellationException
+import io.github.paperpaladin.tattle.export.offerShare
+import io.github.paperpaladin.tattle.export.prepareShare
 import io.github.paperpaladin.tattle.hwtest.HardwareTestsScreen
 import io.github.paperpaladin.tattle.model.Access
 import io.github.paperpaladin.tattle.model.Field
@@ -96,6 +103,7 @@ fun TattleApp(
     // A tool is a screen of its own, not a list of fields. Its id starts with "tool.".
     val tool = openId?.takeIf { it.startsWith("tool.") }
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val home = open == null && tool == null
     // Back closes the search, then the open section or tool, then returns to the dashboard.
     BackHandler(enabled = !home || searching || page != 0) {
@@ -142,10 +150,10 @@ fun TattleApp(
                         IconButton(onClick = onRefresh, enabled = !loading) { Icon(painterResource(R.drawable.ic_refresh), stringResource(R.string.refresh)) }
                     }
                     if (open != null) {
-                        IconButton(onClick = { copy(context, open.title, open.asText(resources), false) }) {
+                        IconButton(onClick = { copySection(context, open) }) {
                             Icon(painterResource(R.drawable.ic_content_copy), stringResource(R.string.copy))
                         }
-                        IconButton(onClick = { share(context, open) }) { Icon(painterResource(R.drawable.ic_ios_share), stringResource(R.string.share)) }
+                        IconButton(onClick = { scope.launch { share(context, open) } }) { Icon(painterResource(R.drawable.ic_ios_share), stringResource(R.string.share)) }
                     }
                 }
                 if (tool == null && searching) {
@@ -371,7 +379,13 @@ private fun copy(context: Context, label: String, text: String, sensitive: Boole
     val clip = ClipData.newPlainText(label, text)
     // Keeps identifiers out of the clipboard preview on Android 13 and later.
     if (sensitive) clip.description.extras = PersistableBundle().apply { putBoolean("android.content.extra.IS_SENSITIVE", true) }
-    context.getSystemService(ClipboardManager::class.java).setPrimaryClip(clip)
+    try {
+        context.getSystemService(ClipboardManager::class.java).setPrimaryClip(clip)
+    } catch (e: Exception) {
+        // A clipboard refused by the system, or text past Binder's limit: say so rather than crash.
+        Toast.makeText(context, e.toString(), Toast.LENGTH_LONG).show()
+        return
+    }
     // Android 13 and later show their own confirmation.
     if (Build.VERSION.SDK_INT < 33) Toast.makeText(context, R.string.copied, Toast.LENGTH_SHORT).show()
 }
@@ -394,9 +408,44 @@ private fun openSettings(context: Context, action: String) {
     }
 }
 
-private fun share(context: Context, section: Section) {
-    val send = Intent(Intent.ACTION_SEND).setType("text/plain")
-        .putExtra(Intent.EXTRA_SUBJECT, section.title)
-        .putExtra(Intent.EXTRA_TEXT, section.asText(context.resources))
-    context.startActivity(Intent.createChooser(send, null))
+/**
+ * Text handed to another app goes through Binder, which refuses about 1 MB (two bytes a character).
+ * The Apps section on a phone with many apps is past that, and the refusal crashed the app.
+ * Up to this many characters a section goes as text; past it, Share sends a file and Copy declines.
+ */
+private const val INLINE_TEXT_LIMIT = 100_000
+
+private fun copySection(context: Context, section: Section) {
+    val text = section.asText(context.resources)
+    if (text.length > INLINE_TEXT_LIMIT) {
+        Toast.makeText(context, R.string.copy_too_large, Toast.LENGTH_LONG).show()
+        return
+    }
+    copy(context, section.title, text, section.fields.any { it.sensitive })
+}
+
+private suspend fun share(context: Context, section: Section) {
+    val text = withContext(Dispatchers.Default) { section.asText(context.resources) }
+    val error = if (text.length > INLINE_TEXT_LIMIT) {
+        try {
+            val name = "tattle-" + section.id.replace(Regex("[^A-Za-z0-9]+"), "-") + ".txt"
+            val uri = withContext(Dispatchers.IO) { prepareShare(context, name, text) }
+            offerShare(context, uri, "text/plain", name)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            e.toString()
+        }
+    } else {
+        val send = Intent(Intent.ACTION_SEND).setType("text/plain")
+            .putExtra(Intent.EXTRA_SUBJECT, section.title)
+            .putExtra(Intent.EXTRA_TEXT, text)
+        try {
+            context.startActivity(Intent.createChooser(send, null))
+            null
+        } catch (e: Exception) {
+            e.toString()
+        }
+    }
+    if (error != null) Toast.makeText(context, error, Toast.LENGTH_LONG).show()
 }
