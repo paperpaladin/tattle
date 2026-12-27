@@ -12,6 +12,7 @@
 // Values never contain a newline. Tabs separate the parts of a multi-part value.
 #include <dlfcn.h>
 #include <jni.h>
+#include <pthread.h>
 #include <stdarg.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -27,6 +28,9 @@ typedef struct {
 } buf_t;
 
 static buf_t b;
+// One report at a time. A refresh can start a second read while an earlier one, abandoned after its
+// timeout or by a cancelled load, is still writing; two threads would realloc and free the same buffer.
+static pthread_mutex_t b_lock = PTHREAD_MUTEX_INITIALIZER;
 
 __attribute__((format(printf, 1, 2))) static void put(const char *fmt, ...) {
     va_list ap;
@@ -368,11 +372,13 @@ static void report(void) {
 JNIEXPORT jstring JNICALL
 Java_io_github_paperpaladin_tattle_providers_GpuVulkanNative_nativeReport(JNIEnv *env, jobject self) {
     (void)self;
+    pthread_mutex_lock(&b_lock);
     b.len = 0;
     report();
     jstring result = (*env)->NewStringUTF(env, b.p ? b.p : "status=unavailable\nmessage=no memory for the report\n");
     free(b.p);
     b.p = NULL;
     b.cap = 0;
+    pthread_mutex_unlock(&b_lock);
     return result;
 }
