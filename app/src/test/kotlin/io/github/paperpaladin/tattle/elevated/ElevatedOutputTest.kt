@@ -35,6 +35,8 @@ class ElevatedOutputTest {
     fun suRefusalIsRecognisedButAnOrdinaryFailureIsNot() {
         assertEquals("su refused: su: Permission denied", classifySuFailure(1, "su: Permission denied\n"))
         assertNull(classifySuFailure(1, "grep: no match"))
+        // Root was granted; the service itself turned the caller away.
+        assertNull(classifySuFailure(1, "Permission Denial: can't dump thermalservice from pid=1, uid=0\n"))
         assertNull(classifySuFailure(0, "denied"))
         assertNull(classifySuFailure(null, ""))
     }

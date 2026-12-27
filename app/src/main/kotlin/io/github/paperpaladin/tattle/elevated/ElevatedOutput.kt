@@ -97,7 +97,8 @@ fun runProcess(argv: List<String>, timeoutMs: Long, capBytes: Int = OUTPUT_CAP_B
 }
 
 /** The words in su's error text that mean the user or the root manager said no. */
-private val refusalWords = listOf("denied", "not allowed", "refused", "not permitted", "not authorized", "permission")
+// Not "permission": a command that ran as root and was turned away prints "Permission Denial", which is not su refusing.
+private val refusalWords = listOf("denied", "not allowed", "refused", "not permitted", "not authorized")
 
 /** A readable reason when su ran but did not run the command, or null when the command itself ran. */
 fun classifySuFailure(exitCode: Int?, stderr: String): String? {
