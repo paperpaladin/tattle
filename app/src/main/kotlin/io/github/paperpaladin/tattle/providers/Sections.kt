@@ -10,6 +10,9 @@ import io.github.paperpaladin.tattle.model.Field
 import io.github.paperpaladin.tattle.model.FieldValue
 import io.github.paperpaladin.tattle.model.Section
 import java.util.concurrent.Executors
+import java.util.concurrent.ExecutionException
+import java.util.concurrent.TimeoutException
+import java.util.concurrent.TimeUnit
 
 /** Every tab, in display order. Each provider is one file that returns List<Field>. */
 private val providers: List<Triple<String, Int, (Context) -> List<Field>>> = listOf(
@@ -45,11 +48,31 @@ fun loadSections(context: Context, onSection: (Section) -> Unit = {}): List<Sect
     val pool = Executors.newFixedThreadPool(4)
     try {
         val pending = providers.map { (id, title, provider) -> pool.submit<Section> { section(context, id, title, provider) } }
-        return pending.map { it.get().also(onSection) }
+        return pending.mapIndexed { i, future ->
+            // A provider stuck in a system call would otherwise hold back every section after it, and loading,
+            // and with it Export, would never finish. The stuck thread is left; the other three carry on.
+            val (id, title, _) = providers[i]
+            try {
+                future.get(SECTION_LIMIT_SECONDS, TimeUnit.SECONDS)
+            } catch (e: TimeoutException) {
+                future.cancel(true)
+                stuck(context, id, title, "no answer within $SECTION_LIMIT_SECONDS s; a system call may be stuck")
+            } catch (e: ExecutionException) {
+                stuck(context, id, title, (e.cause ?: e).toString())
+            }.also(onSection)
+        }
     } finally {
         pool.shutdown()
     }
 }
+
+// The slowest section seen, Apps, takes about nine seconds on an emulator.
+private const val SECTION_LIMIT_SECONDS = 60L
+
+private fun stuck(context: Context, id: String, title: Int, reason: String) = Section(
+    id, context.getString(title),
+    listOf(Field("$id.provider", context.getString(R.string.provider_failed), FieldValue.Blocked(reason), id)),
+)
 
 // Each read already catches its own failure. This catches a provider that fails outside a read.
 private fun section(context: Context, id: String, title: Int, provider: (Context) -> List<Field>): Section {
