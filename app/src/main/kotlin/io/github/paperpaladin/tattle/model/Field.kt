@@ -103,12 +103,16 @@ fun search(sections: List<Section>, query: String): List<Section> {
  * Fields split into groups by id prefix, in first-seen order, so a long section can be collapsed.
  * The prefix is the first id segment, or the first two when every field shares the first. A group
  * that is still very large is split one level deeper, provided the deeper groups average at least
- * two rows: each installed app becomes a group, while a flat list of single rows stays whole.
+ * two rows: each settings table becomes a group, while a flat list of single rows stays whole.
  */
 fun groupFields(fields: List<Field>, splitAbove: Int = 150): List<Pair<String, List<Field>>> {
     fun prefix(f: Field, depth: Int) = f.id.split('.').take(depth).joinToString(".")
     val depth = if (fields.map { prefix(it, 1) }.distinct().size > 1) 1 else 2
-    return fields.groupBy { prefix(it, depth) }.toList().flatMap { (name, group) ->
+    // An installed app's rows are app.<package>.<name>, and the package has dots of its own, so counting
+    // segments put every com.* app in one group of thousands of rows. Each app is its own group.
+    fun app(f: Field) = f.id.startsWith("app.") && f.id.count { it == '.' } >= 2
+    return fields.groupBy { if (app(it)) it.id.substringBeforeLast('.') else prefix(it, depth) }.toList().flatMap { (name, group) ->
+        if (app(group.first())) return@flatMap listOf(name to group)
         val deeper = group.groupBy { prefix(it, depth + 1) }
         if (group.size > splitAbove && deeper.size >= 2 && deeper.size * 2 <= group.size) deeper.toList() else listOf(name to group)
     }

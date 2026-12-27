@@ -55,6 +55,16 @@ class FieldTest {
         assertEquals(listOf("permissions", "other"), groupFields(flat, splitAbove = 2).map { it.first })
     }
 
+    @Test fun eachInstalledAppIsItsOwnGroup() {
+        fun f(id: String) = Field(id, id, FieldValue.Ok("v"), "s")
+        val apps = listOf("apps.summary.count", "app.list") +
+            listOf("com.example.mail", "com.example.maps", "org.fdroid.fdroid").flatMap { p -> listOf("app.$p.version", "app.$p.installer") }
+        assertEquals(
+            listOf("apps", "app", "app.com.example.mail", "app.com.example.maps", "app.org.fdroid.fdroid"),
+            groupFields(apps.map(::f), splitAbove = 2).map { it.first },
+        )
+    }
+
     @Test fun searchMatchesLabelValueIdAndSource() {
         val a = Field("build.model", "Model", FieldValue.Ok("Pixel 9"), "Build.MODEL")
         val b = Field("build.serial", "Serial", FieldValue.Blocked("x"), "Build.getSerial()")
