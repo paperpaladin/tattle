@@ -115,22 +115,24 @@ internal fun cellLiveRead(context: Context): CellLive {
             live.expect(*keysPlain)
             thread = HandlerThread("tattle-cell").also { it.start() }
             val handler = Handler(thread.looper)
+            // Registered and removed on the same thread, in that order: the removal is queued behind the
+            // registration. Kept in the shared list, a registration that ran after the list was read was never removed.
+            var listener: PhoneStateListener? = null
             handler.post {
                 try {
-                    val listener = cellLegacyListener(live)
-                    tm.listen(listener, LEGACY_EVENTS)
-                    cleanups += { tm.listen(listener, PhoneStateListener.LISTEN_NONE) }
+                    listener = cellLegacyListener(live).also { tm.listen(it, LEGACY_EVENTS) }
                 } catch (t: Throwable) {
                     live.failAll(t, *keysPlain)
                 }
             }
+            cleanups += { handler.post { listener?.let { runCatching { tm.listen(it, PhoneStateListener.LISTEN_NONE) } } } }
         }
         if (Build.VERSION.SDK_INT >= 34) cellProbeCarrierRestriction(live, tm)
         if (Build.VERSION.SDK_INT >= 36) cellProbeSatellite(context, live, cleanups)
         if (Build.VERSION.SDK_INT >= 33) cellProbeIms(context, live, cleanups)
         live.await()
     } finally {
-        // The cleanups registered from the handler thread are read after the wait; a late addition is harmless.
+        // Runs before quitSafely, so a removal posted to the handler thread still runs: quitSafely finishes what is queued.
         cleanups.forEach { runCatching { it() } }
         thread?.quitSafely()
     }
