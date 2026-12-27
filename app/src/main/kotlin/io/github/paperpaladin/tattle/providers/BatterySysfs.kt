@@ -52,8 +52,8 @@ internal fun powerSupplyFields(): List<Field> {
         supplies.map { fileRow("battery.sysfs.$it.uevent", "$POWER_SUPPLY/$it/uevent", sensitive = true) } +
         BATTERY_FILES.map { (name, unit) -> fileRow("battery.sysfs.battery.$name", "$battery/$name", unit) } +
         fileRow("battery.sysfs.battery.charge_full_design", "$battery/charge_full_design", "µAh", Stability.PERMANENT_HARDWARE) +
-        // Rises slowly over the battery's life; PERMANENT_HARDWARE is the nearest Stability value.
-        fileRow("battery.sysfs.battery.cycle_count", "$battery/cycle_count", stability = Stability.PERMANENT_HARDWARE)
+        // Rises with every charge, so no Stability value fits, and it stays out of the hardware hash.
+        fileRow("battery.sysfs.battery.cycle_count", "$battery/cycle_count")
 }
 
 /** `/sys/class/thermal`: the listing, then one row per thermal zone with its type and temperature. */

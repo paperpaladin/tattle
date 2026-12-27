@@ -90,11 +90,11 @@ private fun stickyFields(context: Context, sticky: Result<Intent>): List<Field> 
             if (intent.hasExtra(BatteryManager.EXTRA_BATTERY_LOW)) intent.getBooleanExtra(BatteryManager.EXTRA_BATTERY_LOW, false) else null
         },
         // The count never goes down and survives a factory reset, so together with the design
-        // capacity it helps to tell one handset from another of the same model. It rises
-        // slowly, which no Stability value describes; PERMANENT_HARDWARE is the nearest.
+        // capacity it helps to tell one handset from another of the same model. But it rises with
+        // every charge, so it has no Stability value: as PERMANENT_HARDWARE it changed the hardware hash.
         intExtra(
             sticky, "battery.cycle_count", s(R.string.bat_cycle_count), "EXTRA_CYCLE_COUNT", BatteryManager.EXTRA_CYCLE_COUNT,
-            minSdk = 34, stability = Stability.PERMANENT_HARDWARE,
+            minSdk = 34,
         ) { it },
         // Not in the inventory. The reference lists the extra (API 34) without its values.
         intExtra(

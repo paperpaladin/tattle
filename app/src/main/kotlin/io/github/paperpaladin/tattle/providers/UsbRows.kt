@@ -61,7 +61,8 @@ private fun usbDeviceFields(context: Context): List<Field> {
     devices.forEachIndexed { i, d ->
         val prefix = "usb.device.$i"
         fun lab(what: Int) = s(R.string.usb_device_row, s(what), i + 1)
-        val hw = Stability.PERMANENT_HARDWARE
+        // Fixed for the attached device, but the device comes and goes: plugging one in must not change the phone's hardware fingerprint.
+        val hw = Stability.USER_CHANGEABLE
         rows += field("$prefix.name", lab(R.string.usb_dev_name), "UsbDevice.getDeviceName()", stability = Stability.USER_CHANGEABLE) { d.deviceName }
         rows += field("$prefix.ids", lab(R.string.usb_dev_ids), "UsbDevice.getVendorId(), getProductId()", stability = hw) { usbIdPair(d.vendorId, d.productId) }
         rows += field("$prefix.class", lab(R.string.usb_dev_class), "UsbDevice.getDeviceClass()", stability = hw) { "${usbClassName(d.deviceClass)} (${d.deviceClass})" }
@@ -102,7 +103,7 @@ private fun usbAccessoryFields(context: Context): List<Field> {
         rows += field("$prefix.description", lab(R.string.usb_acc_description), "UsbAccessory.getDescription()") { a.description }
         rows += field("$prefix.version", lab(R.string.usb_dev_version), "UsbAccessory.getVersion()") { a.version }
         rows += field("$prefix.uri", lab(R.string.usb_acc_uri), "UsbAccessory.getUri()") { a.uri }
-        rows += field("$prefix.serial", lab(R.string.usb_dev_serial), "UsbAccessory.getSerial(), needs a grant when targeting 29 or later", access = USB_GRANT, stability = Stability.PERMANENT_HARDWARE, sensitive = true) { a.serial }
+        rows += field("$prefix.serial", lab(R.string.usb_dev_serial), "UsbAccessory.getSerial(), needs a grant when targeting 29 or later", access = USB_GRANT, stability = Stability.USER_CHANGEABLE, sensitive = true) { a.serial }
         rows += field("$prefix.has_permission", lab(R.string.usb_dev_has_permission), "UsbManager.hasPermission(UsbAccessory)") { manager.hasPermission(a) }
     }
     return rows

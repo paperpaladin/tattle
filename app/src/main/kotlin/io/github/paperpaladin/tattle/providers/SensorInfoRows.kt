@@ -26,7 +26,8 @@ internal fun sensorInfoFields(context: Context, index: Int, s: Sensor): List<Fie
     fun row(
         key: String, label: Int, api: String, stable: Boolean = true, read: () -> Any?,
     ) = field("sensor.$index.$key", sensorLabel(context, index, s, label), "Sensor.$api",
-        stability = if (stable) Stability.PERMANENT_HARDWARE else null, read = read)
+        // A dynamic sensor belongs to something attached, such as a game controller, so it is not this phone's hardware.
+        stability = if (stable && !s.isDynamicSensor) Stability.PERMANENT_HARDWARE else null, read = read)
 
     val unit = SensorLogic.layout(s.type)?.firstOrNull()?.unit?.takeIf { it.isNotEmpty() }
     fun yesNo(b: Boolean) = if (b) "yes" else "no"
