@@ -92,6 +92,21 @@ A second pass on 2026-12-22 looked at a small screen with the font at 150 % and 
 
 Two things looked like faults and were not. The count on "Device and build" changes between launches because Android's own running system properties come and go. A battery power of thousands of watts came from the random-input run changing the app's battery unit setting.
 
+## Third bug-hunt pass
+
+On 2026-12-27 the whole codebase was read again for bugs: the native code and elevated access, the 183 providers, and the interface, monitor, widget, export, overlay and hardware-test code. Fifteen faults were fixed, in thirteen commits:
+
+- The Vulkan report and the CPU features read each wrote into one shared native buffer with no lock. A refresh during a slow GPU read could run two at once and free the same memory twice, which GrapheneOS's hardened allocator turns into a crash.
+- Sharing or copying a large section crashed the app. Text passed to another app is refused past about 1 MB, and the Apps section on the Note9 is about 1.7 MB. Share now sends a large section as a file, Copy declines with a message, and a copied section is marked sensitive when any row in it is. Seen on the Android 16 emulator: Share offered a 483 KB file and Copy showed the message.
+- One provider stuck in a system call held back every later section, so loading, and with it Export, never finished. Each section now has a minute.
+- Every installed app whose package starts with com. shared one group of 2,196 rows; each app is now its own group.
+- Attached USB devices, dynamic sensors and the battery cycle counts were tagged as permanent hardware, so plugging something in or charging changed the hardware fingerprint.
+- The microphone test left the microphone open when Android refused the route.
+- The Android 11 phone-state listener could stay registered after its thread ended, and the camera callback thread was not stopped when an unregister failed.
+- Under root or Shizuku: the thermal list stopped at the first sensor with no reading; a command's own permission refusal was reported as su refusing; a timed-out command left its reader threads; and a late callback from a dropped Shizuku connection could replace the live one, while any error, not only a lost connection, restarted the service.
+
+Looked at and left as they are: the yellow verified-boot line in "Root and modification signals" is deliberate neutral wording with a test of its own; a core taken offline under heat still changes the hardware hash, which would need the hash to treat a missing hardware value as empty. Not checked on a real phone, and the Android 11 listener path has no emulator here.
+
 ## What was never checked
 
 - Android 17.
