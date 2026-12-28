@@ -9,6 +9,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -69,12 +70,14 @@ class WidgetConfigActivity : ComponentActivity() {
         setContent {
             TattleTheme(amoled = false) {
                 val scope = rememberCoroutineScope()
-                var selection by remember { mutableStateOf<List<WidgetValue>?>(null) }
-                LaunchedEffect(Unit) { selection = loadSelection(context, glanceId) }
-                selection?.let { current ->
+                // Kept in saved state, encoded: a language change or the process being killed recreates this
+                // screen, and the choices not yet saved went back to the stored ones.
+                var encoded by rememberSaveable { mutableStateOf<String?>(null) }
+                LaunchedEffect(Unit) { if (encoded == null) encoded = WidgetLogic.encode(loadSelection(context, glanceId)) }
+                encoded?.let(WidgetLogic::decode)?.let { current ->
                     ConfigScreen(
                         selection = current,
-                        onChange = { selection = it },
+                        onChange = { encoded = WidgetLogic.encode(it) },
                         onSave = {
                             scope.launch {
                                 save(context, glanceId, current)
