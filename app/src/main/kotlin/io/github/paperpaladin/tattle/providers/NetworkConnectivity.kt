@@ -109,10 +109,10 @@ private fun netOneNetwork(context: Context, cm: ConnectivityManager, n: Network,
         caps().capabilities.sorted().joinToString(", ") { netCapabilityName(it) }
     }
     rows += g.row("down_kbps", R.string.net_down_kbps, "NetworkCapabilities.getLinkDownstreamBandwidthKbps()", stability = Stability.USER_CHANGEABLE) {
-        FieldValue.Ok(caps().linkDownstreamBandwidthKbps.toString(), "kbit/s")
+        kbps(context, caps().linkDownstreamBandwidthKbps)
     }
     rows += g.row("up_kbps", R.string.net_up_kbps, "NetworkCapabilities.getLinkUpstreamBandwidthKbps()", stability = Stability.USER_CHANGEABLE) {
-        FieldValue.Ok(caps().linkUpstreamBandwidthKbps.toString(), "kbit/s")
+        kbps(context, caps().linkUpstreamBandwidthKbps)
     }
     rows += g.row("signal_strength", R.string.net_signal_strength, "NetworkCapabilities.getSignalStrength()", minSdk = 29) {
         val v = caps().signalStrength
@@ -154,7 +154,10 @@ private fun netTransportInfoRows(context: Context, g: NetRows, caps: () -> Netwo
     }
     rows += g.row("transport_info.ssid", R.string.net_ti_ssid, "WifiInfo.getSSID()", minSdk = 29, sensitive = true) { netWifiInfo(caps(), noWifi).ssid }
     rows += g.row("transport_info.bssid", R.string.net_ti_bssid, "WifiInfo.getBSSID()", minSdk = 29, sensitive = true) { netWifiInfo(caps(), noWifi).bssid }
-    rows += g.row("transport_info.rssi", R.string.net_ti_rssi, "WifiInfo.getRssi()", minSdk = 29) { FieldValue.Ok(netWifiInfo(caps(), noWifi).rssi.toString(), "dBm") }
+    rows += g.row("transport_info.rssi", R.string.net_ti_rssi, "WifiInfo.getRssi()", minSdk = 29) {
+        // -127 is INVALID_RSSI.
+        netWifiInfo(caps(), noWifi).rssi.let { if (it <= -127) FieldValue.Unavailable(context.getString(R.string.wifi_not_connected)) else FieldValue.Ok(it.toString(), "dBm") }
+    }
     rows += g.row("transport_info.redactions", R.string.net_ti_redactions, "WifiInfo.getApplicableRedactions()", minSdk = 31) {
         netRedactionNames(netWifiInfo(caps(), noWifi).applicableRedactions)
     }
@@ -167,6 +170,10 @@ private fun netTransportInfoRows(context: Context, g: NetRows, caps: () -> Netwo
 }
 
 @RequiresApi(Build.VERSION_CODES.Q)
+/** 0 means the network gave no estimate, common on VPNs and Ethernet. */
+private fun kbps(context: Context, value: Int): Any =
+    if (value <= 0) FieldValue.Unavailable(context.getString(R.string.net_bandwidth_none)) else FieldValue.Ok(value.toString(), "kbit/s")
+
 private fun netWifiInfo(caps: NetworkCapabilities, message: String): WifiInfo =
     caps.transportInfo as? WifiInfo ?: throw Absent(message)
 
