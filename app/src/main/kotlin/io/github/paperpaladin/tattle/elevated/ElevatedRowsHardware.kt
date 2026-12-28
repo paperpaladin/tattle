@@ -41,7 +41,7 @@ internal fun cpuLoadRows(run: ElevatedRun): List<Field> {
 internal fun thermalRows(run: ElevatedRun): List<Field> {
     val context = run.context
     var zones = emptyList<ThermalZone>()
-    val command = "for z in /sys/class/thermal/thermal_zone*; do echo \"zone \${z##*/} \$(cat \$z/type)\"; echo \"temp \${z##*/} \$(cat \$z/temp)\"; done"
+    val command = "for z in /sys/class/thermal/thermal_zone*; do [ -e \"\$z\" ] || continue; echo \"zone \${z##*/} \$(cat \$z/type)\"; echo \"temp \${z##*/} \$(cat \$z/temp)\"; done"
     val summary = run.row("elevated.thermal.summary", context.getString(R.string.elevated_thermal_summary), "/sys/class/thermal/thermal_zone*/type and temp") {
         zones = parseThermal(run.text(command))
         context.getString(R.string.elevated_thermal_count, zones.size)
@@ -68,7 +68,9 @@ internal fun gpuSysfsRows(run: ElevatedRun): List<Field> {
     val cases = gpuNameGlobs.joinToString("|")
     val command = "for f in $kgsl; do echo \"== \$f\"; cat \$f 2>&1; done; " +
         "for d in /sys/class/devfreq/*; do case \"\${d##*/}\" in $cases) for n in $DEVFREQ_FILES; do echo \"== \$d/\$n\"; cat \$d/\$n 2>&1; done;; esac; done; " +
-        "for d in /sys/devices/platform/*mali*; do for n in $MALI_FILES; do echo \"== \$d/\$n\"; cat \$d/\$n 2>&1; done; done"
+        // A glob that matches nothing stays literal, so it is skipped; and a loop exits with its last command's
+        // status, so without the closing true a phone with no Mali GPU failed the whole read.
+        "for d in /sys/devices/platform/*mali*; do [ -e \"\$d\" ] || continue; for n in $MALI_FILES; do echo \"== \$d/\$n\"; cat \$d/\$n 2>&1; done; done; true"
     var read = emptyList<Pair<String, String>>()
     var tried = 0
     val summary = run.row("elevated.gpu.summary", context.getString(R.string.elevated_gpu_summary), "cat on the kgsl, devfreq and Mali files") {
