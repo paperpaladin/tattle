@@ -4,7 +4,6 @@ package io.github.paperpaladin.tattle.hwtest
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.BatteryManager
-import android.os.Build
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -56,9 +55,7 @@ internal fun ChargingTest(finish: Finish) {
                 val status = sticky?.getIntExtra(BatteryManager.EXTRA_STATUS, -1) ?: -1
                 val mv = sticky?.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1) ?: -1
                 val isPlugged = (sticky?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0) != 0
-                // Unsupported reads as Int.MIN_VALUE from Android 9, but as 0 before it, which no working battery holds for long.
-                val raw = battery?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW)
-                    ?.takeIf { it != Int.MIN_VALUE && (it != 0 || Build.VERSION.SDK_INT >= 28) }
+                val raw = battery?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW)?.takeIf { it != Int.MIN_VALUE }
                 plugged = isPlugged
                 rawNow = raw
                 if (raw == null) {
