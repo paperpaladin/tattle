@@ -13,6 +13,7 @@ import android.view.Display
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -37,6 +38,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.LayoutDirection
@@ -116,6 +118,11 @@ internal fun PhoneDiagram(onOpen: (String) -> Unit) {
         // order, and a mirrored row put each label at the end of another part's line. Text inside still runs right to left.
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         // At least 232 dp, and taller when the labels need it: at a large font size a fixed height cut off the bottom ones.
+        BoxWithConstraints {
+        // The drawing needs about 132 dp in the middle. On a narrow screen at a large font size that left each label
+        // column too little room and broke words mid-way, so then the labels take the whole width without it.
+        val drawing = maxWidth >= 260.dp * LocalDensity.current.fontScale
+        Column {
         Row(Modifier.fillMaxWidth().heightIn(min = 232.dp).height(IntrinsicSize.Min)) {
             Labels(
                 Alignment.End,
@@ -126,7 +133,7 @@ internal fun PhoneDiagram(onOpen: (String) -> Unit) {
                 ),
                 Modifier.weight(1f), onOpen,
             )
-            Canvas(Modifier.width(132.dp).fillMaxHeight()) {
+            if (drawing) Canvas(Modifier.width(132.dp).fillMaxHeight()) {
                 val w = size.width
                 val h = size.height
                 val ph = h * 0.92f
@@ -167,14 +174,16 @@ internal fun PhoneDiagram(onOpen: (String) -> Unit) {
                 Modifier.weight(1f), onOpen,
             )
         }
-        }
-        Text(
+        if (drawing) Text(
             stringResource(R.string.diagram_note),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
         )
+        }
+        }
+        }
     }
 }
 
