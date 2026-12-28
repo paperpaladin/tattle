@@ -135,6 +135,16 @@ Fifth pass, the same day: the audio, codec, camera, attestation, system and elev
 
 Checked and left: the reviewers' claims about the surround-sound and playback-device API levels were wrong (api-versions.xml agrees with the code); numbers formatted by getString follow the phone's digits, as Android does everywhere.
 
+Sixth pass, 2026-12-27: network, Wi-Fi, Bluetooth, NFC, CPU, memory, display, sensors and the C code, read for phones other than the ones tested.
+
+- A missing Wi-Fi Aware or RTT service (budget, Unisoc, Go and Huawei phones), Wi-Fi details asked of a mobile-data network, and NFC that cannot act as a card were shown as Blocked, as if refused. A read can now throw Absent, which shows as Unavailable.
+- Wi-Fi IPv4 address, gateway, DNS and lease read 0.0.0.0 on IPv6-only networks and when disconnected; Android's stand-in MAC 02:00:00:00:00:00 was shown as the device's address; -127 dBm and a 0 kbit/s estimate were shown as readings.
+- On 3.x kernels (older MediaTek and Snapdragon 4xx phones) cpu0 vanished: the "Processor : AArch64 ..." model line was taken for its number. A core taken offline showed as an extra cluster. Cores are now listed from "present", not "possible", which some kernels pad.
+- Japan's 4.9 GHz channels came out negative; Android 8 gave the wrong reason for a hidden Wi-Fi name; UWB and ranging permissions read "denied" on versions without them; the saved-network wording was wrong on Android 8 and 9.
+- No memory-safety fault was found in the C code.
+
+Checked and left: Debug.getRss() really is API 35. Wi-Fi support flags with Wi-Fi off since boot may read false on Android 12 and earlier (unconfirmed, needs a phone). The Vulkan driver runs in the app's process, so a crashing vendor driver takes the app with it; a separate process would fix it.
+
 Known and left: most cellular rows read only the default SIM. Showing the second SIM's operator, signal and registration is a feature, not a fix.
 
 ## What was never checked
