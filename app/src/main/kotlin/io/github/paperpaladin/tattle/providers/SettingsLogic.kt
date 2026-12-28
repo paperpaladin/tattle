@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.providers
 
+import java.util.Locale
 import java.time.LocalDateTime
 import java.time.ZoneOffset
 import java.util.TreeMap
@@ -210,7 +211,7 @@ fun settingsUnicodeExtensions(tag: String): Map<String, String> {
 private fun offsetText(seconds: Int): String {
     val sign = if (seconds < 0) "-" else "+"
     val abs = kotlin.math.abs(seconds)
-    return "UTC%s%02d:%02d".format(sign, abs / 3600, abs % 3600 / 60)
+    return String.format(Locale.ROOT, "UTC%s%02d:%02d", sign, abs / 3600, abs % 3600 / 60)
 }
 
 private fun deltaText(seconds: Int): String =
@@ -228,7 +229,8 @@ fun settingsDstTransition(epochSecond: Long, offsetBeforeSeconds: Int, offsetAft
         delta < 0 -> "clocks back ${deltaText(-delta)}"
         else -> "no change in offset"
     }
-    return "%04d-%02d-%02d %02d:%02d (%s), %s to %s".format(
+    return String.format(
+        Locale.ROOT, "%04d-%02d-%02d %02d:%02d (%s), %s to %s",
         local.year, local.monthValue, local.dayOfMonth, local.hour, local.minute,
         offsetText(offsetBeforeSeconds), change, offsetText(offsetAfterSeconds),
     )

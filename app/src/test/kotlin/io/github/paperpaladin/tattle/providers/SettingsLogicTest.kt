@@ -91,4 +91,15 @@ class SettingsLogicTest {
         assertEquals("1970-01-01 05:30 (UTC+05:30), no change in offset to UTC+05:30", settingsDstTransition(0, 19800, 19800))
         assertEquals("1970-01-01 00:00 (UTC+00:00), clocks forward 30 min to UTC+00:30", settingsDstTransition(0, 0, 1800))
     }
+
+    // Arabic (Egypt) formats %d with Arabic-Indic digits unless the locale is fixed.
+    @Test fun dstTransitionKeepsAsciiDigitsInAnyLanguage() {
+        val saved = java.util.Locale.getDefault()
+        try {
+            java.util.Locale.setDefault(java.util.Locale.forLanguageTag("ar-EG"))
+            assertEquals("1970-01-01 05:30 (UTC+05:30), no change in offset to UTC+05:30", settingsDstTransition(0, 19800, 19800))
+        } finally {
+            java.util.Locale.setDefault(saved)
+        }
+    }
 }
