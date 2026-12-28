@@ -257,6 +257,8 @@ private suspend fun recordAndPlay(hold: MicHolder, device: AudioDeviceInfo): Int
         hold.releaseRecorder()
     }
     val peak = peakPercent(samples, read)
+    // Left mid-recording: do not play the room back out loud after the screen has gone, nor make a track nothing frees.
+    if (hold.closed) return peak
     hold.tracks.play(samples.copyOf(read), false, AudioAttributes.USAGE_MEDIA, AudioAttributes.CONTENT_TYPE_SPEECH, rate)
     delay(RECORD_MS.toLong())
     return peak
