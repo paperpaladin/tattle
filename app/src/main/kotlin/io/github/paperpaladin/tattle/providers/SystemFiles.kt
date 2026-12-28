@@ -5,6 +5,7 @@ import android.content.Context
 import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.model.Field
 import io.github.paperpaladin.tattle.model.Stability
+import io.github.paperpaladin.tattle.model.FieldValue
 import io.github.paperpaladin.tattle.model.field
 import java.io.File
 import java.io.IOException
@@ -33,7 +34,12 @@ private val PROC_NET_FILES = listOf("arp", "dev", "route", "if_inet6", "tcp", "u
 // config or /proc file. Read through a capped buffer if a large file is ever added.
 private fun fileRow(path: String, stability: Stability? = null, sensitive: Boolean = false): Field =
     field(SystemParsers.fileFieldId(path), path, path, stability = stability, sensitive = sensitive) {
-        SystemParsers.truncate(File(path).readText().trim())
+        // A file that does not exist (soc0 is Qualcomm's) is not present, not blocked. The message tells the two apart.
+        try {
+            SystemParsers.truncate(File(path).readText().trim())
+        } catch (e: java.io.FileNotFoundException) {
+            if (e.message?.contains("No such file") == true) FieldValue.Unavailable("not present on this device") else throw e
+        }
     }
 
 // The listing row, then one file row for each name that passes the filter.
