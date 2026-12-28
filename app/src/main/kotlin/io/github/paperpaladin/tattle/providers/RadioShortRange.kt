@@ -41,10 +41,10 @@ internal fun radioShortRangeFields(context: Context, live: RadioLive): List<Fiel
         pm.hasSystemFeature(PackageManager.FEATURE_UWB)
     }
     rows += field("uwb.api", s(R.string.uwb_api), "android.uwb.UwbManager, a system API") { FieldValue.Unavailable(s(R.string.uwb_api_reason)) }
-    rows += field("uwb.permission.uwb_ranging", s(R.string.uwb_permission), "Context.checkSelfPermission(UWB_RANGING), API 31", access = Access.RuntimePermission(UWB_RANGING_PERMISSION)) {
+    rows += field("uwb.permission.uwb_ranging", s(R.string.uwb_permission), "Context.checkSelfPermission(UWB_RANGING), API 31", access = Access.RuntimePermission(UWB_RANGING_PERMISSION), minSdk = 31) {
         state(UWB_RANGING_PERMISSION)
     }
-    rows += field("uwb.permission.ranging", s(R.string.ranging_permission), "Context.checkSelfPermission(RANGING), API 36", access = Access.RuntimePermission(RANGING_PERMISSION)) {
+    rows += field("uwb.permission.ranging", s(R.string.ranging_permission), "Context.checkSelfPermission(RANGING), API 36", access = Access.RuntimePermission(RANGING_PERMISSION), minSdk = 36) {
         state(RANGING_PERMISSION)
     }
 
