@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -113,7 +115,8 @@ internal fun PhoneDiagram(onOpen: (String) -> Unit) {
         // Kept left to right in Arabic, Hebrew and other right-to-left languages: the lines are drawn for this
         // order, and a mirrored row put each label at the end of another part's line. Text inside still runs right to left.
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-        Row(Modifier.fillMaxWidth().height(232.dp)) {
+        // At least 232 dp, and taller when the labels need it: at a large font size a fixed height cut off the bottom ones.
+        Row(Modifier.fillMaxWidth().heightIn(min = 232.dp).height(IntrinsicSize.Min)) {
             Labels(
                 Alignment.End,
                 listOf(
@@ -129,7 +132,9 @@ internal fun PhoneDiagram(onOpen: (String) -> Unit) {
                 val ph = h * 0.92f
                 // ponytail: a tablet or an opened fold is drawn as an upright phone, narrowed to leave room for the
                 // labels' lines. A wide drawing would need its own layout; add one when a tablet user asks.
-                val pw = (ph * shape.aspect).coerceIn(ph * 0.38f, w - 36.dp.toPx())
+                // Never an empty range: when the labels make the row tall, 38 % of the height can exceed the room left.
+                val room = w - 36.dp.toPx()
+                val pw = (ph * shape.aspect).coerceAtMost(room).coerceAtLeast(minOf(ph * 0.38f, room))
                 val left = (w - pw) / 2
                 val top = (h - ph) / 2
                 val thin = Stroke(1.5.dp.toPx())
