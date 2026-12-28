@@ -48,6 +48,7 @@ internal fun ChargingTest(finish: Finish) {
     var pluggedMa by remember { mutableStateOf<Double?>(null) }
     var unpluggedMa by remember { mutableStateOf<Double?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
+    var unsupported by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         while (true) {
@@ -59,6 +60,7 @@ internal fun ChargingTest(finish: Finish) {
                 val raw = battery?.intPropertyOrNull(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW)
                 plugged = isPlugged
                 rawNow = raw
+                unsupported = raw == null
                 if (raw == null) {
                     error = resources.getString(R.string.hwtest_charging_unsupported)
                 } else {
@@ -83,6 +85,11 @@ internal fun ChargingTest(finish: Finish) {
         }
     }
 
+    // No current reading: the test could never pass, so it offers only Skip, as the other tests do.
+    if (unsupported) {
+        UnavailableFrame(stringResource(R.string.hwtest_charging_unsupported), finish)
+        return
+    }
     TestFrame(
         stringResource(R.string.hwtest_charging_help, CHARGE_DIFFERENCE_MA.toInt()),
         finish,
