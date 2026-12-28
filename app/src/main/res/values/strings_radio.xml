@@ -75,7 +75,7 @@
 
     <!-- NFC -->
     <string name="nfc_no_adapter">this device has no NFC adapter</string>
-    <string name="nfc_no_card_emulation">no card emulation: the device has no NFC adapter</string>
+    <string name="nfc_no_card_emulation">no card emulation: the device has no NFC adapter, or its NFC cannot act as a card</string>
     <string name="nfc_feature_nfc">Feature: NFC</string>
     <string name="nfc_feature_hce">Feature: host card emulation</string>
     <string name="nfc_feature_hcef">Feature: host card emulation, NFC-F</string>

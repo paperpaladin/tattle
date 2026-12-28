@@ -2,6 +2,7 @@
 package io.github.paperpaladin.tattle.model
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class FieldTest {
@@ -73,5 +74,10 @@ class FieldTest {
         assertEquals(2, search(sections, "getserial").size)
         assertEquals(emptyList<Section>(), search(sections, "nothing"))
         assertEquals(sections, search(sections, "  "))
+    }
+
+    @Test fun absentIsUnavailableNotBlocked() {
+        assertEquals(FieldValue.Unavailable("no such service"), field("x", "X", "src") { throw Absent("no such service") }.value)
+        assertTrue(field("x", "X", "src") { throw IllegalStateException("refused") }.value is FieldValue.Blocked)
     }
 }

@@ -9,6 +9,7 @@ import android.net.wifi.aware.Characteristics
 import android.net.wifi.aware.WifiAwareManager
 import android.net.wifi.rtt.WifiRttManager
 import io.github.paperpaladin.tattle.R
+import io.github.paperpaladin.tattle.model.Absent
 import io.github.paperpaladin.tattle.model.Access
 import io.github.paperpaladin.tattle.model.Field
 import io.github.paperpaladin.tattle.model.FieldValue
@@ -30,8 +31,8 @@ internal fun wifiPeerFields(context: Context, wm: WifiManager): List<Field> {
     val rtt = if (Build.VERSION.SDK_INT >= 28) context.applicationContext.getSystemService(WifiRttManager::class.java) else null
     val a = NetRows(context, "wifi.aware", access = base)
     val noAware = s(R.string.wifi_no_aware)
-    fun aware() = aware ?: throw IllegalStateException(noAware)
-    fun chars(): Characteristics = aware().characteristics ?: throw IllegalStateException(s(R.string.wifi_aware_no_characteristics))
+    fun aware() = aware ?: throw Absent(noAware)
+    fun chars(): Characteristics = aware().characteristics ?: throw Absent(s(R.string.wifi_aware_no_characteristics))
     val rows = mutableListOf<Field>()
     rows += a.row("available", R.string.wifi_aware_available, "WifiAwareManager.isAvailable()", stability = Stability.USER_CHANGEABLE) { aware().isAvailable }
     rows += a.row("instant_communication", R.string.wifi_aware_instant, "WifiAwareManager.isInstantCommunicationModeEnabled()", minSdk = 31, stability = Stability.USER_CHANGEABLE) { aware().isInstantCommunicationModeEnabled }
@@ -52,10 +53,10 @@ internal fun wifiPeerFields(context: Context, wm: WifiManager): List<Field> {
 
     val r = NetRows(context, "wifi.rtt", access = base)
     rows += r.row("available", R.string.wifi_rtt_available, "WifiRttManager.isAvailable()", minSdk = 28, stability = Stability.USER_CHANGEABLE) {
-        (rtt ?: throw IllegalStateException(s(R.string.wifi_no_rtt))).isAvailable
+        (rtt ?: throw Absent(s(R.string.wifi_no_rtt))).isAvailable
     }
     rows += r.row("characteristics", R.string.wifi_rtt_characteristics, "WifiRttManager.getRttCharacteristics()", minSdk = 34, stability = perm) {
-        val b = (rtt ?: throw IllegalStateException(s(R.string.wifi_no_rtt))).rttCharacteristics
+        val b = (rtt ?: throw Absent(s(R.string.wifi_no_rtt))).rttCharacteristics
         b.keySet().sorted().joinToString(", ") { key -> @Suppress("DEPRECATION") "$key=${b.get(key)}" }
             .ifEmpty { FieldValue.Unavailable(s(R.string.net_none)) }
     }

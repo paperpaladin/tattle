@@ -33,8 +33,8 @@ internal fun nfcFields(context: Context, live: RadioLive): List<Field> {
     val pm = context.packageManager
     val adapterResult = runCatching { NfcAdapter.getDefaultAdapter(context) }
     val noAdapter = FieldValue.Unavailable(s(R.string.nfc_no_adapter))
-    // Null without an adapter. Without the HCE feature getInstance() throws, and that exception is shown as it is.
-    val cardResult = runCatching { adapterResult.getOrThrow()?.let { CardEmulation.getInstance(it) } }
+    // Null without an adapter, and without the HCE feature, where getInstance() throws: the rows then say no card emulation.
+    val cardResult = runCatching { adapterResult.getOrThrow()?.let { runCatching { CardEmulation.getInstance(it) }.getOrNull() } }
     val noCard = FieldValue.Unavailable(s(R.string.nfc_no_card_emulation))
     val rows = mutableListOf<Field>()
 

@@ -12,6 +12,7 @@ import android.os.Build
 import androidx.annotation.RequiresApi
 import android.provider.Settings
 import io.github.paperpaladin.tattle.R
+import io.github.paperpaladin.tattle.model.Absent
 import io.github.paperpaladin.tattle.model.Access
 import io.github.paperpaladin.tattle.model.Field
 import io.github.paperpaladin.tattle.model.FieldValue
@@ -87,8 +88,8 @@ private fun netOneNetwork(context: Context, cm: ConnectivityManager, n: Network,
     val gone = s(R.string.net_network_gone)
     val rows = mutableListOf<Field>()
     // Both lookups return null once the network has disappeared between the list and the read.
-    fun caps(): NetworkCapabilities = capsResult.getOrThrow() ?: throw IllegalStateException(gone)
-    fun lp() = lpResult.getOrThrow() ?: throw IllegalStateException(gone)
+    fun caps(): NetworkCapabilities = capsResult.getOrThrow() ?: throw Absent(gone)
+    fun lp() = lpResult.getOrThrow() ?: throw Absent(gone)
 
     rows += g.row("handle", R.string.net_handle, "Network.getNetworkHandle()", stability = Stability.PER_BOOT) {
         "${n.networkHandle} (${if (isActive) s(R.string.net_is_active) else s(R.string.net_not_active)})"
@@ -167,7 +168,7 @@ private fun netTransportInfoRows(context: Context, g: NetRows, caps: () -> Netwo
 
 @RequiresApi(Build.VERSION_CODES.Q)
 private fun netWifiInfo(caps: NetworkCapabilities, message: String): WifiInfo =
-    caps.transportInfo as? WifiInfo ?: throw IllegalStateException(message)
+    caps.transportInfo as? WifiInfo ?: throw Absent(message)
 
 @RequiresApi(Build.VERSION_CODES.Q)
 private fun netVpnInfo(caps: NetworkCapabilities, getter: String, notVpn: String, none: String): Any {

@@ -68,12 +68,17 @@ inline fun field(
     } else {
         try {
             toFieldValue(read())
+        } catch (a: Absent) {
+            FieldValue.Unavailable(a.message.orEmpty())
         } catch (t: Throwable) {
             FieldValue.Blocked(t.toString())
         }
     }
     return Field(id, label, value, source, access, stability, sensitive)
 }
+
+/** Thrown inside a read when the thing is not there (no such service, radio off), so it shows as Unavailable, not Blocked. */
+class Absent(reason: String) : RuntimeException(reason)
 
 fun toFieldValue(raw: Any?): FieldValue = when (raw) {
     null -> FieldValue.Unavailable("null")
