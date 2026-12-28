@@ -101,9 +101,9 @@ private val vp8Levels = table(
 )
 private val dvProfiles = table(
     P.DolbyVisionProfileDvavPer to "dvav.per", P.DolbyVisionProfileDvavPen to "dvav.pen",
-    P.DolbyVisionProfileDvheDer to "dvhe.der", P.DolbyVisionProfileDvheDen to "dvhe.den", P.DolbyVisionProfileDvheDtr to "dvhe.dtr (profile 5)",
+    P.DolbyVisionProfileDvheDer to "dvhe.der", P.DolbyVisionProfileDvheDen to "dvhe.den", P.DolbyVisionProfileDvheDtr to "dvhe.dtr (profile 4)",
     P.DolbyVisionProfileDvheStn to "dvhe.stn (profile 5)", P.DolbyVisionProfileDvheDth to "dvhe.dth", P.DolbyVisionProfileDvheDtb to "dvhe.dtb (profile 7)",
-    P.DolbyVisionProfileDvheSt to "dvhe.st (profile 8.4)", P.DolbyVisionProfileDvavSe to "dvav.se (profile 9)", P.DolbyVisionProfileDvav110 to "dvav.110 (profile 10)",
+    P.DolbyVisionProfileDvheSt to "dvhe.st (profile 8)", P.DolbyVisionProfileDvavSe to "dvav.se (profile 9)", P.DolbyVisionProfileDvav110 to "dvav.110 (profile 10)",
 )
 private val dvLevels = table(
     P.DolbyVisionLevelHd24 to "HD 24", P.DolbyVisionLevelHd30 to "HD 30", P.DolbyVisionLevelFhd24 to "FHD 24",
