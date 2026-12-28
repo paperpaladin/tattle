@@ -41,14 +41,16 @@ internal object CpuInfoParser {
                 fields[line.substring(0, colon).trim()] = line.substring(colon + 1).trim()
             }
             if (fields.isEmpty()) continue
-            val number = fields.entries.firstOrNull { it.key.equals("processor", true) }?.value?.toIntOrNull()
+            // Kernels 3.x put "Processor : AArch64 Processor rev 4" (the model) above "processor : 0" in the first
+            // block, so the number is the processor line whose value is a number, and the model line is global.
+            val number = fields.entries.firstOrNull { it.key.equals("processor", true) && it.value.toIntOrNull() != null }?.value?.toInt()
             if (number == null) {
                 global.putAll(fields)
                 continue
             }
-            // Some kernels print "Hardware" inside the last block. Move it out.
+            // Some kernels print "Hardware" inside the last block. Move it out, with the model line.
             val own = LinkedHashMap(fields)
-            for (k in fields.keys.filter { it.lowercase() in GLOBAL_KEYS }) {
+            for (k in fields.keys.filter { it.lowercase() in GLOBAL_KEYS || (it.equals("processor", true) && fields[it]?.toIntOrNull() == null) }) {
                 global[k] = own.remove(k)!!
             }
             processors += CpuInfoProcessor(number, own)

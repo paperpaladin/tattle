@@ -84,4 +84,13 @@ class CpuInfoParserTest {
         assertNull(CpuInfoParser.hex("zz"))
         assertEquals(0xd44, CpuInfoParser.hex(" 0xd44 "))
     }
+
+    // The layout of 3.x kernels: the model line comes before the first processor number.
+    @Test fun oldKernelModelLineDoesNotSwallowTheFirstCore() {
+        val text = "Processor\t: AArch64 Processor rev 4 (aarch64)\nprocessor\t: 0\nCPU part\t: 0xd03\n\nprocessor\t: 1\nCPU part\t: 0xd03\n\nHardware\t: MT6750\n"
+        val info = CpuInfoParser.parse(text)
+        assertEquals(listOf(0, 1), info.processors.map { it.index })
+        assertEquals("AArch64 Processor rev 4 (aarch64)", info.global["Processor"])
+        assertEquals("MT6750", info.global["Hardware"])
+    }
 }
