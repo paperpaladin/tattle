@@ -107,6 +107,36 @@ On 2026-12-27 the whole codebase was read again for bugs: the native code and el
 
 Looked at and left as they are: the yellow verified-boot line in "Root and modification signals" is deliberate neutral wording with a test of its own; a core taken offline under heat still changes the hardware hash, which would need the hash to treat a missing hardware value as empty. Not checked on a real phone, and the Android 11 listener path has no emulator here.
 
+## Fourth bug-hunt pass: other makers and versions
+
+Also on 2026-12-27, the providers the third pass only skimmed, the hardware tests and the live monitor were read for code that assumes one kind of phone. Fixed, each in its own commit:
+
+- Android 8 reports an unsupported battery property as 0, not Int.MIN_VALUE, so the battery rows, live monitor, widget and charging test showed 0 mA. One shared check, BatteryLogic.intProperty, now covers them.
+- Thermal zones in tenths of a degree (some MediaTek and Samsung battery zones) read ten times too hot; 150 to 999 is now read as tenths.
+- Another maker's GPU files, and Qualcomm's /sys/devices/soc0 files, were shown as blocked and needing root on phones that do not have them, which includes every Pixel. A missing file is now "not present".
+- Absent system services, such as TV inputs on every phone, were shown as blocked.
+- With Bluetooth off, the controller answers no to every capability, which read as missing hardware and lowered the inferred Bluetooth version. The rows now say Bluetooth is off.
+- Dual-SIM phones before Android 11 had only the first slot probed.
+- With no SIM, carrier settings showed Android's generic defaults as the carrier's.
+- The next clock change and time-zone offsets used Arabic-Indic or other local digits on such languages.
+- The currency rows failed for regions with no country code, such as es-419.
+- The Wi-Fi and Bluetooth scan tests now say when location is off, since Android then withholds results; common on GrapheneOS.
+- Smaller: the fingerprint Cancel button showed nothing; one unreadable camera blanked the fingerprint camera list; two Dolby Vision profile numbers; emulators described as running the vendor driver.
+
+Fifth pass, the same day: the audio, codec, camera, attestation, system and elevated code, and the interface checked on screen on Android 12 at 200 % font, in Arabic, and at 300 dp and tablet widths.
+
+- On every Pixel and other phone that exposes a logical camera, the Camera tab crashed: two rows shared one id, and the list uses ids as keys. Fixed, and a section now renames any repeated id when it loads (logged under TattleSmokeProblem, so the emulator matrix still reports it).
+- On Android 12 without a translation service (most phones that are not Pixels, GrapheneOS too), the translation capabilities call waited a minute, holding up the Settings section. The emulator matrix found it through the new section limit; it now gives up after 3 s.
+- Under root or Shizuku the GPU read failed on every phone without a Mali GPU, because the unmatched shell loop set the exit status.
+- A root identity read whose answer does not look like the identifier asked for (an OEM may renumber the service) is withheld instead of being shown under the wrong name.
+- The app followed the phone's right-to-left setting although its text is English, so on Arabic, Hebrew and Persian phones paragraphs were mirrored and full stops moved. The direction now follows the strings' own language (text_language).
+- The phone diagram cut off its bottom labels at large font sizes, broke words on narrow screens, and pointed its lines at the wrong labels when mirrored. It now grows with its labels and leaves the drawing out when there is no room.
+- Smaller: DTS:X listed twice; codec "largest size" was not a size the codec supports; torch strength asked of flashes with no strength control; processes marked + missing from the root CPU list; a failed plain command's error text shown as its answer.
+
+Checked and left: the reviewers' claims about the surround-sound and playback-device API levels were wrong (api-versions.xml agrees with the code); numbers formatted by getString follow the phone's digits, as Android does everywhere.
+
+Known and left: most cellular rows read only the default SIM. Showing the second SIM's operator, signal and registration is a feature, not a fix.
+
 ## What was never checked
 
 - Android 17.
