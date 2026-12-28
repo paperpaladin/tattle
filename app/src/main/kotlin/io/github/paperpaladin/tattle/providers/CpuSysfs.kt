@@ -40,11 +40,14 @@ internal fun cpuGlobalListFields(): List<Field> =
     ).map { (name, stability) -> cpuFileRow("cpu.list.$name", "$CPU/$name", stability = stability) }
 
 /**
- * Which core numbers to show rows for. The first list that can be read wins: the kernel's
- * "possible" list, then the cpuN directories, then a plain count from sysconf.
+ * Which core numbers to show rows for. The first list that can be read wins: the kernel's "present" list (cores
+ * that exist, offline ones too), then "possible", which some MediaTek, Unisoc and emulator kernels pad with cores
+ * that do not exist, then the cpuN directories, then a plain count from sysconf.
  */
 internal fun cpuCoreIndexes(): List<Int> {
-    runCatching { CpuLogic.parseCpuList(readTrimmed("$CPU/possible")) }.getOrNull()?.takeIf { it.isNotEmpty() }?.let { return it }
+    for (list in listOf("present", "possible")) {
+        runCatching { CpuLogic.parseCpuList(readTrimmed("$CPU/$list")) }.getOrNull()?.takeIf { it.isNotEmpty() }?.let { return it }
+    }
     File(CPU).list()?.mapNotNull { Regex("cpu(\\d+)").matchEntire(it)?.groupValues?.get(1)?.toInt() }
         ?.sorted()?.takeIf { it.isNotEmpty() }?.let { return it }
     val count = runCatching { Os.sysconf(OsConstants._SC_NPROCESSORS_CONF).toInt() }.getOrDefault(Runtime.getRuntime().availableProcessors())
