@@ -8,6 +8,7 @@ import android.bluetooth.BluetoothManager
 import android.content.Context
 import android.content.Intent
 import android.hardware.ConsumerIrManager
+import android.location.LocationManager
 import android.net.wifi.WifiManager
 import android.os.Build
 import androidx.compose.material3.MaterialTheme
@@ -37,6 +38,11 @@ private fun Intent.foundDevice(): BluetoothDevice? =
         getParcelableExtra(BluetoothDevice.EXTRA_DEVICE)
     }
 
+/** Whether the system location switch is off. Before Android 9 there is no public way to ask, so null. */
+private fun locationSwitchedOff(context: Context): Boolean? =
+    if (Build.VERSION.SDK_INT < 28) null
+    else runCatching { context.getSystemService(LocationManager::class.java)?.isLocationEnabled?.not() }.getOrNull()
+
 /** A ten-second Bluetooth discovery. Only the number of distinct devices is kept; no name or address is shown or reported. */
 @Composable
 internal fun BluetoothScanTest(finish: Finish) {
@@ -60,6 +66,8 @@ private fun BluetoothBody(finish: Finish) {
     }
     // Addresses are kept only to tell devices apart, in memory, and are never displayed.
     var seen by remember { mutableStateOf(emptySet<String>()) }
+    // Before Android 12, discovery reports nothing while the location switch is off.
+    val locationOff = remember { Build.VERSION.SDK_INT < 31 && locationSwitchedOff(context) == true }
     var remaining by remember { mutableIntStateOf(SCAN_SECONDS) }
     var done by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -101,6 +109,7 @@ private fun BluetoothBody(finish: Finish) {
             if (done) stringResource(R.string.hwtest_bt_done, seen.size) else stringResource(R.string.hwtest_bt_scanning, seen.size, remaining),
             style = MaterialTheme.typography.titleMedium,
         )
+        if (locationOff) Text(stringResource(R.string.hwtest_bt_location_off))
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
     }
 }
@@ -125,6 +134,8 @@ private fun WifiBody(finish: Finish) {
         return
     }
     var count by remember { mutableIntStateOf(-1) }
+    // Scan results are withheld from apps while the location switch is off, so the count stays at zero.
+    val locationOff = remember { locationSwitchedOff(context) == true }
     var broadcasts by remember { mutableIntStateOf(0) }
     var attempt by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -165,6 +176,7 @@ private fun WifiBody(finish: Finish) {
         Text(if (count < 0) stringResource(R.string.hwtest_sensor_waiting) else stringResource(R.string.hwtest_wifi_count, count), style = MaterialTheme.typography.titleMedium)
         Text(stringResource(R.string.hwtest_wifi_broadcasts, broadcasts))
         attempt?.let { Text(stringResource(R.string.hwtest_wifi_attempt, it)) }
+        if (locationOff) Text(stringResource(R.string.hwtest_wifi_location_off))
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
     }
 }

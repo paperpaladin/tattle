@@ -231,6 +231,8 @@
     <string name="hwtest_bt_off">Skipped: Bluetooth is switched off. Turn it on in system settings, then run the test again.</string>
     <string name="hwtest_bt_help">Bluetooth discovery runs for up to %1$d seconds. Have a discoverable device nearby, such as headphones in pairing mode. Only the count is shown and reported, never names or addresses. A count of zero is not a failure by itself, so Pass is yours to press when the scan ends.</string>
     <string name="hwtest_bt_scanning">Scanning: %1$d devices found, %2$d s left</string>
+    <string name="hwtest_bt_location_off">Location is switched off. Before Android 12, discovery finds nothing while it is off, so a count of zero says nothing about Bluetooth.</string>
+    <string name="hwtest_wifi_location_off">Location is switched off. Android gives apps no Wi-Fi scan results while it is off, so the count stays at zero.</string>
     <string name="hwtest_bt_done">Scan finished: %1$d devices found</string>
     <string name="hwtest_bt_refused">Android refused to start discovery.</string>
     <string name="hwtest_bt_admin">Android 11 and earlier also need the BLUETOOTH_ADMIN permission to scan, which this app does not declare, so the scan could not start.</string>
