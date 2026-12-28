@@ -84,5 +84,20 @@ private fun section(context: Context, id: String, title: Int, provider: (Context
     }
     // How long each section takes, for finding slow ones. No field values are logged.
     Log.d("TattleTiming", "$id ${SystemClock.elapsedRealtime() - started} ms, ${fields.size} fields")
-    return Section(id, context.getString(title), fields)
+    return Section(id, context.getString(title), uniqueFieldIds(fields))
+}
+
+/**
+ * The list uses field ids as keys, and a repeated key crashes it, so a repeated id is renamed rather than
+ * trusted to never happen on a phone nobody tested. Each rename is logged under the smoke test's tag (the
+ * id only, never a value), so the emulator matrix still reports it.
+ */
+internal fun uniqueFieldIds(fields: List<Field>): List<Field> {
+    val seen = HashMap<String, Int>()
+    return fields.map { f ->
+        val n = seen.merge(f.id, 1, Int::plus)!!
+        if (n == 1) f else f.copy(id = "${f.id}.dup$n").also {
+            runCatching { Log.e("TattleSmokeProblem", "duplicate id renamed: ${f.id}") }
+        }
+    }
 }
