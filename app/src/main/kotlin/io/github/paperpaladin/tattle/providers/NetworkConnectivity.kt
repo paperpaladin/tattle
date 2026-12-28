@@ -169,11 +169,11 @@ private fun netTransportInfoRows(context: Context, g: NetRows, caps: () -> Netwo
     return rows
 }
 
-@RequiresApi(Build.VERSION_CODES.Q)
 /** 0 means the network gave no estimate, common on VPNs and Ethernet. */
 private fun kbps(context: Context, value: Int): Any =
     if (value <= 0) FieldValue.Unavailable(context.getString(R.string.net_bandwidth_none)) else FieldValue.Ok(value.toString(), "kbit/s")
 
+@RequiresApi(Build.VERSION_CODES.Q)
 private fun netWifiInfo(caps: NetworkCapabilities, message: String): WifiInfo =
     caps.transportInfo as? WifiInfo ?: throw Absent(message)
 
