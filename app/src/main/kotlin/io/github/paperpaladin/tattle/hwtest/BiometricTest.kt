@@ -43,11 +43,13 @@ private fun BiometricBody(activity: Activity, finish: Finish) {
     fun start() {
         outcome = null
         try {
-            var negative = false
             val executor = activity.mainExecutor
             val prompt = BiometricPrompt.Builder(activity)
                 .setTitle(resources.getString(R.string.hwtest_biometric_title))
-                .setNegativeButton(resources.getString(R.string.hwtest_biometric_negative), executor, DialogInterface.OnClickListener { _, _ -> negative = true })
+                .setNegativeButton(resources.getString(R.string.hwtest_biometric_negative), executor, DialogInterface.OnClickListener { _, _ ->
+                    // The button calls only this listener, not onAuthenticationError, so the outcome is set here.
+                    outcome = resources.getString(R.string.hwtest_biometric_cancelled)
+                })
                 .build()
             val cancel = CancellationSignal()
             signal[0] = cancel
@@ -63,11 +65,7 @@ private fun BiometricBody(activity: Activity, finish: Finish) {
                     }
 
                     override fun onAuthenticationError(errorCode: Int, errString: CharSequence?) {
-                        outcome = if (negative) {
-                            resources.getString(R.string.hwtest_biometric_cancelled)
-                        } else {
-                            resources.getString(R.string.hwtest_biometric_error, errorCode, errString.toString())
-                        }
+                        outcome = resources.getString(R.string.hwtest_biometric_error, errorCode, errString.toString())
                     }
                 },
             )
