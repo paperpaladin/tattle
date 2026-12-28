@@ -18,7 +18,6 @@
     <string name="cam_ids">Camera ids</string>
     <string name="cam_logical_count">Logical multi-cameras</string>
     <string name="cam_physical_count">Physical cameras behind them</string>
-    <string name="cam_physical_of">Physical cameras of camera %1$s</string>
     <string name="cam_concurrent">Cameras that can run at the same time</string>
     <string name="cam_probe_range">Ids tried that are not in the list</string>
     <string name="cam_probe_range_value">0 to %1$d</string>

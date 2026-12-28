@@ -72,11 +72,8 @@ internal fun cameraDiscoveryFields(
             FieldValue.Ok(physicalIds.size.toString())
         },
     )
-    for ((logical, ids) in physicalOf) {
-        fields += field("camera.$logical.physical_ids", context.getString(R.string.cam_physical_of, logical), "CameraCharacteristics.getPhysicalCameraIds()", stability = Stability.PERMANENT_HARDWARE, minSdk = 28) {
-            ids
-        }
-    }
+    // Each logical camera's physical ids are its own camera.<id>.physical_ids row. A second row here had the same
+    // id, and on phones that expose a logical camera (Pixels, most flagships) the repeated list key crashed the tab.
     fields += field("camera.concurrent", s(R.string.cam_concurrent), "CameraManager.getConcurrentCameraIds()", stability = Stability.PERMANENT_HARDWARE, minSdk = 30) {
         manager.concurrentCameraIds.map { set -> cameraIdOrder(set).joinToString(" + ") }.sorted()
             .ifEmpty { FieldValue.Unavailable(s(R.string.cam_none)) }
