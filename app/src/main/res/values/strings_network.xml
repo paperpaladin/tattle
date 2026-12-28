@@ -178,6 +178,7 @@
     <string name="wifi_dhcp_dns2">Second DNS server</string>
     <string name="wifi_dhcp_server">DHCP server</string>
     <string name="wifi_dhcp_lease">Lease duration</string>
+    <string name="wifi_no_ipv4">none: not connected, not given by the network, or the network is IPv6-only, which this IPv4-only call cannot show</string>
 
     <!-- Wi-Fi: capabilities and settings -->
     <string name="explain_wifi_capabilities">Which Wi-Fi standards, bands and security modes the chip supports is fixed by the hardware and its firmware, and any app can read all of it with only the normal ACCESS_WIFI_STATE permission. The combination of about fifty yes and no answers is shared by few device models, so it narrows down what phone this is without any identifier. Each row names the Android version that added the question.</string>

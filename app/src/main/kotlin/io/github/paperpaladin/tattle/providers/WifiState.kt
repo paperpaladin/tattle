@@ -25,6 +25,10 @@ import io.github.paperpaladin.tattle.model.Stability
  * as this app receives it now, and as a "Grant to reveal" row that returns the same call once fine location is
  * granted, so the two can be compared. The permission check is per call, the redaction is done by the system.
  */
+/** A zero address, which these IPv4-only calls give when there is none, shown as none instead of 0.0.0.0. */
+private fun ipv4(context: Context, value: Int): Any =
+    if (value == 0) FieldValue.Unavailable(context.getString(R.string.wifi_no_ipv4)) else netIpv4(value)
+
 internal fun wifiConnectionFields(context: Context, wm: WifiManager): List<Field> {
     fun s(id: Int) = context.getString(id)
     val g = NetRows(context, "wifi", access = Access.NormalPermission(WIFI_STATE))
@@ -103,7 +107,7 @@ internal fun wifiConnectionFields(context: Context, wm: WifiManager): List<Field
     rows += c.row("subscription_id", R.string.wifi_subscription, "WifiInfo.getSubscriptionId()", minSdk = 31, sensitive = true) { info().subscriptionId }
     rows += c.row("ip_address", R.string.wifi_ip, "WifiInfo.getIpAddress() (deprecated in API 31)", sensitive = true, stability = Stability.USER_CHANGEABLE) {
         @Suppress("DEPRECATION")
-        netIpv4(info().ipAddress)
+        ipv4(context, info().ipAddress)
     }
     rows += c.row("redactions", R.string.wifi_redactions, "WifiInfo.getApplicableRedactions()", minSdk = 31) { netRedactionNames(info().applicableRedactions) }
 
@@ -138,12 +142,12 @@ internal fun wifiDhcpFields(context: Context, wm: WifiManager): List<Field> {
     val src = "WifiManager.getDhcpInfo() (deprecated in API 31)"
     fun info() = result.getOrThrow() ?: throw IllegalStateException(context.getString(R.string.wifi_no_dhcp))
     val rows = mutableListOf<Field>()
-    rows += d.row("ip", R.string.wifi_dhcp_ip, src, sensitive = true, stability = Stability.USER_CHANGEABLE) { netIpv4(info().ipAddress) }
-    rows += d.row("gateway", R.string.wifi_dhcp_gateway, src, sensitive = true, stability = Stability.USER_CHANGEABLE) { netIpv4(info().gateway) }
-    rows += d.row("netmask", R.string.wifi_dhcp_netmask, src, sensitive = true, stability = Stability.USER_CHANGEABLE) { netIpv4(info().netmask) }
-    rows += d.row("dns1", R.string.wifi_dhcp_dns1, src, sensitive = true, stability = Stability.USER_CHANGEABLE) { netIpv4(info().dns1) }
-    rows += d.row("dns2", R.string.wifi_dhcp_dns2, src, sensitive = true, stability = Stability.USER_CHANGEABLE) { netIpv4(info().dns2) }
-    rows += d.row("server", R.string.wifi_dhcp_server, src, sensitive = true, stability = Stability.USER_CHANGEABLE) { netIpv4(info().serverAddress) }
-    rows += d.row("lease", R.string.wifi_dhcp_lease, src, stability = Stability.USER_CHANGEABLE) { FieldValue.Ok(info().leaseDuration.toString(), "s") }
+    rows += d.row("ip", R.string.wifi_dhcp_ip, src, sensitive = true, stability = Stability.USER_CHANGEABLE) { ipv4(context, info().ipAddress) }
+    rows += d.row("gateway", R.string.wifi_dhcp_gateway, src, sensitive = true, stability = Stability.USER_CHANGEABLE) { ipv4(context, info().gateway) }
+    rows += d.row("netmask", R.string.wifi_dhcp_netmask, src, sensitive = true, stability = Stability.USER_CHANGEABLE) { ipv4(context, info().netmask) }
+    rows += d.row("dns1", R.string.wifi_dhcp_dns1, src, sensitive = true, stability = Stability.USER_CHANGEABLE) { ipv4(context, info().dns1) }
+    rows += d.row("dns2", R.string.wifi_dhcp_dns2, src, sensitive = true, stability = Stability.USER_CHANGEABLE) { ipv4(context, info().dns2) }
+    rows += d.row("server", R.string.wifi_dhcp_server, src, sensitive = true, stability = Stability.USER_CHANGEABLE) { ipv4(context, info().serverAddress) }
+    rows += d.row("lease", R.string.wifi_dhcp_lease, src, stability = Stability.USER_CHANGEABLE) { info().leaseDuration.takeIf { it > 0 }?.let { FieldValue.Ok(it.toString(), "s") } ?: FieldValue.Unavailable(context.getString(R.string.wifi_no_ipv4)) }
     return rows
 }
