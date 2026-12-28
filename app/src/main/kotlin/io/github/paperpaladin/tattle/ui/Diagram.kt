@@ -1,6 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.ui
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.platform.LocalConfiguration
 import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
@@ -85,6 +90,8 @@ private fun shapeOf(display: Display?): ScreenShape {
 
 private class Facts(val display: String, val chip: String, val memory: String, val battery: String, val cameras: Int)
 
+private val NO_FACTS = Facts("", "", "", "", 0)
+
 @Suppress("DEPRECATION")
 private fun facts(context: Context, display: Display?): Facts {
     val m = DisplayMetrics().also { display?.getRealMetrics(it) }
@@ -109,8 +116,14 @@ private fun facts(context: Context, display: Display?): Facts {
 internal fun PhoneDiagram(onOpen: (String) -> Unit) {
     val context = LocalContext.current
     val display = LocalView.current.display
-    val shape = remember(display?.rotation) { shapeOf(display) }
-    val f = remember(display?.rotation) { facts(context, display) }
+    // Read again when the screen changes size as well as on rotation: unfolding a foldable or resizing a window
+    // does not rotate, and the outline and the size label stayed those of the folded screen.
+    val config = LocalConfiguration.current
+    val shape = remember(display?.rotation, config.screenWidthDp, config.screenHeightDp) { shapeOf(display) }
+    // The camera list and memory are binder calls; they are made off the main thread, with blank labels meanwhile.
+    val f by produceState(NO_FACTS, display?.rotation, config.screenWidthDp, config.screenHeightDp) {
+        value = withContext(Dispatchers.Default) { facts(context, display) }
+    }
     val line = MaterialTheme.colorScheme.primary
     val lead = MaterialTheme.colorScheme.outline
     Column(Modifier.padding(bottom = 12.dp)) {
