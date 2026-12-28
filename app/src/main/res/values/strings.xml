@@ -11,6 +11,9 @@
     <string name="search_hint">Search every field</string>
     <string name="no_matches">No field matches.</string>
     <string name="amoled">Black background in dark mode</string>
+    <!-- The language this file's text is in, as a language tag. A translation sets its own (for example "ar"),
+         which also decides whether the app is laid out right to left. -->
+    <string name="text_language">en</string>
     <string name="provider_failed">Section failed to load</string>
     <string name="refresh">Refresh</string>
     <string name="grant_to_reveal">Grant to reveal</string>

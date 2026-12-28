@@ -2,6 +2,8 @@
 package io.github.paperpaladin.tattle.ui
 
 import android.os.Build
+import android.text.TextUtils
+import android.view.View
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -9,8 +11,14 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.LayoutDirection
+import io.github.paperpaladin.tattle.R
+import java.util.Locale
 
 /** Wallpaper colours on Android 12 and later. Before that, a palette built on the launcher icon's green. */
 private val Green = Color(0xFF7CF29A)
@@ -43,5 +51,11 @@ fun TattleTheme(amoled: Boolean, content: @Composable () -> Unit) {
             surfaceContainer = Color.Black,
         )
     }
-    MaterialTheme(colorScheme = scheme, content = content)
+    // The layout follows the language the app's text is in, not the phone's. With only English text, an Arabic,
+    // Hebrew or Persian phone laid English paragraphs out right to left and moved their full stops and numbers.
+    // A right-to-left translation changes text_language, and the layout mirrors with it.
+    val rtl = TextUtils.getLayoutDirectionFromLocale(Locale.forLanguageTag(stringResource(R.string.text_language))) == View.LAYOUT_DIRECTION_RTL
+    CompositionLocalProvider(LocalLayoutDirection provides if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr) {
+        MaterialTheme(colorScheme = scheme, content = content)
+    }
 }
