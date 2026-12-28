@@ -110,6 +110,8 @@ class BatteryLogicTest {
         assertEquals(35.0, BatteryLogic.thermalZoneCelsius("35000\n")!!, 0.0)
         assertEquals(-5.5, BatteryLogic.thermalZoneCelsius("-5500")!!, 0.0)
         assertEquals(35.0, BatteryLogic.thermalZoneCelsius("35")!!, 0.0)
+        assertEquals(31.2, BatteryLogic.thermalZoneCelsius("312")!!, 1e-9)
+        assertEquals(-20.0, BatteryLogic.thermalZoneCelsius("-200")!!, 1e-9)
         assertNull(BatteryLogic.thermalZoneCelsius("n/a"))
     }
 
