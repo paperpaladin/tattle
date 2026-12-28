@@ -249,6 +249,7 @@
     <string name="cell_no_ims_manager">the system returned no ImsManager</string>
     <string name="cell_no_carrier_config">the system returned no CarrierConfigManager</string>
     <string name="cell_no_telecom">the system returned no TelecomManager</string>
+    <string name="cell_config_no_sim">no active SIM, so no carrier settings</string>
     <string name="cell_config_none">the carrier configuration is empty</string>
     <string name="cell_config_missing">the key is not in the carrier configuration</string>
     <string name="cell_config_count">Carrier configuration keys returned</string>

@@ -80,20 +80,23 @@ private val carrierKeys = listOf(
 private fun cellCarrierConfigFields(context: Context): List<Field> {
     fun s(id: Int, vararg a: Any) = context.getString(id, *a)
     val source = "CarrierConfigManager.getConfigForSubId()"
-    val bundle = {
+    // Fetched once for all rows. Null with no SIM: for subscription -1 Android returns its generic defaults,
+    // which would read as the carrier's own settings.
+    val bundle by lazy {
         val subId = SubscriptionManager.getDefaultSubscriptionId()
+        if (subId == SubscriptionManager.INVALID_SUBSCRIPTION_ID) return@lazy null
         val ccm = context.getSystemService(CarrierConfigManager::class.java) ?: error(s(R.string.cell_no_carrier_config))
         (if (Build.VERSION.SDK_INT >= 34) ccm.getConfigForSubId(subId, *carrierKeys.toTypedArray()) else ccm.getConfigForSubId(subId))
             ?: error(s(R.string.cell_config_none))
     }
     val rows = mutableListOf<Field>()
     rows += field("cell.carrier_config.count", s(R.string.cell_config_count), source, access = cellAccessPhone, sensitive = true) {
-        cellGated(context, CELL_PHONE_STATE) { bundle().size() }
+        cellGated(context, CELL_PHONE_STATE) { bundle?.size() ?: FieldValue.Unavailable(s(R.string.cell_config_no_sim)) }
     }
     for (key in carrierKeys) {
         rows += field("cell.carrier_config.$key", s(R.string.cell_row, s(R.string.cell_config_key), key), source, access = cellAccessPhone, sensitive = true) {
             cellGated(context, CELL_PHONE_STATE) {
-                val b: PersistableBundle = bundle()
+                val b: PersistableBundle = bundle ?: return@cellGated FieldValue.Unavailable(s(R.string.cell_config_no_sim))
                 if (!b.containsKey(key)) FieldValue.Unavailable(s(R.string.cell_config_missing)) else b.get(key).let { if (it is IntArray) it.joinToString(", ") else it }
             }
         }
