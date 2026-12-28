@@ -145,6 +145,22 @@ Sixth pass, 2026-12-27: network, Wi-Fi, Bluetooth, NFC, CPU, memory, display, se
 
 Checked and left: Debug.getRss() really is API 35. Wi-Fi support flags with Wi-Fi off since boot may read false on Android 12 and earlier (unconfirmed, needs a phone). The Vulkan driver runs in the app's process, so a crashing vendor driver takes the app with it; a separate process would fix it.
 
+Seventh pass, 2026-12-28: the interface, widgets, live monitor, hardware tests, app inventory and root rows, plus rotation, landscape with three-button navigation, dark mode and screen resizing on the Android 13 emulator.
+
+- The microphone test played its partial recording out loud when the screen was left mid-recording.
+- The live monitor kept sampling in the background with its notification hidden (Android 13+ without the notification permission, or notifications off). It now stops in the background unless the notification can be seen; the fallback sampler and task list run only while shown.
+- Copy and Share inside a searched section sent every row of the section, not only those shown.
+- Every built-in app counted as "sideloaded or unknown" (251 on a stock emulator).
+- App ops a release does not know (use_full_screen_intent before 14, and others) read Blocked; a missing dumpsys service read as a 36-byte dump; root thermal zones in tenths read ten times too hot.
+- The USB OTG test on devices without USB host, and the charging test without a current reading, could never pass; they now offer Skip only.
+- Granting a permission from the exposure view threw the user back to the home tabs; unsaved widget choices were lost on recreation; the phone diagram kept the folded screen's shape after unfolding and read binder services on the main thread; the title bar ignored a side navigation bar or cut-out in landscape.
+- Screen readers: the three switch rows had no name, and the widget's one description hid its values.
+- Six view-configuration getters added in Android 16 QPR2 (36.1) were gated at 36, so plain 36.0, including GrapheneOS builds not yet on QPR2, showed a blocked NoSuchMethodError.
+
+Checked and left: SpeechRecognizer.isOnDeviceRecognitionAvailable is API 31 as gated. A full export stays in the app's private cache until the next export (deleting it sooner could break a mail draft still pointing at it). Not checked, needing a phone: whether GrapheneOS's Sensors toggle leaves the sensor tests waiting with no hint.
+
+Next to look at: the rows still Blocked on stock emulators (184 on Android 16). Most are SecurityException refusals, which are right; 42 FileNotFoundException and 21 UnsupportedSchemeException (DRM schemes the phone lacks) are probably absences that should read Unavailable.
+
 Known and left: most cellular rows read only the default SIM. Showing the second SIM's operator, signal and registration is a feature, not a fix.
 
 ## What was never checked
