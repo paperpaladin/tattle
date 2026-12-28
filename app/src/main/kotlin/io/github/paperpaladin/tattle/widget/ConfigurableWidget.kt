@@ -69,14 +69,13 @@ internal class ConfigurableWidget : GlanceAppWidget() {
             },
         )
         val empty = context.getString(R.string.widget_nothing_chosen)
-        val tapHint = context.getString(R.string.widget_refresh_description)
         provideContent {
             // Read through the state, so a saved choice or a refresh redraws a composition Glance has kept alive.
             val state = currentState<Preferences>()
             val rows by produceState(first, state) { value = rows(state) }
             val size = LocalSize.current
             val padding = WidgetStyle.padding(size.height)
-            WidgetSurface(tapHint, padding) {
+            WidgetSurface(padding) {
                 if (rows.isNotEmpty() && WidgetLogic.tilesFit(rows.size, size.width.value, size.height.value - padding.value * 2)) {
                     // Each row of tiles takes an equal share of the height, so the tiles fill the widget.
                     rows.chunked(2).forEachIndexed { index, pair ->

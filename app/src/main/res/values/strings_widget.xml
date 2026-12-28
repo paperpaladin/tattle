@@ -6,7 +6,6 @@
     <string name="widget_config_name">Live values</string>
     <string name="widget_config_description">Up to four values you choose: battery, temperature, power, RAM, storage, thermal status, uptime, network or refresh rate. Tap to refresh.</string>
 
-    <string name="widget_refresh_description">Tap to refresh</string>
     <string name="widget_unavailable">unavailable</string>
     <string name="widget_nothing_chosen">No values chosen. Remove the widget and add it again.</string>
 

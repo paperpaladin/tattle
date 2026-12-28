@@ -23,8 +23,6 @@ import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.width
-import androidx.glance.semantics.contentDescription
-import androidx.glance.semantics.semantics
 import androidx.glance.text.FontWeight
 import androidx.glance.text.TextStyle
 import io.github.paperpaladin.tattle.R
@@ -59,16 +57,16 @@ internal object WidgetStyle {
 
 /**
  * The widget's container: a rounded shape in the surface colour. It is a drawable, because Glance's
- * cornerRadius does nothing before Android 12, which left the widget square there. Tapping refreshes.
+ * cornerRadius does nothing before Android 12, which left the widget square there. Tapping refreshes. It has no description
+ * of its own: one hid the values from a screen reader, which reads the text inside instead.
  */
 @Composable
-internal fun WidgetSurface(tapHint: String, padding: Dp, content: @Composable ColumnScope.() -> Unit) {
+internal fun WidgetSurface(padding: Dp, content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier = GlanceModifier.fillMaxSize()
             .appWidgetBackground()
             .background(ImageProvider(R.drawable.widget_surface))
             .padding(padding)
-            .semantics { contentDescription = tapHint }
             .clickable(actionRunCallback<WidgetTapCallback>()),
         content = content,
     )

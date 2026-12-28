@@ -45,7 +45,6 @@ internal class SmallWidget : GlanceAppWidget() {
         val battery = context.getString(R.string.widget_label_battery)
         val ram = context.getString(R.string.widget_label_ram)
         val storage = context.getString(R.string.widget_label_storage)
-        val tapHint = context.getString(R.string.widget_refresh_description)
         provideContent {
             // Glance keeps this composition alive for a while after an update, and an update then only
             // recomposes what reads the widget's state. So the values are read again whenever the state
@@ -55,7 +54,7 @@ internal class SmallWidget : GlanceAppWidget() {
             val size = LocalSize.current
             val padding = WidgetStyle.padding(size.height)
             val inner = size.width - padding * 2
-            WidgetSurface(tapHint, padding) {
+            WidgetSurface(padding) {
                 Text(battery, style = WidgetStyle.label, maxLines = 1)
                 Row(verticalAlignment = Alignment.Bottom) {
                     Text(data.battery ?: unavailable, style = WidgetStyle.hero, maxLines = 1)
