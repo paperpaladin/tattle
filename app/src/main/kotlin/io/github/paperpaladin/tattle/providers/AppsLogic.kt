@@ -227,6 +227,7 @@ fun appsTargetHistogram(targets: List<Int>, floor: Int): String {
 }
 
 const val APPS_SIDELOADED = "sideloaded or unknown"
+const val APPS_BUILT_IN = "built in"
 
 /** The installing package of each app, with null named as sideloaded or unknown. */
 fun appsInstallSourceHistogram(installers: List<String?>): String =

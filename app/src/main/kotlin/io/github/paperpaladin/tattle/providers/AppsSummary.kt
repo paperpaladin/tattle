@@ -57,8 +57,13 @@ internal fun appsSummaryFields(context: Context, loadResult: Result<AppsLoad>, s
         "PackageManager.getInstallSourceInfo().getInstallingPackageName() (30), getInstallerPackageName() before", appsListAccess, appsListStability,
     ) {
         val packages = loadResult.getOrThrow().packages
-        // A package whose install source could not be read is left out, not counted as sideloaded.
-        appsInstallSourceHistogram(packages.mapNotNull { it.install }.map { it.installing })
+        // A package whose install source could not be read is left out, not counted as sideloaded. A system app
+        // with no installer came with the phone, and was counted as sideloaded: 150 or more on a stock phone.
+        appsInstallSourceHistogram(
+            packages.filter { it.install != null }.map { p ->
+                p.install?.installing?.takeIf { it.isNotBlank() } ?: if (p.isSystem) APPS_BUILT_IN else null
+            },
+        )
     }
     rows += field("apps.summary.frameworks", s(R.string.apps_frameworks), "ZipFile entry names and nativeLibraryDir listing", appsListAccess, appsListStability) {
         val packages = loadResult.getOrThrow().packages
