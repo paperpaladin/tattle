@@ -33,12 +33,23 @@ private val gpuNamePattern = Regex("mali|gpu|kgsl|g3d|pvr|sgpu|adreno|img|rgx", 
 
 private fun idPart(text: String) = text.replace(Regex("[^A-Za-z0-9_-]+"), "_").trim('_')
 
+/**
+ * A missing file belongs to another maker's driver (no kgsl files on a Mali GPU, and the reverse), so it is
+ * shown as not present. Only a refusal is marked as needing root.
+ */
+private fun sorted(row: Field): Field {
+    val v = row.value
+    if (v !is FieldValue.Blocked) return row.copy(access = Access.None)
+    val missing = v.exceptionText.contains("No such file") || v.exceptionText.contains("NoSuchFile")
+    return if (missing) row.copy(value = FieldValue.Unavailable("not present on this GPU"), access = Access.None) else row.copy(access = Access.Root)
+}
+
 private fun sysfsRow(context: Context, id: String, path: String, unit: String?): Field {
     val row = field(id, context.getString(R.string.gpu_sysfs_n, path), path) {
         val text = File(path).readText().trim()
         if (unit != null && text.isNotEmpty()) FieldValue.Ok(text, unit) else text
     }
-    return row.copy(access = if (row.value is FieldValue.Blocked) Access.Root else Access.None)
+    return sorted(row)
 }
 
 private fun listing(context: Context, id: String, dir: String, label: Int, keep: (String) -> Boolean): Pair<Field, List<String>> {
@@ -48,7 +59,7 @@ private fun listing(context: Context, id: String, dir: String, label: Int, keep:
         kept = Files.newDirectoryStream(Paths.get(dir)).use { s -> s.map { it.fileName.toString() }.filter(keep).sorted() }
         kept.joinToString(", ").ifEmpty { "no matching entry" }
     }
-    return row.copy(access = if (row.value is FieldValue.Blocked) Access.Root else Access.None) to kept
+    return sorted(row) to kept
 }
 
 internal fun gpuSysfsFields(context: Context): List<Field> {
