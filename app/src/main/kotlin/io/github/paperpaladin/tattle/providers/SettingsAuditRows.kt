@@ -45,7 +45,7 @@ internal fun settingsAuditRows(context: Context): List<Field> {
         },
         field("time.home_zone", s(R.string.audit_home_zone), "TimeManager.getHomeTimeZone(), API 37.2", stability = user, sensitive = true, minSdk = 37) {
             if (!auditAtLeast372()) return@field FieldValue.Unavailable(s(R.string.audit_needs_372))
-            (context.getSystemService(TimeManager::class.java) ?: error(s(R.string.audit_no_service))).homeTimeZone?.id ?: FieldValue.Unavailable(s(R.string.audit_none))
+            (context.getSystemService(TimeManager::class.java) ?: return@field FieldValue.Unavailable(s(R.string.audit_no_service))).homeTimeZone?.id ?: FieldValue.Unavailable(s(R.string.audit_none))
         },
         field("sync.adapter_types", s(R.string.audit_sync_adapters), "ContentResolver.getSyncAdapterTypes()", stability = user, sensitive = true) {
             ContentResolver.getSyncAdapterTypes().filter { it.isUserVisible }.map { "${it.authority} (${it.accountType})" }
@@ -72,7 +72,7 @@ internal fun settingsAuditRows(context: Context): List<Field> {
             "locale.translation_capabilities", s(R.string.audit_translation), "TranslationManager.getOnDeviceTranslationCapabilities(DATA_FORMAT_TEXT, DATA_FORMAT_TEXT), API 31",
             stability = user, sensitive = true, minSdk = 31,
         ) {
-            val manager = context.getSystemService(TranslationManager::class.java) ?: error(s(R.string.audit_no_service))
+            val manager = context.getSystemService(TranslationManager::class.java) ?: return@field FieldValue.Unavailable(s(R.string.audit_no_service))
             manager.getOnDeviceTranslationCapabilities(TranslationSpec.DATA_FORMAT_TEXT, TranslationSpec.DATA_FORMAT_TEXT)
                 .map { "${it.sourceSpec.locale.toLanguageTag()} to ${it.targetSpec.locale.toLanguageTag()}" }
                 .ifEmpty { FieldValue.Unavailable(s(R.string.audit_none)) }

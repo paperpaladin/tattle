@@ -34,20 +34,20 @@ internal fun securityAuditRows(context: Context): List<Field> {
             pm.isDeviceUpgrading
         },
         field("credential.autofill.supported", s(R.string.audit_autofill_supported), "AutofillManager.isAutofillSupported(), API 26", stability = Stability.PERMANENT_HARDWARE, minSdk = 26) {
-            (context.getSystemService(AutofillManager::class.java) ?: error(s(R.string.audit_no_service))).isAutofillSupported
+            (context.getSystemService(AutofillManager::class.java) ?: return@field FieldValue.Unavailable(s(R.string.audit_no_service))).isAutofillSupported
         },
         field("credential.autofill.enabled", s(R.string.audit_autofill_enabled), "AutofillManager.isEnabled(), API 26", stability = user, sensitive = true, minSdk = 26) {
-            (context.getSystemService(AutofillManager::class.java) ?: error(s(R.string.audit_no_service))).isEnabled
+            (context.getSystemService(AutofillManager::class.java) ?: return@field FieldValue.Unavailable(s(R.string.audit_no_service))).isEnabled
         },
         field("credential.autofill.service_enabled", s(R.string.audit_autofill_service), "AutofillManager.hasEnabledAutofillServices(), API 26", stability = user, sensitive = true, minSdk = 26) {
-            (context.getSystemService(AutofillManager::class.java) ?: error(s(R.string.audit_no_service))).hasEnabledAutofillServices()
+            (context.getSystemService(AutofillManager::class.java) ?: return@field FieldValue.Unavailable(s(R.string.audit_no_service))).hasEnabledAutofillServices()
         },
         field("credential.content_capture.enabled", s(R.string.audit_content_capture), "ContentCaptureManager.isContentCaptureEnabled(), API 29", stability = user, minSdk = 29) {
             context.getSystemService(ContentCaptureManager::class.java)?.isContentCaptureEnabled
                 ?: FieldValue.Unavailable(s(R.string.audit_content_capture_none))
         },
         field("credential.integrity.apk_verity", s(R.string.audit_apk_verity), "FileIntegrityManager.isApkVeritySupported(), API 30", stability = Stability.PERMANENT_HARDWARE, minSdk = 30) {
-            (context.getSystemService(FileIntegrityManager::class.java) ?: error(s(R.string.audit_no_service))).isApkVeritySupported
+            (context.getSystemService(FileIntegrityManager::class.java) ?: return@field FieldValue.Unavailable(s(R.string.audit_no_service))).isApkVeritySupported
         },
         field("credential.network_policy.cleartext", s(R.string.audit_cleartext), "NetworkSecurityPolicy.isCleartextTrafficPermitted()") {
             NetworkSecurityPolicy.getInstance().isCleartextTrafficPermitted

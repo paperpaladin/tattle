@@ -41,21 +41,22 @@ internal fun audioAuditRows(context: Context): List<Field> {
         r.routes.map { it.name.toString() }.ifEmpty { FieldValue.Unavailable(s(R.string.audit_router2_empty)) }
     }
 
-    val tv = runCatching { context.getSystemService(TvInputManager::class.java) ?: error(s(R.string.audit_no_service)) }
+    // Null on phones and tablets: TV inputs exist only with android.software.live_tv.
+    val tv = runCatching { context.getSystemService(TvInputManager::class.java) }
     rows += field("audio.tv.inputs", s(R.string.audit_tv_inputs), "TvInputManager.getTvInputList()", stability = Stability.PERMANENT_HARDWARE) {
-        tv.getOrThrow().tvInputList.map { it.id }.ifEmpty { FieldValue.Unavailable(s(R.string.audit_none)) }
+        (tv.getOrThrow() ?: return@field FieldValue.Unavailable(s(R.string.audit_no_service))).tvInputList.map { it.id }.ifEmpty { FieldValue.Unavailable(s(R.string.audit_none)) }
     }
     rows += field("audio.tv.parental_controls", s(R.string.audit_tv_parental), "TvInputManager.isParentalControlsEnabled()", stability = Stability.USER_CHANGEABLE, sensitive = true) {
-        tv.getOrThrow().isParentalControlsEnabled
+        (tv.getOrThrow() ?: return@field FieldValue.Unavailable(s(R.string.audit_no_service))).isParentalControlsEnabled
     }
     rows += field("audio.tv.blocked_ratings", s(R.string.audit_tv_blocked), "TvInputManager.getBlockedRatings(), API 28", stability = Stability.USER_CHANGEABLE, sensitive = true, minSdk = 28) {
-        tv.getOrThrow().blockedRatings.map { it.flattenToString() }.ifEmpty { FieldValue.Unavailable(s(R.string.audit_none)) }
+        (tv.getOrThrow() ?: return@field FieldValue.Unavailable(s(R.string.audit_no_service))).blockedRatings.map { it.flattenToString() }.ifEmpty { FieldValue.Unavailable(s(R.string.audit_none)) }
     }
     rows += field("audio.tv.auto_picture_quality", s(R.string.audit_tv_auto_picture), "MediaQualityManager.isAutoPictureQualityEnabled(), API 36", stability = Stability.USER_CHANGEABLE, minSdk = 36) {
-        (context.getSystemService(MediaQualityManager::class.java) ?: error(s(R.string.audit_no_service))).isAutoPictureQualityEnabled
+        (context.getSystemService(MediaQualityManager::class.java) ?: return@field FieldValue.Unavailable(s(R.string.audit_no_service))).isAutoPictureQualityEnabled
     }
     rows += field("audio.tv.super_resolution", s(R.string.audit_tv_super_resolution), "MediaQualityManager.isSuperResolutionEnabled(), API 36", stability = Stability.USER_CHANGEABLE, minSdk = 36) {
-        (context.getSystemService(MediaQualityManager::class.java) ?: error(s(R.string.audit_no_service))).isSuperResolutionEnabled
+        (context.getSystemService(MediaQualityManager::class.java) ?: return@field FieldValue.Unavailable(s(R.string.audit_no_service))).isSuperResolutionEnabled
     }
     return rows
 }

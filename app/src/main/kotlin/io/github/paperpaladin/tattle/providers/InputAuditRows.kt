@@ -28,18 +28,18 @@ internal fun inputAuditRows(context: Context): List<Field> {
     return listOf(
         field("input.hid.can_enumerate", s(R.string.audit_hid_can), "HidManager.canEnumerateDevices(), API 37.1", minSdk = 37) {
             if (!auditAtLeast371()) return@field FieldValue.Unavailable(s(R.string.audit_needs_371))
-            (context.getSystemService(HidManager::class.java) ?: error(s(R.string.audit_no_service))).canEnumerateDevices()
+            (context.getSystemService(HidManager::class.java) ?: return@field FieldValue.Unavailable(s(R.string.audit_no_service))).canEnumerateDevices()
         },
         field(
             "input.hid.devices", s(R.string.audit_hid_devices), "HidManager.getDevices(), API 37.1, needs ACCESS_HID",
             access = Access.Shizuku, sensitive = true, minSdk = 37,
         ) {
             if (!auditAtLeast371()) return@field FieldValue.Unavailable(s(R.string.audit_needs_371))
-            val manager = context.getSystemService(HidManager::class.java) ?: error(s(R.string.audit_no_service))
+            val manager = context.getSystemService(HidManager::class.java) ?: return@field FieldValue.Unavailable(s(R.string.audit_no_service))
             manager.devices.map { d -> try { "${d.name} ${d.vendorId}:${d.productId}" } finally { d.close() } }.ifEmpty { FieldValue.Unavailable(s(R.string.audit_none)) }
         },
         field("input.serial.ports", s(R.string.audit_serial_ports), "SerialManager.getPorts(), API 37.0", sensitive = true, minSdk = 37) {
-            val manager = context.getSystemService(SerialManager::class.java) ?: error(s(R.string.audit_no_service))
+            val manager = context.getSystemService(SerialManager::class.java) ?: return@field FieldValue.Unavailable(s(R.string.audit_no_service))
             manager.ports.map { "${it.name} ${it.vendorId}:${it.productId}" }.ifEmpty { FieldValue.Unavailable(s(R.string.audit_none)) }
         },
     )
