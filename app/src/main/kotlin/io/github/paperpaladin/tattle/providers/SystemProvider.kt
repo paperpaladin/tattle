@@ -49,7 +49,10 @@ fun systemFields(context: Context): List<Field> {
 internal fun systemExec(vararg command: String): String {
     val process = ProcessBuilder(*command).redirectErrorStream(true).start()
     val output = process.inputStream.bufferedReader().use { it.readText() }
-    process.waitFor()
+    // The error text is merged into the output, so a failed command's message would otherwise read as its answer,
+    // for example getenforce's "Permission denied" shown as the SELinux mode.
+    val code = process.waitFor()
+    if (code != 0) throw java.io.IOException("${command.joinToString(" ")} exited with $code: ${output.trim().take(200)}")
     return output
 }
 
