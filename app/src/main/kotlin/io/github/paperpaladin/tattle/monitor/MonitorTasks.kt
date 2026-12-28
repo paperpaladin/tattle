@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.monitor
 
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.Lifecycle
 import android.app.ActivityManager
 import android.app.usage.UsageStatsManager
 import android.content.Context
@@ -110,10 +113,14 @@ private fun importanceName(importance: Int): String = when (importance) {
 internal fun TasksPanel() {
     val context = LocalContext.current
     var data by remember { mutableStateOf<TasksData?>(null) }
-    LaunchedEffect(Unit) {
-        while (true) {
-            data = withContext(Dispatchers.IO) { loadTasks(context) }
-            delay(REFRESH_MILLIS)
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    // Only while the screen is shown: nothing reads the list in the background.
+    LaunchedEffect(lifecycle) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            while (true) {
+                data = withContext(Dispatchers.IO) { loadTasks(context) }
+                delay(REFRESH_MILLIS)
+            }
         }
     }
     val body = MaterialTheme.typography.bodyMedium

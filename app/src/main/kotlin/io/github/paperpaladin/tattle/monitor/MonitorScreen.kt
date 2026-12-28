@@ -1,6 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.monitor
 
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.Lifecycle
+import android.app.NotificationManager
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -57,9 +62,29 @@ private class View(val samples: List<Sample>, val window: Int, val colors: List<
 @Composable
 fun MonitorScreen() {
     val context = LocalContext.current
-    DisposableEffect(Unit) {
-        MonitorState.acquire(context)
-        onDispose { MonitorState.release(context) }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    // Held while the screen is shown. When the app goes to the background it is kept only if the ongoing
+    // notification, with its Stop action, can be seen: on Android 13 and later without the notification
+    // permission, or with this app's notifications off, sampling would carry on with no sign of it.
+    DisposableEffect(lifecycle) {
+        var held = false
+        fun hold(on: Boolean) {
+            if (on == held) return
+            held = on
+            if (on) MonitorState.acquire(context) else MonitorState.release(context)
+        }
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_START -> hold(true)
+                Lifecycle.Event.ON_STOP -> if (!context.getSystemService(NotificationManager::class.java).areNotificationsEnabled()) hold(false)
+                else -> Unit
+            }
+        }
+        lifecycle.addObserver(observer)
+        onDispose {
+            lifecycle.removeObserver(observer)
+            hold(false)
+        }
     }
     val all by MonitorState.samples.collectAsState()
     val refusal by MonitorState.refusal.collectAsState()
@@ -70,7 +95,7 @@ fun MonitorScreen() {
     LaunchedEffect(refusal != null) {
         if (refusal == null) return@LaunchedEffect
         val sampler = Sampler(context)
-        while (true) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { while (true) {
             val sample = try {
                 withContext(Dispatchers.Default) { sampler.sample() }
             } catch (e: CancellationException) {
@@ -80,7 +105,7 @@ fun MonitorScreen() {
             }
             if (sample != null) MonitorState.push(sample)
             delay(1000)
-        }
+        } }
     }
 
     val scheme = MaterialTheme.colorScheme
