@@ -49,9 +49,13 @@ internal fun cellTm(context: Context): TelephonyManager =
 /** A number with a unit, or null (shown as unavailable) when the modem gave Integer.MAX_VALUE. */
 internal fun cellValue(text: String?, unit: String? = null): Any? = text?.let { FieldValue.Ok(it, unit) }
 
-/** The number of SIM slots to probe one by one: the supported modem count, at least 1 and at most 4. */
+/**
+ * The number of SIM slots to probe one by one, at least 1 and at most 4. phoneCount (API 23) covers dual-SIM
+ * phones before Android 11, and the larger of the two covers a dual-SIM phone set to use one SIM at a time.
+ */
+@Suppress("DEPRECATION")
 internal fun cellSlotCount(tm: TelephonyManager): Int =
-    (if (android.os.Build.VERSION.SDK_INT >= 30) tm.supportedModemCount else 1).coerceIn(1, 4)
+    maxOf(tm.phoneCount, if (android.os.Build.VERSION.SDK_INT >= 30) tm.supportedModemCount else 1).coerceIn(1, 4)
 
 /** A read that only runs at minSdk or later; earlier it is Unsupported. For rows built in a loop with one shared id. */
 @ChecksSdkIntAtLeast(parameter = 0, lambda = 1)
