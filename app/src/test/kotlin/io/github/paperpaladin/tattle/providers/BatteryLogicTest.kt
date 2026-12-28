@@ -112,4 +112,11 @@ class BatteryLogicTest {
         assertEquals(35.0, BatteryLogic.thermalZoneCelsius("35")!!, 0.0)
         assertNull(BatteryLogic.thermalZoneCelsius("n/a"))
     }
+
+    @Test fun unsupportedPropertyIsMinValueFromAndroid9AndZeroBefore() {
+        assertEquals(null, BatteryLogic.intProperty(Int.MIN_VALUE, 28))
+        assertEquals(0, BatteryLogic.intProperty(0, 28))
+        assertEquals(null, BatteryLogic.intProperty(0, 27))
+        assertEquals(-350_000, BatteryLogic.intProperty(-350_000, 26))
+    }
 }

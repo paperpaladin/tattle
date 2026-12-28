@@ -9,6 +9,7 @@ import android.os.Build
 import android.os.PowerManager
 import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.providers.BatteryLogic
+import io.github.paperpaladin.tattle.providers.intPropertyOrNull
 import io.github.paperpaladin.tattle.providers.BatterySettings
 import java.io.File
 
@@ -43,8 +44,7 @@ internal class HardwareReads(private val app: Context) {
         }
         val raw = log.read(SampleKey.CURRENT) {
             val manager = app.getSystemService(BatteryManager::class.java) ?: throw Unreadable(s(R.string.monitor_reason_no_service, "BatteryManager"))
-            // MIN_VALUE is how a target of API 28 or later is told "not supported".
-            manager.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW).takeIf { it != Int.MIN_VALUE }
+            manager.intPropertyOrNull(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW)
                 ?: throw Unreadable(s(R.string.monitor_reason_unsupported))
         }
         // Unit and sign are guessed afresh each tick unless the user has set them in the app settings.

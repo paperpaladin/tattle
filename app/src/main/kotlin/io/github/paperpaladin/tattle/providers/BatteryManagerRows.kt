@@ -13,13 +13,13 @@ import io.github.paperpaladin.tattle.model.field
 import java.time.Instant
 
 // BatteryManager.getIntProperty() returns Integer.MIN_VALUE for a property the device does not
-// support when the app targets API 28 or later, and 0 when it targets an earlier one. This app
-// targets a later one, so MIN_VALUE is shown as "not supported". getLongProperty() returns
+// support on Android 9 and later (for an app targeting 28 or later), and 0 on Android 8; see
+// BatteryLogic.intProperty. Either is shown as "not supported". getLongProperty() returns
 // Long.MIN_VALUE whatever the target. A fuel gauge that reports a real 0 cannot be told apart
 // from one that fills in 0 for a value it does not have.
-private const val UNSUPPORTED = "not supported on this device (the call returned MIN_VALUE)"
+private const val UNSUPPORTED = "not supported on this device (the call returned MIN_VALUE, or 0 before Android 9)"
 
-private fun BatteryManager.intOrNull(id: Int): Int? = getIntProperty(id).takeIf { it != Int.MIN_VALUE }
+private fun BatteryManager.intOrNull(id: Int): Int? = intPropertyOrNull(id)
 
 private fun BatteryManager.longOrNull(id: Int): Long? = getLongProperty(id).takeIf { it != Long.MIN_VALUE }
 

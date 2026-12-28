@@ -17,6 +17,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.providers.BatteryLogic
+import io.github.paperpaladin.tattle.providers.intPropertyOrNull
 import kotlinx.coroutines.delay
 import kotlin.math.abs
 
@@ -55,7 +56,7 @@ internal fun ChargingTest(finish: Finish) {
                 val status = sticky?.getIntExtra(BatteryManager.EXTRA_STATUS, -1) ?: -1
                 val mv = sticky?.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1) ?: -1
                 val isPlugged = (sticky?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0) != 0
-                val raw = battery?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW)?.takeIf { it != Int.MIN_VALUE }
+                val raw = battery?.intPropertyOrNull(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW)
                 plugged = isPlugged
                 rawNow = raw
                 if (raw == null) {

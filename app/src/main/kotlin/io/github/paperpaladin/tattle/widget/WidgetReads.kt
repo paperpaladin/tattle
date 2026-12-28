@@ -16,6 +16,7 @@ import android.os.SystemClock
 import android.view.Display
 import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.providers.BatteryLogic
+import io.github.paperpaladin.tattle.providers.intPropertyOrNull
 import io.github.paperpaladin.tattle.providers.BatterySettings
 import io.github.paperpaladin.tattle.providers.MemoryLogic
 import java.io.File
@@ -62,8 +63,7 @@ internal object WidgetReads {
         val volts = i.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1).takeIf { it > 0 } ?: return null
         val status = i.getIntExtra(BatteryManager.EXTRA_STATUS, -1)
         val manager = context.getSystemService(BatteryManager::class.java) ?: return null
-        // MIN_VALUE is how a target of API 28 or later is told "not supported".
-        val raw = manager.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW).takeIf { it != Int.MIN_VALUE } ?: return null
+        val raw = manager.intPropertyOrNull(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW) ?: return null
         BatteryLogic.watts(BatterySettings.milliamps(context, raw, status), volts)
     }
 

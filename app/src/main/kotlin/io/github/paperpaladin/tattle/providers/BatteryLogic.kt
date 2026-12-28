@@ -1,11 +1,23 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.providers
 
+import android.os.BatteryManager
+import android.os.Build
 import java.util.Locale
 import kotlin.math.abs
 
+/** [BatteryLogic.intProperty] for this device. */
+internal fun BatteryManager.intPropertyOrNull(id: Int): Int? = BatteryLogic.intProperty(getIntProperty(id), Build.VERSION.SDK_INT)
+
 /** Pure logic for the battery section, kept free of Android calls so plain JUnit can test it. */
 internal object BatteryLogic {
+
+    /**
+     * A BatteryManager.getIntProperty() result, or null when the property is not supported. From Android 9 that is
+     * Int.MIN_VALUE. Before it, the platform cast its Long.MIN_VALUE "unknown" to an int, which gives 0, so a 0 there
+     * means not supported; a real 0 is lost with it.
+     */
+    fun intProperty(raw: Int, sdk: Int): Int? = raw.takeUnless { it == Int.MIN_VALUE || (it == 0 && sdk < 28) }
 
     /** The unit a device reports a current in. The reference says microamperes; some OEMs report milliamperes. */
     enum class CurrentScale(val perMilliamp: Double) { MICROAMPS(1000.0), MILLIAMPS(1.0) }
