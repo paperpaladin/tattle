@@ -44,9 +44,14 @@ internal object CpuLogic {
      */
     // ponytail: two clusters with the same id-less maximum frequency merge into one group. The
     // cpufreq policy directories (related_cpus) would separate them; add that read if it matters.
-    fun clusters(cores: List<CpuCore>): List<List<CpuCore>> =
-        cores.groupBy { (it.clusterId ?: -1) to (it.maxKhz ?: -1L) }.values
+    fun clusters(cores: List<CpuCore>): List<List<CpuCore>> {
+        // An offline core has no topology folder, so no cluster id. It joins the online cores of the same maximum
+        // when they all share one id, instead of showing as a cluster of its own.
+        val idByMax = cores.filter { it.clusterId != null && it.maxKhz != null }.groupBy { it.maxKhz }
+            .mapValues { (_, same) -> same.map { it.clusterId }.distinct().singleOrNull() }
+        return cores.groupBy { (it.clusterId ?: it.maxKhz?.let(idByMax::get) ?: -1) to (it.maxKhz ?: -1L) }.values
             .sortedWith(compareBy({ it[0].maxKhz ?: Long.MAX_VALUE }, { it[0].index }))
+    }
 
     /** "cpu0-3 at 1804 MHz", for one cluster. */
     fun clusterText(cluster: List<CpuCore>): String {

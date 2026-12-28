@@ -52,12 +52,23 @@ internal fun cpuCoreIndexes(): List<Int> {
 }
 
 /** Each core's maximum frequency and cluster id, with null where a file could not be read. */
-internal fun cpuReadCores(indexes: List<Int>): List<CpuCore> = indexes.map { n ->
-    CpuCore(
-        n,
-        runCatching { readTrimmed("$CPU/cpu$n/cpufreq/cpuinfo_max_freq").toLong() }.getOrNull(),
-        runCatching { readTrimmed("$CPU/cpu$n/topology/cluster_id").toInt() }.getOrNull(),
-    )
+internal fun cpuReadCores(indexes: List<Int>): List<CpuCore> {
+    // A core the kernel has taken offline loses its cpufreq and topology folders, and then showed as a cluster of
+    // its own with no maximum. Its cpufreq policy still lists it in related_cpus, beside the maximum.
+    val policyMax = HashMap<Int, Long>()
+    runCatching { File("$CPU/cpufreq").listFiles { f -> f.name.startsWith("policy") }.orEmpty() }.getOrDefault(emptyArray()).forEach { p ->
+        runCatching {
+            val max = readTrimmed("${p.path}/cpuinfo_max_freq").toLong()
+            CpuLogic.parseCpuList(readTrimmed("${p.path}/related_cpus").split(Regex("\\s+")).joinToString(",")).forEach { policyMax[it] = max }
+        }
+    }
+    return indexes.map { n ->
+        CpuCore(
+            n,
+            runCatching { readTrimmed("$CPU/cpu$n/cpufreq/cpuinfo_max_freq").toLong() }.getOrNull() ?: policyMax[n],
+            runCatching { readTrimmed("$CPU/cpu$n/topology/cluster_id").toInt() }.getOrNull(),
+        )
+    }
 }
 
 /** The summary row: cores grouped into clusters. */

@@ -82,4 +82,10 @@ class CpuLogicTest {
         assertEquals("1", m["feature.asimd"])
         assertEquals("Intel(R) Core(TM) i7 = x", m["brand"])
     }
+
+    // cpu5 offline: its maximum came from the cpufreq policy, but its cluster id is gone with its topology folder.
+    @Test fun offlineCoreStaysInItsCluster() {
+        val cores = (0..3).map { CpuCore(it, 1_800_000, 0) } + listOf(4, 6, 7).map { CpuCore(it, 2_800_000, 1) } + CpuCore(5, 2_800_000, null)
+        assertEquals(listOf(listOf(0, 1, 2, 3), listOf(4, 5, 6, 7)), CpuLogic.clusters(cores).map { c -> c.map { it.index }.sorted() })
+    }
 }
