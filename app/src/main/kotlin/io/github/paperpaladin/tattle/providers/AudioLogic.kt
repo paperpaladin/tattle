@@ -81,8 +81,8 @@ fun audioEncodingName(encoding: Int): String = when (encoding) {
     AudioFormat.ENCODING_DTS -> "DTS"
     AudioFormat.ENCODING_DTS_HD -> "DTS-HD"
     AudioFormat.ENCODING_DTS_HD_MA -> "DTS-HD Master Audio"
-    AudioFormat.ENCODING_DTS_UHD -> "DTS:X (UHD)"
-    AudioFormat.ENCODING_DTS_UHD_P1 -> "DTS:X profile 1"
+    // ENCODING_DTS_UHD (API 31) and ENCODING_DTS_UHD_P1 (API 34) are both 27: one name, listed once.
+    AudioFormat.ENCODING_DTS_UHD -> "DTS:X profile 1"
     AudioFormat.ENCODING_DTS_UHD_P2 -> "DTS:X profile 2"
     AudioFormat.ENCODING_MP3 -> "MP3"
     AudioFormat.ENCODING_AAC_LC -> "AAC-LC"
@@ -117,7 +117,7 @@ fun audioEncodingName(encoding: Int): String = when (encoding) {
 val audioSurroundEncodings: List<Int> = listOf(
     AudioFormat.ENCODING_AC3, AudioFormat.ENCODING_E_AC3, AudioFormat.ENCODING_E_AC3_JOC, AudioFormat.ENCODING_DOLBY_TRUEHD,
     AudioFormat.ENCODING_DOLBY_MAT, AudioFormat.ENCODING_AC4, AudioFormat.ENCODING_DTS, AudioFormat.ENCODING_DTS_HD,
-    AudioFormat.ENCODING_DTS_HD_MA, AudioFormat.ENCODING_DTS_UHD, AudioFormat.ENCODING_DTS_UHD_P1, AudioFormat.ENCODING_DTS_UHD_P2,
+    AudioFormat.ENCODING_DTS_HD_MA, AudioFormat.ENCODING_DTS_UHD, AudioFormat.ENCODING_DTS_UHD_P2,
     AudioFormat.ENCODING_IEC61937, AudioFormat.ENCODING_MPEGH_BL_L3, AudioFormat.ENCODING_MPEGH_BL_L4,
     AudioFormat.ENCODING_MPEGH_LC_L3, AudioFormat.ENCODING_MPEGH_LC_L4,
 )

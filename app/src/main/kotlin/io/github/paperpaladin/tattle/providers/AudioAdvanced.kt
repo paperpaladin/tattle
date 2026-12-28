@@ -178,7 +178,7 @@ private fun audioSurroundRows(context: Context, audio: AudioManager, outputs: Li
     val named = listOf(
         "atmos" to (R.string.audio_sur_atmos to listOf(AudioFormat.ENCODING_E_AC3_JOC)),
         "truehd" to (R.string.audio_sur_truehd to listOf(AudioFormat.ENCODING_DOLBY_TRUEHD)),
-        "dts" to (R.string.audio_sur_dts to listOf(AudioFormat.ENCODING_DTS, AudioFormat.ENCODING_DTS_HD, AudioFormat.ENCODING_DTS_HD_MA, AudioFormat.ENCODING_DTS_UHD, AudioFormat.ENCODING_DTS_UHD_P1, AudioFormat.ENCODING_DTS_UHD_P2)),
+        "dts" to (R.string.audio_sur_dts to listOf(AudioFormat.ENCODING_DTS, AudioFormat.ENCODING_DTS_HD, AudioFormat.ENCODING_DTS_HD_MA, AudioFormat.ENCODING_DTS_UHD, AudioFormat.ENCODING_DTS_UHD_P2)),
     )
     for ((key, pair) in named) {
         rows += field("audio.surround.$key", s(pair.first), "AudioDeviceInfo.getEncodings() of the HDMI devices", stability = Stability.USER_CHANGEABLE) {
