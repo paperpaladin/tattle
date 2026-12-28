@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.elevated
 
+import io.github.paperpaladin.tattle.providers.BatteryLogic
 import io.github.paperpaladin.tattle.monitor.MonitorLogic
 
 /** One "cpu" or "cpuN" line of /proc/stat: the busy and total jiffies (the counters tick at the kernel's USER_HZ). */
@@ -39,7 +40,7 @@ data class ThermalZone(val zone: String, val type: String, val celsius: Double?)
 /**
  * Parses the output of one shell command that prints, for each zone directory under /sys/class/thermal, a line
  * "zone NAME TYPE" and a line "temp NAME VALUE" (the command is in ElevatedRowsSystem.kt). The kernel reports
- * millidegrees; values of 1000 or more are divided.
+ * millidegrees, some older kernels tenths: see BatteryLogic.thermalZoneCelsius.
  */
 fun parseThermal(text: String): List<ThermalZone> {
     val types = LinkedHashMap<String, String>()
@@ -49,7 +50,8 @@ fun parseThermal(text: String): List<ThermalZone> {
         if (parts.size < 2) continue
         when (parts[0]) {
             "zone" -> types[parts[1]] = parts.getOrElse(2) { "" }
-            "temp" -> temps[parts[1]] = parts.getOrNull(2)?.trim()?.toDoubleOrNull()?.let { if (kotlin.math.abs(it) >= 1000) it / 1000 else it }
+            // The same unit guess as the plain thermal rows: some older kernels report tenths of a degree.
+            "temp" -> temps[parts[1]] = parts.getOrNull(2)?.trim()?.let { BatteryLogic.thermalZoneCelsius(it) ?: it.toDoubleOrNull() }
         }
     }
     return types.map { (zone, type) -> ThermalZone(zone, type, temps[zone]) }

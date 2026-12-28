@@ -74,4 +74,9 @@ class ElevatedParsersSystemTest {
         assertEquals("a\nb" to 4, firstLines("a\nb\nc\nd\n", 2))
         assertEquals("" to 0, firstLines("", 5))
     }
+
+    @Test fun thermalTenthsOfADegree() {
+        val zones = parseThermal("zone thermal_zone0 mtktscpu\ntemp thermal_zone0 365\nzone thermal_zone1 battery\ntemp thermal_zone1 41500\n")
+        assertEquals(listOf(36.5, 41.5), zones.map { it.celsius })
+    }
 }
