@@ -29,6 +29,12 @@ import io.github.paperpaladin.tattle.model.field
 // be refused. MemoryBudgetManager, which the audit lists under process facts, is not in the SDK's
 // api-versions.xml, so no read exists for it.
 
+// Ops that older releases do not know: asking for one there throws "Unknown operation string".
+private val appOpMinSdk = mapOf(
+    "android:manage_external_storage" to 30, "android:manage_media" to 31,
+    "android:schedule_exact_alarm" to 31, "android:use_full_screen_intent" to 34,
+)
+
 private val appOps = listOf(
     "android:system_alert_window" to "OPSTR_SYSTEM_ALERT_WINDOW",
     "android:write_settings" to "OPSTR_WRITE_SETTINGS",
@@ -62,7 +68,7 @@ internal fun appsAuditRows(context: Context): List<Field> {
 
     val ops = context.getSystemService(AppOpsManager::class.java)
     for ((op, constant) in appOps) {
-        rows += field("apps.audit.appop.${op.removePrefix("android:")}", s(R.string.audit_appop, op), "AppOpsManager.checkOpNoThrow($constant, myUid, packageName)", stability = Stability.USER_CHANGEABLE) {
+        rows += field("apps.audit.appop.${op.removePrefix("android:")}", s(R.string.audit_appop, op), "AppOpsManager.checkOpNoThrow($constant, myUid, packageName)", stability = Stability.USER_CHANGEABLE, minSdk = appOpMinSdk[op] ?: 0) {
             auditAppOpModeName(ops.checkOpNoThrow(op, Process.myUid(), context.packageName))
         }
     }
