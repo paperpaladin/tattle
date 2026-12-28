@@ -10,6 +10,7 @@
     <string name="radio_denied">not granted</string>
 
     <!-- Bluetooth features and adapter -->
+    <string name="bt_off_no_answer">Bluetooth is off, so the controller cannot be asked</string>
     <string name="bt_no_adapter">this device has no Bluetooth adapter</string>
     <string name="bt_features_explanation_label">What the Bluetooth features reveal</string>
     <string name="explain_bt_features">Which Bluetooth features a phone supports follows from its Bluetooth chip, so the list narrows down the hardware generation without any permission. Every row in this group is readable by any app with no Bluetooth permission. The version row is an inference from those features and is not read from the chip.</string>

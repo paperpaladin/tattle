@@ -29,6 +29,13 @@ internal fun btFeatureFields(context: Context): List<Field> {
     val pm = context.packageManager
     val adapterResult = runCatching { context.getSystemService(BluetoothManager::class.java)?.adapter }
     val noAdapter = FieldValue.Unavailable(s(R.string.bt_no_adapter))
+    // The controller answers only while Bluetooth is on, or on for LE alone (the hidden STATE_BLE_ON, 15). While it
+    // is off these calls return false, 0 or null, which would read as missing hardware and lower the inferred version.
+    fun cap(read: (BluetoothAdapter) -> Any?): Any? {
+        val a = adapterResult.getOrThrow() ?: return noAdapter
+        if (a.state != BluetoothAdapter.STATE_ON && a.state != 15) return FieldValue.Unavailable(s(R.string.bt_off_no_answer))
+        return read(a)
+    }
     val rows = mutableListOf<Field>()
 
     rows += field("bt.explanation", s(R.string.bt_features_explanation_label), "BluetoothAdapter.isLe2MPhySupported()") {
@@ -58,56 +65,56 @@ internal fun btFeatureFields(context: Context): List<Field> {
 
     // Capability queries. Each is its own row, so a failure in one does not hide the others.
     rows += field("bt.cap.le_2m_phy", s(R.string.bt_cap_2m), "BluetoothAdapter.isLe2MPhySupported(), API 26", stability = Stability.PERMANENT_HARDWARE) {
-        adapterResult.getOrThrow()?.isLe2MPhySupported ?: noAdapter
+        cap { it.isLe2MPhySupported }
     }
     rows += field("bt.cap.le_coded_phy", s(R.string.bt_cap_coded), "BluetoothAdapter.isLeCodedPhySupported(), API 26", stability = Stability.PERMANENT_HARDWARE) {
-        adapterResult.getOrThrow()?.isLeCodedPhySupported ?: noAdapter
+        cap { it.isLeCodedPhySupported }
     }
     rows += field(
         "bt.cap.le_extended_advertising", s(R.string.bt_cap_extended_adv),
         "BluetoothAdapter.isLeExtendedAdvertisingSupported(), API 26", stability = Stability.PERMANENT_HARDWARE,
-    ) { adapterResult.getOrThrow()?.isLeExtendedAdvertisingSupported ?: noAdapter }
+    ) { cap { it.isLeExtendedAdvertisingSupported } }
     rows += field(
         "bt.cap.le_periodic_advertising", s(R.string.bt_cap_periodic_adv),
         "BluetoothAdapter.isLePeriodicAdvertisingSupported(), API 26", stability = Stability.PERMANENT_HARDWARE,
-    ) { adapterResult.getOrThrow()?.isLePeriodicAdvertisingSupported ?: noAdapter }
+    ) { cap { it.isLePeriodicAdvertisingSupported } }
     rows += field(
         "bt.cap.le_max_advertising_data", s(R.string.bt_cap_max_adv_data),
         "BluetoothAdapter.getLeMaximumAdvertisingDataLength(), API 26", stability = Stability.PERMANENT_HARDWARE,
-    ) { adapterResult.getOrThrow()?.leMaximumAdvertisingDataLength?.let { FieldValue.Ok(it.toString(), "bytes") } ?: noAdapter }
+    ) { cap { FieldValue.Ok(it.leMaximumAdvertisingDataLength.toString(), "bytes") } }
     rows += field(
         "bt.cap.multiple_advertisement", s(R.string.bt_cap_multi_adv),
         "BluetoothAdapter.isMultipleAdvertisementSupported(), API 21", stability = Stability.PERMANENT_HARDWARE,
-    ) { adapterResult.getOrThrow()?.isMultipleAdvertisementSupported ?: noAdapter }
+    ) { cap { it.isMultipleAdvertisementSupported } }
     rows += field(
         "bt.cap.offloaded_filtering", s(R.string.bt_cap_offload_filter),
         "BluetoothAdapter.isOffloadedFilteringSupported(), API 21", stability = Stability.PERMANENT_HARDWARE,
-    ) { adapterResult.getOrThrow()?.isOffloadedFilteringSupported ?: noAdapter }
+    ) { cap { it.isOffloadedFilteringSupported } }
     rows += field(
         "bt.cap.offloaded_scan_batching", s(R.string.bt_cap_offload_batch),
         "BluetoothAdapter.isOffloadedScanBatchingSupported(), API 21", stability = Stability.PERMANENT_HARDWARE,
-    ) { adapterResult.getOrThrow()?.isOffloadedScanBatchingSupported ?: noAdapter }
+    ) { cap { it.isOffloadedScanBatchingSupported } }
     rows += field(
         "bt.cap.le_audio", s(R.string.bt_cap_le_audio),
         "BluetoothAdapter.isLeAudioSupported(), API 33", stability = Stability.PERMANENT_HARDWARE, minSdk = 33,
-    ) { adapterResult.getOrThrow()?.let { btStatusCodeName(it.isLeAudioSupported) } ?: noAdapter }
+    ) { cap { btStatusCodeName(it.isLeAudioSupported) } }
     rows += field(
         "bt.cap.le_audio_broadcast_source", s(R.string.bt_cap_le_audio_source),
         "BluetoothAdapter.isLeAudioBroadcastSourceSupported(), API 33", stability = Stability.PERMANENT_HARDWARE, minSdk = 33,
-    ) { adapterResult.getOrThrow()?.let { btStatusCodeName(it.isLeAudioBroadcastSourceSupported) } ?: noAdapter }
+    ) { cap { btStatusCodeName(it.isLeAudioBroadcastSourceSupported) } }
     rows += field(
         "bt.cap.le_audio_broadcast_assistant", s(R.string.bt_cap_le_audio_assistant),
         "BluetoothAdapter.isLeAudioBroadcastAssistantSupported(), API 33", stability = Stability.PERMANENT_HARDWARE, minSdk = 33,
-    ) { adapterResult.getOrThrow()?.let { btStatusCodeName(it.isLeAudioBroadcastAssistantSupported) } ?: noAdapter }
+    ) { cap { btStatusCodeName(it.isLeAudioBroadcastAssistantSupported) } }
     rows += field(
         "bt.cap.le_high_data_throughput", s(R.string.bt_cap_hdt),
         "BluetoothAdapter.isLeHighDataThroughputPhySupported(), API 37", stability = Stability.PERMANENT_HARDWARE, minSdk = 37,
-    ) { adapterResult.getOrThrow()?.let { btStatusCodeName(it.isLeHighDataThroughputPhySupported) } ?: noAdapter }
+    ) { cap { btStatusCodeName(it.isLeHighDataThroughputPhySupported) } }
     rows += field("bt.cap.le_advertiser", s(R.string.bt_cap_advertiser), "BluetoothAdapter.getBluetoothLeAdvertiser(), API 21") {
-        adapterResult.getOrThrow()?.let { it.bluetoothLeAdvertiser != null } ?: noAdapter
+        cap { it.bluetoothLeAdvertiser != null }
     }
     rows += field("bt.cap.le_scanner", s(R.string.bt_cap_scanner), "BluetoothAdapter.getBluetoothLeScanner(), API 21") {
-        adapterResult.getOrThrow()?.let { it.bluetoothLeScanner != null } ?: noAdapter
+        cap { it.bluetoothLeScanner != null }
     }
 
     // The inferred version. The rule is in btInferredVersion() and is repeated in the explanation row.
@@ -115,8 +122,7 @@ internal fun btFeatureFields(context: Context): List<Field> {
         "bt.inferred.version", s(R.string.bt_inferred_version),
         "inferred: btInferredVersion() from the feature queries above, not read from the controller",
     ) {
-        val adapter = adapterResult.getOrThrow() ?: return@field noAdapter
-        btInferredVersion(btFeaturesOf(context, adapter))
+        cap { btInferredVersion(btFeaturesOf(context, it)) }
     }
     rows += field("bt.inferred.rule", s(R.string.bt_inferred_rule_label), "btInferredVersion()") { s(R.string.bt_inferred_rule) }
     return rows
