@@ -78,7 +78,8 @@ fun parseDumpsysThermal(text: String): ThermalDump {
 /** The "Load: a / b / c" line and the first [count] process lines of `dumpsys cpuinfo`. */
 data class CpuInfoDump(val load: String?, val top: List<String>)
 
-private val cpuProcessLine = Regex("""^\s*(\d+(?:\.\d+)?)%\s+(\d+)/(\S+?):\s+(.*)$""")
+// A process started since the last sample is marked "+"; one that has ended, "-", is left out.
+private val cpuProcessLine = Regex("""^\s*\+?(\d+(?:\.\d+)?)%\s+(\d+)/(\S+?):\s+(.*)$""")
 
 fun parseDumpsysCpuInfo(text: String, count: Int = 5): CpuInfoDump {
     val load = text.lineSequence().firstOrNull { it.startsWith("Load:") }?.removePrefix("Load:")?.trim()

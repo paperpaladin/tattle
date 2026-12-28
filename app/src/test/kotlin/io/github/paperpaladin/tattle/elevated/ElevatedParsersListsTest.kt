@@ -80,6 +80,8 @@ class ElevatedParsersListsTest {
               1.2% 12/kworker/0:1: 0% user + 1.2% kernel
             41% TOTAL: 25% user + 14% kernel
         """.trimIndent()
+        val fresh = parseDumpsysCpuInfo(" +31% 777/com.example.new: 30% user + 1% kernel\n -5% 778/com.example.gone: 5% user + 0% kernel\n")
+        assertEquals(listOf("com.example.new (pid 777): 31 %, 30% user + 1% kernel"), fresh.top)
         val d = parseDumpsysCpuInfo(text, 2)
         assertEquals("4.52 / 4.10 / 3.87", d.load)
         assertEquals(2, d.top.size)
