@@ -5,7 +5,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalWindowInfo
 import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
@@ -118,10 +118,10 @@ internal fun PhoneDiagram(onOpen: (String) -> Unit) {
     val display = LocalView.current.display
     // Read again when the screen changes size as well as on rotation: unfolding a foldable or resizing a window
     // does not rotate, and the outline and the size label stayed those of the folded screen.
-    val config = LocalConfiguration.current
-    val shape = remember(display?.rotation, config.screenWidthDp, config.screenHeightDp) { shapeOf(display) }
+    val window = LocalWindowInfo.current.containerSize
+    val shape = remember(display?.rotation, window) { shapeOf(display) }
     // The camera list and memory are binder calls; they are made off the main thread, with blank labels meanwhile.
-    val f by produceState(NO_FACTS, display?.rotation, config.screenWidthDp, config.screenHeightDp) {
+    val f by produceState(NO_FACTS, display?.rotation, window) {
         value = withContext(Dispatchers.Default) { facts(context, display) }
     }
     val line = MaterialTheme.colorScheme.primary
