@@ -2,6 +2,7 @@
 package io.github.paperpaladin.tattle.providers
 
 import android.content.Context
+import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
 import android.os.Handler
 import android.os.HandlerThread
@@ -117,7 +118,12 @@ internal fun cameraLiveFields(context: Context, manager: CameraManager, ids: Lis
             rows += field(
                 "camera.$id.torch.strength", context.getString(R.string.cam_torch_strength, id),
                 "CameraManager.getTorchStrengthLevel()", minSdk = 33,
-            ) { FieldValue.Ok(manager.getTorchStrengthLevel(id).toString(), "level") }
+            ) {
+                // Most flashes have one fixed strength (maximum level 1), and then there is no level to ask for.
+                val max = manager.getCameraCharacteristics(id).get(CameraCharacteristics.FLASH_INFO_STRENGTH_MAXIMUM_LEVEL) ?: 1
+                if (max <= 1) FieldValue.Unavailable("fixed strength: no strength control")
+                else FieldValue.Ok("${manager.getTorchStrengthLevel(id)} of $max", "level")
+            }
         }
     }
     rows += field("camera.availability.physical", context.getString(R.string.cam_availability_physical), "CameraManager.AvailabilityCallback.onPhysicalCameraAvailable(), onPhysicalCameraUnavailable()", minSdk = 30) {
