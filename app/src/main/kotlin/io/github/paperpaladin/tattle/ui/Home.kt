@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.ui
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -127,9 +130,13 @@ internal fun HomePage(
             tool(TOOL_SETTINGS, R.drawable.ic_settings, R.string.settings_title, R.string.tool_settings_hint, onOpen)
             area(R.string.area_advanced, groups[Area.ADVANCED], onOpen)
             item {
-                Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                // The whole row is the switch, so a screen reader names it by its label and the label can be tapped.
+                Row(
+                    Modifier.fillMaxWidth().padding(top = 8.dp).heightIn(min = 48.dp).toggleable(amoled, role = Role.Switch, onValueChange = onAmoled),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     Text(stringResource(R.string.amoled), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                    Switch(checked = amoled, onCheckedChange = onAmoled)
+                    Switch(checked = amoled, onCheckedChange = null)
                 }
             }
         }

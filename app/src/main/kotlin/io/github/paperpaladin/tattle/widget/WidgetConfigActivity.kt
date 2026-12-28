@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.widget
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.toggleable
 import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.content.Context
@@ -139,14 +142,15 @@ private fun ConfigScreen(
             if (full) Text(stringResource(R.string.widget_config_limit), style = MaterialTheme.typography.bodySmall)
             WidgetValue.entries.forEach { value ->
                 val on = value in selection
+                // A switch that is off cannot be turned on while four are chosen. The whole row is the switch, so a screen reader names it by its label and the label can be tapped.
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                        .toggleable(on, enabled = on || !full, role = Role.Switch) { onChange(WidgetLogic.toggle(selection, value, it)) },
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Text(stringResource(WidgetReads.labelRes(value)), modifier = Modifier.weight(1f))
-                    // A switch that is off cannot be turned on while four are chosen.
-                    Switch(checked = on, enabled = on || !full, onCheckedChange = { onChange(WidgetLogic.toggle(selection, value, it)) })
+                    Switch(checked = on, enabled = on || !full, onCheckedChange = null)
                 }
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.export
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.selection.toggleable
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
@@ -98,9 +100,13 @@ fun ExportScreen(sections: List<Section>) {
             ChoiceRow(level == value, { level = value }, title, hint)
         }
         if (level == RedactionLevel.IDENTIFIERS_REDACTED) {
-            Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            // The whole row is the switch, so a screen reader names it by its label and the label can be tapped.
+            Row(
+                Modifier.fillMaxWidth().padding(vertical = 8.dp).heightIn(min = 48.dp).toggleable(includeApps, role = Role.Switch) { includeApps = it },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(stringResource(R.string.export_include_apps), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                Switch(checked = includeApps, onCheckedChange = { includeApps = it })
+                Switch(checked = includeApps, onCheckedChange = null)
             }
         }
         Heading(R.string.export_format_heading)
