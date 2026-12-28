@@ -75,7 +75,7 @@ internal fun gpuAngleFields(context: Context, graphics: Result<GpuGraphics>): Li
     val out = ArrayList<Field>()
     out += field("gpu.angle.renderer", s(R.string.gpu_angle_renderer), "GLES20.glGetString(GL_RENDERER) contains \"ANGLE\"") {
         val renderer = graphics.getOrThrow().gl.getOrThrow().renderer
-        if (GpuLogic.isAngleRenderer(renderer)) "yes: the OpenGL ES renderer is ANGLE ($renderer)" else "no: the OpenGL ES renderer is the vendor driver"
+        if (GpuLogic.isAngleRenderer(renderer)) "yes: the OpenGL ES renderer is ANGLE ($renderer)" else "no: the renderer name does not mention ANGLE ($renderer)"
     }
     for (name in angleProperties) {
         out += field("gpu.angle.prop.$name", context.getString(R.string.gpu_angle_prop_n, name), "getprop $name") {
