@@ -135,7 +135,12 @@ private fun fpCameraFields(context: Context): List<Field> = listRows(
     withTimeout {
         val manager = context.getSystemService(CameraManager::class.java)
         manager.cameraIdList.map { id ->
-            val c = manager.getCameraCharacteristics(id)
+            // One camera that cannot be read (external, or disabled by a work policy) must not hide the others.
+            val c = try {
+                manager.getCameraCharacteristics(id)
+            } catch (e: Exception) {
+                return@map "camera $id" to "unreadable: $e"
+            }
             "camera $id" to "${facingName(c.get(CameraCharacteristics.LENS_FACING))}, " +
                 "orientation ${c.get(CameraCharacteristics.SENSOR_ORIENTATION)}, " +
                 "pixel array ${c.get(CameraCharacteristics.SENSOR_INFO_PIXEL_ARRAY_SIZE)}, " +
