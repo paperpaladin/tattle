@@ -169,7 +169,9 @@ internal fun wifiChannel(freqMhz: Int): Int? = when (freqMhz) {
     2484 -> 14
     in 2412..2472 -> if ((freqMhz - 2407) % 5 == 0) (freqMhz - 2407) / 5 else null
     5935 -> 2
-    in 4900..5900 -> if (freqMhz % 5 == 0) (freqMhz - 5000) / 5 else null
+    // Japan's 4.9 GHz channels 180 to 199 count from 4000 MHz.
+    in 4900..4995 -> if (freqMhz % 5 == 0) (freqMhz - 4000) / 5 else null
+    in 5000..5900 -> if (freqMhz % 5 == 0) (freqMhz - 5000) / 5 else null
     in 5955..7115 -> if ((freqMhz - 5950) % 5 == 0) (freqMhz - 5950) / 5 else null
     in 57000..71000 -> ((freqMhz - 58320) / 2160 + 1).takeIf { (freqMhz - 58320) % 2160 == 0 && it > 0 }
     else -> null

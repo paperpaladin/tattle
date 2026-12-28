@@ -101,4 +101,9 @@ class NetworkLogicTest {
         assertNull(wifiSpeedOrNull(-1))
         assertEquals(433, wifiSpeedOrNull(433))
     }
+
+    @Test fun japanFourPointNineGhzChannels() {
+        assertEquals(184, wifiChannel(4920))
+        assertEquals(36, wifiChannel(5180))
+    }
 }
