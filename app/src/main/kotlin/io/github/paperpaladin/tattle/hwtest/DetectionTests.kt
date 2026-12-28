@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.hwtest
 
+import android.content.pm.PackageManager
 import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -91,7 +92,8 @@ internal fun HeadphoneJackTest(finish: Finish) {
 @Composable
 internal fun UsbOtgTest(finish: Finish) {
     val context = LocalContext.current
-    val usb = remember { context.getSystemService(UsbManager::class.java) }
+    // Without USB host support nothing plugged in is ever reported, so the test could only fail.
+    val usb = remember { context.getSystemService(UsbManager::class.java)?.takeIf { context.packageManager.hasSystemFeature(PackageManager.FEATURE_USB_HOST) } }
     var devices by remember { mutableStateOf(emptyList<String>()) }
     var attached by remember { mutableIntStateOf(0) }
     var error by remember { mutableStateOf<String?>(null) }

@@ -212,7 +212,7 @@
     <string name="hwtest_headphone_note_plugged">plug event seen</string>
     <string name="hwtest_headphone_note_unplugged">unplug event seen</string>
 
-    <string name="hwtest_usb_none">Skipped: this device has no USB service.</string>
+    <string name="hwtest_usb_none">Skipped: this device does not support USB host (OTG), so it cannot see devices plugged into it.</string>
     <string name="hwtest_usb_help">Attach a USB device through an OTG adapter or cable, such as a memory stick or keyboard. The test passes by itself at the first attach event. The list shows vendor and product ids and the device class.</string>
     <string name="hwtest_usb_count">USB devices attached now: %1$d</string>
     <string name="hwtest_usb_events">Attach events seen: %1$d</string>
