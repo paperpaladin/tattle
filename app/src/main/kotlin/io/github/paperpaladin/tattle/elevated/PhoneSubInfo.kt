@@ -83,3 +83,17 @@ fun phoneCallCommand(sdk: Int, kind: String, slot: Int = 0): String? {
     val feature = if (withFeature) " s16 \"\"" else ""
     return "service call iphonesubinfo $code ${first}s16 com.android.shell$feature"
 }
+
+/**
+ * Whether a decoded answer has the shape of the identifier asked for. The transaction numbers come from the AOSP
+ * AIDL, and a maker that adds methods to the service shifts them, so the call can succeed and return another
+ * method's string. That must not be shown under the wrong name. IMEI is 15 digits, 16 with the software version,
+ * or a 14-character hex MEID on CDMA phones; an IMSI is up to 15 digits; an ICCID 18 to 22, sometimes ending in F.
+ */
+fun phoneIdentifierLooksRight(kind: String, value: String): Boolean = when (kind) {
+    "imei" -> Regex("[0-9]{15,16}|[0-9A-Fa-f]{14}").matches(value)
+    "imsi" -> Regex("[0-9]{6,15}").matches(value)
+    "iccid" -> Regex("[0-9]{17,21}[0-9Ff]").matches(value)
+    "number" -> Regex("[+0-9 ()*#.-]{0,24}").matches(value)
+    else -> true
+}

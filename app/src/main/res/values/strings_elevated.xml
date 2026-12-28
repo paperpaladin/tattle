@@ -78,6 +78,7 @@
     <string name="elevated_id_iccid">SIM serial (ICCID), service call</string>
     <string name="elevated_id_number">Phone number, service call</string>
     <string name="elevated_id_code_unknown">The transaction code for Android %1$s (SDK %2$d) is not known to the app, so it does not guess.</string>
+    <string name="elevated_id_wrong_shape">The answer does not look like this identifier, so it is not shown. The maker may have changed this system service.</string>
     <string name="elevated_id_null">The service returned no value (no SIM, no such slot, or the value is not available).</string>
     <string name="elevated_id_dumpsys">dumpsys iphonesubinfo, first lines</string>
     <string name="elevated_id_serial">Serial number, getprop %1$s</string>

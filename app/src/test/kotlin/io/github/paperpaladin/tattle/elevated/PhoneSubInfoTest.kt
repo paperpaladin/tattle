@@ -3,6 +3,8 @@ package io.github.paperpaladin.tattle.elevated
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Assert.assertFalse
 import org.junit.Test
 
 class PhoneSubInfoTest {
@@ -59,5 +61,18 @@ class PhoneSubInfoTest {
         assertNull(phoneCallCommand(25, "imei"))
         assertNull(phoneCallCommand(37, "imei"))
         assertNull(phoneCallCommand(34, "serial"))
+    }
+
+    // Made-up values of each shape, none a real identifier.
+    @Test fun answersOfTheWrongShapeAreRejected() {
+        assertTrue(phoneIdentifierLooksRight("imei", "490154203237518"))
+        assertTrue(phoneIdentifierLooksRight("imei", "A0000012345678"))
+        assertFalse(phoneIdentifierLooksRight("imei", "310150123456789012"))
+        assertTrue(phoneIdentifierLooksRight("iccid", "8944500102198304826F"))
+        assertFalse(phoneIdentifierLooksRight("iccid", "310150123456789"))
+        assertTrue(phoneIdentifierLooksRight("imsi", "310150123456789"))
+        assertFalse(phoneIdentifierLooksRight("imsi", "8944500102198304826"))
+        assertTrue(phoneIdentifierLooksRight("number", "+44 20 7946 0000"))
+        assertFalse(phoneIdentifierLooksRight("number", "com.android.phone"))
     }
 }

@@ -22,7 +22,9 @@ internal fun identityRows(run: ElevatedRun): List<Field> {
             if (command == null) {
                 FieldValue.Unavailable(context.getString(R.string.elevated_id_code_unknown, Build.VERSION.RELEASE, sdk))
             } else {
-                decodeServiceCallString(run.text(command)) ?: FieldValue.Unavailable(context.getString(R.string.elevated_id_null))
+                val value = decodeServiceCallString(run.text(command)) ?: return@row FieldValue.Unavailable(context.getString(R.string.elevated_id_null))
+                // The value itself is not shown when it fails the check: it may be another identifier.
+                if (phoneIdentifierLooksRight(kind, value)) value else FieldValue.Unavailable(context.getString(R.string.elevated_id_wrong_shape))
             }
         }
     }
