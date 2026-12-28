@@ -42,8 +42,10 @@ private fun codecTypeDesc(t: CodecTypeData): CodecTypeDesc {
     val levels = caps.profileLevels.orEmpty().map { it.profile to it.level }
     val vc = runCatching { caps.videoCapabilities }.getOrNull()
     val ac = runCatching { caps.audioCapabilities }.getOrNull()
+    // The largest width and the largest height at that width. The two upper bounds alone (often 4096 and 4096)
+    // are usually not a size the codec supports together, and then the frame rate below could not be read.
     val w = vc?.supportedWidths?.upper
-    val h = vc?.supportedHeights?.upper
+    val h = if (vc != null && w != null) runCatching { vc.getSupportedHeightsFor(w).upper }.getOrElse { vc.supportedHeights.upper } else null
     return CodecTypeDesc(
         t.mime, levels, w, h,
         // The frame rate at the largest size. It can throw when the size is not one the codec supports together.
