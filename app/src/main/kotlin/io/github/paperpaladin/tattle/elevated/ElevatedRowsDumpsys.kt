@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.elevated
 
+import io.github.paperpaladin.tattle.model.Absent
 import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.model.Field
 import io.github.paperpaladin.tattle.model.FieldValue
@@ -48,6 +49,8 @@ private fun idPart(text: String) = text.replace(Regex("[^A-Za-z0-9_-]+"), "_").t
  * For each service, a row with the size of what was read and whether it was cut, then the parsed rows. A limit of
  * N lines is applied by the shell (`| head -n N`), so the size is the size of those lines, and the row says so.
  */
+private const val NO_SERVICE = "Can't find service"
+
 internal fun dumpsysRows(run: ElevatedRun): List<Field> = dumps.flatMap { dumpRows(run, it) }
 
 private fun dumpRows(run: ElevatedRun, dump: Dump): List<Field> {
@@ -61,6 +64,8 @@ private fun dumpRows(run: ElevatedRun, dump: Dump): List<Field> {
     ) {
         val r = run.run(command, 6000).also { result = it }
         val text = r.stdoutOrThrow()
+        // dumpsys exits 0 for a service this phone does not have, and says so on stdout.
+        if (text.startsWith(NO_SERVICE)) throw Absent(context.getString(R.string.elevated_dumpsys_no_service))
         val lineCount = firstLines(text, Int.MAX_VALUE).second
         val note = buildString {
             if (dump.lines != null && lineCount >= dump.lines) append(' ').append(context.getString(R.string.elevated_dumpsys_limited, dump.lines))
@@ -69,7 +74,7 @@ private fun dumpRows(run: ElevatedRun, dump: Dump): List<Field> {
         context.getString(R.string.elevated_dumpsys_size_value, text.toByteArray().size, lineCount, note)
     }
     val parser = dump.parse ?: return listOf(size)
-    val text = result?.takeIf { it.failure == null && it.exitCode == 0 }?.stdout ?: return listOf(size)
+    val text = result?.takeIf { it.failure == null && it.exitCode == 0 }?.stdout?.takeUnless { it.startsWith(NO_SERVICE) } ?: return listOf(size)
     val parsed = try { parser(text) } catch (t: Throwable) { return listOf(size) + run.row("elevated.dumpsys.$key.parsed", dump.service, command, sensitive = dump.sensitive) { throw t } }
     if (parsed.isEmpty()) {
         return listOf(size, run.row("elevated.dumpsys.$key.parsed", context.getString(R.string.elevated_dumpsys_size, dump.service), command, sensitive = dump.sensitive) {

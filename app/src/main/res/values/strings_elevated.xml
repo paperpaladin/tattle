@@ -95,6 +95,7 @@
 
     <!-- dumpsys and ps -->
     <string name="elevated_dumpsys_size">dumpsys %1$s</string>
+    <string name="elevated_dumpsys_no_service">not present: this phone has no such system service</string>
     <string name="elevated_dumpsys_size_value">%1$d bytes, %2$d lines.%3$s</string>
     <string name="elevated_dumpsys_limited">The read stops at the first %1$d lines.</string>
     <string name="elevated_dumpsys_cut">The output was cut at the size limit.</string>
