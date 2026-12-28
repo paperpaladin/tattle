@@ -81,3 +81,7 @@ internal class NetRows(
         stability: Stability? = null, access: Access = this.access, read: () -> Any?,
     ): Field = field("$idPrefix.$name", labelText(label), source, access, stability, sensitive, minSdk, read = read)
 }
+
+/** Android's stand-in address, given to apps in place of the real one, shown as withheld rather than as an address. */
+internal fun macOrStandIn(context: Context, mac: String?): Any? =
+    if (mac.equals(WIFI_PLACEHOLDER_BSSID, ignoreCase = true)) FieldValue.Unavailable(context.getString(R.string.mac_stand_in)) else mac

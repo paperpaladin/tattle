@@ -150,7 +150,7 @@ fun identifierFields(context: Context): List<Field> {
         // getConnectionInfo() needs the normal permission ACCESS_WIFI_STATE. The MAC inside it
         // is the placeholder 02:00:00:00:00:00 unless the caller holds LOCAL_MAC_ADDRESS.
         privileged("id.mac.wifi_info", R.string.id_mac_wifi, "WifiManager.getConnectionInfo().getMacAddress()", Stability.PERMANENT_HARDWARE) {
-            wifi.connectionInfo.macAddress
+            macOrStandIn(context, wifi.connectionInfo.macAddress)
         },
         privileged(
             "id.mac.network_interfaces", R.string.id_mac_interfaces, "NetworkInterface.getHardwareAddress()", Stability.PERMANENT_HARDWARE,
@@ -167,7 +167,7 @@ fun identifierFields(context: Context): List<Field> {
             } ?: FieldValue.Unavailable(context.getString(R.string.no_interfaces_without_internet))
         },
         privileged("id.mac.bluetooth", R.string.id_mac_bluetooth, "BluetoothAdapter.getAddress()", Stability.PERMANENT_HARDWARE) {
-            context.getSystemService(BluetoothManager::class.java)?.adapter?.address
+            macOrStandIn(context, context.getSystemService(BluetoothManager::class.java)?.adapter?.address)
         },
         // The per-network setting is a getter on WifiConfiguration since API 33, but an app
         // targeting 29+ is given no saved networks to call it on.

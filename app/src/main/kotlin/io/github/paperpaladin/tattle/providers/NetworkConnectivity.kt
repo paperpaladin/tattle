@@ -153,7 +153,7 @@ private fun netTransportInfoRows(context: Context, g: NetRows, caps: () -> Netwo
         caps().transportInfo?.javaClass?.name ?: FieldValue.Unavailable(s(R.string.net_none))
     }
     rows += g.row("transport_info.ssid", R.string.net_ti_ssid, "WifiInfo.getSSID()", minSdk = 29, sensitive = true) { netWifiInfo(caps(), noWifi).ssid }
-    rows += g.row("transport_info.bssid", R.string.net_ti_bssid, "WifiInfo.getBSSID()", minSdk = 29, sensitive = true) { netWifiInfo(caps(), noWifi).bssid }
+    rows += g.row("transport_info.bssid", R.string.net_ti_bssid, "WifiInfo.getBSSID()", minSdk = 29, sensitive = true) { macOrStandIn(context, netWifiInfo(caps(), noWifi).bssid) }
     rows += g.row("transport_info.rssi", R.string.net_ti_rssi, "WifiInfo.getRssi()", minSdk = 29) {
         // -127 is INVALID_RSSI.
         netWifiInfo(caps(), noWifi).rssi.let { if (it <= -127) FieldValue.Unavailable(context.getString(R.string.wifi_not_connected)) else FieldValue.Ok(it.toString(), "dBm") }

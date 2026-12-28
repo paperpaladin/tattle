@@ -41,6 +41,7 @@
     <string name="id_phone_number">Phone number</string>
 
     <string name="id_mac_wifi">Wi-Fi MAC address</string>
+    <string name="mac_stand_in">withheld: Android gives apps 02:00:00:00:00:00 in place of the real address</string>
     <string name="id_mac_interfaces">Network interface MAC addresses</string>
     <string name="id_mac_bluetooth">Bluetooth MAC address</string>
     <string name="id_mac_randomisation">MAC randomisation setting per saved network</string>
