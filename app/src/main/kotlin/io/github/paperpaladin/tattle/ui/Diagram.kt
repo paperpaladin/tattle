@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -34,7 +35,9 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -107,6 +110,9 @@ internal fun PhoneDiagram(onOpen: (String) -> Unit) {
     val line = MaterialTheme.colorScheme.primary
     val lead = MaterialTheme.colorScheme.outline
     Column(Modifier.padding(bottom = 12.dp)) {
+        // Kept left to right in Arabic, Hebrew and other right-to-left languages: the lines are drawn for this
+        // order, and a mirrored row put each label at the end of another part's line. Text inside still runs right to left.
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Row(Modifier.fillMaxWidth().height(232.dp)) {
             Labels(
                 Alignment.End,
@@ -155,6 +161,7 @@ internal fun PhoneDiagram(onOpen: (String) -> Unit) {
                 ),
                 Modifier.weight(1f), onOpen,
             )
+        }
         }
         Text(
             stringResource(R.string.diagram_note),
