@@ -114,7 +114,8 @@ fun settingsLocaleFields(context: Context): List<Field> {
         "locale.currency.details", s(R.string.settings_currency_details), "android.icu.util.Currency.getInstance(ULocale), getSymbol(), getName(), getDefaultFractionDigits()",
         stability = Stability.USER_CHANGEABLE,
     ) {
-        val currency = Currency.getInstance(ULocale.forLocale(locale))
+        // Null for a region with no currency of its own, such as 419 (Latin America).
+        val currency = Currency.getInstance(ULocale.forLocale(locale)) ?: return@field FieldValue.Unavailable("no currency for this region")
         "${currency.currencyCode}, symbol ${currency.getSymbol(locale)}, ${currency.getName(locale, Currency.LONG_NAME, null)}, ${currency.defaultFractionDigits} fraction digits"
     }
 

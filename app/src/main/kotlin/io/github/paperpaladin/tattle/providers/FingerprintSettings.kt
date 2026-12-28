@@ -155,7 +155,9 @@ private fun localeFields(context: Context): List<Field> {
             FingerprintHash.listSummary(Resources.getSystem().assets.locales.toList())
         },
         field("fp.locale.currency", s(R.string.fp_locale_currency), "Currency.getInstance(Locale.getDefault())", stability = Stability.USER_CHANGEABLE) {
-            Currency.getInstance(Locale.getDefault()).currencyCode
+            // Throws for a region that is not a two-letter country, such as es-419 (Latin America) or en-001.
+            val locale = Locale.getDefault()
+            if (locale.country.length != 2) FieldValue.Unavailable("no country in the locale, so no currency") else Currency.getInstance(locale).currencyCode
         },
         // The country and network code of the SIM, with no permission. Zero when there is no SIM.
         field(
