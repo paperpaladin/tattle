@@ -252,7 +252,8 @@
     <string name="wifi_scan_hidden">(hidden name)</string>
     <string name="wifi_scan_truncated">Networks found: %1$d. The first %2$d by signal are listed below</string>
     <string name="wifi_configured_count">Saved networks readable by this app</string>
-    <string name="wifi_configured_empty">none: the system returns an empty list to an app, whatever is saved</string>
+    <string name="wifi_configured_empty">none: since Android 10 the system returns an empty list to an app, whatever is saved</string>
+    <string name="wifi_configured_none">none saved</string>
     <string name="wifi_configured_null">the system returned no list</string>
     <string name="wifi_suggestions_count">Network suggestions made by this app</string>
     <string name="wifi_caller_configured_count">Networks configured by this app</string>

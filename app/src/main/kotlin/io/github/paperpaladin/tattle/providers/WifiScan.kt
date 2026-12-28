@@ -54,7 +54,8 @@ internal fun wifiScanFields(context: Context, wm: WifiManager): List<Field> {
     rows += c.row("count", R.string.wifi_configured_count, "WifiManager.getConfiguredNetworks() (deprecated in API 29)", stability = Stability.USER_CHANGEABLE) {
         @Suppress("DEPRECATION")
         val list = wm.configuredNetworks ?: return@row FieldValue.Unavailable(s(R.string.wifi_configured_null))
-        if (list.isEmpty()) s(R.string.wifi_configured_empty) else list.size.toString()
+        // Android 10 hides the saved networks from apps; before it an empty list means none are saved.
+        if (list.isEmpty()) s(if (Build.VERSION.SDK_INT >= 29) R.string.wifi_configured_empty else R.string.wifi_configured_none) else list.size.toString()
     }
     rows += c.row("suggestions", R.string.wifi_suggestions_count, "WifiManager.getNetworkSuggestions()", minSdk = 30) { wm.networkSuggestions.size }
     rows += c.row("caller_configured", R.string.wifi_caller_configured_count, "WifiManager.getCallerConfiguredNetworks()", minSdk = 31) { wm.callerConfiguredNetworks.size }
