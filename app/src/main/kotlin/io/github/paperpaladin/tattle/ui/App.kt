@@ -160,10 +160,13 @@ fun TattleApp(
                         IconButton(onClick = onRefresh, enabled = !loading) { Icon(painterResource(R.drawable.ic_refresh), stringResource(R.string.refresh)) }
                     }
                     if (open != null) {
-                        IconButton(onClick = { copySection(context, open) }) {
+                        // What is on screen: with a search open inside the section, only the rows it found. Sending
+                        // the whole section sent values, identifiers among them, that were not shown.
+                        val shown = if (query.isBlank()) open else search(listOf(open), query).firstOrNull() ?: open.copy(fields = emptyList())
+                        IconButton(onClick = { copySection(context, shown) }) {
                             Icon(painterResource(R.drawable.ic_content_copy), stringResource(R.string.copy))
                         }
-                        IconButton(onClick = { scope.launch { share(context, open) } }) { Icon(painterResource(R.drawable.ic_ios_share), stringResource(R.string.share)) }
+                        IconButton(onClick = { scope.launch { share(context, shown) } }) { Icon(painterResource(R.drawable.ic_ios_share), stringResource(R.string.share)) }
                     }
                 }
                 if (tool == null && searching) {
