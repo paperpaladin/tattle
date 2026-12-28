@@ -147,6 +147,7 @@
     <string name="audit_sync_master">Automatic sync switched on</string>
     <string name="audit_sync_current">Syncs running now</string>
     <string name="audit_accounts_for_package">Google accounts this app can see</string>
+    <string name="audit_translation_timeout">no answer within %1$d s: no translation service answered</string>
     <string name="audit_translation">Languages downloaded for on-device translation</string>
     <string name="explain_time_night_mode">If the person set the dark theme to follow a schedule, the start and end times are readable by any app with no permission. They are a good guess at when the person gets up and goes to bed.</string>
     <string name="explain_time_home_zone">Android 17 keeps a home time zone apart from the zone the phone is in now. While someone travels, the two differ, so the row says where the person lives. It needs no permission.</string>

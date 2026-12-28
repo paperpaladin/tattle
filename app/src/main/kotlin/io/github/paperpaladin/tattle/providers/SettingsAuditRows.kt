@@ -33,6 +33,8 @@ private const val READ_SYNC_STATS = "android.permission.READ_SYNC_STATS"
 @ChecksSdkIntAtLeast(api = Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
 private fun auditAtLeast372(): Boolean = Build.VERSION.SDK_INT >= 37 && Build.VERSION.SDK_INT_FULL >= Build.VERSION_CODES_FULL.CINNAMON_BUN_2
 
+private const val TRANSLATION_WAIT_MS = 3000L
+
 internal fun settingsAuditRows(context: Context): List<Field> {
     fun s(id: Int) = context.getString(id)
     val user = Stability.USER_CHANGEABLE
@@ -73,7 +75,12 @@ internal fun settingsAuditRows(context: Context): List<Field> {
             stability = user, sensitive = true, minSdk = 31,
         ) {
             val manager = context.getSystemService(TranslationManager::class.java) ?: return@field FieldValue.Unavailable(s(R.string.audit_no_service))
-            manager.getOnDeviceTranslationCapabilities(TranslationSpec.DATA_FORMAT_TEXT, TranslationSpec.DATA_FORMAT_TEXT)
+            // On Android 12 with no translation service (most phones that are not Pixels, GrapheneOS too) this
+            // waits about a minute for an answer that never comes, which held up the whole section.
+            val capabilities = auditWithTimeout(TRANSLATION_WAIT_MS) {
+                manager.getOnDeviceTranslationCapabilities(TranslationSpec.DATA_FORMAT_TEXT, TranslationSpec.DATA_FORMAT_TEXT)
+            } ?: return@field FieldValue.Unavailable(context.getString(R.string.audit_translation_timeout, TRANSLATION_WAIT_MS / 1000))
+            capabilities
                 .map { "${it.sourceSpec.locale.toLanguageTag()} to ${it.targetSpec.locale.toLanguageTag()}" }
                 .ifEmpty { FieldValue.Unavailable(s(R.string.audit_none)) }
         },
