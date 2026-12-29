@@ -23,6 +23,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -243,6 +244,10 @@ private fun GroupedFieldList(section: Section) {
     // In a section about one thing, such as the GPU, the headings need not repeat it.
     val sameHead = groups.map { it.first.substringBefore('.') }.distinct().size == 1
     LazyColumn(Modifier.fillMaxSize()) {
+        // The CPU page opens with a drawing of the chip's clusters, read from the kernel like the rows below.
+        // At least a pixel high: while the drawing reads its data it is empty, and an empty first item was never
+        // fully placed by the list, so its read never started and the drawing never appeared.
+        if (section.id == "cpu") item(key = "diagram:cpu") { Box(Modifier.heightIn(min = 1.dp)) { CpuClusterDiagram() } }
         groups.forEach { (name, fields) ->
             if (fields.size <= 3) {
                 items(fields, key = { "${section.id}:${it.id}" }) { FieldRow(it) }

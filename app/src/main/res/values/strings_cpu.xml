@@ -11,6 +11,9 @@
     <string name="cpu_x86_n">CPU %1$d: model</string>
     <string name="cpu_cpuinfo_features">Feature flags (/proc/cpuinfo)</string>
     <string name="cpu_clusters">Clusters, grouped by maximum frequency and cluster id</string>
+    <string name="cpu_diagram_speed">up to %1$s GHz</string>
+    <string name="cpu_diagram_speed_unknown">top speed not reported</string>
+    <string name="cpu_diagram_note">Cores grouped as the kernel reports them, slowest group first. A filled square is a core that is on; an empty one has been switched off for now.</string>
     <string name="cpu_clusters_unknown">No core had a readable maximum frequency or cluster id</string>
 
     <!-- Counts and platform -->
