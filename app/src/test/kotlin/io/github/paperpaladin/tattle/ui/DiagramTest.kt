@@ -30,4 +30,14 @@ class DiagramTest {
         assertEquals(0.46f, screenShape(0, 0, 5f, 5f).aspect, 0.001f)
         assertNull(screenShape(0, 0, 5f, 5f).cutout)
     }
+
+    @Test fun `the cut-out keeps its size and turns with the screen`() {
+        val up = screenShape(1080, 2400, 540f, 60f, 0, 120, 120, 108)
+        assertEquals(120f / 1080, up.cutoutSize!!.width, 0.001f)
+        assertEquals(120f / 2400, up.cutoutSize!!.height, 0.001f)
+        assertEquals(0.1f, up.corner!!, 0.001f)
+        // Sideways, a wide notch reported 80 wide and 300 tall is 300 wide again.
+        val side = screenShape(2400, 1080, 40f, 540f, 1, 80, 300)
+        assertEquals(300f / 1080, side.cutoutSize!!.width, 0.001f)
+    }
 }

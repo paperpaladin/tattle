@@ -3,9 +3,13 @@ package io.github.paperpaladin.tattle.ui
 
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.graphics.Path
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.platform.LocalWindowInfo
+import android.view.RoundedCorner
 import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
@@ -56,14 +60,21 @@ import io.github.paperpaladin.tattle.R
 import java.util.Locale
 
 /** What the drawing takes from this phone: the screen's width over its height, and where the camera cut-out sits (0 to 1 each way). */
-internal data class ScreenShape(val aspect: Float, val cutout: Offset?)
+/**
+ * [cutoutSize] is the cut-out's width and height as shares of the screen's, and [corner] the screen's corner radius as a
+ * share of its width, both null when the phone does not say.
+ */
+internal data class ScreenShape(val aspect: Float, val cutout: Offset?, val cutoutSize: Size? = null, val corner: Float? = null)
 
 /**
  * Pure, so it can be tested: the screen's shape and a cut-out's centre as a share of the screen, both
  * turned back to the way the phone is normally held. [rotation] is Surface.ROTATION_*: 0, 1 (90°),
  * 2 (180°) or 3 (270°), and the sizes and the centre are as reported in that rotation. Zero sizes give a plain phone.
  */
-internal fun screenShape(widthPx: Int, heightPx: Int, cutoutCentreX: Float?, cutoutCentreY: Float?, rotation: Int = 0): ScreenShape {
+internal fun screenShape(
+    widthPx: Int, heightPx: Int, cutoutCentreX: Float?, cutoutCentreY: Float?, rotation: Int = 0,
+    cutoutWidthPx: Int? = null, cutoutHeightPx: Int? = null, cornerPx: Int? = null,
+): ScreenShape {
     if (widthPx <= 0 || heightPx <= 0) return ScreenShape(0.46f, null)
     val turned = rotation == 1 || rotation == 3
     val w = if (turned) heightPx else widthPx
@@ -77,7 +88,13 @@ internal fun screenShape(widthPx: Int, heightPx: Int, cutoutCentreX: Float?, cut
         }
         Offset((x / w).coerceIn(0f, 1f), (y / h).coerceIn(0f, 1f))
     }
-    return ScreenShape(w.toFloat() / h, cutout)
+    // Turned sideways, the cut-out's width and height swap too.
+    val size = if (cutout == null || cutoutWidthPx == null || cutoutHeightPx == null || cutoutWidthPx <= 0 || cutoutHeightPx <= 0) null else {
+        val cw = if (turned) cutoutHeightPx else cutoutWidthPx
+        val ch = if (turned) cutoutWidthPx else cutoutHeightPx
+        Size((cw.toFloat() / w).coerceAtMost(1f), (ch.toFloat() / h).coerceAtMost(1f))
+    }
+    return ScreenShape(w.toFloat() / h, cutout, size, cornerPx?.takeIf { it > 0 }?.let { (it.toFloat() / w).coerceAtMost(0.5f) })
 }
 
 @Suppress("DEPRECATION") // getRealMetrics is the one call that gives the whole screen on every version from 26.
@@ -85,7 +102,9 @@ private fun shapeOf(display: Display?): ScreenShape {
     if (display == null) return screenShape(0, 0, null, null)
     val m = DisplayMetrics().also(display::getRealMetrics)
     val rect = if (Build.VERSION.SDK_INT >= 29) display.cutout?.boundingRects?.firstOrNull() else null
-    return screenShape(m.widthPixels, m.heightPixels, rect?.exactCenterX(), rect?.exactCenterY(), display.rotation)
+    // The screen's own corner radius, from Android 12. Earlier, and where a phone reports none, the drawing's default stays.
+    val corner = if (Build.VERSION.SDK_INT >= 31) display.getRoundedCorner(RoundedCorner.POSITION_TOP_LEFT)?.radius else null
+    return screenShape(m.widthPixels, m.heightPixels, rect?.exactCenterX(), rect?.exactCenterY(), display.rotation, rect?.width(), rect?.height(), corner)
 }
 
 private class Facts(val display: String, val chip: String, val memory: String, val battery: String, val cameras: Int)
@@ -158,9 +177,31 @@ internal fun PhoneDiagram(onOpen: (String) -> Unit) {
                 val left = (w - pw) / 2
                 val top = (h - ph) / 2
                 val thin = Stroke(1.5.dp.toPx())
-                drawRoundRect(line, Offset(left, top), Size(pw, ph), CornerRadius(14.dp.toPx()), style = Stroke(2.dp.toPx()))
-                val dot = Offset(left + pw * (shape.cutout?.x ?: 0.5f), (top + ph * (shape.cutout?.y ?: 0f)).coerceAtLeast(top + 9.dp.toPx()))
-                drawCircle(line, 3.5.dp.toPx(), dot)
+                // This screen's corner radius when it reports one, at the drawing's scale.
+                val corner = shape.corner?.let { (it * pw).coerceIn(4.dp.toPx(), pw / 3) } ?: 14.dp.toPx()
+                drawRoundRect(line, Offset(left, top), Size(pw, ph), CornerRadius(corner), style = Stroke(2.dp.toPx()))
+                // The cut-out in its own proportions, enlarged where it would be too small to see: a hole stays round,
+                // a notch stays wide. Without a size, a dot where it is.
+                val cut = shape.cutoutSize?.let { s ->
+                    val ratio = (s.width * pw) / (s.height * ph).coerceAtLeast(0.001f)
+                    val hgt = (s.height * ph).coerceIn(7.dp.toPx(), ph * 0.08f)
+                    Size((hgt * ratio).coerceIn(hgt * 0.6f, pw * 0.7f), hgt)
+                } ?: Size(7.dp.toPx(), 7.dp.toPx())
+                // A notch reaches the screen's top edge: it hangs from the outline, rounded only below. A hole floats.
+                val notch = shape.cutoutSize != null && shape.cutout != null && shape.cutout.y - shape.cutoutSize.height / 2 < 0.004f
+                val cx = (left + pw * (shape.cutout?.x ?: 0.5f)).coerceIn(left + cut.width / 2 + 3.dp.toPx(), left + pw - cut.width / 2 - 3.dp.toPx())
+                val dot = if (notch) Offset(cx, top + cut.height / 2) else Offset(cx, (top + ph * (shape.cutout?.y ?: 0f)).coerceAtLeast(top + cut.height / 2 + 5.dp.toPx()))
+                if (notch) {
+                    val r = CornerRadius(cut.height / 2)
+                    drawPath(
+                        Path().apply {
+                            addRoundRect(RoundRect(Rect(Offset(dot.x - cut.width / 2, top), cut), CornerRadius.Zero, CornerRadius.Zero, r, r))
+                        },
+                        line,
+                    )
+                } else {
+                    drawRoundRect(line, Offset(dot.x - cut.width / 2, dot.y - cut.height / 2), cut, CornerRadius(cut.height / 2))
+                }
                 val chip = Size(pw * 0.6f, pw * 0.4f)
                 drawRoundRect(line, Offset((w - chip.width) / 2, (h - chip.height) / 2), chip, CornerRadius(4.dp.toPx()), style = thin)
                 val cell = Size(pw * 0.5f, ph * 0.14f)
@@ -170,7 +211,7 @@ internal fun PhoneDiagram(onOpen: (String) -> Unit) {
                 )
                 fun lead(from: Offset, to: Offset) = drawLine(lead, from, to, 1.dp.toPx())
                 // The labels sit at a sixth, a half and five sixths of the height, on each side.
-                lead(Offset(dot.x, dot.y + 3.5.dp.toPx()), Offset(dot.x, h / 6)); lead(Offset(dot.x, h / 6), Offset(w, h / 6))
+                lead(Offset(dot.x, dot.y + cut.height / 2), Offset(dot.x, h / 6)); lead(Offset(dot.x, h / 6), Offset(w, h / 6))
                 lead(Offset((w + chip.width) / 2, h / 2), Offset(w, h / 2))
                 lead(Offset((w + cell.width) / 2, h * 5 / 6), Offset(w, h * 5 / 6))
                 lead(Offset(left, h / 6), Offset(0f, h / 6))
