@@ -247,7 +247,10 @@ private fun GroupedFieldList(section: Section) {
         // The CPU page opens with a drawing of the chip's clusters, read from the kernel like the rows below.
         // At least a pixel high: while the drawing reads its data it is empty, and an empty first item was never
         // fully placed by the list, so its read never started and the drawing never appeared.
-        if (section.id == "cpu") item(key = "diagram:cpu") { Box(Modifier.heightIn(min = 1.dp)) { CpuClusterDiagram() } }
+        when (section.id) {
+            "cpu" -> item(key = "diagram:cpu") { Box(Modifier.heightIn(min = 1.dp)) { CpuClusterDiagram() } }
+            "camera" -> item(key = "diagram:camera") { Box(Modifier.heightIn(min = 1.dp)) { CameraFanDiagram() } }
+        }
         groups.forEach { (name, fields) ->
             if (fields.size <= 3) {
                 items(fields, key = { "${section.id}:${it.id}" }) { FieldRow(it) }

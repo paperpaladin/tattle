@@ -69,6 +69,9 @@
     <string name="cam_focal_lengths">Focal lengths</string>
     <string name="cam_focal_35mm">35mm-equivalent focal lengths</string>
     <string name="cam_field_of_view">Field of view</string>
+    <string name="cam_diagram_back">Back cameras, seen from above</string>
+    <string name="cam_diagram_front">Front cameras, seen from above</string>
+    <string name="cam_diagram_note">Each fan is one lens\'s field of view across a landscape photo, from its focal length and sensor size, with the 35 mm equivalent. Digital zoom is not shown.</string>
     <string name="cam_apertures">Apertures</string>
     <string name="cam_filter_densities">Neutral density filters</string>
     <string name="cam_min_focus">Minimum focus distance</string>

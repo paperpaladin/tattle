@@ -40,4 +40,10 @@ class DiagramTest {
         val side = screenShape(2400, 1080, 40f, 540f, 1, 80, 300)
         assertEquals(300f / 1080, side.cutoutSize!!.width, 0.001f)
     }
+
+    @Test fun `lens fans are widest first, one side, near repeats dropped`() {
+        val lenses = listOf(LensFan(true, 77.0, 24.0), LensFan(true, 108.0, 13.0), LensFan(true, 76.0, 25.0), LensFan(false, 85.0, 20.0), LensFan(true, 22.0, 120.0))
+        assertEquals(listOf(108.0, 77.0, 22.0), lensFans(lenses, back = true).map { it.degrees })
+        assertEquals(listOf(85.0), lensFans(lenses, back = false).map { it.degrees })
+    }
 }
