@@ -1,17 +1,17 @@
-# Status and handoff
+# Status
 
 Written 20 December 2026. This file says what is built, how each part was checked, what was never checked, and what is left. It is meant for whoever picks the work up next.
 
 ## Where things are
 
-- Repository: `/home/x/tattle`. All work is on branch `worktree-m0`, checked out as a worktree at `.claude/worktrees/m0`. `main` holds only the first two commits. Nothing is pushed and there is no remote.
-- The specification is `/home/x/android-device-info-prompt.md`. Its fourteen milestones (0 to 13) are all built.
-- Android SDK: `/home/x/Android/Sdk` (platform 37.2, build-tools 37.0.0, NDK 29.0.14206865, CMake 3.31.6, emulator images for API 26, 29, 31, 33, 36, 37.0 and 37.2).
+- All work is on `main`.
+- The fourteen milestones (0 to 13) of the specification are all built.
+- Android SDK: platform 37.2, build-tools 37.0.0, NDK 29.0.14206865, CMake 3.31.6, emulator images for API 26, 29, 31, 33, 36, 37.0 and 37.2.
 
 ## How to check the build
 
 ```
-export ANDROID_HOME=/home/x/Android/Sdk
+export ANDROID_HOME=$HOME/Android/Sdk
 ./gradlew testDebugUnitTest lint processReleaseManifest   # unit tests, lint, merged manifest
 sh scripts/check-manifest.sh                               # fails if INTERNET is declared
 sh scripts/emulator-matrix.sh 26 29 31 33 36               # boots each emulator, about 20 minutes
