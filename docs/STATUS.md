@@ -82,6 +82,14 @@ On 2026-12-22 the bottom bar gave way to six tabs under the title: Dashboard, Ha
 
 The Hardware tab opens with a drawing of a phone whose six labels open their sections (`ui/Diagram.kt`). It cannot be a picture of each model: no phone tells an app where its parts are. So the outline takes the screen's proportions, the dot sits where the system reports the camera cut-out, the figures beside the labels are read from the phone, and the chip and battery are drawn where there is room, which a line under the drawing says. A tablet or an opened fold is drawn as an upright phone. Seen on the Android 16 emulator in portrait and landscape; not on a real phone, and not on a screen with no cut-out or with two.
 
+On 2026-12-29 the drawing took the cut-out's real shape and size (a notch hangs from the top edge) and, from Android 12, the screen's real corner radius; seen with the emulator's hole, corner and tall cut-out overlays. Eight section pages also open with a small drawing of what the phone reports, each drawn only when the data is there:
+
+- CPU (`ui/CpuDiagram.kt`): a box per core cluster, a square per core, filled when online, and the cluster's top speed. A top speed under 10 MHz counts as not reported, so the emulator (2 kHz) shows nothing.
+- Cameras (`ui/CameraDiagram.kt`): each physical lens's horizontal field of view as a fan, from focal length and sensor size.
+- Display, Memory, Battery, Network, Media codecs and Sensors (`ui/SectionDiagrams.kt`): refresh rates and HDR types; RAM, swap and storage bars; design against estimated capacity, hidden when PowerProfile gives its 1000 mAh placeholder; Wi-Fi bands; hardware, software or no codec for H.264, HEVC, VP9 and AV1; and eleven common sensors.
+
+A diagram is the first list item, and an empty first item is never fully placed by the LazyColumn, so its read never starts. Each one is wrapped in a box at least 1 dp high for that reason. Seen on the Android 16 emulator; the CPU, camera and battery drawings only with sample data, because the emulator reports no real speeds, one lens and the placeholder capacity. None has been seen on a real phone.
+
 ## Random-input runs
 
 `adb shell monkey` was run against the app on the Android 8 and Android 16 emulators: 20,000 events on the first and 16,000 on the second, with rotations, and no crash on either. The Android 16 run showed that every rotation read all the sections again, 35 times in the part of the log that was kept. The activity now handles rotation, theme and size changes itself, and a rotation or a switch between light and dark was then seen to leave the load count at one and the open section open.
