@@ -46,4 +46,21 @@ class DiagramTest {
         assertEquals(listOf(108.0, 77.0, 22.0), lensFans(lenses, back = true).map { it.degrees })
         assertEquals(listOf(85.0), lensFans(lenses, back = false).map { it.degrees })
     }
+
+    @Test fun `refresh rates are those of the current resolution, rounded and in order`() {
+        val modes = listOf(Triple(1080, 2400, 120.00001f), Triple(1080, 2400, 60f), Triple(1440, 3200, 90f), Triple(1080, 2400, 59.94f))
+        assertEquals(listOf(60, 120), refreshRates(modes, 1080, 2400))
+    }
+
+    @Test fun `diagram numbers and flags come only from rows that hold a value`() {
+        val fields = listOf(
+            io.github.paperpaladin.tattle.model.Field("a", "A", io.github.paperpaladin.tattle.model.FieldValue.Ok("4500.0", "mAh"), "s"),
+            io.github.paperpaladin.tattle.model.Field("b", "B", io.github.paperpaladin.tattle.model.FieldValue.Ok("true"), "s"),
+            io.github.paperpaladin.tattle.model.Field("c", "C", io.github.paperpaladin.tattle.model.FieldValue.Unsupported(31), "s"),
+        )
+        assertEquals(4500.0, fieldNumber(fields, "a")!!, 0.0)
+        assertEquals(true, fieldFlag(fields, "b"))
+        assertNull(fieldFlag(fields, "c"))
+        assertNull(fieldNumber(fields, "missing"))
+    }
 }

@@ -250,6 +250,10 @@ private fun GroupedFieldList(section: Section) {
         when (section.id) {
             "cpu" -> item(key = "diagram:cpu") { Box(Modifier.heightIn(min = 1.dp)) { CpuClusterDiagram() } }
             "camera" -> item(key = "diagram:camera") { Box(Modifier.heightIn(min = 1.dp)) { CameraFanDiagram() } }
+            "display" -> item(key = "diagram:display") { Box(Modifier.heightIn(min = 1.dp)) { DisplayDiagram() } }
+            "memory" -> item(key = "diagram:memory") { Box(Modifier.heightIn(min = 1.dp)) { MemoryDiagram() } }
+            "battery" -> item(key = "diagram:battery") { Box(Modifier.heightIn(min = 1.dp)) { BatteryDiagram(section.fields) } }
+            "network" -> item(key = "diagram:network") { Box(Modifier.heightIn(min = 1.dp)) { WifiBandsDiagram(section.fields) } }
         }
         groups.forEach { (name, fields) ->
             if (fields.size <= 3) {

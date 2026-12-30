@@ -66,4 +66,23 @@
     <string name="f_abis">Supported ABIs</string>
     <string name="f_soc_model">SoC model</string>
     <string name="f_serial">Serial number</string>
+    <!-- The small drawings at the top of the Display, Memory, Battery and Network pages. -->
+    <string name="diagram_display_rates">Refresh rates at this resolution</string>
+    <string name="diagram_display_hdr">HDR: %1$s</string>
+    <string name="diagram_display_no_hdr">HDR: none reported</string>
+    <string name="diagram_display_note">The filled bar is the rate in use now. A phone with adaptive refresh moves between these by itself.</string>
+    <string name="diagram_memory_ram">RAM</string>
+    <string name="diagram_memory_swap">Swap (compressed RAM or a swap file)</string>
+    <string name="diagram_memory_storage">Storage for apps and files</string>
+    <string name="diagram_used_of">%1$s used of %2$s</string>
+    <string name="diagram_memory_note">Each bar is filled as far as it is in use now. Android keeps RAM busy with cached apps on purpose, so a full bar is normal.</string>
+    <string name="diagram_battery_design">Design capacity</string>
+    <string name="diagram_battery_now">Estimated capacity now</string>
+    <string name="diagram_battery_now_value">about %1$s mAh, %2$s%% of design</string>
+    <string name="diagram_battery_note">The estimate is rough: it comes from the charge counter and the level, and moves between readings. Batteries lose capacity with age and charge cycles.</string>
+    <string name="diagram_wifi_title">Wi-Fi bands this chip supports</string>
+    <string name="diagram_wifi_yes">yes</string>
+    <string name="diagram_wifi_no">no</string>
+    <string name="diagram_wifi_unknown">not reported</string>
+    <string name="diagram_wifi_note">As the chip reports them. Android 8 to 10 cannot be asked about 2.4 and 60 GHz, and Android 8 and 9 not about 6 GHz. Some chips report less while Wi-Fi is off.</string>
 </resources>
