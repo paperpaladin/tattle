@@ -256,6 +256,9 @@ private fun GroupedFieldList(section: Section) {
             "network" -> item(key = "diagram:network") { Box(Modifier.heightIn(min = 1.dp)) { WifiBandsDiagram(section.fields) } }
             "codec" -> item(key = "diagram:codec") { Box(Modifier.heightIn(min = 1.dp)) { CodecDiagram() } }
             "sensor" -> item(key = "diagram:sensor") { Box(Modifier.heightIn(min = 1.dp)) { SensorDiagram() } }
+            "gpu" -> item(key = "diagram:gpu") { Box(Modifier.heightIn(min = 1.dp)) { GpuDiagram() } }
+            "audio" -> item(key = "diagram:audio") { Box(Modifier.heightIn(min = 1.dp)) { AudioDiagram() } }
+            "radio" -> item(key = "diagram:radio") { Box(Modifier.heightIn(min = 1.dp)) { RadioDiagram() } }
         }
         groups.forEach { (name, fields) ->
             if (fields.size <= 3) {

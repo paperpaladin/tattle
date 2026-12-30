@@ -3,7 +3,9 @@ package io.github.paperpaladin.tattle.ui
 
 import androidx.compose.ui.geometry.Offset
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class DiagramTest {
@@ -70,5 +72,13 @@ class DiagramTest {
         assertEquals(CodecSupport.SOFTWARE, codecSupport(codecs, "video/avc", encoder = true))
         assertEquals(CodecSupport.SOFTWARE, codecSupport(codecs, "video/hevc", encoder = false))
         assertEquals(CodecSupport.NONE, codecSupport(codecs, "video/av01", encoder = false))
+    }
+
+    @Test fun `graphics versions decode as Android packs them`() {
+        assertEquals(0x403000, vulkanVersion(3))
+        assertTrue(glEsCovers(0x30002, 3, 1))
+        assertTrue(glEsCovers(0x30002, 3, 2))
+        assertFalse(glEsCovers(0x30001, 3, 2))
+        assertFalse(glEsCovers(0x20000, 3, 0))
     }
 }

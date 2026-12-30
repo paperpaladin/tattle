@@ -1,6 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.ui
 
+import android.content.Context
+import android.media.Spatializer
+import android.media.AudioManager
+import android.media.AudioDeviceInfo
+import android.content.pm.PackageManager
 import io.github.paperpaladin.tattle.providers.codecIsSoftwareByName
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.FlowRow
@@ -306,4 +311,93 @@ internal fun SensorDiagram() {
             }
         }
     }
+}
+
+/** Pure, for tests: Vulkan's packed version (major << 22 | minor << 12) for 1.x. */
+internal fun vulkanVersion(minor: Int): Int = (1 shl 22) or (minor shl 12)
+
+/** Pure, for tests: whether OpenGL ES [major].[minor] is covered by reqGlEsVersion, which packs major << 16 | minor. */
+internal fun glEsCovers(reqGlEsVersion: Int, major: Int, minor: Int): Boolean = reqGlEsVersion >= (major shl 16 or minor)
+
+/** A titled grid of yes or no boxes, three to a row. A null answer is drawn grey as not reported. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun FeatureGrid(title: Int, note: Int, items: List<Pair<String, Boolean?>>) {
+    val yes = stringResource(R.string.diagram_sensor_yes)
+    val no = stringResource(R.string.diagram_sensor_no)
+    val unknown = stringResource(R.string.diagram_wifi_unknown)
+    DiagramColumn(note) {
+        Text(stringResource(title), style = MaterialTheme.typography.titleSmall)
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), maxItemsInEachRow = 3) {
+            items.forEach { (label, on) -> StateBox(label, when (on) { true -> yes; false -> no; null -> unknown }, on, Modifier.weight(1f)) }
+        }
+    }
+}
+
+/** Reads a grid's answers off the main thread; nothing is drawn until they are in, or if the read fails. */
+@Composable
+private fun rememberAnswers(read: (Context) -> List<Pair<String, Boolean?>>): List<Pair<String, Boolean?>>? {
+    val context = LocalContext.current
+    val answers by produceState<List<Pair<String, Boolean?>>?>(null) { value = withContext(Dispatchers.IO) { runCatching { read(context) }.getOrNull() } }
+    return answers
+}
+
+/** The OpenGL ES and Vulkan versions the GPU declares, oldest first. */
+@Composable
+internal fun GpuDiagram() {
+    val answers = rememberAnswers { context ->
+        val pm = context.packageManager
+        val gl = context.getSystemService(ActivityManager::class.java).deviceConfigurationInfo.reqGlEsVersion
+        listOf(2 to 0, 3 to 0, 3 to 1, 3 to 2).map { (major, minor) -> "OpenGL ES $major.$minor" to glEsCovers(gl, major, minor) } +
+            (0..4).map { minor -> "Vulkan 1.$minor" to pm.hasSystemFeature(PackageManager.FEATURE_VULKAN_HARDWARE_VERSION, vulkanVersion(minor)) }
+    } ?: return
+    FeatureGrid(R.string.diagram_gpu_title, R.string.diagram_gpu_note, answers)
+}
+
+/** Built-in speaker and earpiece, and the audio features the phone declares. */
+@Composable
+internal fun AudioDiagram() {
+    val labels = listOf(
+        R.string.diagram_audio_speaker, R.string.diagram_audio_earpiece, R.string.diagram_audio_microphone,
+        R.string.diagram_audio_low_latency, R.string.diagram_audio_pro, R.string.diagram_audio_midi, R.string.diagram_audio_spatial,
+    ).map { stringResource(it) }
+    val answers = rememberAnswers { context ->
+        val pm = context.packageManager
+        val am = context.getSystemService(AudioManager::class.java)
+        val outputs = am.getDevices(AudioManager.GET_DEVICES_OUTPUTS).map { it.type }
+        val spatial: Boolean? = if (Build.VERSION.SDK_INT >= 32) am.spatializer.immersiveAudioLevel != Spatializer.SPATIALIZER_IMMERSIVE_LEVEL_NONE else null
+        labels.zip(
+            listOf(
+                AudioDeviceInfo.TYPE_BUILTIN_SPEAKER in outputs, AudioDeviceInfo.TYPE_BUILTIN_EARPIECE in outputs,
+                pm.hasSystemFeature(PackageManager.FEATURE_MICROPHONE), pm.hasSystemFeature(PackageManager.FEATURE_AUDIO_LOW_LATENCY),
+                pm.hasSystemFeature(PackageManager.FEATURE_AUDIO_PRO), pm.hasSystemFeature(PackageManager.FEATURE_MIDI), spatial,
+            ),
+        )
+    } ?: return
+    FeatureGrid(R.string.diagram_audio_title, R.string.diagram_audio_note, answers)
+}
+
+/** The radios the phone declares. UWB can only be asked about on Android 12 and later. */
+@Composable
+internal fun RadioDiagram() {
+    val tapToPay = stringResource(R.string.diagram_radio_hce)
+    val wifiDistance = stringResource(R.string.diagram_radio_rtt)
+    val infrared = stringResource(R.string.diagram_radio_ir)
+    val answers = rememberAnswers { context ->
+        val pm = context.packageManager
+        fun has(name: String) = pm.hasSystemFeature(name)
+        listOf(
+            "Bluetooth" to has(PackageManager.FEATURE_BLUETOOTH),
+            "Bluetooth LE" to has(PackageManager.FEATURE_BLUETOOTH_LE),
+            "NFC" to has(PackageManager.FEATURE_NFC),
+            tapToPay to has(PackageManager.FEATURE_NFC_HOST_CARD_EMULATION),
+            "UWB" to if (Build.VERSION.SDK_INT >= 31) has(PackageManager.FEATURE_UWB) else null,
+            "GPS" to has(PackageManager.FEATURE_LOCATION_GPS),
+            infrared to has(PackageManager.FEATURE_CONSUMER_IR),
+            "Wi-Fi Direct" to has(PackageManager.FEATURE_WIFI_DIRECT),
+            "Wi-Fi Aware" to has(PackageManager.FEATURE_WIFI_AWARE),
+            wifiDistance to has(PackageManager.FEATURE_WIFI_RTT),
+        )
+    } ?: return
+    FeatureGrid(R.string.diagram_radio_title, R.string.diagram_radio_note, answers)
 }
