@@ -63,4 +63,12 @@ class DiagramTest {
         assertNull(fieldFlag(fields, "c"))
         assertNull(fieldNumber(fields, "missing"))
     }
+
+    @Test fun `codec support prefers hardware, then software, per direction`() {
+        val codecs = listOf(Triple("video/avc", false, true), Triple("video/avc", true, false), Triple("VIDEO/HEVC", false, false))
+        assertEquals(CodecSupport.HARDWARE, codecSupport(codecs, "video/avc", encoder = false))
+        assertEquals(CodecSupport.SOFTWARE, codecSupport(codecs, "video/avc", encoder = true))
+        assertEquals(CodecSupport.SOFTWARE, codecSupport(codecs, "video/hevc", encoder = false))
+        assertEquals(CodecSupport.NONE, codecSupport(codecs, "video/av01", encoder = false))
+    }
 }

@@ -85,4 +85,25 @@
     <string name="diagram_wifi_no">no</string>
     <string name="diagram_wifi_unknown">not reported</string>
     <string name="diagram_wifi_note">As the chip reports them. Android 8 to 10 cannot be asked about 2.4 and 60 GHz, and Android 8 and 9 not about 6 GHz. Some chips report less while Wi-Fi is off.</string>
+    <string name="diagram_codec_play">Playing video</string>
+    <string name="diagram_codec_record">Recording video</string>
+    <string name="diagram_codec_hardware">chip</string>
+    <string name="diagram_codec_software">processor</string>
+    <string name="diagram_codec_none">no</string>
+    <string name="diagram_codec_note">Filled: the phone\'s media chip does the work, which saves battery. Outlined: the main processor does it in software, which works but runs warmer. Grey: the phone has no codec for it, and apps fall back to their own or another format.</string>
+    <string name="diagram_sensor_title">Common sensors on this phone</string>
+    <string name="diagram_sensor_yes">yes</string>
+    <string name="diagram_sensor_no">no</string>
+    <string name="diagram_sensor_accelerometer">Motion</string>
+    <string name="diagram_sensor_gyroscope">Gyroscope</string>
+    <string name="diagram_sensor_compass">Compass</string>
+    <string name="diagram_sensor_proximity">Proximity</string>
+    <string name="diagram_sensor_light">Light</string>
+    <string name="diagram_sensor_barometer">Barometer</string>
+    <string name="diagram_sensor_steps">Step counter</string>
+    <string name="diagram_sensor_heart">Heart rate</string>
+    <string name="diagram_sensor_temperature">Air temperature</string>
+    <string name="diagram_sensor_humidity">Humidity</string>
+    <string name="diagram_sensor_hinge">Hinge angle</string>
+    <string name="diagram_sensor_note">As the phone lists them. A sensor that is switched off, or blocked for this app, can still be listed. The full list is below.</string>
 </resources>

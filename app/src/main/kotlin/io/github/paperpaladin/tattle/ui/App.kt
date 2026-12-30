@@ -254,6 +254,8 @@ private fun GroupedFieldList(section: Section) {
             "memory" -> item(key = "diagram:memory") { Box(Modifier.heightIn(min = 1.dp)) { MemoryDiagram() } }
             "battery" -> item(key = "diagram:battery") { Box(Modifier.heightIn(min = 1.dp)) { BatteryDiagram(section.fields) } }
             "network" -> item(key = "diagram:network") { Box(Modifier.heightIn(min = 1.dp)) { WifiBandsDiagram(section.fields) } }
+            "codec" -> item(key = "diagram:codec") { Box(Modifier.heightIn(min = 1.dp)) { CodecDiagram() } }
+            "sensor" -> item(key = "diagram:sensor") { Box(Modifier.heightIn(min = 1.dp)) { SensorDiagram() } }
         }
         groups.forEach { (name, fields) ->
             if (fields.size <= 3) {

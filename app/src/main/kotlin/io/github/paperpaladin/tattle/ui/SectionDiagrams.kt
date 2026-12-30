@@ -1,6 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.ui
 
+import io.github.paperpaladin.tattle.providers.codecIsSoftwareByName
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import android.media.MediaCodecList
+import android.hardware.SensorManager
+import android.hardware.Sensor
 import android.app.ActivityManager
 import android.os.Build
 import android.os.Environment
@@ -183,19 +190,119 @@ internal fun WifiBandsDiagram(fields: List<Field>) {
         Text(stringResource(R.string.diagram_wifi_title), style = MaterialTheme.typography.titleSmall)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             bands.forEach { (name, yes) ->
-                val shape = RoundedCornerShape(10.dp)
                 val word = stringResource(when (yes) { true -> R.string.diagram_wifi_yes; false -> R.string.diagram_wifi_no; null -> R.string.diagram_wifi_unknown })
-                Column(
-                    Modifier.weight(1f).border(1.5.dp, if (yes == null) scheme.outline else scheme.primary, shape)
-                        .then(if (yes == true) Modifier.background(scheme.primary, shape) else Modifier)
-                        .padding(vertical = 10.dp)
-                        .semantics(mergeDescendants = true) { contentDescription = "$name GHz: $word" },
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    val ink = if (yes == true) scheme.onPrimary else scheme.onSurface
-                    Text("$name GHz", style = MaterialTheme.typography.titleSmall, color = ink)
-                    Text(word, style = MaterialTheme.typography.labelSmall, color = if (yes == true) scheme.onPrimary else scheme.onSurfaceVariant)
+                StateBox("$name GHz", word, yes, Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+/**
+ * A box in three states: filled for yes, outlined for no, grey outline for not reported. The colour is never the only
+ * sign: the second line says the state in words.
+ */
+@Composable
+private fun StateBox(title: String, word: String, yes: Boolean?, modifier: Modifier = Modifier) {
+    val scheme = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(10.dp)
+    Column(
+        modifier.border(1.5.dp, if (yes == null) scheme.outline else scheme.primary, shape)
+            .then(if (yes == true) Modifier.background(scheme.primary, shape) else Modifier)
+            .padding(horizontal = 6.dp, vertical = 8.dp)
+            .semantics(mergeDescendants = true) { contentDescription = "$title: $word" },
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(title, style = MaterialTheme.typography.titleSmall, color = if (yes == true) scheme.onPrimary else scheme.onSurface, textAlign = TextAlign.Center)
+        Text(word, style = MaterialTheme.typography.labelSmall, color = if (yes == true) scheme.onPrimary else scheme.onSurfaceVariant, textAlign = TextAlign.Center)
+    }
+}
+
+/** How a phone handles one format in one direction. */
+internal enum class CodecSupport { HARDWARE, SOFTWARE, NONE }
+
+/** The video formats the drawing asks about, with the names people know them by. */
+internal val DIAGRAM_VIDEO_FORMATS = listOf("video/avc" to "H.264", "video/hevc" to "HEVC", "video/x-vnd.on2.vp9" to "VP9", "video/av01" to "AV1")
+
+/** Pure, for tests: hardware if any hardware codec has the format, else software if any codec has it, else none. */
+internal fun codecSupport(codecs: List<Triple<String, Boolean, Boolean>>, mime: String, encoder: Boolean): CodecSupport {
+    val matching = codecs.filter { it.first.equals(mime, ignoreCase = true) && it.second == encoder }
+    return when {
+        matching.any { it.third } -> CodecSupport.HARDWARE
+        matching.isNotEmpty() -> CodecSupport.SOFTWARE
+        else -> CodecSupport.NONE
+    }
+}
+
+/** Each common video format, played and recorded: by the chip (hardware), by the processor (software), or not at all. */
+@Composable
+internal fun CodecDiagram() {
+    val codecs by produceState<List<Triple<String, Boolean, Boolean>>?>(null) {
+        value = withContext(Dispatchers.IO) {
+            runCatching {
+                MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos.flatMap { info ->
+                    val hardware = if (Build.VERSION.SDK_INT >= 29) info.isHardwareAccelerated else !codecIsSoftwareByName(info.name)
+                    info.supportedTypes.map { Triple(it, info.isEncoder, hardware) }
                 }
+            }.getOrNull()
+        }
+    }
+    val all = codecs?.takeIf { it.isNotEmpty() } ?: return
+    val words = mapOf(
+        CodecSupport.HARDWARE to stringResource(R.string.diagram_codec_hardware),
+        CodecSupport.SOFTWARE to stringResource(R.string.diagram_codec_software),
+        CodecSupport.NONE to stringResource(R.string.diagram_codec_none),
+    )
+    DiagramColumn(R.string.diagram_codec_note) {
+        listOf(false to R.string.diagram_codec_play, true to R.string.diagram_codec_record).forEach { (encoder, title) ->
+            Text(stringResource(title), style = MaterialTheme.typography.titleSmall)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                DIAGRAM_VIDEO_FORMATS.forEach { (mime, name) ->
+                    val support = codecSupport(all, mime, encoder)
+                    // Software counts as a yes, drawn outlined: it works, at a cost in battery and heat.
+                    StateBox(name, words.getValue(support), if (support == CodecSupport.HARDWARE) true else if (support == CodecSupport.NONE) null else false, Modifier.weight(1f))
+                }
+            }
+        }
+    }
+}
+
+/** The common sensor types, in the order a person would look for them. Hinge angle is only asked about on Android 11 and later. */
+private fun diagramSensors(): List<Pair<Int, Int>> = listOfNotNull(
+    Sensor.TYPE_ACCELEROMETER to R.string.diagram_sensor_accelerometer,
+    Sensor.TYPE_GYROSCOPE to R.string.diagram_sensor_gyroscope,
+    Sensor.TYPE_MAGNETIC_FIELD to R.string.diagram_sensor_compass,
+    Sensor.TYPE_PROXIMITY to R.string.diagram_sensor_proximity,
+    Sensor.TYPE_LIGHT to R.string.diagram_sensor_light,
+    Sensor.TYPE_PRESSURE to R.string.diagram_sensor_barometer,
+    Sensor.TYPE_STEP_COUNTER to R.string.diagram_sensor_steps,
+    Sensor.TYPE_HEART_RATE to R.string.diagram_sensor_heart,
+    Sensor.TYPE_AMBIENT_TEMPERATURE to R.string.diagram_sensor_temperature,
+    Sensor.TYPE_RELATIVE_HUMIDITY to R.string.diagram_sensor_humidity,
+    if (Build.VERSION.SDK_INT >= 30) Sensor.TYPE_HINGE_ANGLE to R.string.diagram_sensor_hinge else null,
+)
+
+/** Which of the common sensors this phone lists, as filled or outlined boxes. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun SensorDiagram() {
+    val context = LocalContext.current
+    val present by produceState<Set<Int>?>(null) {
+        value = withContext(Dispatchers.IO) {
+            runCatching {
+                val m = context.getSystemService(SensorManager::class.java)
+                diagramSensors().map { it.first }.filter { m.getDefaultSensor(it) != null }.toSet()
+            }.getOrNull()
+        }
+    }
+    val have = present ?: return
+    val yes = stringResource(R.string.diagram_sensor_yes)
+    val no = stringResource(R.string.diagram_sensor_no)
+    DiagramColumn(R.string.diagram_sensor_note) {
+        Text(stringResource(R.string.diagram_sensor_title), style = MaterialTheme.typography.titleSmall)
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), maxItemsInEachRow = 3) {
+            diagramSensors().forEach { (type, label) ->
+                val on = type in have
+                StateBox(stringResource(label), if (on) yes else no, on, Modifier.weight(1f))
             }
         }
     }
