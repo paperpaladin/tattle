@@ -121,5 +121,5 @@
     <string name="diagram_radio_hce">Tap to pay</string>
     <string name="diagram_radio_rtt">Wi-Fi distance</string>
     <string name="diagram_radio_ir">Infrared</string>
-    <string name="diagram_radio_note">Whether the hardware is there, not whether it is switched on. Tap to pay means an app can act as a contactless card. Wi-Fi distance is Wi-Fi RTT, which measures how far away an access point is. UWB can only be asked about on Android 12 and later.</string>
+    <string name="diagram_radio_note">Whether the hardware is there, not whether it is switched on. Tap to pay means an app can act as a contactless card. Wi-Fi distance is Wi-Fi RTT, which measures how far away an access point is. It came with Android 9.</string>
 </resources>

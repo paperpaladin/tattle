@@ -377,7 +377,7 @@ internal fun AudioDiagram() {
     FeatureGrid(R.string.diagram_audio_title, R.string.diagram_audio_note, answers)
 }
 
-/** The radios the phone declares. UWB can only be asked about on Android 12 and later. */
+/** The radios the phone declares. Wi-Fi RTT did not exist before Android 9, so there it is not reported. */
 @Composable
 internal fun RadioDiagram() {
     val tapToPay = stringResource(R.string.diagram_radio_hce)
@@ -391,12 +391,14 @@ internal fun RadioDiagram() {
             "Bluetooth LE" to has(PackageManager.FEATURE_BLUETOOTH_LE),
             "NFC" to has(PackageManager.FEATURE_NFC),
             tapToPay to has(PackageManager.FEATURE_NFC_HOST_CARD_EMULATION),
-            "UWB" to if (Build.VERSION.SDK_INT >= 31) has(PackageManager.FEATURE_UWB) else null,
+            // The constant is public from API 34, but it is a string copied in at build time, and phones with UWB
+            // declared the feature before then, so it is asked on every version, as the UWB row below does.
+            @Suppress("InlinedApi") ("UWB" to has(PackageManager.FEATURE_UWB)),
             "GPS" to has(PackageManager.FEATURE_LOCATION_GPS),
             infrared to has(PackageManager.FEATURE_CONSUMER_IR),
             "Wi-Fi Direct" to has(PackageManager.FEATURE_WIFI_DIRECT),
             "Wi-Fi Aware" to has(PackageManager.FEATURE_WIFI_AWARE),
-            wifiDistance to has(PackageManager.FEATURE_WIFI_RTT),
+            wifiDistance to if (Build.VERSION.SDK_INT >= 28) has(PackageManager.FEATURE_WIFI_RTT) else null,
         )
     } ?: return
     FeatureGrid(R.string.diagram_radio_title, R.string.diagram_radio_note, answers)
