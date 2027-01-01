@@ -103,7 +103,7 @@ private fun kernelFields(context: Context): List<Field> {
     val uname = runCatching { Os.uname() }
     return listOf(
         field("kernel.uname.sysname", s(R.string.sys_uname_sysname), "Os.uname().sysname") { uname.getOrThrow().sysname },
-        field("kernel.uname.nodename", s(R.string.sys_uname_nodename), "Os.uname().nodename") { uname.getOrThrow().nodename },
+        field("kernel.uname.nodename", s(R.string.sys_uname_nodename), "Os.uname().nodename", sensitive = true) { uname.getOrThrow().nodename },
         field("kernel.uname.release", s(R.string.sys_uname_release), "Os.uname().release") { uname.getOrThrow().release },
         field("kernel.uname.version", s(R.string.sys_uname_version), "Os.uname().version") { uname.getOrThrow().version },
         field("kernel.uname.machine", s(R.string.sys_uname_machine), "Os.uname().machine") { uname.getOrThrow().machine },
