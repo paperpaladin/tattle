@@ -103,6 +103,7 @@ fun TattleApp(
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
     var page by rememberSaveable { mutableIntStateOf(0) }
     var searching by rememberSaveable { mutableStateOf(false) }
+    val homeLists = rememberHomeLists()
     val resources = LocalResources.current
     // The exposure view is worked out from the finished sections, so it appears once loading ends. During a reload
     // (after granting a permission from inside it) the last one is kept: emptying it closed the open section.
@@ -219,7 +220,7 @@ fun TattleApp(
                 // Inside a section the search stays in it. From a home page it covers every section.
                 query.isNotBlank() -> found?.let { FieldList(it, showHeaders = open == null) } ?: Loading()
                 open != null -> GroupedFieldList(open)
-                else -> HomePage(page, exposure, sections, loading, amoled, onAmoled) {
+                else -> HomePage(page, exposure, sections, loading, amoled, onAmoled, homeLists) {
                     // A card tapped while the search field is open and empty: the search is over.
                     searching = false
                     openId = it

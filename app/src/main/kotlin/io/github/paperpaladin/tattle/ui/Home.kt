@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.ui
 
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.selection.toggleable
@@ -57,6 +59,13 @@ private val PagePadding = PaddingValues(start = 16.dp, top = 12.dp, end = 16.dp,
 
 private val TABS = listOf(R.string.tab_dashboard, R.string.tab_hardware, R.string.tab_system, R.string.tab_network, R.string.tab_privacy, R.string.tab_tools)
 
+/**
+ * One scroll position per home page. They live in the screen above the pages, so opening a card and coming back
+ * returns to the same place on the page instead of its top.
+ */
+@Composable
+internal fun rememberHomeLists(): List<LazyListState> = TABS.map { rememberSaveable(saver = LazyListState.Saver) { LazyListState() } }
+
 /** The row of tabs under the title that switches between the home pages. It scrolls sideways when they do not all fit. */
 @Composable
 internal fun HomeTabs(page: Int, onPage: (Int) -> Unit) {
@@ -81,26 +90,27 @@ internal fun HomePage(
     loading: Boolean,
     amoled: Boolean,
     onAmoled: (Boolean) -> Unit,
+    lists: List<LazyListState>,
     onOpen: (String) -> Unit,
 ) {
     val groups = menuGroups(sections)
     when (page) {
         0 -> Dashboard(onOpen)
-        1 -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PagePadding) {
+        1 -> LazyColumn(Modifier.fillMaxSize(), state = lists[page.coerceIn(lists.indices)], contentPadding = PagePadding) {
             item { PhoneDiagram(onOpen) }
             area(null, groups[Area.HARDWARE], onOpen)
             if (loading) item { Loading() }
         }
-        2 -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PagePadding) {
+        2 -> LazyColumn(Modifier.fillMaxSize(), state = lists[page.coerceIn(lists.indices)], contentPadding = PagePadding) {
             item { DeviceHeader(onOpen) }
             area(null, groups[Area.DEVICE], onOpen)
             if (loading) item { Loading() }
         }
-        3 -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PagePadding) {
+        3 -> LazyColumn(Modifier.fillMaxSize(), state = lists[page.coerceIn(lists.indices)], contentPadding = PagePadding) {
             area(null, groups[Area.CONNECTIVITY], onOpen)
             if (loading) item { Loading() }
         }
-        4 -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PagePadding) {
+        4 -> LazyColumn(Modifier.fillMaxSize(), state = lists[page.coerceIn(lists.indices)], contentPadding = PagePadding) {
             item {
                 Text(
                     stringResource(R.string.privacy_intro),
@@ -120,7 +130,7 @@ internal fun HomePage(
             area(R.string.area_privacy, groups[Area.PRIVACY], onOpen)
             if (loading) item { Loading() }
         }
-        else -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PagePadding) {
+        else -> LazyColumn(Modifier.fillMaxSize(), state = lists[page.coerceIn(lists.indices)], contentPadding = PagePadding) {
             item { Heading(stringResource(R.string.tools_heading)) }
             tool(TOOL_MONITOR, R.drawable.ic_monitoring, R.string.monitor_title, R.string.tool_monitor_hint, onOpen)
             tool(TOOL_HWTEST, R.drawable.ic_fact_check, R.string.hwtest_title, R.string.tool_hwtest_hint, onOpen)
