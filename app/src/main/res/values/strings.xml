@@ -122,4 +122,11 @@
     <string name="diagram_radio_rtt">Wi-Fi distance</string>
     <string name="diagram_radio_ir">Infrared</string>
     <string name="diagram_radio_note">Whether the hardware is there, not whether it is switched on. Tap to pay means an app can act as a contactless card. Wi-Fi distance is Wi-Fi RTT, which measures how far away an access point is. It came with Android 9.</string>
+    <string name="live_sensor_title">Live readings</string>
+    <string name="live_sensor_note">Every sensor the phone lists, numbered as the cards below, updating while this page is open. Sensors that report on change (light, proximity, steps) only update when the value changes. Nothing is read once you leave the page.</string>
+    <string name="live_sensor_waiting">waiting for a reading</string>
+    <string name="live_sensor_rate" formatted="false">%d a second</string>
+    <string name="live_sensor_needs_permission">needs a permission this app has not been given</string>
+    <string name="live_sensor_one_shot">one-shot sensor: it reports once when triggered, so it cannot be followed live</string>
+    <string name="live_sensor_refused">the phone refused a listener for this sensor</string>
 </resources>

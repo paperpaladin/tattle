@@ -255,7 +255,10 @@ private fun GroupedFieldList(section: Section) {
             "battery" -> item(key = "diagram:battery") { Box(Modifier.heightIn(min = 1.dp)) { BatteryDiagram(section.fields) } }
             "network" -> item(key = "diagram:network") { Box(Modifier.heightIn(min = 1.dp)) { WifiBandsDiagram(section.fields) } }
             "codec" -> item(key = "diagram:codec") { Box(Modifier.heightIn(min = 1.dp)) { CodecDiagram() } }
-            "sensor" -> item(key = "diagram:sensor") { Box(Modifier.heightIn(min = 1.dp)) { SensorDiagram() } }
+            "sensor" -> {
+                item(key = "diagram:sensor") { Box(Modifier.heightIn(min = 1.dp)) { SensorDiagram() } }
+                item(key = "live:sensor") { LiveSensorsPanel() }
+            }
             "gpu" -> item(key = "diagram:gpu") { Box(Modifier.heightIn(min = 1.dp)) { GpuDiagram() } }
             "audio" -> item(key = "diagram:audio") { Box(Modifier.heightIn(min = 1.dp)) { AudioDiagram() } }
             "radio" -> item(key = "diagram:radio") { Box(Modifier.heightIn(min = 1.dp)) { RadioDiagram() } }
