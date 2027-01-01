@@ -60,7 +60,7 @@ internal object WidgetReads {
 
     private fun batteryWatts(context: Context): Double? = guarded {
         val i = sticky(context) ?: return null
-        val volts = i.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1).takeIf { it > 0 } ?: return null
+        val volts = BatteryLogic.millivolts(i.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1)).takeIf { it > 0 } ?: return null
         val status = i.getIntExtra(BatteryManager.EXTRA_STATUS, -1)
         val manager = context.getSystemService(BatteryManager::class.java) ?: return null
         val raw = manager.intPropertyOrNull(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW) ?: return null

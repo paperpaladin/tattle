@@ -56,7 +56,7 @@ internal fun ChargingTest(finish: Finish) {
             try {
                 val sticky: Intent? = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
                 val status = sticky?.getIntExtra(BatteryManager.EXTRA_STATUS, -1) ?: -1
-                val mv = sticky?.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1) ?: -1
+                val mv = BatteryLogic.millivolts(sticky?.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1) ?: -1)
                 val isPlugged = (sticky?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0) != 0
                 val raw = battery?.intPropertyOrNull(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW)
                 plugged = isPlugged
