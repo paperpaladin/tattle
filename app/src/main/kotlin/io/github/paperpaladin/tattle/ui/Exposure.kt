@@ -12,6 +12,7 @@ import io.github.paperpaladin.tattle.model.Tier
 import io.github.paperpaladin.tattle.model.byTier
 import io.github.paperpaladin.tattle.model.labHash
 import io.github.paperpaladin.tattle.model.labInputs
+import io.github.paperpaladin.tattle.providers.uniqueFieldIds
 
 /**
  * The privacy exposure view: the fingerprint lab, then every value regrouped by what an app needs
@@ -26,7 +27,7 @@ fun exposureSections(sections: List<Section>, res: Resources): List<Section> {
             FieldValue.Ok(res.getQuantityString(tierAbout(tier), fields.size, fields.size, readable, fields.size - readable)),
             res.getString(R.string.exposure_source),
         )
-        Section("exposure.${tier.name.lowercase()}", res.getString(tierTitle(tier)), listOf(about) + fields)
+        Section("exposure.${tier.name.lowercase()}", res.getString(tierTitle(tier)), uniqueFieldIds(listOf(about) + fields))
     }
     return listOf(labSection(sections, res)) + tiers
 }
