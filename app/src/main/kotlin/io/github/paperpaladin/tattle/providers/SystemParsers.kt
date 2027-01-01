@@ -144,7 +144,9 @@ internal object SystemParsers {
 
     /** Text longer than max is cut, and the cut is stated with the full length. */
     fun truncate(text: String, max: Int = 4000): String =
-        if (text.length <= max) text else text.take(max) + "\n[first $max of ${text.length} characters]"
+        // The cut steps back one if it would split an emoji or other two-part character in half.
+        if (text.length <= max) text
+        else text.take(if (text[max - 1].isHighSurrogate()) max - 1 else max) + "\n[first $max of ${text.length} characters]"
 
     /** 16384 becomes "16384 bytes (16 KiB)". */
     fun pageSizeText(bytes: Long): String = "$bytes bytes (${bytes / 1024} KiB)"

@@ -128,4 +128,9 @@ class SystemParsersTest {
         assertEquals("-00:00:05", SystemParsers.formatDuration(-5_000))
         assertEquals("-1 d 02:03:04", SystemParsers.formatDuration(-93_784_000))
     }
+
+    @Test fun truncatingNeverSplitsAnEmoji() {
+        val cut = SystemParsers.truncate("ab\uD83D\uDE00cd", max = 3)
+        assertEquals("ab\n[first 3 of 6 characters]", cut)
+    }
 }
