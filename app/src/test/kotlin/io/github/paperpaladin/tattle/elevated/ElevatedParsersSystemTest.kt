@@ -86,3 +86,13 @@ class ElevatedParsersSystemTest {
         assertEquals(listOf(null, null), zones.map { it.celsius })
     }
 }
+
+class ProcessMemoryUnitTest {
+    @org.junit.Test
+    fun residentSizeIsInMebibytesBecauseRssIsDividedBy1024() {
+        // ps prints RSS in KiB, and the row divides it by 1024, so the label must be MiB.
+        val xml = java.io.File("src/main/res/values/strings_elevated.xml").readText()
+        org.junit.Assert.assertTrue(xml.contains("%1\$d MiB resident"))
+        org.junit.Assert.assertFalse(xml.contains("%1\$d MB resident"))
+    }
+}

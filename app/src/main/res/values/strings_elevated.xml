@@ -128,6 +128,6 @@
         <item quantity="other">%1$d processes</item>
     </plurals>
     <string name="elevated_ps_top">Process %1$d by memory: %2$s</string>
-    <string name="elevated_ps_top_value">%1$d MB resident, pid %2$d, user %3$s</string>
+    <string name="elevated_ps_top_value">%1$d MiB resident, pid %2$d, user %3$s</string>
     <string name="elevated_budget_spent">The 15 second budget for this section was spent before this command could run.</string>
 </resources>
