@@ -106,4 +106,20 @@
     <string name="diagram_sensor_humidity">Humidity</string>
     <string name="diagram_sensor_hinge">Hinge angle</string>
     <string name="diagram_sensor_note">As the phone lists them. A sensor that is switched off, or blocked for this app, can still be listed. The full list is below.</string>
+    <string name="diagram_gpu_title">Graphics versions the GPU supports</string>
+    <string name="diagram_gpu_note">As the phone declares them. Games and apps ask for a version; a newer one includes the older ones.</string>
+    <string name="diagram_audio_title">Audio parts and features</string>
+    <string name="diagram_audio_speaker">Speaker</string>
+    <string name="diagram_audio_earpiece">Earpiece</string>
+    <string name="diagram_audio_microphone">Microphone</string>
+    <string name="diagram_audio_low_latency">Low latency</string>
+    <string name="diagram_audio_pro">Pro audio</string>
+    <string name="diagram_audio_midi">MIDI</string>
+    <string name="diagram_audio_spatial">Spatial audio</string>
+    <string name="diagram_audio_note">Speaker and earpiece are the built-in outputs the phone lists. The rest are features it declares; spatial audio can only be asked about on Android 12L and later. A headphone jack only shows up while something is plugged in, so it is not here.</string>
+    <string name="diagram_radio_title">Radios the phone declares</string>
+    <string name="diagram_radio_hce">Tap to pay</string>
+    <string name="diagram_radio_rtt">Wi-Fi distance</string>
+    <string name="diagram_radio_ir">Infrared</string>
+    <string name="diagram_radio_note">Whether the hardware is there, not whether it is switched on. Tap to pay means an app can act as a contactless card. Wi-Fi distance is Wi-Fi RTT, which measures how far away an access point is. It came with Android 9.</string>
 </resources>

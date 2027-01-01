@@ -82,11 +82,12 @@ On 2026-12-22 the bottom bar gave way to six tabs under the title: Dashboard, Ha
 
 The Hardware tab opens with a drawing of a phone whose six labels open their sections (`ui/Diagram.kt`). It cannot be a picture of each model: no phone tells an app where its parts are. So the outline takes the screen's proportions, the dot sits where the system reports the camera cut-out, the figures beside the labels are read from the phone, and the chip and battery are drawn where there is room, which a line under the drawing says. A tablet or an opened fold is drawn as an upright phone. Seen on the Android 16 emulator in portrait and landscape; not on a real phone, and not on a screen with no cut-out or with two.
 
-On 2026-12-29 the drawing took the cut-out's real shape and size (a notch hangs from the top edge) and, from Android 12, the screen's real corner radius; seen with the emulator's hole, corner and tall cut-out overlays. Eight section pages also open with a small drawing of what the phone reports, each drawn only when the data is there:
+On 2026-12-29 the drawing took the cut-out's real shape and size (a notch hangs from the top edge) and, from Android 12, the screen's real corner radius; seen with the emulator's hole, corner and tall cut-out overlays. Eleven section pages also open with a small drawing of what the phone reports, each drawn only when the data is there:
 
 - CPU (`ui/CpuDiagram.kt`): a box per core cluster, a square per core, filled when online, and the cluster's top speed. A top speed under 10 MHz counts as not reported, so the emulator (2 kHz) shows nothing.
 - Cameras (`ui/CameraDiagram.kt`): each physical lens's horizontal field of view as a fan, from focal length and sensor size.
 - Display, Memory, Battery, Network, Media codecs and Sensors (`ui/SectionDiagrams.kt`): refresh rates and HDR types; RAM, swap and storage bars; design against estimated capacity, hidden when PowerProfile gives its 1000 mAh placeholder; Wi-Fi bands; hardware, software or no codec for H.264, HEVC, VP9 and AV1; and eleven common sensors.
+- GPU, Audio and Bluetooth/NFC/GNSS/USB (also `ui/SectionDiagrams.kt`): OpenGL ES 2.0 to 3.2 and Vulkan 1.0 to 1.4; speaker, earpiece, microphone, low latency, pro audio, MIDI and spatial audio; and ten radios from the feature list. These say what the hardware declares, not what is switched on.
 
 A diagram is the first list item, and an empty first item is never fully placed by the LazyColumn, so its read never starts. Each one is wrapped in a box at least 1 dp high for that reason. Seen on the Android 16 emulator; the CPU, camera and battery drawings only with sample data, because the emulator reports no real speeds, one lens and the placeholder capacity. None has been seen on a real phone.
 
