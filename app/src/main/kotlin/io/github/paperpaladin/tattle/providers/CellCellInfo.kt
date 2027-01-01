@@ -163,7 +163,7 @@ internal fun cellCellInfoFields(context: Context): List<Field> {
         rows += row("level", R.string.cell_signal_level, "CellSignalStrength.getLevel()") { sigAny?.let { cellLevelText(it.level) } }
     }
     if (cells.size > MAX_CELLS) {
-        rows += field("cell.cells.more", s(R.string.cell_cells_more), source, access = cellAccessFine, sensitive = true) { s(R.string.cell_cells_more_text, cells.size - MAX_CELLS) }
+        rows += field("cell.cells.more", s(R.string.cell_cells_more), source, access = cellAccessFine, sensitive = true) { context.resources.getQuantityString(R.plurals.cell_cells_more_text, cells.size - MAX_CELLS, cells.size - MAX_CELLS) }
     }
     rows += explain
     return rows

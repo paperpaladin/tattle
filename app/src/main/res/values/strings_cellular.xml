@@ -191,7 +191,10 @@
     <string name="cell_cells_count">Cells the phone can hear</string>
     <string name="cell_cells_empty">the system returned no cells; on Android 9 and later that is what it does while the device location switch is off</string>
     <string name="cell_cells_more">More cells not listed</string>
-    <string name="cell_cells_more_text">%1$d more cells are not listed</string>
+    <plurals name="cell_cells_more_text">
+        <item quantity="one">%1$d more cell is not listed</item>
+        <item quantity="other">%1$d more cells are not listed</item>
+    </plurals>
     <string name="cell_cell_registered">Registered (serving)</string>
     <string name="cell_cell_connection">Connection status</string>
     <string name="cell_cell_age">Measured at</string>
