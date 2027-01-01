@@ -8,6 +8,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -28,6 +30,10 @@ import io.github.paperpaladin.tattle.widget.WidgetLogic
 @Composable
 internal fun OverlayContent() {
     val samples by MonitorState.samples.collectAsState()
+    // Android hides the window when "Display over other apps" is taken away but leaves it, and the sampling, in
+    // place. Each sample checks, and the overlay is removed once it may no longer draw.
+    val context = LocalContext.current
+    LaunchedEffect(samples) { if (!OverlayController.canDraw(context)) OverlayController.hide(context) }
     val sizeStep by OverlayController.sizeStep.collectAsState()
     val opacityStep by OverlayController.opacityStep.collectAsState()
     val sample = samples.lastOrNull()
