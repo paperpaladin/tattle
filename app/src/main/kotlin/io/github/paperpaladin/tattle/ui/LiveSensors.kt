@@ -20,6 +20,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -111,7 +112,7 @@ internal fun LiveSensorsPanel() {
     // Counts from the last redraw, to give each sensor's reports per second.
     val lastCounts = remember { IntArray(slots.size) }
     val rates = remember { IntArray(slots.size) }
-    var lastTickAt by remember { mutableStateOf(SystemClock.elapsedRealtime()) }
+    var lastTickAt by remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
     LaunchedEffect(running) {
         while (running) {
             delay(250)
