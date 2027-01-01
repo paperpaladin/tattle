@@ -9,6 +9,7 @@ import android.os.Build
 import android.os.PowerManager
 import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.providers.BatteryLogic
+import io.github.paperpaladin.tattle.providers.GpuLogic
 import io.github.paperpaladin.tattle.providers.intPropertyOrNull
 import io.github.paperpaladin.tattle.providers.BatterySettings
 import java.io.File
@@ -103,8 +104,7 @@ internal class HardwareReads(private val app: Context) {
     }.orEmpty()
 
     private val gpuFiles: List<String> by lazy {
-        val named = Regex("mali|gpu|kgsl|g3d|pvr|sgpu|adreno|img|rgx", RegexOption.IGNORE_CASE)
-        val devfreq = runCatching { File("/sys/class/devfreq").list()?.filter { named.containsMatchIn(it) }?.sorted() }
+        val devfreq = runCatching { File("/sys/class/devfreq").list()?.filter(GpuLogic::isGpuClockDevfreq)?.sorted() }
             .getOrNull().orEmpty().map { "/sys/class/devfreq/$it/cur_freq" }
         listOf("/sys/class/kgsl/kgsl-3d0/gpuclk", "/sys/class/kgsl/kgsl-3d0/devfreq/cur_freq") + devfreq
     }

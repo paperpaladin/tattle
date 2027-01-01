@@ -128,4 +128,15 @@ class GpuLogicTest {
         assertTrue(r.devices.isEmpty())
         assertFalse(GpuLogic.parseVulkan("").available)
     }
+
+    @Test fun devfreqDirectoriesThatAreNotTheGpuClock() {
+        // Pixel (Mali), Exynos (Xclipse/Mali), MediaTek (Mali), Snapdragon (Adreno) and a PowerVR board.
+        for (name in listOf("1c500000.mali", "17000000.mali", "13000000.mali", "3d00000.qcom,kgsl-3d0", "ff9a0000.gpu", "rgx")) {
+            assertTrue(name, GpuLogic.isGpuClockDevfreq(name))
+        }
+        // Qualcomm's bandwidth votes for the GPU are not a clock in hertz.
+        for (name in listOf("soc:qcom,gpubw", "soc:qcom,kgsl-busmon", "1d84000.ufshc", "soc:qcom,cpubw")) {
+            assertFalse(name, GpuLogic.isGpuClockDevfreq(name))
+        }
+    }
 }

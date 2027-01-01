@@ -34,6 +34,15 @@ private fun gpuEntries(values: Map<String, String>, prefix: String): List<GpuVkE
 
 /** Pure decoders and parsers for the GPU tab. Nothing here touches Android. */
 internal object GpuLogic {
+    private val gpuDevfreqName = Regex("mali|gpu|kgsl|g3d|pvr|sgpu|adreno|img|rgx", RegexOption.IGNORE_CASE)
+    private val busDevfreqName = Regex("bw|busmon", RegexOption.IGNORE_CASE)
+
+    /**
+     * Whether a /sys/class/devfreq directory is the GPU clock. Qualcomm also lists the GPU's memory-bandwidth votes
+     * ("soc:qcom,gpubw", "soc:qcom,kgsl-busmon") there: their cur_freq is not a frequency in hertz.
+     */
+    fun isGpuClockDevfreq(name: String): Boolean = gpuDevfreqName.containsMatchIn(name) && !busDevfreqName.containsMatchIn(name)
+
     /** `key=value` lines, split at the first `=`. Lines without one are dropped; a repeated key keeps the last value. */
     fun parseLines(text: String): Map<String, String> {
         val out = LinkedHashMap<String, String>()
