@@ -92,15 +92,37 @@ private fun listValue(items: List<*>): FieldValue =
     if (items.isEmpty()) FieldValue.Unavailable("empty") else FieldValue.Ok(items.joinToString(", "))
 
 /** Sections reduced to the fields whose label, value, id or source contains the query. */
-fun search(sections: List<Section>, query: String): List<Section> {
-    val q = query.trim()
-    if (q.isEmpty()) return sections
-    return sections.mapNotNull { section ->
-        val hits = section.fields.filter { f ->
-            f.label.contains(q, true) || f.id.contains(q, true) || f.source.contains(q, true) ||
-                (f.value as? FieldValue.Ok)?.text?.contains(q, true) == true
+fun search(sections: List<Section>, query: String): List<Section> = SearchIndex(sections).search(query)
+
+/**
+ * Each field's label, id, source and value, lower-cased once. A Pixel 7a has 12,000 rows and 2.5 million
+ * characters: case-insensitive matching over all of it took almost four seconds a keystroke, and lower-casing it
+ * all again each time still took 1.5. Built once, each search is a plain substring lookup.
+ */
+class SearchIndex(private val sections: List<Section>) {
+    // The texts are joined by a character no query contains, so a match cannot run from one into the next.
+    private val texts = sections.map { s ->
+        s.fields.map { f -> "${f.label}\u0000${f.id}\u0000${f.source}\u0000${(f.value as? FieldValue.Ok)?.text.orEmpty()}".lowercase() }
+    }
+
+    // The rows the last query matched. A longer query can only match rows the shorter one did, so typing on
+    // searches just those.
+    private var lastQuery = ""
+    private var lastHits: List<IntArray>? = null
+
+    @Synchronized
+    fun search(query: String): List<Section> {
+        val q = query.trim().lowercase()
+        if (q.isEmpty()) return sections
+        val from = lastHits?.takeIf { lastQuery.isNotEmpty() && q.contains(lastQuery) }
+        val hits = texts.mapIndexed { i, t ->
+            (from?.get(i)?.asIterable() ?: t.indices).filter { t[it].contains(q) }.toIntArray()
         }
-        if (hits.isEmpty()) null else section.copy(fields = hits)
+        lastQuery = q
+        lastHits = hits
+        return sections.mapIndexedNotNull { i, s ->
+            if (hits[i].isEmpty()) null else s.copy(fields = hits[i].map { s.fields[it] })
+        }
     }
 }
 

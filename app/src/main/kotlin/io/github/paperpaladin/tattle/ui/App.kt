@@ -69,6 +69,7 @@ import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.elevated.ElevatedControls
 import io.github.paperpaladin.tattle.export.ExportScreen
 import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
@@ -82,6 +83,7 @@ import io.github.paperpaladin.tattle.model.FieldValue
 import io.github.paperpaladin.tattle.model.Section
 import io.github.paperpaladin.tattle.model.groupFields
 import io.github.paperpaladin.tattle.model.groupTitle
+import io.github.paperpaladin.tattle.model.SearchIndex
 import io.github.paperpaladin.tattle.model.search
 import io.github.paperpaladin.tattle.monitor.MonitorScreen
 import io.github.paperpaladin.tattle.overlay.OverlayControls
@@ -114,6 +116,23 @@ fun TattleApp(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val home = open == null && tool == null
+    // The search runs off the main thread, 150 ms after the last keystroke: run on every keystroke over every
+    // section (12,000 rows on a Pixel 7a) it held up the keyboard, so letters arrived late or were dropped. A new
+    // keystroke cancels a search still running, and the last results stay on screen until the next are ready.
+    // The index is built as soon as the search opens, while the first letter is being typed.
+    var index by remember { mutableStateOf<SearchIndex?>(null) }
+    var found by remember { mutableStateOf<List<Section>?>(null) }
+    LaunchedEffect(searching, open, sections) {
+        index = null
+        found = null
+        if (searching) index = withContext(Dispatchers.Default) { SearchIndex(if (open != null) listOf(open) else sections) }
+    }
+    LaunchedEffect(query, index) {
+        val all = index
+        if (query.isBlank() || all == null) { found = null; return@LaunchedEffect }
+        delay(150)
+        found = withContext(Dispatchers.Default) { all.search(query) }
+    }
     // Back closes the search, then the open section or tool, then returns to the dashboard.
     BackHandler(enabled = !home || searching || page != 0) {
         when {
@@ -163,11 +182,12 @@ fun TattleApp(
                     if (open != null) {
                         // What is on screen: with a search open inside the section, only the rows it found. Sending
                         // the whole section sent values, identifiers among them, that were not shown.
-                        val shown = if (query.isBlank()) open else search(listOf(open), query).firstOrNull() ?: open.copy(fields = emptyList())
-                        IconButton(onClick = { copySection(context, shown) }) {
+                        // Worked out when tapped, from the query as it is then, not on every keystroke.
+                        fun shown() = if (query.isBlank()) open else search(listOf(open), query).firstOrNull() ?: open.copy(fields = emptyList())
+                        IconButton(onClick = { copySection(context, shown()) }) {
                             Icon(painterResource(R.drawable.ic_content_copy), stringResource(R.string.copy))
                         }
-                        IconButton(onClick = { scope.launch { share(context, shown) } }) { Icon(painterResource(R.drawable.ic_ios_share), stringResource(R.string.share)) }
+                        IconButton(onClick = { scope.launch { share(context, shown()) } }) { Icon(painterResource(R.drawable.ic_ios_share), stringResource(R.string.share)) }
                     }
                 }
                 if (tool == null && searching) {
@@ -197,7 +217,7 @@ fun TattleApp(
                 tool == TOOL_ELEVATED -> ElevatedControls()
                 tool == TOOL_SETTINGS -> AppSettingsScreen()
                 // Inside a section the search stays in it. From a home page it covers every section.
-                query.isNotBlank() -> FieldList(search(if (open != null) listOf(open) else sections, query), showHeaders = open == null)
+                query.isNotBlank() -> found?.let { FieldList(it, showHeaders = open == null) } ?: Loading()
                 open != null -> GroupedFieldList(open)
                 else -> HomePage(page, exposure, sections, loading, amoled, onAmoled) {
                     // A card tapped while the search field is open and empty: the search is over.

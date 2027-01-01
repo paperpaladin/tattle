@@ -80,4 +80,25 @@ class FieldTest {
         assertEquals(FieldValue.Unavailable("no such service"), field("x", "X", "src") { throw Absent("no such service") }.value)
         assertTrue(field("x", "X", "src") { throw IllegalStateException("refused") }.value is FieldValue.Blocked)
     }
+
+    @Test fun searchIgnoresCaseButNeverMatchesAcrossTwoTexts() {
+        val s = listOf(Section("s", "S", listOf(Field("a.b", "Thermal", FieldValue.Ok("Cool"), "src"))))
+        assertEquals(1, search(s, "THERM").single().fields.size)
+        assertEquals(1, search(s, "cool").single().fields.size)
+        // "thermal" then "a.b": no field holds "mala".
+        assertTrue(search(s, "mala").isEmpty())
+        assertTrue(search(s, "ala.b").isEmpty())
+    }
+
+    @Test fun aLongerQueryNarrowsAndAShorterOneWidensAgain() {
+        val idx = SearchIndex(listOf(Section("s", "S", listOf(
+            Field("a", "thermal zone", FieldValue.Ok("1"), "x"),
+            Field("b", "battery", FieldValue.Ok("2"), "x"),
+            Field("c", "theme", FieldValue.Ok("3"), "x"),
+        ))))
+        assertEquals(listOf("a", "c"), idx.search("the").single().fields.map { it.id })
+        assertEquals(listOf("a"), idx.search("therm").single().fields.map { it.id })
+        assertEquals(listOf("a", "c"), idx.search("the").single().fields.map { it.id })
+        assertEquals(listOf("a", "b", "c"), idx.search("t").single().fields.map { it.id })
+    }
 }
