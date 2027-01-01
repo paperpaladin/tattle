@@ -107,10 +107,13 @@ fun TattleApp(
     val homeLists = rememberHomeLists()
     val resources = LocalResources.current
     // The exposure view is worked out from the finished sections, so it appears once loading ends. During a reload
-    // (after granting a permission from inside it) the last one is kept: emptying it closed the open section.
+    // the last one is kept: emptying it closed the open section. While one of its pages is open it is worked out
+    // as each section arrives instead (sections only ever replace one another), so a value granted from inside
+    // it shows at once. Working it out for every arrival would cost more than it is worth.
     val keptExposure = remember { arrayOf(emptyList<Section>()) }
-    val exposure = remember(sections, loading) {
-        if (loading) keptExposure[0] else exposureSections(sections, resources).also { keptExposure[0] = it }
+    val inExposure = openId?.startsWith("exposure.") == true
+    val exposure = remember(sections, loading, inExposure) {
+        if (loading && !inExposure) keptExposure[0] else exposureSections(sections, resources).also { keptExposure[0] = it }
     }
     val open = (exposure + sections).firstOrNull { it.id == openId }
     // A tool is a screen of its own, not a list of fields. Its id starts with "tool.".
