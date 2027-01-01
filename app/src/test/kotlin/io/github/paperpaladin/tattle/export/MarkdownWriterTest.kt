@@ -35,4 +35,12 @@ class MarkdownWriterTest {
         // Every table row has exactly the four unescaped pipes of three columns.
         for (row in md.lines().filter { it.startsWith("| A") }) assertEquals(4, row.replace("\\|", "").count { it == '|' })
     }
+
+    @Test fun phoneTextCannotBreakTheTableOrBecomeHtml() {
+        // A Bluetooth name ending in a backslash would otherwise cancel the pipe escape and split the row.
+        assertEquals("a\\\\\\|b", cell("a\\|b"))
+        assertEquals("&lt;img src=x onerror=alert(1)&gt;", cell("<img src=x onerror=alert(1)>"))
+        assertEquals("R&amp;D<br>lab", cell("R&D\nlab"))
+        assertEquals("&lt;b&gt; x", line("<b>\nx"))
+    }
 }

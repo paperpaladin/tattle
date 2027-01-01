@@ -3,11 +3,17 @@ package io.github.paperpaladin.tattle.export
 
 import io.github.paperpaladin.tattle.model.Section
 
+/**
+ * Text from the phone (a Wi-Fi or Bluetooth name, an app label) can hold anything. Markdown viewers show raw HTML,
+ * so <, > and & become entities, and a backslash is doubled so it cannot cancel the escape of a pipe after it.
+ */
+private fun plain(s: String) = s.replace("\\", "\\\\").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
 /** A table cell: pipes escaped, line breaks turned into <br> so the row stays on one line. */
-private fun cell(s: String) = s.replace("|", "\\|").replace("\r\n", "<br>").replace("\n", "<br>").replace("\r", "<br>")
+internal fun cell(s: String) = plain(s).replace("|", "\\|").replace("\r\n", "<br>").replace("\n", "<br>").replace("\r", "<br>")
 
 /** A heading or bullet text: line breaks flattened. */
-private fun line(s: String) = s.replace(Regex("[\r\n]+"), " ")
+internal fun line(s: String) = plain(s).replace(Regex("[\r\n]+"), " ")
 
 /** The sections, already redacted, as Markdown: a title, the metadata, then one table per section. */
 fun writeMarkdown(sections: List<Section>, meta: ExportMeta, labels: ExportLabels): String = buildString {
