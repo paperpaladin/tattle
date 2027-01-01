@@ -62,7 +62,7 @@ private fun appsScanOne(p: AppsPackage): AppsFileScan {
     if (apk == null) {
         zipError = "no base APK path"
     } else if (apk.length() > APPS_SCAN_MAX_APK_BYTES) {
-        zipError = "APK over ${APPS_SCAN_MAX_APK_BYTES / (1024 * 1024)} MB, not opened"
+        zipError = "APK over ${APPS_SCAN_MAX_APK_BYTES / (1024 * 1024)} MiB, not opened"
     } else {
         try {
             ZipFile(apk).use { zip ->
