@@ -50,6 +50,7 @@ internal fun btFeatureFields(context: Context): List<Field> {
     rows += field(
         "bt.feature.channel_sounding", s(R.string.bt_feature_channel_sounding),
         "PackageManager.hasSystemFeature(FEATURE_BLUETOOTH_LE_CHANNEL_SOUNDING), feature added in API 36",
+        minSdk = 36,
     ) { pm.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE_CHANNEL_SOUNDING) }
     rows += field("bt.feature.companion", s(R.string.bt_feature_companion), "PackageManager.hasSystemFeature(FEATURE_COMPANION_DEVICE_SETUP)") {
         pm.hasSystemFeature(PackageManager.FEATURE_COMPANION_DEVICE_SETUP)

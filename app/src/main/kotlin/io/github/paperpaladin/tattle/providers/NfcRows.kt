@@ -38,13 +38,15 @@ internal fun nfcFields(context: Context, live: RadioLive): List<Field> {
     val noCard = FieldValue.Unavailable(s(R.string.nfc_no_card_emulation))
     val rows = mutableListOf<Field>()
 
-    fun feature(key: String, label: Int, name: String, constant: String) =
-        field("nfc.feature.$key", s(label), "PackageManager.hasSystemFeature($name)") { pm.hasSystemFeature(constant) }
+    // A feature name newer than the phone's Android is never declared there, so the row says which version it
+    // needs rather than "false".
+    fun feature(key: String, label: Int, name: String, constant: String, minSdk: Int = 1) =
+        field("nfc.feature.$key", s(label), "PackageManager.hasSystemFeature($name)", minSdk = minSdk) { pm.hasSystemFeature(constant) }
     rows += feature("nfc", R.string.nfc_feature_nfc, "FEATURE_NFC", PackageManager.FEATURE_NFC)
     rows += feature("hce", R.string.nfc_feature_hce, "FEATURE_NFC_HOST_CARD_EMULATION", PackageManager.FEATURE_NFC_HOST_CARD_EMULATION)
     rows += feature("hcef", R.string.nfc_feature_hcef, "FEATURE_NFC_HOST_CARD_EMULATION_NFCF", PackageManager.FEATURE_NFC_HOST_CARD_EMULATION_NFCF)
-    rows += feature("uicc", R.string.nfc_feature_uicc, "FEATURE_NFC_OFF_HOST_CARD_EMULATION_UICC", PackageManager.FEATURE_NFC_OFF_HOST_CARD_EMULATION_UICC)
-    rows += feature("ese", R.string.nfc_feature_ese, "FEATURE_NFC_OFF_HOST_CARD_EMULATION_ESE", PackageManager.FEATURE_NFC_OFF_HOST_CARD_EMULATION_ESE)
+    rows += feature("uicc", R.string.nfc_feature_uicc, "FEATURE_NFC_OFF_HOST_CARD_EMULATION_UICC", PackageManager.FEATURE_NFC_OFF_HOST_CARD_EMULATION_UICC, minSdk = 29)
+    rows += feature("ese", R.string.nfc_feature_ese, "FEATURE_NFC_OFF_HOST_CARD_EMULATION_ESE", PackageManager.FEATURE_NFC_OFF_HOST_CARD_EMULATION_ESE, minSdk = 29)
     // The beam feature was removed with Android Beam in Android 14, so it normally reads false on a new phone.
     rows += feature("beam", R.string.nfc_feature_beam, "FEATURE_NFC_BEAM", PackageManager.FEATURE_NFC_BEAM)
 

@@ -91,7 +91,7 @@ internal fun radioShortRangeFields(context: Context, live: RadioLive): List<Fiel
     }
     rows += field("uwb.ranging.source", s(R.string.ranging_source), rangingSource) { s(R.string.ranging_source_value) }
 
-    rows += field("thread.feature", s(R.string.thread_feature), "PackageManager.hasSystemFeature(FEATURE_THREAD_NETWORK), API 36") {
+    rows += field("thread.feature", s(R.string.thread_feature), "PackageManager.hasSystemFeature(FEATURE_THREAD_NETWORK), API 36", minSdk = 36) {
         pm.hasSystemFeature(PackageManager.FEATURE_THREAD_NETWORK)
     }
     rows += field("thread.api", s(R.string.thread_api), "android.net.thread.ThreadNetworkController, a system API") { FieldValue.Unavailable(s(R.string.thread_api_reason)) }
