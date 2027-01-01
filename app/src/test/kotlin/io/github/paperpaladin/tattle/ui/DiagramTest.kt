@@ -63,6 +63,10 @@ class DiagramTest {
         assertEquals(listOf(60, 120), refreshRates(modes, 1080, 2400))
     }
 
+    @Test fun `a mode that reports no refresh rate is left out, so the bars never divide zero by zero`() {
+        assertEquals(emptyList<Int>(), refreshRates(listOf(Triple(1080, 2400, 0f)), 1080, 2400))
+    }
+
     @Test fun `diagram numbers and flags come only from rows that hold a value`() {
         val fields = listOf(
             io.github.paperpaladin.tattle.model.Field("a", "A", io.github.paperpaladin.tattle.model.FieldValue.Ok("4500.0", "mAh"), "s"),

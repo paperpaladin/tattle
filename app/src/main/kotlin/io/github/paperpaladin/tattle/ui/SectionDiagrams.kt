@@ -57,7 +57,7 @@ import java.util.Locale
 
 /** The refresh rates offered at the current resolution, lowest first, rounded to whole hertz and without repeats. */
 internal fun refreshRates(modes: List<Triple<Int, Int, Float>>, width: Int, height: Int): List<Int> =
-    modes.filter { it.first == width && it.second == height }.map { Math.round(it.third) }.distinct().sorted()
+    modes.filter { it.first == width && it.second == height }.map { Math.round(it.third) }.filter { it > 0 }.distinct().sorted()
 
 internal fun hdrName(type: Int): String = when (type) {
     1 -> "Dolby Vision"
