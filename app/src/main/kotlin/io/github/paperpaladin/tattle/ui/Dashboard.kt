@@ -164,7 +164,7 @@ private fun CpuCard(samples: List<Sample>, now: Sample?, onClick: () -> Unit) {
     // Android refuses apps the system-wide load, so the graph is how fast the cores are clocked.
     // An emulator reports 1 and 2 kHz as stand-ins. Anything under 1 MHz is taken as no reading.
     fun khz(s: Sample, core: Int): Long? = s.coreKhz[core]?.takeIf { it >= 1000 }
-    fun share(s: Sample, core: Int): Float? = MonitorLogic.fractionOf(khz(s, core), s.coreMaxKhz.getOrNull(core))
+    fun share(s: Sample, core: Int): Float? = MonitorLogic.fractionOf(khz(s, core), s.coreMaxKhz.getOrNull(core))?.coerceAtMost(1f)
     fun clock(s: Sample): Float? = s.coreKhz.indices.mapNotNull { share(s, it) }.takeIf { it.isNotEmpty() }?.average()?.toFloat()
     val line = samples.map(::clock)
     val current = now?.let(::clock)
