@@ -33,6 +33,12 @@ class RedactionTest {
     }
 
     @Test
+    fun cpuinfoSerialLineIsMasked() {
+        val out = redact(listOf(sec("system", f("file.proc.cpuinfo", "Hardware\t: X\nSerial\t\t: 0123456789abcdef\nRevision\t: 0001"))), RedactionLevel.SPEC_SHEET, false)
+        assertEquals("Hardware\t: X\nSerial\t\t: $m\nRevision\t: 0001", text(out, "file.proc.cpuinfo"))
+    }
+
+    @Test
     fun sensitiveFieldIsDroppedFromSpecSheet() {
         val out = redact(listOf(sec("device", f("device.a", "ok"), f("device.serial", "R58M123", sensitive = true))), RedactionLevel.SPEC_SHEET, false)
         assertEquals(listOf("device.a"), out.single().fields.map { it.id })

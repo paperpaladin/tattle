@@ -43,6 +43,8 @@ private val ipv6 = Regex(
     "(?<![\\w:])(?:(?:$HEX4:){7}$HEX4|(?:$HEX4:){0,6}[0-9A-Fa-f]{0,4}::(?:$HEX4:){0,6}[0-9A-Fa-f]{0,4})(?:%[\\w.]+)?(?![\\w:])",
 )
 private val email = Regex("[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}")
+// The "Serial : value" line some kernels put in /proc/cpuinfo.
+private val serialLine = Regex("(?im)^(\\s*serial\\s*:\\s*).+$")
 private val digitRun = Regex("(?<!\\d)\\d{14,20}(?!\\d)")
 
 /** Masks MAC, IPv6, IPv4 and email addresses in free text, and long digit runs when [digits] is set. */
@@ -50,6 +52,7 @@ fun maskPatterns(text: String, marker: String, digits: Boolean): String {
     var out = text
     // MAC first: its colons would otherwise be read as part of an IPv6 address.
     for (re in listOf(mac, ipv6, ipv4, email)) out = re.replace(out) { marker }
+    out = serialLine.replace(out) { it.groupValues[1] + marker }
     if (digits) out = digitRun.replace(out) { marker }
     return out
 }
