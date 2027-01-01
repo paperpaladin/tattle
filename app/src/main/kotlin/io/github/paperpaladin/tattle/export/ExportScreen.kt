@@ -129,7 +129,12 @@ fun ExportScreen(sections: List<Section>) {
         Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = {
                     val meta = currentMeta(context, level)
-                    picker.launch(exportFileName(meta.deviceModel, meta.exportedAt, format))
+                    // A phone with no file picker (some TV and Go builds) throws ActivityNotFoundException here.
+                    try {
+                        picker.launch(exportFileName(meta.deviceModel, meta.exportedAt, format))
+                    } catch (t: Exception) {
+                        error = t.toString()
+                    }
                 },
                 enabled = !working) {
                 Text(stringResource(R.string.export_save))
