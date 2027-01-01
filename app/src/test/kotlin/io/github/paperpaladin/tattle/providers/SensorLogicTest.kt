@@ -97,4 +97,14 @@ class SensorLogicTest {
         }
         assertNull(SensorLogic.layout(28))
     }
+
+    @Test fun largeValuesKeepTheirDigits() {
+        // A light sensor's range of 65535 lx and a step count used to come out as 6.554e+04 and 1.235e+06.
+        assertEquals("65535", SensorLogic.number(65535f))
+        assertEquals("1234567", SensorLogic.number(1234567f))
+        assertEquals("12345.5", SensorLogic.number(12345.5f))
+        assertEquals("-20000", SensorLogic.number(-20000f))
+        assertEquals("steps", SensorLogic.formatValues(19, floatArrayOf(48213f)).second)
+        assertEquals("illuminance 43000", SensorLogic.formatValues(5, floatArrayOf(43000f)).first.replace(" lx", ""))
+    }
 }

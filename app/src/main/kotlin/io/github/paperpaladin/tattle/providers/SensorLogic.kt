@@ -127,6 +127,8 @@ internal object SensorLogic {
     fun number(v: Float): String = when {
         v.isNaN() || v.isInfinite() -> v.toString()
         v == 0f -> "0"
+        // %g switches to an exponent from 10000 and keeps four digits, so 65535 lx became "6.554e+04" and a step count lost its units.
+        Math.abs(v) >= 10000f && Math.abs(v) < 1e9f -> trimZeros(String.format(Locale.ROOT, "%.2f", v))
         else -> String.format(Locale.ROOT, "%.4g", v).let { if (it.contains('e')) it else trimZeros(it) }
     }
 
