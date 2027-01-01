@@ -128,13 +128,15 @@ fun TattleApp(
     var index by remember { mutableStateOf<SearchIndex?>(null) }
     var found by remember { mutableStateOf<List<Section>?>(null) }
     LaunchedEffect(searching, open, sections) {
+        // The last results stay on screen while the index is rebuilt, as sections arrive during a load; without
+        // this the list went back to "Loading" at every arrival.
         index = null
-        found = null
         if (searching) index = withContext(Dispatchers.Default) { SearchIndex(if (open != null) listOf(open) else sections) }
     }
     LaunchedEffect(query, index) {
         val all = index
-        if (query.isBlank() || all == null) { found = null; return@LaunchedEffect }
+        if (query.isBlank()) { found = null; return@LaunchedEffect }
+        if (all == null) return@LaunchedEffect
         delay(150)
         found = withContext(Dispatchers.Default) { all.search(query) }
     }
