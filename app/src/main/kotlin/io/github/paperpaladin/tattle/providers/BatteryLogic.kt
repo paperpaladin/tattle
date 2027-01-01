@@ -25,6 +25,8 @@ internal object BatteryLogic {
     // BatteryManager.BATTERY_STATUS_* values, repeated here so this file needs no Android class.
     private const val STATUS_CHARGING = 2
     private const val STATUS_DISCHARGING = 3
+    private const val STATUS_NOT_CHARGING = 4
+    private const val STATUS_FULL = 5
 
     /**
      * The one conversion every current row goes through: raw reading to milliamperes, positive
@@ -38,10 +40,16 @@ internal object BatteryLogic {
      * 20 mA and never 20 A, so a magnitude of 20000 or more is read as microamperes and anything
      * smaller as milliamperes.
      */
-    // ponytail: wrong for a true reading under 20 mA reported in microamperes (a device that is
-    // nearly idle). The manual scale switch is the fix; a better guess would need several samples.
-    fun guessScale(raw: Int): CurrentScale =
-        if (abs(raw.toLong()) >= 20_000) CurrentScale.MICROAMPS else CurrentScale.MILLIAMPS
+    // A plugged-in battery that is full or holding its charge (a Pixel stopping at 80%, a Samsung at 85%) passes
+    // almost no current, so a microampere reading is small too: a Pixel 7a read as milliamperes showed +57 W
+    // while not charging. In those two states the reference unit, microamperes, is taken whatever the size.
+    // ponytail: still wrong for a microampere device that is nearly idle while discharging or charging; the
+    // manual unit switch in App settings is the fix.
+    fun guessScale(raw: Int, status: Int): CurrentScale =
+        if (abs(raw.toLong()) >= 20_000 || holdingCharge(status)) CurrentScale.MICROAMPS else CurrentScale.MILLIAMPS
+
+    /** Not charging or full: plugged in, with next to no current through the battery. */
+    fun holdingCharge(status: Int): Boolean = status == STATUS_NOT_CHARGING || status == STATUS_FULL
 
     /**
      * Guesses whether the OEM reports the sign the wrong way round. The reference says positive
@@ -58,8 +66,8 @@ internal object BatteryLogic {
 
     enum class SignChoice { AUTO, AS_REPORTED, INVERTED }
 
-    fun scaleFor(choice: UnitChoice, raw: Int): CurrentScale = when (choice) {
-        UnitChoice.AUTO -> guessScale(raw)
+    fun scaleFor(choice: UnitChoice, raw: Int, status: Int): CurrentScale = when (choice) {
+        UnitChoice.AUTO -> guessScale(raw, status)
         UnitChoice.MICROAMPS -> CurrentScale.MICROAMPS
         UnitChoice.MILLIAMPS -> CurrentScale.MILLIAMPS
     }
@@ -72,7 +80,7 @@ internal object BatteryLogic {
 
     /** Raw reading to milliamperes, positive while charging, with the user's choices applied. */
     fun milliamps(raw: Int, status: Int, unit: UnitChoice, sign: SignChoice): Double =
-        currentMilliamps(raw, scaleFor(unit, raw), invertFor(sign, raw, status))
+        currentMilliamps(raw, scaleFor(unit, raw, status), invertFor(sign, raw, status))
 
     fun watts(milliamps: Double, millivolts: Int): Double = milliamps / 1000 * millivolts / 1000
 

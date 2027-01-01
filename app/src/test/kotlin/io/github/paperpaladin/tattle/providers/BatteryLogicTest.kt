@@ -32,12 +32,12 @@ class BatteryLogicTest {
     }
 
     @Test fun scaleGuessedFromMagnitude() {
-        assertEquals(MICROAMPS, BatteryLogic.guessScale(-450_000))
-        assertEquals(MICROAMPS, BatteryLogic.guessScale(20_000))
-        assertEquals(MILLIAMPS, BatteryLogic.guessScale(-450))
-        assertEquals(MILLIAMPS, BatteryLogic.guessScale(3_000))
-        assertEquals(MILLIAMPS, BatteryLogic.guessScale(0))
-        assertEquals(MICROAMPS, BatteryLogic.guessScale(Int.MIN_VALUE))
+        assertEquals(MICROAMPS, BatteryLogic.guessScale(-450_000, 3))
+        assertEquals(MICROAMPS, BatteryLogic.guessScale(20_000, 3))
+        assertEquals(MILLIAMPS, BatteryLogic.guessScale(-450, 3))
+        assertEquals(MILLIAMPS, BatteryLogic.guessScale(3_000, 3))
+        assertEquals(MILLIAMPS, BatteryLogic.guessScale(0, 3))
+        assertEquals(MICROAMPS, BatteryLogic.guessScale(Int.MIN_VALUE, 3))
     }
 
     @Test fun signGuessedFromStatus() {
@@ -120,5 +120,14 @@ class BatteryLogicTest {
         assertEquals(0, BatteryLogic.intProperty(0, 28))
         assertEquals(null, BatteryLogic.intProperty(0, 27))
         assertEquals(-350_000, BatteryLogic.intProperty(-350_000, 26))
+    }
+
+    @Test fun aSmallReadingWhileFullOrHoldingChargeIsMicroamps() {
+        // A Pixel 7a plugged in at its 80% limit: about 14 mA, reported as 14000 µA.
+        assertEquals(MICROAMPS, BatteryLogic.guessScale(14_000, 4))
+        assertEquals(MICROAMPS, BatteryLogic.guessScale(-3_000, 5))
+        assertEquals(MILLIAMPS, BatteryLogic.guessScale(3_000, 2))
+        val watts = BatteryLogic.watts(BatteryLogic.milliamps(14_000, 4, BatteryLogic.UnitChoice.AUTO, BatteryLogic.SignChoice.AUTO), 4_100)
+        assertTrue("was $watts W", kotlin.math.abs(watts) < 0.1)
     }
 }

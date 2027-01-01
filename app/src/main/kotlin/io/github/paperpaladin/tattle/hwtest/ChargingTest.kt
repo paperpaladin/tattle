@@ -17,6 +17,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.providers.BatteryLogic
+import io.github.paperpaladin.tattle.providers.BatterySettings
 import io.github.paperpaladin.tattle.providers.intPropertyOrNull
 import kotlinx.coroutines.delay
 import kotlin.math.abs
@@ -65,9 +66,10 @@ internal fun ChargingTest(finish: Finish) {
                     error = resources.getString(R.string.hwtest_charging_unsupported)
                 } else {
                     error = null
-                    val scale = BatteryLogic.guessScale(raw)
-                    // The shown figure follows the app's own sign guess; the evidence uses the sign as reported.
-                    milliamps = BatteryLogic.currentMilliamps(raw, scale, BatteryLogic.guessInvert(raw, status))
+                    // The unit and the shown sign follow App settings, as every other current row does; the
+                    // evidence uses the sign as reported.
+                    val scale = BatteryLogic.scaleFor(BatterySettings.unit(context), raw, status)
+                    milliamps = BatteryLogic.currentMilliamps(raw, scale, BatteryLogic.invertFor(BatterySettings.sign(context), raw, status))
                     watts = if (mv > 0) BatteryLogic.watts(milliamps!!, mv) else null
                     val asReported = BatteryLogic.currentMilliamps(raw, scale, false)
                     if (isPlugged) pluggedMa = asReported else unpluggedMa = asReported

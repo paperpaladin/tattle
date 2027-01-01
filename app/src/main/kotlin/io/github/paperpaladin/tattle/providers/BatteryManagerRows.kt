@@ -88,8 +88,10 @@ private fun currentFields(context: Context, manager: Result<BatteryManager>, sti
                 val unit = when (unitChoice) {
                     BatteryLogic.UnitChoice.MICROAMPS -> "unit µA, set by you"
                     BatteryLogic.UnitChoice.MILLIAMPS -> "unit mA, set by you"
-                    BatteryLogic.UnitChoice.AUTO -> when (BatteryLogic.guessScale(value)) {
-                        BatteryLogic.CurrentScale.MICROAMPS -> "unit taken as µA, because the magnitude is 20000 or more"
+                    BatteryLogic.UnitChoice.AUTO -> when (BatteryLogic.guessScale(value, status)) {
+                        BatteryLogic.CurrentScale.MICROAMPS ->
+                            if (kotlin.math.abs(value.toLong()) >= 20_000) "unit taken as µA, because the magnitude is 20000 or more"
+                            else "unit taken as µA, because the battery is full or holding its charge"
                         BatteryLogic.CurrentScale.MILLIAMPS -> "unit taken as mA, because the magnitude is under 20000"
                     }
                 }
