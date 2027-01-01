@@ -104,8 +104,11 @@ class DiagramTest {
         assertEquals("0.00", liveNumber(-0.0001f))
         assertEquals("-0.50", liveNumber(-0.5f))
         assertEquals("1013", liveNumber(1013.25f))
-        assertEquals("5", liveNumber(5f))
-        assertEquals("0", liveNumber(0f))
+        // Decimals are fixed per sensor, so a reading never changes width by losing them.
+        assertEquals("5.00", liveNumber(5f))
+        assertEquals("143.00", liveNumber(143f))
+        assertEquals("5", liveNumber(5f, whole = true))
+        assertEquals("0", liveNumber(-0.2f, whole = true))
     }
 
     @Test fun `hard to change shows only what the phone let an app read, in a fixed order`() {

@@ -138,14 +138,21 @@ internal fun LiveSensorsPanel() {
             val v = s.values
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                    // The unit sits with the name, so the value line below never grows or wraps when a number does.
+                    val unit = liveUnit(s.sensor.type, v?.size ?: 0)
                     Text(
-                        "${s.index} · ${s.sensor.name}", style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant,
+                        "${s.index} · ${s.sensor.name}" + (unit?.let { " · $it" } ?: ""), style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant,
                         maxLines = 1, overflow = TextOverflow.Ellipsis,
                     )
                     when {
                         s.refused != null -> Text(stringResource(s.refused!!), style = MaterialTheme.typography.bodySmall)
                         v == null -> Text(waiting, style = MaterialTheme.typography.bodySmall)
-                        else -> Text(liveValueText(s.sensor.type, v, scheme.onSurface), style = MaterialTheme.typography.bodyMedium, fontFamily = FontFamily.Monospace)
+                        // One line, fixed-width numbers: the row keeps its size however the values change.
+                        else -> Text(
+                            liveValueText(s.sensor.type, v, s.sensor.resolution >= 1f, scheme.onSurface),
+                            style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace,
+                            maxLines = 1, softWrap = false, overflow = TextOverflow.Clip,
+                        )
                     }
                 }
                 if (s.refused == null && v != null) {
@@ -155,7 +162,7 @@ internal fun LiveSensorsPanel() {
                     LineGraph(
                         series, liveRange(points), LIVE_HISTORY, s.sensor.name,
                         if (count == 1) listOf(scheme.primary) else AXIS_COLOURS,
-                        Modifier.width(112.dp), strokeWidth = 1.5.dp, height = 32.dp,
+                        Modifier.width(96.dp), strokeWidth = 1.5.dp, height = 32.dp,
                     )
                 }
             }
@@ -184,29 +191,39 @@ internal fun liveRange(points: List<FloatArray>): ClosedFloatingPointRange<Float
     return (lo - pad)..(hi + pad)
 }
 
-/** Pure, for tests: a value to two decimals, or whole above 1000 or when it is a whole number (steps, cm). */
-internal fun liveNumber(v: Float): String = when {
+/**
+ * Pure, for tests: a value as shown in a live row. A sensor that only reports whole steps (a step counter, most
+ * proximity sensors) shows no decimals; every other one always shows two, so a reading never flips between
+ * "143" and "143.59". Values of 1000 or more drop the decimals to stay short.
+ */
+internal fun liveNumber(v: Float, whole: Boolean = false): String = when {
     !v.isFinite() -> v.toString()
-    v == kotlin.math.round(v) -> String.format(Locale.ROOT, "%.0f", v)
-    kotlin.math.abs(v) >= 1000f -> String.format(Locale.ROOT, "%.0f", v)
+    whole || kotlin.math.abs(v) >= 1000f -> String.format(Locale.ROOT, "%.0f", v).let { if (it == "-0") "0" else it }
     // A tiny negative would print as -0.00, which only flickers; it reads as 0.00.
     else -> String.format(Locale.ROOT, "%.2f", v).let { if (it == "-0.00") "0.00" else it }
 }
 
-/** At most three values, each after its axis letter in its graph colour, then the unit when they share one. */
-private fun liveValueText(type: Int, values: FloatArray, ink: Color): AnnotatedString = buildAnnotatedString {
+/** Each number is right-aligned in this many characters, so digits stay in the same columns as they change. */
+private const val LIVE_NUMBER_WIDTH = 7
+
+/** The unit the first values share, or null. It is shown after the sensor's name. */
+private fun liveUnit(type: Int, size: Int): String? =
+    SensorLogic.layout(type)?.take(minOf(3, size))?.map { it.unit }?.distinct()?.singleOrNull()?.takeIf { it.isNotEmpty() }
+
+/** At most three values, each after its axis letter in its graph colour, each in a fixed-width slot. */
+private fun liveValueText(type: Int, values: FloatArray, whole: Boolean, ink: Color): AnnotatedString = buildAnnotatedString {
     val slots = SensorLogic.layout(type)
     val n = minOf(3, values.size)
     for (i in 0 until n) {
-        if (i > 0) append("  ")
+        if (i > 0) append(" ")
         val axis = slots?.getOrNull(i)?.axis?.takeIf { it.length <= 3 }
         if (axis != null && n > 1) {
             withStyle(SpanStyle(color = AXIS_COLOURS[i])) { append(axis) }
-            append(" ")
         }
+        val number = liveNumber(values[i], whole)
         // Without a short axis letter the number itself takes its line's colour, so each still matches the graph.
-        withStyle(SpanStyle(color = if (axis == null && n > 1) AXIS_COLOURS[i] else ink)) { append(liveNumber(values[i])) }
+        withStyle(SpanStyle(color = if (axis == null && n > 1) AXIS_COLOURS[i] else ink)) {
+            append(if (n > 1) number.padStart(LIVE_NUMBER_WIDTH) else number)
+        }
     }
-    val unit = slots?.take(n)?.map { it.unit }?.distinct()?.singleOrNull()?.takeIf { it.isNotEmpty() }
-    if (unit != null) append(" $unit")
 }
