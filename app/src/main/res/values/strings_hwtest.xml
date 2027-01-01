@@ -101,7 +101,10 @@
     <string name="hwtest_audio_record_device">Record from %1$s %2$s</string>
     <string name="hwtest_audio_recording">Recording for three seconds, then playing back.</string>
     <string name="hwtest_audio_recorded">Recorded. Loudest sample %1$d%% of full scale.</string>
-    <string name="hwtest_audio_mics_note">%1$d of %2$d inputs recorded</string>
+    <plurals name="hwtest_audio_mics_note">
+        <item quantity="one">%1$d of %2$d input recorded</item>
+        <item quantity="other">%1$d of %2$d inputs recorded</item>
+    </plurals>
 
     <string name="hwtest_vibration_none">Skipped: this device reports no vibrator.</string>
     <string name="hwtest_vibration_help">Press each button and feel the phone. Only the effects and primitives this vibrator reports as supported are listed. Pass if what you feel matches the name and nothing is missing or rattling.</string>
@@ -120,7 +123,10 @@
     <string name="hwtest_torch_off">Off</string>
     <string name="hwtest_torch_level">Strength %1$d of %2$d</string>
     <string name="hwtest_torch_one_level">The flash reports one strength level, or this is before Android 13, so there is no strength control.</string>
-    <string name="hwtest_torch_note_levels">%1$d strength levels</string>
+    <plurals name="hwtest_torch_note_levels">
+        <item quantity="one">%1$d strength level</item>
+        <item quantity="other">%1$d strength levels</item>
+    </plurals>
 
     <string name="hwtest_cameras_none">Skipped: this device lists no cameras.</string>
     <string name="hwtest_cameras_help">Each camera id is opened in turn with a live preview. Cover the lens, point it at something and check the picture is live and the right way up. Next closes this camera and opens the following one. Physical ids that sit behind a logical camera are tried directly, and many phones refuse that, which shows below as a message.</string>
@@ -131,7 +137,10 @@
     <string name="hwtest_cameras_disconnected">The camera was disconnected.</string>
     <string name="hwtest_cameras_error">The camera reported error %1$s (%2$d).</string>
     <string name="hwtest_cameras_no_size">This camera lists no preview sizes.</string>
-    <string name="hwtest_cameras_note">%1$d of %2$d camera ids streamed a preview</string>
+    <plurals name="hwtest_cameras_note">
+        <item quantity="one">%1$d of %2$d camera id streamed a preview</item>
+        <item quantity="other">%1$d of %2$d camera ids streamed a preview</item>
+    </plurals>
 
     <string name="hwtest_sensor_missing">Skipped: this device has no sensor of this type.</string>
     <string name="hwtest_sensor_error">Skipped: the sensor could not be registered (%1$s).</string>
@@ -191,7 +200,10 @@
     <string name="hwtest_biometric_note_ok">authentication succeeded</string>
     <string name="hwtest_biometric_cancelled">Cancelled with the negative button.</string>
     <string name="hwtest_biometric_error">Error %1$d: %2$s</string>
-    <string name="hwtest_biometric_rejected">Not recognised: %1$d times</string>
+    <plurals name="hwtest_biometric_rejected">
+        <item quantity="one">Not recognised: %1$d time</item>
+        <item quantity="other">Not recognised: %1$d times</item>
+    </plurals>
 
     <string name="hwtest_charging_help">Watch the current while the phone is plugged in, then unplug it, or the other way round. The test passes by itself once a plugged reading and an unplugged reading have opposite signs, or differ by at least %1$d mA. Signs are compared as the phone reports them.</string>
     <string name="hwtest_charging_plugged">Plugged in</string>
@@ -226,19 +238,34 @@
     <string name="hwtest_nfc_waiting">Waiting for a tag.</string>
     <string name="hwtest_nfc_read">Tag read</string>
     <string name="hwtest_nfc_techs">Technologies: %1$s</string>
-    <string name="hwtest_nfc_id_length">Id length: %1$d bytes (id not shown, not recorded)</string>
-    <string name="hwtest_nfc_note">%1$s; id %2$d bytes, id not recorded because it is sensitive</string>
+    <plurals name="hwtest_nfc_id_length">
+        <item quantity="one">Id length: %1$d byte (id not shown, not recorded)</item>
+        <item quantity="other">Id length: %1$d bytes (id not shown, not recorded)</item>
+    </plurals>
+    <plurals name="hwtest_nfc_note">
+        <item quantity="one">%1$s; id %2$d byte, id not recorded because it is sensitive</item>
+        <item quantity="other">%1$s; id %2$d bytes, id not recorded because it is sensitive</item>
+    </plurals>
 
     <string name="hwtest_bt_none">Skipped: this device has no Bluetooth adapter.</string>
     <string name="hwtest_bt_off">Skipped: Bluetooth is switched off. Turn it on in system settings, then run the test again.</string>
     <string name="hwtest_bt_help">Bluetooth discovery runs for up to %1$d seconds. Have a discoverable device nearby, such as headphones in pairing mode. Only the count is shown and reported, never names or addresses. A count of zero is not a failure by itself, so Pass is yours to press when the scan ends.</string>
-    <string name="hwtest_bt_scanning">Scanning: %1$d devices found, %2$d s left</string>
+    <plurals name="hwtest_bt_scanning">
+        <item quantity="one">Scanning: %1$d device found, %2$d s left</item>
+        <item quantity="other">Scanning: %1$d devices found, %2$d s left</item>
+    </plurals>
     <string name="hwtest_bt_location_off">Location is switched off. Before Android 12, discovery finds nothing while it is off, so a count of zero says nothing about Bluetooth.</string>
     <string name="hwtest_wifi_location_off">Location is switched off. Android gives apps no Wi-Fi scan results while it is off, so the count stays at zero.</string>
-    <string name="hwtest_bt_done">Scan finished: %1$d devices found</string>
+    <plurals name="hwtest_bt_done">
+        <item quantity="one">Scan finished: %1$d device found</item>
+        <item quantity="other">Scan finished: %1$d devices found</item>
+    </plurals>
     <string name="hwtest_bt_refused">Android refused to start discovery.</string>
     <string name="hwtest_bt_admin">Android 11 and earlier also need the BLUETOOTH_ADMIN permission to scan, which this app does not declare, so the scan could not start.</string>
-    <string name="hwtest_bt_note">%1$d devices found, none named</string>
+    <plurals name="hwtest_bt_note">
+        <item quantity="one">%1$d device found, none named</item>
+        <item quantity="other">%1$d devices found, none named</item>
+    </plurals>
 
     <string name="hwtest_wifi_none">Skipped: this device has no Wi-Fi service.</string>
     <string name="hwtest_wifi_off">Skipped: Wi-Fi is switched off. Turn it on, then run the test again.</string>
@@ -249,7 +276,10 @@
     <string name="hwtest_wifi_started">returned true, a scan was accepted.</string>
     <string name="hwtest_wifi_throttled">returned false, so the scan was refused, usually because of throttling.</string>
     <string name="hwtest_wifi_no_change_state">refused with a SecurityException: starting a scan needs CHANGE_WIFI_STATE, which this app does not declare. Only results already held are counted.</string>
-    <string name="hwtest_wifi_note">%1$d networks, none named</string>
+    <plurals name="hwtest_wifi_note">
+        <item quantity="one">%1$d network, none named</item>
+        <item quantity="other">%1$d networks, none named</item>
+    </plurals>
 
     <string name="hwtest_ir_none">Skipped: this device has no infrared emitter, or lists no carrier frequency.</string>
     <string name="hwtest_ir_help">Point the phone\'s infrared emitter at the camera of another phone, which can show infrared light, and press the button. Pass if a flashing light appears on the other screen.</string>

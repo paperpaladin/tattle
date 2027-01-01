@@ -77,7 +77,7 @@ private fun CamerasBody(finish: Finish) {
     TestFrame(
         stringResource(R.string.hwtest_cameras_help),
         finish,
-        note = { resources.getString(R.string.hwtest_cameras_note, streamed.distinct().size, targets.size) },
+        note = { resources.getQuantityString(R.plurals.hwtest_cameras_note, targets.size, streamed.distinct().size, targets.size) },
     ) {
         val facing = runCatching { manager.getCameraCharacteristics(target.id).get(CameraCharacteristics.LENS_FACING) }.getOrNull()
         Text(

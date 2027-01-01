@@ -68,7 +68,7 @@ internal fun TorchTest(finish: Finish) {
     TestFrame(
         stringResource(R.string.hwtest_torch_help),
         finish,
-        note = { if (maxLevel > 1) resources.getString(R.string.hwtest_torch_note_levels, maxLevel) else null },
+        note = { if (maxLevel > 1) resources.getQuantityString(R.plurals.hwtest_torch_note_levels, maxLevel, maxLevel) else null },
     ) {
         Text(
             stringResource(

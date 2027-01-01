@@ -22,6 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import io.github.paperpaladin.tattle.R
@@ -174,7 +175,7 @@ private fun NfcBody(activity: Activity, finish: Finish) {
     LaunchedEffect(technologies) {
         val t = technologies ?: return@LaunchedEffect
         delay(SHOW_RESULT_MS)
-        finish(TestResult.PASS, resources.getString(R.string.hwtest_nfc_note, t.joinToString(", "), idLength))
+        finish(TestResult.PASS, resources.getQuantityString(R.plurals.hwtest_nfc_note, idLength, t.joinToString(", "), idLength))
     }
     TestFrame(stringResource(R.string.hwtest_nfc_help), finish, passEnabled = false) {
         val t = technologies
@@ -183,7 +184,7 @@ private fun NfcBody(activity: Activity, finish: Finish) {
         } else {
             Text(stringResource(R.string.hwtest_nfc_read), style = MaterialTheme.typography.titleMedium)
             Text(stringResource(R.string.hwtest_nfc_techs, t.joinToString(", ")))
-            Text(stringResource(R.string.hwtest_nfc_id_length, idLength))
+            Text(pluralStringResource(R.plurals.hwtest_nfc_id_length, idLength, idLength))
         }
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
     }

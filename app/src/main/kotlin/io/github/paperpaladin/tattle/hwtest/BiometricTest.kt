@@ -18,6 +18,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import io.github.paperpaladin.tattle.R
 
@@ -76,7 +77,7 @@ private fun BiometricBody(activity: Activity, finish: Finish) {
 
     TestFrame(stringResource(R.string.hwtest_biometric_help), finish, passEnabled = false) {
         TextButton(onClick = ::start) { Text(stringResource(R.string.hwtest_biometric_show)) }
-        if (rejected > 0) Text(stringResource(R.string.hwtest_biometric_rejected, rejected))
+        if (rejected > 0) Text(pluralStringResource(R.plurals.hwtest_biometric_rejected, rejected, rejected))
         outcome?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
     }
 }

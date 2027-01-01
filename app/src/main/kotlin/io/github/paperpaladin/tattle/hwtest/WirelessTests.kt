@@ -24,6 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import io.github.paperpaladin.tattle.R
 import kotlinx.coroutines.delay
@@ -96,17 +97,17 @@ private fun BluetoothBody(finish: Finish) {
     LaunchedEffect(done) {
         if (done && seen.isNotEmpty()) {
             delay(SHOW_RESULT_MS)
-            finish(TestResult.PASS, resources.getString(R.string.hwtest_bt_note, seen.size))
+            finish(TestResult.PASS, resources.getQuantityString(R.plurals.hwtest_bt_note, seen.size, seen.size))
         }
     }
     TestFrame(
         stringResource(R.string.hwtest_bt_help, SCAN_SECONDS),
         finish,
-        note = { resources.getString(R.string.hwtest_bt_note, seen.size) },
+        note = { resources.getQuantityString(R.plurals.hwtest_bt_note, seen.size, seen.size) },
         passEnabled = done,
     ) {
         Text(
-            if (done) stringResource(R.string.hwtest_bt_done, seen.size) else stringResource(R.string.hwtest_bt_scanning, seen.size, remaining),
+            if (done) pluralStringResource(R.plurals.hwtest_bt_done, seen.size, seen.size) else pluralStringResource(R.plurals.hwtest_bt_scanning, seen.size, seen.size, remaining),
             style = MaterialTheme.typography.titleMedium,
         )
         if (locationOff) Text(stringResource(R.string.hwtest_bt_location_off))
@@ -165,13 +166,13 @@ private fun WifiBody(finish: Finish) {
     LaunchedEffect(broadcasts) {
         if (broadcasts > 0 && count > 0) {
             delay(SHOW_RESULT_MS)
-            finish(TestResult.PASS, resources.getString(R.string.hwtest_wifi_note, count))
+            finish(TestResult.PASS, resources.getQuantityString(R.plurals.hwtest_wifi_note, count, count))
         }
     }
     TestFrame(
         stringResource(R.string.hwtest_wifi_help),
         finish,
-        note = { if (count >= 0) resources.getString(R.string.hwtest_wifi_note, count) else null },
+        note = { if (count >= 0) resources.getQuantityString(R.plurals.hwtest_wifi_note, count, count) else null },
     ) {
         Text(if (count < 0) stringResource(R.string.hwtest_sensor_waiting) else stringResource(R.string.hwtest_wifi_count, count), style = MaterialTheme.typography.titleMedium)
         Text(stringResource(R.string.hwtest_wifi_broadcasts, broadcasts))

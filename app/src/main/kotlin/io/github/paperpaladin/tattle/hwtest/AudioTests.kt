@@ -214,7 +214,7 @@ private fun MicrophonesBody(finish: Finish) {
     TestFrame(
         stringResource(R.string.hwtest_audio_mics_help),
         finish,
-        note = { resources.getString(R.string.hwtest_audio_mics_note, recordedIds.distinct().size, inputs.size) },
+        note = { resources.getQuantityString(R.plurals.hwtest_audio_mics_note, inputs.size, recordedIds.distinct().size, inputs.size) },
     ) {
         inputs.forEach { device ->
             Row(Modifier.fillMaxWidth()) {
