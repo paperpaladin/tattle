@@ -154,4 +154,16 @@ class MemoryLogicTest {
         assertEquals("android.permission.READ_MEDIA_VIDEO", MemoryLogic.mediaPermission(MediaKind.VIDEO, 37))
         assertEquals("android.permission.READ_MEDIA_AUDIO", MemoryLogic.mediaPermission(MediaKind.AUDIO, 34))
     }
+
+    @Test fun sizesJustBelowAUnitRoundUpToTheNextOne() {
+        assertEquals("1.00 MiB, 1.05 MB", MemoryLogic.humanBytes(1048575))
+        assertEquals("976.56 KiB, 1.00 MB", MemoryLogic.humanBytes(999_999))
+        assertEquals("1023.99 KiB, 1.05 MB", MemoryLogic.humanBytes(1048570))
+    }
+
+    @Test fun terabyteStorageAndTwentyFourGigabytesOfRam() {
+        assertEquals("1.82 TiB, 2.00 TB", MemoryLogic.humanBytes(2_000_000_000_000L))
+        assertEquals("22.35 GiB, 24.00 GB", MemoryLogic.humanBytes(24_000_000_000L))
+        assertEquals(25_165_824_000L, MemoryLogic.parseMeminfo("MemTotal:       24576000 kB\r\n").single().value)
+    }
 }

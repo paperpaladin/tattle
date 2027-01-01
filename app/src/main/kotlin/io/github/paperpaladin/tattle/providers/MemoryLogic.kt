@@ -76,7 +76,8 @@ internal object MemoryLogic {
     private fun scaled(bytes: Long, step: Double, units: List<String>): String {
         var value = bytes / step
         var unit = 0
-        while (value >= step && unit < units.lastIndex) {
+        // Compared after rounding to the two decimals shown, so 1048575 bytes is "1.00 MiB", not "1024.00 KiB".
+        while (Math.round(value * 100) / 100.0 >= step && unit < units.lastIndex) {
             value /= step
             unit++
         }
