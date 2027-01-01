@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -171,11 +172,11 @@ private fun CpuCard(samples: List<Sample>, now: Sample?, onClick: () -> Unit) {
         if (now == null) {
             Small(stringResource(R.string.dash_waiting))
         } else if (current == null) {
-            Big(stringResource(R.string.dash_cpu_cores, now.coreKhz.size))
+            Big(pluralStringResource(R.plurals.dash_cpu_cores, now.coreKhz.size, now.coreKhz.size))
             // The exception behind a missing clock is in the CPU section and the live monitors, not on the first page.
             Small(stringResource(R.string.dash_cpu_no_clock))
         } else {
-            val text = stringResource(R.string.dash_cpu_clock, now.coreKhz.size)
+            val text = pluralStringResource(R.plurals.dash_cpu_clock, now.coreKhz.size, now.coreKhz.size)
             Big("${(current * 100).toInt()}%")
             Small(text)
             Graph(line, 0f..1f, "${stringResource(R.string.dash_cpu)}, ${(current * 100).toInt()}% $text")

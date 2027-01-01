@@ -21,13 +21,22 @@
     <string name="diagram_note">A general drawing. The screen\'s shape and the camera cut-out are this phone\'s; the inside is not to scale.</string>
     <string name="area_privacy">What an app can read, by subject</string>
     <string name="area_advanced">Results from elevated access</string>
-    <string name="menu_count">%1$d values</string>
+    <plurals name="menu_count">
+        <item quantity="one">%1$d value</item>
+        <item quantity="other">%1$d values</item>
+    </plurals>
     <string name="privacy_intro">What an app can learn about this phone, sorted by what it must be allowed first. Nothing leaves the phone: Tattle has no Internet permission.</string>
     <string name="search">Search</string>
 
     <string name="dash_cpu">CPU</string>
-    <string name="dash_cpu_cores">%1$d cores</string>
-    <string name="dash_cpu_clock">of top clock speed, averaged over %1$d cores</string>
+    <plurals name="dash_cpu_cores">
+        <item quantity="one">%1$d core</item>
+        <item quantity="other">%1$d cores</item>
+    </plurals>
+    <plurals name="dash_cpu_clock">
+        <item quantity="one">of top clock speed, averaged over %1$d core</item>
+        <item quantity="other">of top clock speed, averaged over %1$d cores</item>
+    </plurals>
     <string name="dash_cpu_no_clock">This device does not report how fast its cores are running.</string>
     <string name="dash_cpu_mhz">%1$d MHz</string>
     <string name="dash_battery">Battery</string>

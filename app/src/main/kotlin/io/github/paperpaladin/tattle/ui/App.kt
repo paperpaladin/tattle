@@ -61,6 +61,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
@@ -301,7 +302,7 @@ private fun GroupedFieldList(section: Section) {
                         Column(Modifier.weight(1f)) {
                             Text(groupTitle(name, dropHead = sameHead), style = MaterialTheme.typography.titleSmall)
                             Text(
-                                stringResource(R.string.menu_count, fields.size),
+                                pluralStringResource(R.plurals.menu_count, fields.size, fields.size),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

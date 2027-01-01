@@ -38,6 +38,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -124,7 +125,7 @@ internal fun HomePage(
             if (exposure.isNotEmpty()) {
                 item { Heading(stringResource(R.string.exposure_heading)) }
                 items(exposure, key = { it.id }) {
-                    WideCard(sectionIcon(it.id), it.title, stringResource(R.string.menu_count, it.fields.size)) { onOpen(it.id) }
+                    WideCard(sectionIcon(it.id), it.title, pluralStringResource(R.plurals.menu_count, it.fields.size, it.fields.size)) { onOpen(it.id) }
                 }
             }
             area(R.string.area_privacy, groups[Area.PRIVACY], onOpen)
@@ -185,7 +186,7 @@ private fun LazyListScope.area(title: Int?, sections: List<Section>?, onOpen: (S
                         IconBadge(sectionIcon(section.id))
                         Text(section.title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 12.dp))
                         Text(
-                            stringResource(R.string.menu_count, section.fields.size),
+                            pluralStringResource(R.plurals.menu_count, section.fields.size, section.fields.size),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
