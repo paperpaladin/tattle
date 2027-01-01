@@ -21,11 +21,11 @@ internal fun removableStorageFields(context: Context, mounts: Result<List<Memory
         // From memory of AOSP's vold and not in the reference: an adopted (private) volume is
         // mounted under /mnt/expand, and a portable card or USB drive under /mnt/media_rw.
         // Whether an app's mount namespace shows either is part of what this row finds out.
-        field("storage.adoptable.mounts", s(R.string.sto_adoptable_mounts), "/proc/self/mounts, mount points under /mnt/expand") {
+        field("storage.adoptable.mounts", s(R.string.sto_adoptable_mounts), "/proc/self/mounts, mount points under /mnt/expand", sensitive = true) {
             mounts.getOrThrow().filter { it.mountPoint.startsWith("/mnt/expand/") }
                 .map { "${it.mountPoint} (${it.fsType})" }.ifEmpty { return@field FieldValue.Unavailable("none visible to this app") }
         },
-        field("storage.portable.mounts", s(R.string.sto_portable_mounts), "/proc/self/mounts, mount points under /mnt/media_rw") {
+        field("storage.portable.mounts", s(R.string.sto_portable_mounts), "/proc/self/mounts, mount points under /mnt/media_rw", sensitive = true) {
             mounts.getOrThrow().filter { it.mountPoint.startsWith("/mnt/media_rw/") }
                 .map { "${it.mountPoint} (${it.fsType})" }.ifEmpty { return@field FieldValue.Unavailable("none visible to this app") }
         },

@@ -43,7 +43,7 @@ internal fun volumeFields(context: Context): List<Field> {
             field("storage.volume.$i.removable", s(R.string.sto_vol_removable, n), src + "isRemovable()") { volume.isRemovable },
             field("storage.volume.$i.emulated", s(R.string.sto_vol_emulated, n), src + "isEmulated()") { volume.isEmulated },
             field("storage.volume.$i.state", s(R.string.sto_vol_state, n), src + "getState()") { volume.state },
-            field("storage.volume.$i.media_store_name", s(R.string.sto_vol_media_name, n), src + "getMediaStoreVolumeName()", minSdk = 30) {
+            field("storage.volume.$i.media_store_name", s(R.string.sto_vol_media_name, n), src + "getMediaStoreVolumeName()", sensitive = true, minSdk = 30) {
                 volume.mediaStoreVolumeName ?: FieldValue.Unavailable("null: MediaStore does not index this volume")
             },
             // The path holds the volume UUID when the volume is a card or drive.
