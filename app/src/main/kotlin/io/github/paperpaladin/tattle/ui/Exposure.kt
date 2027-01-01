@@ -23,7 +23,7 @@ fun exposureSections(sections: List<Section>, res: Resources): List<Section> {
         val about = Field(
             "exposure.${tier.name.lowercase()}.about",
             res.getString(R.string.exposure_about),
-            FieldValue.Ok(res.getString(tierAbout(tier), fields.size, readable, fields.size - readable)),
+            FieldValue.Ok(res.getQuantityString(tierAbout(tier), fields.size, fields.size, readable, fields.size - readable)),
             res.getString(R.string.exposure_source),
         )
         Section("exposure.${tier.name.lowercase()}", res.getString(tierTitle(tier)), listOf(about) + fields)
@@ -37,7 +37,7 @@ private fun labSection(sections: List<Section>, res: Resources): Section {
         return Field(
             "exposure.lab.${level.name.lowercase()}",
             res.getString(label),
-            FieldValue.Ok(res.getString(R.string.lab_value, labHash(inputs), inputs.size)),
+            FieldValue.Ok(res.getQuantityString(R.plurals.lab_value, inputs.size, labHash(inputs), inputs.size)),
             res.getString(R.string.lab_source, level.keeps.joinToString(", ") { it.name }),
             stability = stability,
             sensitive = true,
@@ -73,9 +73,9 @@ private fun tierTitle(tier: Tier): Int = when (tier) {
 }
 
 private fun tierAbout(tier: Tier): Int = when (tier) {
-    Tier.NONE -> R.string.tier_none_about
-    Tier.NORMAL -> R.string.tier_normal_about
-    Tier.RUNTIME -> R.string.tier_runtime_about
-    Tier.SPECIAL -> R.string.tier_special_about
-    Tier.ELEVATED -> R.string.tier_elevated_about
+    Tier.NONE -> R.plurals.tier_none_about
+    Tier.NORMAL -> R.plurals.tier_normal_about
+    Tier.RUNTIME -> R.plurals.tier_runtime_about
+    Tier.SPECIAL -> R.plurals.tier_special_about
+    Tier.ELEVATED -> R.plurals.tier_elevated_about
 }

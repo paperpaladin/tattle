@@ -12,11 +12,26 @@
     <string name="tier_special">Needs special access</string>
     <string name="tier_elevated">Only through Shizuku or root</string>
 
-    <string name="tier_none_about">%1$d values, %2$d readable on this phone and %3$d refused or absent. Any app you install can read the readable ones the moment it starts, without asking you and without your being told.</string>
-    <string name="tier_normal_about">%1$d values, %2$d readable and %3$d refused or absent. These sit behind permissions that Android grants at install. You are never asked, and the permissions are listed only in the app\'s details.</string>
-    <string name="tier_runtime_about">%1$d values, %2$d readable now and %3$d not. An app has to ask for these in a system dialog, and you can refuse. This app asks only when you tap Grant to reveal.</string>
-    <string name="tier_special_about">%1$d values, %2$d readable now and %3$d not. These need a switch you turn on yourself in system settings, such as Usage access.</string>
-    <string name="tier_elevated_about">%1$d values, %2$d readable and %3$d not. An ordinary app cannot read these. They are shown as refused until the Shizuku or root option is added and switched on.</string>
+    <plurals name="tier_none_about">
+        <item quantity="one">%1$d value, %2$d readable on this phone and %3$d refused or absent. Any app you install can read the readable ones the moment it starts, without asking you and without your being told.</item>
+        <item quantity="other">%1$d values, %2$d readable on this phone and %3$d refused or absent. Any app you install can read the readable ones the moment it starts, without asking you and without your being told.</item>
+    </plurals>
+    <plurals name="tier_normal_about">
+        <item quantity="one">%1$d value, %2$d readable and %3$d refused or absent. These sit behind permissions that Android grants at install. You are never asked, and the permissions are listed only in the app\'s details.</item>
+        <item quantity="other">%1$d values, %2$d readable and %3$d refused or absent. These sit behind permissions that Android grants at install. You are never asked, and the permissions are listed only in the app\'s details.</item>
+    </plurals>
+    <plurals name="tier_runtime_about">
+        <item quantity="one">%1$d value, %2$d readable now and %3$d not. An app has to ask for these in a system dialog, and you can refuse. This app asks only when you tap Grant to reveal.</item>
+        <item quantity="other">%1$d values, %2$d readable now and %3$d not. An app has to ask for these in a system dialog, and you can refuse. This app asks only when you tap Grant to reveal.</item>
+    </plurals>
+    <plurals name="tier_special_about">
+        <item quantity="one">%1$d value, %2$d readable now and %3$d not. These need a switch you turn on yourself in system settings, such as Usage access.</item>
+        <item quantity="other">%1$d values, %2$d readable now and %3$d not. These need a switch you turn on yourself in system settings, such as Usage access.</item>
+    </plurals>
+    <plurals name="tier_elevated_about">
+        <item quantity="one">%1$d value, %2$d readable and %3$d not. An ordinary app cannot read these. They are shown as refused until the Shizuku or root option is added and switched on.</item>
+        <item quantity="other">%1$d values, %2$d readable and %3$d not. An ordinary app cannot read these. They are shown as refused until the Shizuku or root option is added and switched on.</item>
+    </plurals>
 
     <string name="lab_title">Fingerprint lab</string>
     <string name="lab_how">How to use this</string>
@@ -24,7 +39,10 @@
     <string name="lab_hardware">Hardware only</string>
     <string name="lab_reinstall">Survives reinstall</string>
     <string name="lab_settings">Including your settings</string>
-    <string name="lab_value">%1$s, from %2$d values</string>
+    <plurals name="lab_value">
+        <item quantity="one">%1$s, from %2$d value</item>
+        <item quantity="other">%1$s, from %2$d values</item>
+    </plurals>
     <string name="lab_source">SHA-256 over every value that needs no permission, is readable now, and is marked %1$s</string>
     <string name="lab_makeup">Where the values come from</string>
     <string name="lab_no_inputs">no value qualified</string>
