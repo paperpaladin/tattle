@@ -198,6 +198,8 @@ internal fun liveRange(points: List<FloatArray>): ClosedFloatingPointRange<Float
  */
 internal fun liveNumber(v: Float, whole: Boolean = false): String = when {
     !v.isFinite() -> v.toString()
+    // Some sensors report a placeholder such as -1e30 when they have no reading; 31 digits would not fit.
+    kotlin.math.abs(v) >= 1e7f -> String.format(Locale.ROOT, "%.2e", v)
     whole || kotlin.math.abs(v) >= 1000f -> String.format(Locale.ROOT, "%.0f", v).let { if (it == "-0") "0" else it }
     // A tiny negative would print as -0.00, which only flickers; it reads as 0.00.
     else -> String.format(Locale.ROOT, "%.2f", v).let { if (it == "-0.00") "0.00" else it }

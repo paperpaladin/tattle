@@ -108,6 +108,8 @@ class DiagramTest {
         assertEquals("5.00", liveNumber(5f))
         assertEquals("143.00", liveNumber(143f))
         assertEquals("5", liveNumber(5f, whole = true))
+        assertEquals("-1.00e+30", liveNumber(-1e30f))
+        assertEquals("1013", liveNumber(1013.2f))
         assertEquals("0", liveNumber(-0.2f, whole = true))
     }
 
