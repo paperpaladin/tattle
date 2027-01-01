@@ -16,6 +16,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import io.github.paperpaladin.tattle.export.clearOldExports
 import io.github.paperpaladin.tattle.model.Section
 import io.github.paperpaladin.tattle.providers.loadSections
 import io.github.paperpaladin.tattle.ui.LocalGrant
@@ -31,6 +32,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         val prefs = getPreferences(MODE_PRIVATE)
+        clearOldExports(this)
         setContent {
             var amoled by remember { mutableStateOf(prefs.getBoolean("amoled", false)) }
             var sections by remember { mutableStateOf(emptyList<Section>()) }

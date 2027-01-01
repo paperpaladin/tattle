@@ -15,6 +15,17 @@ class ExportIoTest {
     }
 
     @Test
+    fun oldExportsAreDeletedAndRecentOnesKept() {
+        val dir = kotlin.io.path.createTempDirectory().toFile()
+        val old = java.io.File(dir, "old.json").apply { writeText("x"); setLastModified(1_000L) }
+        val recent = java.io.File(dir, "recent.json").apply { writeText("x"); setLastModified(9_000L) }
+        deleteOldExports(dir, now = 10_000L, maxAgeMillis = 5_000L)
+        assertFalse(old.exists())
+        assertTrue(recent.exists())
+        dir.deleteRecursively()
+    }
+
+    @Test
     fun fileNameNeverHoldsASeparator() {
         val n = exportFileName("a/b\\c..d", "2026-12-20T10:00:00Z", ExportFormat.JSON)
         assertFalse(n.contains('/') || n.contains('\\') || n.contains(".."))

@@ -81,6 +81,14 @@ fun prepareShare(context: Context, fileName: String, text: String): Uri {
     return FileProvider.getUriForFile(context, context.packageName + ".exports", file)
 }
 
+/** Deletes exports left in [dir] from more than [maxAgeMillis] before [now], so a full export does not stay on disk. */
+fun deleteOldExports(dir: File, now: Long, maxAgeMillis: Long) {
+    dir.listFiles()?.filter { now - it.lastModified() > maxAgeMillis }?.forEach { it.delete() }
+}
+
+/** Clears the exports of earlier runs. An hour leaves time for a receiving app to finish reading a shared file. */
+fun clearOldExports(context: Context) = deleteOldExports(File(context.cacheDir, EXPORT_DIR), System.currentTimeMillis(), 60 * 60 * 1000L)
+
 /** Offers the prepared file to other apps through the share sheet. Returns the error as text, or null. */
 fun offerShare(context: Context, uri: Uri, mime: String, fileName: String): String? = try {
     val send = Intent(Intent.ACTION_SEND)
