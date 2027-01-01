@@ -12,7 +12,7 @@ Written 20 December 2026. This file says what is built, how each part was checke
 
 ```
 export ANDROID_HOME=$HOME/Android/Sdk
-./gradlew testDebugUnitTest lint processReleaseManifest   # unit tests, lint, merged manifest
+./gradlew testStandardDebugUnitTest lint processStandardReleaseManifest processFdroidReleaseManifest   # unit tests, lint, merged manifests
 sh scripts/check-manifest.sh                               # fails if INTERNET is declared
 sh scripts/emulator-matrix.sh 26 29 31 33 36               # boots each emulator, about 20 minutes
 sh scripts/check-reproducible.sh                           # two release builds, compared byte for byte
@@ -219,7 +219,7 @@ To check on a Pixel with GrapheneOS, starting with `scripts/device-check.sh`:
 
 - Run everything on a Pixel with GrapheneOS, and on Android 17.
 - Judge the hardware tests by eye and ear.
-- A release signing key, which the owner makes and keeps (the command is in `scripts/sign-release.sh`, which then signs a release with it), its fingerprint in the README, then a signed release and the F-Droid metadata file. The repository is public at https://github.com/paperpaladin/tattle, which that file needs as its source URL.
+- A release signing key, which the owner makes and keeps (the command is in `scripts/sign-release.sh`, which then signs a release with it), its fingerprint in the README, then a signed release and the F-Droid metadata file. That file builds the `fdroid` flavour (`gradle: [fdroid]`), whose applicationId is `com.paperpaladin.tattle.fdroid`. The repository is public at https://github.com/paperpaladin/tattle, which that file needs as its source URL.
 - Foldable posture needs `androidx.window` and an Activity context.
 - A clipboard "read on tap" button. The provider deliberately reads only clipboard metadata.
 - The visibility toggle in the Apps section, showing what an app without `QUERY_ALL_PACKAGES` would see. It needs a second build without the permission.

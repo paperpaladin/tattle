@@ -15,5 +15,5 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/wrapper-validation@v6
-      - run: ./gradlew lint testDebugUnitTest assembleDebug processReleaseManifest
+      - run: ./gradlew lint testStandardDebugUnitTest assembleDebug processStandardReleaseManifest processFdroidReleaseManifest
       - run: sh scripts/check-manifest.sh

@@ -147,11 +147,11 @@ You need JDK 21 and the Android SDK with platform 37.
 
 ```
 ./gradlew assembleDebug
-./gradlew testDebugUnitTest lint
-./gradlew connectedDebugAndroidTest   # needs a device or emulator
+./gradlew testStandardDebugUnitTest lint
+./gradlew connectedStandardDebugAndroidTest   # needs a device or emulator
 ```
 
-The debug build has the applicationId `io.github.paperpaladin.tattle.debug` and is signed with the debug key, so it installs next to a release build. `-Ptattle.idSuffix=.alt` builds it under a further applicationId.
+There are two builds. The standard one has the applicationId `com.paperpaladin.tattle` and is signed by the author. The F-Droid one has `com.paperpaladin.tattle.fdroid` and is signed by F-Droid; the different applicationId makes it a separate app, so the two never clash on one phone. The standard debug build has the applicationId `com.paperpaladin.tattle.debug` and is signed with the debug key, so it installs next to a release build. `-Ptattle.idSuffix=.alt` builds it under a further applicationId.
 
 Installing the same code under a second applicationId and under a second signing key showed what each identifier is tied to. On the Android 10 and Android 16 emulators, ANDROID_ID changed only with the signing key, the Widevine ID changed only with the applicationId, and the advertising ID and the hardware fingerprint hash did not change at all. The Identifiers section shows these as findings.
 

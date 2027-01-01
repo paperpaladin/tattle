@@ -16,7 +16,7 @@ status=0
 # The default buffer drops lines when thousands of fields are logged at once.
 $adb logcat -G 16M </dev/null
 $adb logcat -c </dev/null
-ANDROID_SERIAL=$serial ./gradlew -q connectedDebugAndroidTest >"$out/test.log" 2>&1
+ANDROID_SERIAL=$serial ./gradlew -q connectedStandardDebugAndroidTest >"$out/test.log" 2>&1
 gradle_exit=$?
 for pair in TattleSmoke:I:fields TattleSmokeProblem:E:problems TattleTiming:D:timing TattleLab:I:lab; do
     tag=${pair%%:*}; rest=${pair#*:}; level=${rest%%:*}; name=${rest#*:}

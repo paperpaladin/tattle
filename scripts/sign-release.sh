@@ -18,10 +18,10 @@ case "$(cd "$(dirname "$TATTLE_KEYSTORE")" && pwd)/" in
 esac
 tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
 
-./gradlew -q assembleRelease
-unsigned=$(find app/build/outputs/apk/release -name '*-unsigned.apk' | head -n 1)
+./gradlew -q assembleStandardRelease
+unsigned=$(find app/build/outputs/apk/standard/release -name '*-unsigned.apk' | head -n 1)
 version=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts)
-out="app/build/outputs/apk/release/tattle-$version.apk"
+out="app/build/outputs/apk/standard/release/tattle-$version.apk"
 
 "$tools/zipalign" -c -P 16 4 "$unsigned"
 "$tools/apksigner" sign --ks "$TATTLE_KEYSTORE" --out "$out" "$@" "$unsigned"

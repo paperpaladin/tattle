@@ -43,8 +43,8 @@ for api in "$@"; do
     # boot_completed can be set before the package service answers.
     until $adb shell pm path android </dev/null >/dev/null 2>&1; do sleep 2; done
 
-    ANDROID_SERIAL=emulator-5580 ./gradlew -q installDebug
-    $adb shell am start -W -n io.github.paperpaladin.tattle.debug/io.github.paperpaladin.tattle.MainActivity </dev/null >/dev/null
+    ANDROID_SERIAL=emulator-5580 ./gradlew -q installStandardDebug
+    $adb shell am start -W -n com.paperpaladin.tattle.debug/io.github.paperpaladin.tattle.MainActivity </dev/null >/dev/null
     sleep 20
     $adb exec-out screencap -p >"$out/$api.png"
     # The app must survive its own start on every level.
@@ -55,12 +55,12 @@ for api in "$@"; do
         status=1
     fi
     # Android 8 refuses the test runner's install if the app is already there.
-    $adb uninstall io.github.paperpaladin.tattle.debug </dev/null >/dev/null
+    $adb uninstall com.paperpaladin.tattle.debug </dev/null >/dev/null
 
     # The default buffer drops lines when thousands of fields are logged at once.
     $adb logcat -G 16M </dev/null
     $adb logcat -c </dev/null
-    ANDROID_SERIAL=emulator-5580 ./gradlew -q connectedDebugAndroidTest >"$out/$api.test.log" 2>&1
+    ANDROID_SERIAL=emulator-5580 ./gradlew -q connectedStandardDebugAndroidTest >"$out/$api.test.log" 2>&1
     gradle_exit=$?
     $adb logcat -d -v tag -s TattleSmoke:I </dev/null | sed -n 's/^I\/TattleSmoke: *//p' | tr -d '\r' >"$out/$api.fields.txt"
     # Gradle's exit code alone is not proof: the test must also have logged its fields.

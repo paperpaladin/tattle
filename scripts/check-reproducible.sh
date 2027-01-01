@@ -10,13 +10,13 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/copy"
 
-./gradlew -q assembleRelease
-cp "$(find app/build/outputs/apk/release -name '*.apk' | head -n 1)" "$work/a.apk"
+./gradlew -q assembleStandardRelease
+cp "$(find app/build/outputs/apk/standard/release -name '*.apk' | head -n 1)" "$work/a.apk"
 
 git ls-files -z | xargs -0 cp --parents -t "$work/copy"
 cd "$work/copy"
-./gradlew -q assembleRelease
-cp "$(find app/build/outputs/apk/release -name '*.apk' | head -n 1)" "$work/b.apk"
+./gradlew -q assembleStandardRelease
+cp "$(find app/build/outputs/apk/standard/release -name '*.apk' | head -n 1)" "$work/b.apk"
 cd "$here"
 
 sha256sum "$work/a.apk" "$work/b.apk"

@@ -26,12 +26,25 @@ android {
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
         }
-        applicationId = "io.github.paperpaladin.tattle"
+        applicationId = "com.paperpaladin.tattle"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    // F-Droid signs its builds with its own key. A separate applicationId makes the F-Droid build
+    // a separate app, so a phone can hold both and neither update is refused for a signature clash.
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("standard") {
+            dimension = "distribution"
+        }
+        create("fdroid") {
+            dimension = "distribution"
+            applicationIdSuffix = ".fdroid"
+        }
     }
 
     buildTypes {
