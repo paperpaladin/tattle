@@ -32,7 +32,7 @@ internal class HardwareReads(private val app: Context) {
         val voltage = log.read(SampleKey.VOLTAGE) {
             val mv = sticky?.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1) ?: -1
             if (mv <= 0) throw Unreadable(s(R.string.monitor_reason_no_voltage))
-            mv
+            BatteryLogic.millivolts(mv)
         }
         val celsius = log.read(SampleKey.BATTERY_TEMP) {
             val tenths = sticky?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Int.MIN_VALUE) ?: Int.MIN_VALUE

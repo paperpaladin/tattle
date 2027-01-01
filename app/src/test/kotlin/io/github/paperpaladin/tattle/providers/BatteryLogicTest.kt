@@ -146,4 +146,12 @@ class BatteryLogicTest {
         assertEquals(0.0, BatteryLogic.percent(0, 100)!!, 0.0)
         assertEquals(50.0, BatteryLogic.percent(500, 1000)!!, 0.0)
     }
+
+    @Test fun voltageInMicrovoltsIsReducedToMillivolts() {
+        assertEquals(4350, BatteryLogic.millivolts(4350))
+        assertEquals(4350, BatteryLogic.millivolts(4350000))
+        assertEquals(-1, BatteryLogic.millivolts(-1))
+        // The power figure is then the right size for a phone, not thousands of watts.
+        assertEquals(-6.525, BatteryLogic.watts(-1500.0, BatteryLogic.millivolts(4350000)), 1e-9)
+    }
 }

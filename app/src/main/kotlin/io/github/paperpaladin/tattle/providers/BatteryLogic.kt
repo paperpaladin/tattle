@@ -82,6 +82,12 @@ internal object BatteryLogic {
     fun milliamps(raw: Int, status: Int, unit: UnitChoice, sign: SignChoice): Double =
         currentMilliamps(raw, scaleFor(unit, raw, status), invertFor(sign, raw, status))
 
+    /**
+     * EXTRA_VOLTAGE is millivolts in AOSP, but some vendor builds pass the kernel's microvolts through. No phone
+     * battery is 100 V, so a reading of 100000 or more is microvolts.
+     */
+    fun millivolts(raw: Int): Int = if (raw >= 100_000) raw / 1000 else raw
+
     fun watts(milliamps: Double, millivolts: Int): Double = milliamps / 1000 * millivolts / 1000
 
     /**

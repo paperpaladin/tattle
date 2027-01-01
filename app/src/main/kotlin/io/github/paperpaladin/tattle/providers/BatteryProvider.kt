@@ -73,7 +73,7 @@ private fun stickyFields(context: Context, sticky: Result<Intent>): List<Field> 
         // The reference gives no unit for the voltage or the temperature. Millivolts and tenths
         // of a degree Celsius are what AOSP's BatteryService sends.
         intExtra(sticky, "battery.voltage", s(R.string.bat_voltage), "EXTRA_VOLTAGE", BatteryManager.EXTRA_VOLTAGE) {
-            FieldValue.Ok(it.toString(), "mV")
+            FieldValue.Ok(BatteryLogic.millivolts(it).toString(), "mV")
         },
         intExtra(sticky, "battery.temperature", s(R.string.bat_temperature), "EXTRA_TEMPERATURE", BatteryManager.EXTRA_TEMPERATURE) {
             FieldValue.Ok(BatteryLogic.oneDecimal(BatteryLogic.tenthsToCelsius(it)), "°C")

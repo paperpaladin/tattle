@@ -68,7 +68,7 @@ private fun currentFields(context: Context, manager: Result<BatteryManager>, sti
     // The status and the voltage come from the broadcast. Without them the sign is left as
     // read and the power row says why it has no value.
     val status = sticky.getOrNull()?.getIntExtra(BatteryManager.EXTRA_STATUS, -1) ?: -1
-    val millivolts = sticky.getOrNull()?.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1) ?: -1
+    val millivolts = BatteryLogic.millivolts(sticky.getOrNull()?.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1) ?: -1)
 
     val unitChoice = BatterySettings.unit(context)
     val signChoice = BatterySettings.sign(context)
