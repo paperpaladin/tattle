@@ -1,6 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.ui
 
+import java.util.Locale
+import io.github.paperpaladin.tattle.monitor.RingBuffer
+import io.github.paperpaladin.tattle.monitor.LineGraph
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Row
 import android.content.pm.PackageManager
 import android.hardware.Sensor
 import android.hardware.SensorEvent
@@ -8,7 +20,6 @@ import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.os.Handler
 import android.os.HandlerThread
-import android.os.SystemClock
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,14 +31,12 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -109,39 +118,95 @@ internal fun LiveSensorsPanel() {
         }
     }
 
-    // Counts from the last redraw, to give each sensor's reports per second.
-    val lastCounts = remember { IntArray(slots.size) }
-    val rates = remember { IntArray(slots.size) }
-    var lastTickAt by remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
+    // The last few seconds of each sensor's first three values, sampled at each redraw, for its graph.
+    val history = remember { slots.map { RingBuffer<FloatArray>(LIVE_HISTORY) } }
     LaunchedEffect(running) {
         while (running) {
-            delay(250)
-            val now = SystemClock.elapsedRealtime()
-            val seconds = ((now - lastTickAt) / 1000.0).coerceAtLeast(0.001)
-            slots.forEach { s -> rates[s.index] = ((s.count - lastCounts[s.index]) / seconds).toInt(); lastCounts[s.index] = s.count }
-            lastTickAt = now
+            delay(LIVE_TICK_MS)
+            slots.forEach { s -> s.values?.let { history[s.index].append(it.copyOf(minOf(3, it.size))) } }
             tick++
         }
     }
 
     val waiting = stringResource(R.string.live_sensor_waiting)
-    val perSecond = stringResource(R.string.live_sensor_rate)
-    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    val scheme = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(stringResource(R.string.live_sensor_title), style = MaterialTheme.typography.titleSmall)
-        Text(stringResource(R.string.live_sensor_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.live_sensor_note), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
         @Suppress("UNUSED_EXPRESSION") tick // read, so each tick redraws the values
         slots.forEach { s ->
-            Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
-                Text("${s.index} · ${s.sensor.name}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                val v = s.values
-                val text = when {
-                    s.refused != null -> stringResource(s.refused!!)
-                    v == null -> waiting
-                    else -> SensorLogic.formatValues(s.sensor.type, v).let { (t, unit) -> if (unit == null) t else "$t $unit" } +
-                        "  ·  " + String.format(perSecond, rates[s.index])
+            val v = s.values
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                    Text(
+                        "${s.index} · ${s.sensor.name}", style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    )
+                    when {
+                        s.refused != null -> Text(stringResource(s.refused!!), style = MaterialTheme.typography.bodySmall)
+                        v == null -> Text(waiting, style = MaterialTheme.typography.bodySmall)
+                        else -> Text(liveValueText(s.sensor.type, v, scheme.onSurface), style = MaterialTheme.typography.bodyMedium, fontFamily = FontFamily.Monospace)
+                    }
                 }
-                Text(text, style = MaterialTheme.typography.bodyMedium, fontFamily = FontFamily.Monospace)
+                if (s.refused == null && v != null) {
+                    val points = history[s.index].snapshot()
+                    val count = points.maxOfOrNull { it.size } ?: 0
+                    val series = (0 until count).map { axis -> points.map { it.getOrNull(axis) } }
+                    LineGraph(
+                        series, liveRange(points), LIVE_HISTORY, s.sensor.name,
+                        if (count == 1) listOf(scheme.primary) else AXIS_COLOURS,
+                        Modifier.width(112.dp), strokeWidth = 1.5.dp, height = 32.dp,
+                    )
+                }
             }
         }
     }
+}
+
+private const val LIVE_TICK_MS = 150L
+/** About nine seconds at one point every 150 ms. */
+private const val LIVE_HISTORY = 60
+
+/** x, y and z, in the usual red, green and blue; each axis letter in the values is coloured the same. */
+private val AXIS_COLOURS = listOf(Color(0xFFE5534B), Color(0xFF3FB950), Color(0xFF539BF5))
+
+/**
+ * Pure, for tests: the graph's vertical range, from the lowest to the highest value shown, with a little room.
+ * A flat line (an on-change sensor that has not changed) gets a small range around its value, so it sits in the
+ * middle instead of on an edge.
+ */
+internal fun liveRange(points: List<FloatArray>): ClosedFloatingPointRange<Float> {
+    val all = points.flatMap { p -> p.filter { it.isFinite() } }
+    if (all.isEmpty()) return 0f..1f
+    val lo = all.min()
+    val hi = all.max()
+    val pad = ((hi - lo) * 0.1f).takeIf { it > 0f } ?: (kotlin.math.abs(lo) * 0.05f).coerceAtLeast(0.5f)
+    return (lo - pad)..(hi + pad)
+}
+
+/** Pure, for tests: a value to two decimals, or whole above 1000 or when it is a whole number (steps, cm). */
+internal fun liveNumber(v: Float): String = when {
+    !v.isFinite() -> v.toString()
+    v == kotlin.math.round(v) -> String.format(Locale.ROOT, "%.0f", v)
+    kotlin.math.abs(v) >= 1000f -> String.format(Locale.ROOT, "%.0f", v)
+    // A tiny negative would print as -0.00, which only flickers; it reads as 0.00.
+    else -> String.format(Locale.ROOT, "%.2f", v).let { if (it == "-0.00") "0.00" else it }
+}
+
+/** At most three values, each after its axis letter in its graph colour, then the unit when they share one. */
+private fun liveValueText(type: Int, values: FloatArray, ink: Color): AnnotatedString = buildAnnotatedString {
+    val slots = SensorLogic.layout(type)
+    val n = minOf(3, values.size)
+    for (i in 0 until n) {
+        if (i > 0) append("  ")
+        val axis = slots?.getOrNull(i)?.axis?.takeIf { it.length <= 3 }
+        if (axis != null && n > 1) {
+            withStyle(SpanStyle(color = AXIS_COLOURS[i])) { append(axis) }
+            append(" ")
+        }
+        // Without a short axis letter the number itself takes its line's colour, so each still matches the graph.
+        withStyle(SpanStyle(color = if (axis == null && n > 1) AXIS_COLOURS[i] else ink)) { append(liveNumber(values[i])) }
+    }
+    val unit = slots?.take(n)?.map { it.unit }?.distinct()?.singleOrNull()?.takeIf { it.isNotEmpty() }
+    if (unit != null) append(" $unit")
 }

@@ -90,4 +90,21 @@ class DiagramTest {
         assertFalse(glEsCovers(0x30001, 3, 2))
         assertFalse(glEsCovers(0x20000, 3, 0))
     }
+
+    @Test fun `live graph range covers the values with room, and centres a flat line`() {
+        val r = liveRange(listOf(floatArrayOf(0f, 10f), floatArrayOf(5f, 2f)))
+        assertTrue(r.start < 0f && r.endInclusive > 10f)
+        val flat = liveRange(listOf(floatArrayOf(884f), floatArrayOf(884f)))
+        assertTrue(flat.start < 884f && flat.endInclusive > 884f)
+        assertEquals(0f..1f, liveRange(emptyList()))
+    }
+
+    @Test fun `live numbers are short`() {
+        assertEquals("9.81", liveNumber(9.80665f))
+        assertEquals("0.00", liveNumber(-0.0001f))
+        assertEquals("-0.50", liveNumber(-0.5f))
+        assertEquals("1013", liveNumber(1013.25f))
+        assertEquals("5", liveNumber(5f))
+        assertEquals("0", liveNumber(0f))
+    }
 }
