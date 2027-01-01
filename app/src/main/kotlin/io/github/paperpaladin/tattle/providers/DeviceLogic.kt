@@ -44,7 +44,8 @@ fun parseBuildProp(text: String): Map<String, String> {
 }
 
 private val sensitivePropWords =
-    listOf("serial", "imei", "meid", "imsi", "iccid", "macaddr", "mac_addr", "hostname", "device_name", "bluetooth.name")
+    listOf("serial", "imei", "meid", "imsi", "iccid", "macaddr", "mac_addr", "hostname", "device_name", "bluetooth.name",
+        "bdaddr", "psno", "oem.sno")
 
 /** Whether a property name suggests an identifier or personal data, so it is redacted on export. */
 // ponytail: name matching only. An OEM property with an unusual name is missed; extend the list when one is seen.

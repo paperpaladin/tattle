@@ -22,6 +22,8 @@ class DeviceLogicTest {
     @Test fun sensitiveProps() {
         assertTrue(isSensitiveProp("ro.boot.serialno"))
         assertTrue(isSensitiveProp("net.hostname"))
+        assertTrue(isSensitiveProp("persist.service.bdroid.bdaddr"))
+        assertTrue(isSensitiveProp("ro.ril.oem.psno"))
         assertFalse(isSensitiveProp("ro.build.fingerprint"))
     }
 
