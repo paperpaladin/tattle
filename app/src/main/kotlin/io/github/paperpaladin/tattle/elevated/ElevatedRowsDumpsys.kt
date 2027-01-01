@@ -68,7 +68,7 @@ private fun dumpRows(run: ElevatedRun, dump: Dump): List<Field> {
         if (text.startsWith(NO_SERVICE)) throw Absent(context.getString(R.string.elevated_dumpsys_no_service))
         val lineCount = firstLines(text, Int.MAX_VALUE).second
         val note = buildString {
-            if (dump.lines != null && lineCount >= dump.lines) append(' ').append(context.getString(R.string.elevated_dumpsys_limited, dump.lines))
+            if (dump.lines != null && lineCount >= dump.lines) append(' ').append(context.resources.getQuantityString(R.plurals.elevated_dumpsys_limited, dump.lines, dump.lines))
             if (r.truncated) append(' ').append(context.getString(R.string.elevated_dumpsys_cut))
         }
         context.getString(R.string.elevated_dumpsys_size_value, text.toByteArray().size, lineCount, note)

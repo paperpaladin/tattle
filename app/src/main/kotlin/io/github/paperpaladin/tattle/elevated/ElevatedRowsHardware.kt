@@ -44,7 +44,7 @@ internal fun thermalRows(run: ElevatedRun): List<Field> {
     val command = "for z in /sys/class/thermal/thermal_zone*; do [ -e \"\$z\" ] || continue; echo \"zone \${z##*/} \$(cat \$z/type)\"; echo \"temp \${z##*/} \$(cat \$z/temp)\"; done"
     val summary = run.row("elevated.thermal.summary", context.getString(R.string.elevated_thermal_summary), "/sys/class/thermal/thermal_zone*/type and temp") {
         zones = parseThermal(run.text(command))
-        context.getString(R.string.elevated_thermal_count, zones.size)
+        context.resources.getQuantityString(R.plurals.elevated_thermal_count, zones.size, zones.size)
     }
     val ids = FingerprintHash.uniqueIds("elevated.thermal.zone", zones.map { it.zone })
     return listOf(summary) + zones.mapIndexed { i, z ->
@@ -77,7 +77,7 @@ internal fun gpuSysfsRows(run: ElevatedRun): List<Field> {
         val blocks = parseCatBlocks(run.text(command))
         tried = blocks.size
         read = blocks.filter { !catFailed(it.second) && it.second.isNotEmpty() }
-        context.getString(R.string.elevated_gpu_count, read.size, tried)
+        context.resources.getQuantityString(R.plurals.elevated_gpu_count, tried, read.size, tried)
     }
     val ids = FingerprintHash.uniqueIds("elevated.gpu.file", read.map { it.first.removePrefix("/sys/") })
     return listOf(summary) + read.mapIndexed { i, (path, content) ->

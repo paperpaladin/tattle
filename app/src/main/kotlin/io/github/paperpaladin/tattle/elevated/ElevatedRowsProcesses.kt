@@ -17,7 +17,7 @@ internal fun processRows(run: ElevatedRun): List<Field> {
     val summary = run.row("elevated.ps.summary", context.getString(R.string.elevated_ps_summary), command) {
         val all = parsePs(run.text(command))
         top = topByRss(all, TOP_PROCESSES)
-        context.getString(R.string.elevated_ps_count, all.size)
+        context.resources.getQuantityString(R.plurals.elevated_ps_count, all.size, all.size)
     }
     return listOf(summary) + top.mapIndexed { i, p ->
         run.row("elevated.ps.top.${i + 1}", context.getString(R.string.elevated_ps_top, i + 1, p.name), command) {

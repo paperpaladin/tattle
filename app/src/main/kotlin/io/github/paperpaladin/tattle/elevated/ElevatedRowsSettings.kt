@@ -37,7 +37,7 @@ private fun tableRows(run: ElevatedRun, context: Context, resolver: ContentResol
         hidden = all.filter { (key, value) ->
             value != "null" && try { ownRead(resolver, key) == null } catch (_: Throwable) { true }
         }
-        context.getString(R.string.elevated_settings_summary_value, all.size, hidden.size)
+        context.resources.getQuantityString(R.plurals.elevated_settings_summary_value, all.size, all.size, hidden.size)
     }
     val ids = FingerprintHash.uniqueIds("elevated.settings.$table", listOf("summary") + hidden.map { it.first }).drop(1)
     return listOf(summary) + hidden.mapIndexed { i, (key, value) ->
@@ -56,7 +56,7 @@ internal fun featureRows(run: ElevatedRun): List<Field> {
         val elevated = parseFeatureNames(run.text("pm list features", 8000))
         val own = context.packageManager.systemAvailableFeatures.orEmpty().mapNotNull { it.name }.toSet()
         only = elevated.filter { it !in own }
-        context.getString(R.string.elevated_features_value, elevated.size, own.size)
+        context.resources.getQuantityString(R.plurals.elevated_features_value, elevated.size, elevated.size, own.size)
     }
     val names = run.row("elevated.features.only", context.getString(R.string.elevated_features_only), "pm list features") {
         (only ?: throw IllegalStateException("the feature list could not be read")).joinToString(", ").ifEmpty { context.getString(R.string.elevated_none) }

@@ -57,8 +57,14 @@
 
     <!-- getprop -->
     <string name="elevated_getprop_summary">Properties, elevated against own read</string>
-    <string name="elevated_getprop_summary_value">%1$d properties through the elevated read, %2$d through the app\'s own getprop, %3$d only through the elevated read.</string>
-    <string name="elevated_getprop_own_failed">%1$d properties through the elevated read. The app\'s own getprop could not be read (%2$s), so no comparison is made.</string>
+    <plurals name="elevated_getprop_summary_value">
+        <item quantity="one">%1$d property through the elevated read, %2$d through the app\'s own getprop, %3$d only through the elevated read.</item>
+        <item quantity="other">%1$d properties through the elevated read, %2$d through the app\'s own getprop, %3$d only through the elevated read.</item>
+    </plurals>
+    <plurals name="elevated_getprop_own_failed">
+        <item quantity="one">%1$d property through the elevated read. The app\'s own getprop could not be read (%2$s), so no comparison is made.</item>
+        <item quantity="other">%1$d properties through the elevated read. The app\'s own getprop could not be read (%2$s), so no comparison is made.</item>
+    </plurals>
     <string name="elevated_getprop_only">Property only the elevated read shows</string>
 
     <!-- CPU, thermal, GPU -->
@@ -66,10 +72,16 @@
     <string name="elevated_cpu_core">CPU load, %1$s</string>
     <string name="elevated_cpu_value">%1$s over %2$d ms</string>
     <string name="elevated_thermal_summary">Thermal zones</string>
-    <string name="elevated_thermal_count">%1$d zones</string>
+    <plurals name="elevated_thermal_count">
+        <item quantity="one">%1$d zone</item>
+        <item quantity="other">%1$d zones</item>
+    </plurals>
     <string name="elevated_thermal_zone">Thermal zone %1$s (%2$s)</string>
     <string name="elevated_gpu_summary">GPU sysfs files</string>
-    <string name="elevated_gpu_count">%1$d of %2$d files read</string>
+    <plurals name="elevated_gpu_count">
+        <item quantity="one">%1$d of %2$d file read</item>
+        <item quantity="other">%1$d of %2$d files read</item>
+    </plurals>
     <string name="elevated_gpu_file">GPU file %1$s</string>
 
     <!-- Identifiers -->
@@ -86,10 +98,16 @@
 
     <!-- settings and features -->
     <string name="elevated_settings_summary">settings list %1$s</string>
-    <string name="elevated_settings_summary_value">%1$d keys in the table, %2$d that the app\'s own read cannot return.</string>
+    <plurals name="elevated_settings_summary_value">
+        <item quantity="one">%1$d key in the table, %2$d that the app\'s own read cannot return.</item>
+        <item quantity="other">%1$d keys in the table, %2$d that the app\'s own read cannot return.</item>
+    </plurals>
     <string name="elevated_settings_key">%1$s: %2$s</string>
     <string name="elevated_features_summary">pm list features</string>
-    <string name="elevated_features_value">%1$d features through the elevated read, %2$d through the app\'s own list.</string>
+    <plurals name="elevated_features_value">
+        <item quantity="one">%1$d feature through the elevated read, %2$d through the app\'s own list.</item>
+        <item quantity="other">%1$d features through the elevated read, %2$d through the app\'s own list.</item>
+    </plurals>
     <string name="elevated_features_only">Features only the elevated read shows</string>
     <string name="elevated_none">none</string>
 
@@ -97,12 +115,18 @@
     <string name="elevated_dumpsys_size">dumpsys %1$s</string>
     <string name="elevated_dumpsys_no_service">not present: this phone has no such system service</string>
     <string name="elevated_dumpsys_size_value">%1$d bytes, %2$d lines.%3$s</string>
-    <string name="elevated_dumpsys_limited">The read stops at the first %1$d lines.</string>
+    <plurals name="elevated_dumpsys_limited">
+        <item quantity="one">The read stops at the first %1$d line.</item>
+        <item quantity="other">The read stops at the first %1$d lines.</item>
+    </plurals>
     <string name="elevated_dumpsys_cut">The output was cut at the size limit.</string>
     <string name="elevated_dumpsys_value">dumpsys %1$s: %2$s</string>
     <string name="elevated_dumpsys_none">Nothing recognisable in this output.</string>
     <string name="elevated_ps_summary">Running processes</string>
-    <string name="elevated_ps_count">%1$d processes</string>
+    <plurals name="elevated_ps_count">
+        <item quantity="one">%1$d process</item>
+        <item quantity="other">%1$d processes</item>
+    </plurals>
     <string name="elevated_ps_top">Process %1$d by memory: %2$s</string>
     <string name="elevated_ps_top_value">%1$d MB resident, pid %2$d, user %3$s</string>
     <string name="elevated_budget_spent">The 15 second budget for this section was spent before this command could run.</string>

@@ -25,9 +25,9 @@ internal fun getpropRows(run: ElevatedRun): List<Field> {
             if (r.failure != null || r.exitCode != 0) throw IllegalStateException(r.failure ?: "exit code ${r.exitCode}")
             parseGetprop(r.stdout).also { own = it }
         } catch (t: Throwable) {
-            return@row context.getString(R.string.elevated_getprop_own_failed, elevated.size, t.toString())
+            return@row context.resources.getQuantityString(R.plurals.elevated_getprop_own_failed, elevated.size, elevated.size, t.toString())
         }
-        context.getString(R.string.elevated_getprop_summary_value, elevated.size, mine.size, (elevated.keys - mine.keys).size)
+        context.resources.getQuantityString(R.plurals.elevated_getprop_summary_value, elevated.size, elevated.size, mine.size, (elevated.keys - mine.keys).size)
     }
     val mine = own ?: return listOf(summary)
     val only = elevated.filterKeys { it !in mine }.toSortedMap()
