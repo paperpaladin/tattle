@@ -65,7 +65,8 @@ data class ExportLabels(
         is FieldValue.Unavailable -> unavailable.format(v.reason)
         is FieldValue.Blocked -> blocked.format(v.exceptionText)
         is FieldValue.NeedsPermission -> needsPermission.format(v.permission)
-        is FieldValue.Unsupported -> unsupported.format(v.minSdk)
+        // The report is in English, so its numbers use ASCII digits whatever the phone's language.
+        is FieldValue.Unsupported -> unsupported.format(java.util.Locale.ROOT, v.minSdk)
     }
 
     /** The tier name alone, for a small label. */

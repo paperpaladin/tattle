@@ -19,6 +19,18 @@ class MarkdownWriterTest {
     }
 
     @Test
+    fun numbersStayAsciiInArabicLocale() {
+        val saved = java.util.Locale.getDefault()
+        try {
+            java.util.Locale.setDefault(java.util.Locale.forLanguageTag("ar-EG"))
+            val md = writeMarkdown(sampleSections(), testMeta, testLabels)
+            assertTrue(md.contains("Needs Android API 33 or later"))
+        } finally {
+            java.util.Locale.setDefault(saved)
+        }
+    }
+
+    @Test
     fun rowsShowValueStatesAndAccess() {
         val md = writeMarkdown(sampleSections(), testMeta, testLabels)
         assertTrue(md.contains("| Model | Pixel 9 | No permission |"))
