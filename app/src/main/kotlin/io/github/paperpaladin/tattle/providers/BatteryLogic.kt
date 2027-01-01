@@ -94,7 +94,8 @@ internal object BatteryLogic {
         if (chargeCounterMicroAh <= 0 || level <= 0 || scale <= 0) null
         else chargeCounterMicroAh / 1000.0 * scale / level
 
-    fun percent(level: Int, scale: Int): Double? = if (level < 0 || scale <= 0) null else level * 100.0 / scale
+    /** Null when the level is missing (-1), the scale is not positive, or the level is above the scale: no battery is over 100%. */
+    fun percent(level: Int, scale: Int): Double? = if (level < 0 || scale <= 0 || level > scale) null else level * 100.0 / scale
 
     /** EXTRA_TEMPERATURE is in tenths of a degree Celsius: 305 is 30.5. */
     fun tenthsToCelsius(tenths: Int): Double = tenths / 10.0

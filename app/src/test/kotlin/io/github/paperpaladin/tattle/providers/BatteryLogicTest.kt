@@ -139,4 +139,11 @@ class BatteryLogicTest {
         assertEquals(1.0, BatteryLogic.thermalZoneCelsius("1000")!!, 1e-9)
         assertEquals(98.0, BatteryLogic.thermalZoneCelsius("98000\r\n")!!, 1e-9)
     }
+
+    @Test fun percentAboveOneHundredIsNotShown() {
+        assertNull(BatteryLogic.percent(255, 100))
+        assertEquals(100.0, BatteryLogic.percent(100, 100)!!, 0.0)
+        assertEquals(0.0, BatteryLogic.percent(0, 100)!!, 0.0)
+        assertEquals(50.0, BatteryLogic.percent(500, 1000)!!, 0.0)
+    }
 }

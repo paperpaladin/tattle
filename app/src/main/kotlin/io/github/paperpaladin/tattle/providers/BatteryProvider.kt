@@ -56,7 +56,7 @@ private fun stickyFields(context: Context, sticky: Result<Intent>): List<Field> 
             val percent = BatteryLogic.percent(
                 intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1), intent.getIntExtra(BatteryManager.EXTRA_SCALE, -1),
             )
-            if (percent == null) FieldValue.Unavailable("level or scale missing") else FieldValue.Ok(BatteryLogic.oneDecimal(percent), "%")
+            if (percent == null) FieldValue.Unavailable("level or scale missing, or level above scale") else FieldValue.Ok(BatteryLogic.oneDecimal(percent), "%")
         },
         intExtra(sticky, "battery.level", s(R.string.bat_level), "EXTRA_LEVEL", BatteryManager.EXTRA_LEVEL) { it },
         intExtra(sticky, "battery.scale", s(R.string.bat_scale), "EXTRA_SCALE", BatteryManager.EXTRA_SCALE) { it },
