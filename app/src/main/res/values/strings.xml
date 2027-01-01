@@ -128,4 +128,17 @@
     <string name="live_sensor_needs_permission">needs a permission this app has not been given</string>
     <string name="live_sensor_one_shot">one-shot sensor: it reports once when triggered, so it cannot be followed live</string>
     <string name="live_sensor_refused">the phone refused a listener for this sensor</string>
+    <string name="hard_title">Hard to change</string>
+    <string name="hard_intro">These numbers identify this phone, and you cannot easily change them. Any app can read the ones shown here without asking you.</string>
+    <string name="hard_widevine">DRM ID (Widevine)</string>
+    <string name="hard_widevine_plain">Made for protected video, readable by any app. Each app gets its own, and it stays the same when the app is removed and installed again. A factory reset normally changes it.</string>
+    <string name="hard_android_id">Android ID</string>
+    <string name="hard_android_id_plain">Apps from the same developer all see the same one, so they can link what you do in each. It changes with a factory reset, and is different in each user profile.</string>
+    <string name="hard_gsf_id">Google services ID</string>
+    <string name="hard_gsf_id_plain">Comes from Google Play services, so phones without them do not have it. An app only has to declare a permission that is granted without asking. A factory reset changes it.</string>
+    <string name="hard_soc_serial">Processor serial number</string>
+    <string name="hard_storage_serial">Storage chip serial number</string>
+    <string name="hard_serial_plain">Built into the hardware, so it never changes, not even with a factory reset. Only some phones let apps read it.</string>
+    <string name="hard_blocked">The IMEI and the phone\'s serial number are blocked for apps on Android 10 and later.</string>
+    <string name="hard_more">See every identifier</string>
 </resources>

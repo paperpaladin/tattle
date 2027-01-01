@@ -107,4 +107,19 @@ class DiagramTest {
         assertEquals("5", liveNumber(5f))
         assertEquals("0", liveNumber(0f))
     }
+
+    @Test fun `hard to change shows only what the phone let an app read, in a fixed order`() {
+        val f = { id: String, v: io.github.paperpaladin.tattle.model.FieldValue -> io.github.paperpaladin.tattle.model.Field(id, id, v, "") }
+        val sections = listOf(
+            io.github.paperpaladin.tattle.model.Section("identifiers", "Identifiers", listOf(
+                f("id.android_id", io.github.paperpaladin.tattle.model.FieldValue.Ok("a1")),
+                f("id.gms.gsf_id", io.github.paperpaladin.tattle.model.FieldValue.Unavailable("not present")),
+            )),
+            io.github.paperpaladin.tattle.model.Section("drm", "DRM", listOf(
+                f("id.mediadrm.widevine.device_unique_id", io.github.paperpaladin.tattle.model.FieldValue.Ok("w1")),
+            )),
+        )
+        assertEquals(listOf("id.mediadrm.widevine.device_unique_id" to "w1", "id.android_id" to "a1"), hardToChange(sections))
+        assertTrue(hardToChange(emptyList()).isEmpty())
+    }
 }

@@ -109,6 +109,7 @@ internal fun HomePage(
                     modifier = Modifier.padding(vertical = 8.dp),
                 )
             }
+            item(key = "hard") { HardToChangeCard(sections, onOpen) }
             // The exposure view is worked out from the finished sections, so it appears once loading ends.
             if (exposure.isNotEmpty()) {
                 item { Heading(stringResource(R.string.exposure_heading)) }
