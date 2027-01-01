@@ -17,8 +17,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import io.github.paperpaladin.tattle.export.clearOldExports
+import io.github.paperpaladin.tattle.model.FieldValue
 import io.github.paperpaladin.tattle.model.Section
 import io.github.paperpaladin.tattle.providers.loadSections
+import io.github.paperpaladin.tattle.providers.replaceSection
 import io.github.paperpaladin.tattle.ui.LocalGrant
 import io.github.paperpaladin.tattle.ui.TattleApp
 import io.github.paperpaladin.tattle.ui.TattleTheme
@@ -38,15 +40,16 @@ class MainActivity : ComponentActivity() {
             var sections by remember { mutableStateOf(emptyList<Section>()) }
             var loading by remember { mutableStateOf(true) }
             var reload by remember { mutableIntStateOf(0) }
+            var waiting by remember { mutableStateOf(emptySet<String>()) }
             LaunchedEffect(reload) {
                 loading = true
-                val first = reload == 0
-                // The first load shows sections as they arrive. A reload keeps the old rows until the new ones are ready.
+                // Sections show as they arrive; on a reload each keeps its old rows until its new ones are ready.
                 val fresh = withContext(Dispatchers.Default) {
                     // A reload cancels this, but the reads already under way run to their end. Once cancelled
                     // they must add nothing: a section listed twice is a duplicate key, which stops the list.
                     val job = coroutineContext.job
-                    loadSections(applicationContext) { if (first && job.isActive) sections = sections + it }
+                    // Each section replaces its old copy as soon as it is read, so a granted value appears at once.
+                    loadSections(applicationContext, waiting) { if (job.isActive) sections = replaceSection(sections, it) }
                 }
                 sections = fresh
                 loading = false
@@ -56,13 +59,15 @@ class MainActivity : ComponentActivity() {
             }
             TattleTheme(amoled) {
                 CompositionLocalProvider(
-                    LocalGrant provides {
+                    LocalGrant provides { perm ->
+                        waiting = sections.filter { s -> s.fields.any { (it.value as? FieldValue.NeedsPermission)?.permission == perm } }
+                            .map { it.id }.toSet()
                         // Android 12 and later ignore a request for precise location on its own.
                         permission.launch(
-                            if (it == Manifest.permission.ACCESS_FINE_LOCATION) {
-                                arrayOf(it, Manifest.permission.ACCESS_COARSE_LOCATION)
+                            if (perm == Manifest.permission.ACCESS_FINE_LOCATION) {
+                                arrayOf(perm, Manifest.permission.ACCESS_COARSE_LOCATION)
                             } else {
-                                arrayOf(it)
+                                arrayOf(perm)
                             },
                         )
                     },

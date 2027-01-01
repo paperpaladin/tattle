@@ -44,14 +44,16 @@ private val providers: List<Triple<String, Int, (Context) -> List<Field>>> = lis
  * Runs the providers four at a time, since they are independent and some wait on the system.
  * onSection is still called in display order, as soon as a section and all those before it are ready.
  */
-fun loadSections(context: Context, onSection: (Section) -> Unit = {}): List<Section> {
+fun loadSections(context: Context, first: Set<String> = emptySet(), onSection: (Section) -> Unit = {}): List<Section> {
     val pool = Executors.newFixedThreadPool(4)
+    // After a grant, the sections waiting on it are read first, so the revealed value shows without waiting for all.
+    val order = providers.sortedBy { if (it.first in first) 0 else 1 }
     try {
-        val pending = providers.map { (id, title, provider) -> pool.submit<Section> { section(context, id, title, provider) } }
+        val pending = order.map { (id, title, provider) -> pool.submit<Section> { section(context, id, title, provider) } }
         return pending.mapIndexed { i, future ->
             // A provider stuck in a system call would otherwise hold back every section after it, and loading,
             // and with it Export, would never finish. The stuck thread is left; the other three carry on.
-            val (id, title, _) = providers[i]
+            val (id, title, _) = order[i]
             try {
                 future.get(SECTION_LIMIT_SECONDS, TimeUnit.SECONDS)
             } catch (e: TimeoutException) {
@@ -65,6 +67,10 @@ fun loadSections(context: Context, onSection: (Section) -> Unit = {}): List<Sect
         pool.shutdown()
     }
 }
+
+/** Pure, for tests: [list] with the section of the same id swapped for [s], or [s] added at the end. */
+fun replaceSection(list: List<Section>, s: Section): List<Section> =
+    if (list.any { it.id == s.id }) list.map { if (it.id == s.id) s else it } else list + s
 
 // The slowest section seen, Apps, takes about nine seconds on an emulator.
 private const val SECTION_LIMIT_SECONDS = 60L
