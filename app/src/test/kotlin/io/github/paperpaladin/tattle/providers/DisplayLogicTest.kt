@@ -112,4 +112,9 @@ class DisplayLogicTest {
         assertEquals("built in", connectionToSinkName(1))
         assertEquals("digital", videoInputTypeName(1))
     }
+
+    @Test fun aTinyNegativeIsZero() {
+        assertEquals("0", trimNumber(-0.001))
+        assertEquals("-0.5", trimNumber(-0.5))
+    }
 }

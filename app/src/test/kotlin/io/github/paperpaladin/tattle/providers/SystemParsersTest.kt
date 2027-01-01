@@ -123,4 +123,9 @@ class SystemParsersTest {
         assertEquals("16384 bytes (16 KiB)", SystemParsers.pageSizeText(16384))
         assertEquals("file.proc.self.mounts", SystemParsers.fileFieldId("/proc/self/mounts"))
     }
+
+    @Test fun aNegativeDurationCarriesOneSignInFront() {
+        assertEquals("-00:00:05", SystemParsers.formatDuration(-5_000))
+        assertEquals("-1 d 02:03:04", SystemParsers.formatDuration(-93_784_000))
+    }
 }

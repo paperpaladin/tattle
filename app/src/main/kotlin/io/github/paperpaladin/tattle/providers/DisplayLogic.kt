@@ -20,7 +20,9 @@ import kotlin.math.hypot
 fun trimNumber(value: Double, places: Int = 2): String {
     if (value.isNaN() || value.isInfinite()) return value.toString()
     val text = String.format(Locale.ROOT, "%.${places}f", value)
-    return if ('.' in text) text.trimEnd('0').trimEnd('.') else text
+    val trimmed = if ('.' in text) text.trimEnd('0').trimEnd('.') else text
+    // A tiny negative rounds to "-0", which reads as a different value from 0.
+    return if (trimmed == "-0") "0" else trimmed
 }
 
 fun trimNumber(value: Float, places: Int = 2): String = trimNumber(value.toDouble(), places)
