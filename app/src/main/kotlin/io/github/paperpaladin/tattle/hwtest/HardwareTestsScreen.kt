@@ -195,7 +195,13 @@ private fun testNameRes(id: TestId): Int = when (id) {
 }
 
 private fun copyReport(context: Context, text: String) {
-    context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(context.getString(R.string.hwtest_report_subject), text))
+    try {
+        context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(context.getString(R.string.hwtest_report_subject), text))
+    } catch (e: Exception) {
+        // A clipboard refused by the system, or text past Binder's limit: say so rather than crash.
+        Toast.makeText(context, e.toString(), Toast.LENGTH_LONG).show()
+        return
+    }
     // Android 13 and later show their own confirmation.
     if (Build.VERSION.SDK_INT < 33) Toast.makeText(context, R.string.copied, Toast.LENGTH_SHORT).show()
 }
@@ -204,7 +210,11 @@ private fun shareReport(context: Context, text: String) {
     val send = Intent(Intent.ACTION_SEND).setType("text/plain")
         .putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.hwtest_report_subject))
         .putExtra(Intent.EXTRA_TEXT, text)
-    context.startActivity(Intent.createChooser(send, null))
+    try {
+        context.startActivity(Intent.createChooser(send, null))
+    } catch (e: Exception) {
+        Toast.makeText(context, e.toString(), Toast.LENGTH_LONG).show()
+    }
 }
 
 /** The screen for one test. Each group's file adds its tests here. */
