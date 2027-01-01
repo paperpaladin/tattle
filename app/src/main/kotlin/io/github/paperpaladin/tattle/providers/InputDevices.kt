@@ -4,6 +4,7 @@ package io.github.paperpaladin.tattle.providers
 import android.content.Context
 import android.hardware.SensorManager
 import android.hardware.input.InputManager
+import android.os.Build
 import android.view.InputDevice
 import android.view.KeyEvent
 import io.github.paperpaladin.tattle.R
@@ -48,7 +49,9 @@ internal fun inputTabDeviceFields(context: Context): List<Field> {
 }
 
 private fun inputTabOneDevice(context: Context, deviceId: Int, d: InputDevice): List<Field> {
-    val name = try { d.name ?: "" } catch (t: Throwable) { "" }
+    // The name of an attached keyboard, mouse or controller is set by its owner or carries its address, and it goes
+    // into every label and id below, so an external device is numbered instead.
+    val name = try { if (Build.VERSION.SDK_INT >= 29 && d.isExternal) "" else d.name ?: "" } catch (t: Throwable) { "" }
     val p = "input." + inputTabKey(deviceId, name)
     // The label starts with the device name, since the rows of every device are shown in one list.
     fun label(res: Int) = context.getString(R.string.input_label, name.ifBlank { "device $deviceId" }, context.getString(res))
