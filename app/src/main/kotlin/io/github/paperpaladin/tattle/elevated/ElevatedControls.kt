@@ -16,6 +16,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,6 +28,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import io.github.paperpaladin.tattle.R
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import rikka.shizuku.Shizuku
 
 private const val GRANT_REQUEST_CODE = 4601
@@ -41,7 +45,10 @@ fun ElevatedControls() {
     val context = LocalContext.current
     val resources = LocalResources.current
     var mode by remember { mutableStateOf(ElevatedSettings.mode(context)) }
-    var shizuku by remember { mutableStateOf(shizukuState(context)) }
+    // Read off the main thread: the calls go over Binder and block when Shizuku hangs. Null until the first read.
+    var shizuku by remember { mutableStateOf<ShizukuState?>(null) }
+    val scope = rememberCoroutineScope()
+    val refresh: () -> Unit = { scope.launch { shizuku = withContext(Dispatchers.IO) { shizukuState(context) } } }
     var grantNote by remember { mutableStateOf<String?>(null) }
     var testing by remember { mutableStateOf(false) }
     var testNote by remember { mutableStateOf<String?>(null) }
@@ -50,7 +57,7 @@ fun ElevatedControls() {
     val owner = LocalLifecycleOwner.current
     DisposableEffect(owner) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) shizuku = shizukuState(context)
+            if (event == Lifecycle.Event.ON_RESUME) refresh()
         }
         owner.lifecycle.addObserver(observer)
         onDispose { owner.lifecycle.removeObserver(observer) }
@@ -62,7 +69,7 @@ fun ElevatedControls() {
             if (code == GRANT_REQUEST_CODE) {
                 val answer = if (result == PackageManager.PERMISSION_GRANTED) R.string.elevated_grant_granted else R.string.elevated_grant_denied
                 grantNote = resources.getString(R.string.elevated_grant_result, resources.getString(answer))
-                shizuku = shizukuState(context)
+                refresh()
             }
         }
         val added = try {
@@ -87,7 +94,7 @@ fun ElevatedControls() {
         ModeChoice(mode == ElevatedMode.SHIZUKU, R.string.elevated_mode_shizuku, R.string.elevated_mode_shizuku_text) {
             mode = ElevatedMode.SHIZUKU
             ElevatedSettings.setMode(context, mode)
-            shizuku = shizukuState(context)
+            refresh()
         }
         ModeChoice(mode == ElevatedMode.ROOT, R.string.elevated_mode_root, R.string.elevated_mode_root_text) {
             mode = ElevatedMode.ROOT
@@ -95,6 +102,7 @@ fun ElevatedControls() {
         }
 
         Text(stringResource(R.string.elevated_shizuku_heading), style = MaterialTheme.typography.labelLarge)
+        shizuku?.let { shizuku ->
         val version = shizuku.serverVersion?.toString() ?: stringResource(R.string.elevated_shizuku_unknown_version)
         val uid = when (shizuku.serverUid) {
             0 -> stringResource(R.string.elevated_shizuku_uid_root)
@@ -123,7 +131,8 @@ fun ElevatedControls() {
                     }
                 }) { Text(stringResource(R.string.elevated_grant)) }
             }
-            TextButton(onClick = { shizuku = shizukuState(context) }) { Text(stringResource(R.string.elevated_refresh)) }
+            TextButton(onClick = refresh) { Text(stringResource(R.string.elevated_refresh)) }
+        }
         }
         grantNote?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
 
