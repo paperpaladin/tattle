@@ -130,4 +130,13 @@ class BatteryLogicTest {
         val watts = BatteryLogic.watts(BatteryLogic.milliamps(14_000, 4, BatteryLogic.UnitChoice.AUTO, BatteryLogic.SignChoice.AUTO), 4_100)
         assertTrue("was $watts W", kotlin.math.abs(watts) < 0.1)
     }
+
+    @Test fun thermalZonePlaceholdersAreNotTemperatures() {
+        // A sensor with no reading: 0, the -273 degree filler, and the largest and smallest 32-bit integers.
+        for (raw in listOf("0", "-273000", "-273150", "2147483647", "-2147483648")) assertNull(raw, BatteryLogic.thermalZoneCelsius(raw))
+        // Real readings next to them still convert: millidegrees, tenths, whole degrees, and sub-zero outdoors.
+        assertEquals(-12.5, BatteryLogic.thermalZoneCelsius("-12500")!!, 1e-9)
+        assertEquals(1.0, BatteryLogic.thermalZoneCelsius("1000")!!, 1e-9)
+        assertEquals(98.0, BatteryLogic.thermalZoneCelsius("98000\r\n")!!, 1e-9)
+    }
 }

@@ -69,7 +69,7 @@ internal fun thermalZoneFields(): List<Field> {
         field("thermal.zone.$index", type, "$zone/type, $zone/temp") {
             val text = File("$zone/temp").readText().trim()
             BatteryLogic.thermalZoneCelsius(text)?.let { FieldValue.Ok(BatteryLogic.oneDecimal(it), "°C (raw $text)") }
-                ?: FieldValue.Unavailable("not a number: $text")
+                ?: FieldValue.Unavailable("not a temperature: $text")
         }
     }
 }

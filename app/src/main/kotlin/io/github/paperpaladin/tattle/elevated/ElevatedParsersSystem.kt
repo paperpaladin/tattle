@@ -51,7 +51,7 @@ fun parseThermal(text: String): List<ThermalZone> {
         when (parts[0]) {
             "zone" -> types[parts[1]] = parts.getOrElse(2) { "" }
             // The same unit guess as the plain thermal rows: some older kernels report tenths of a degree.
-            "temp" -> temps[parts[1]] = parts.getOrNull(2)?.trim()?.let { BatteryLogic.thermalZoneCelsius(it) ?: it.toDoubleOrNull() }
+            "temp" -> temps[parts[1]] = parts.getOrNull(2)?.trim()?.let { t -> BatteryLogic.thermalZoneCelsius(t) ?: t.takeIf { it.toLongOrNull() == null }?.toDoubleOrNull() }
         }
     }
     return types.map { (zone, type) -> ThermalZone(zone, type, temps[zone]) }

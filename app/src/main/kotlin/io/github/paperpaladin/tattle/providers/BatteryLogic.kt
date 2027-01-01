@@ -151,16 +151,20 @@ internal object BatteryLogic {
      * A thermal zone's temp file as degrees Celsius. The kernel documents millidegrees, so a
      * magnitude of 1000 or more is divided by 1000. Some battery zones on MediaTek and Samsung phones
      * report tenths instead: no working phone is 150 to 999 degrees, so that range is taken as tenths.
-     * Anything smaller is whole degrees.
+     * Anything smaller is whole degrees. Null for placeholders: 0, and anything below absolute zero or above 1000 degrees.
      */
     // ponytail: a zone in tenths below 15 degrees, or in millidegrees below 1 degree, still reads wrong.
     // The row shows the raw number beside the result so this can be seen.
     fun thermalZoneCelsius(text: String): Double? {
         val raw = text.trim().toLongOrNull() ?: return null
-        return when {
+        // 0 is what a sensor that has not been read prints, and -273000 or the largest int are the "no sensor" fillers
+        // some kernels and vendor drivers use. None of them is a temperature, and below absolute zero cannot be real.
+        if (raw == 0L) return null
+        val celsius = when {
             abs(raw) >= 1000 -> raw / 1000.0
             abs(raw) >= 150 -> raw / 10.0
             else -> raw.toDouble()
         }
+        return celsius.takeIf { it > -273.0 && it <= 1000.0 }
     }
 }

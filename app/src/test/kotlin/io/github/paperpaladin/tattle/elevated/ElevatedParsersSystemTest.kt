@@ -79,4 +79,10 @@ class ElevatedParsersSystemTest {
         val zones = parseThermal("zone thermal_zone0 mtktscpu\ntemp thermal_zone0 365\nzone thermal_zone1 battery\ntemp thermal_zone1 41500\n")
         assertEquals(listOf(36.5, 41.5), zones.map { it.celsius })
     }
+
+    @Test
+    fun thermalPlaceholderIsNotKeptAsTheRawNumber() {
+        val zones = parseThermal("zone thermal_zone0 x\ntemp thermal_zone0 -273000\nzone thermal_zone1 y\ntemp thermal_zone1 0\n")
+        assertEquals(listOf(null, null), zones.map { it.celsius })
+    }
 }
