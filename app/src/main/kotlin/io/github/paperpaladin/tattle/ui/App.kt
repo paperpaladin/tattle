@@ -318,7 +318,9 @@ private fun FieldRow(field: Field) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(field.label, Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = muted)
-            AccessChip(field.access)
+            // Most rows need no permission, so a tag saying so would be on nearly every row and tell nothing;
+            // only rows that do need something carry one.
+            if (field.access != Access.None) AccessChip(field.access)
         }
         Text(
             value,
