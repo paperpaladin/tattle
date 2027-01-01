@@ -16,6 +16,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import io.github.paperpaladin.tattle.R
 
 /** At most this many strength buttons; a torch with 100 levels gets ten evenly spaced ones. */
@@ -44,14 +47,21 @@ internal fun TorchTest(finish: Finish) {
     }
     var reported by remember { mutableStateOf<Boolean?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
-    DisposableEffect(Unit) {
+    val owner = LocalLifecycleOwner.current
+    DisposableEffect(owner) {
         val callback = object : CameraManager.TorchCallback() {
             override fun onTorchModeChanged(cameraId: String, enabled: Boolean) {
                 if (cameraId == flash) reported = enabled
             }
         }
         runCatching { manager.registerTorchCallback(callback, null) }
+        // The torch stays on when the app goes to the background, so it is switched off there too.
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP) runCatching { manager.setTorchMode(flash, false) }
+        }
+        owner.lifecycle.addObserver(observer)
         onDispose {
+            owner.lifecycle.removeObserver(observer)
             runCatching { manager.unregisterTorchCallback(callback) }
             runCatching { manager.setTorchMode(flash, false) }
         }
