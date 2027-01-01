@@ -17,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
@@ -36,18 +37,31 @@ import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
-/** One lens: which way it faces, its horizontal field of view in degrees, and its 35mm-equivalent focal length. */
-internal data class LensFan(val back: Boolean, val degrees: Double, val equivalentMm: Double?)
+/**
+ * One camera as the phone reports it: its id, which way it faces, its horizontal field of view in degrees at its
+ * shortest focal length, and the 35mm equivalents of its shortest and longest focal lengths (the same unless the
+ * camera reports optical zoom).
+ */
+internal data class LensFan(val id: String, val back: Boolean, val degrees: Double, val equivalentMm: Double?, val longestMm: Double? = equivalentMm)
 
 /**
- * Pure, for tests: the lenses of one side, widest first, with lenses within 3 degrees of a wider one dropped. A phone
- * can list one lens twice, alone and inside a combined camera, and two near-identical fans would only overlap.
+ * Pure, for tests: the cameras of one side, widest first. Every reported camera is kept, even two with the same
+ * angle: the drawing shows what the phone reports, and hiding one would make it disagree with the rows below.
  */
 internal fun lensFans(lenses: List<LensFan>, back: Boolean): List<LensFan> =
-    lenses.filter { it.back == back }.sortedByDescending { it.degrees }
-        .fold(emptyList()) { kept, lens -> if (kept.any { kotlin.math.abs(it.degrees - lens.degrees) < 3 }) kept else kept + lens }
+    lenses.filter { it.back == back }.sortedWith(compareByDescending<LensFan> { it.degrees }.thenBy { it.id })
 
-/** Each physical lens once: a combined camera (on Pixels, for one) is replaced by the lenses it is made of. */
+/** Pure, for tests: "13 mm", or "24-70 mm" for a camera with optical zoom, or null with no equivalent. */
+internal fun lensFanMm(fan: LensFan): String? {
+    val short = fan.equivalentMm?.roundToInt() ?: return null
+    val long = fan.longestMm?.roundToInt() ?: short
+    return if (long > short) "$short-$long mm" else "$short mm"
+}
+
+/**
+ * Each camera the phone reports, once. A logical camera made of physical ones (on Pixels, for one) is replaced by the
+ * physical cameras it lists, since those are the sensors; their ids are the ones the rows below show.
+ */
 private fun readLenses(context: Context): List<LensFan> {
     val manager = context.getSystemService(CameraManager::class.java) ?: return emptyList()
     val ids = runCatching { manager.cameraIdList.toList() }.getOrDefault(emptyList())
@@ -63,12 +77,16 @@ private fun readLenses(context: Context): List<LensFan> {
             val physical = c.get(CameraCharacteristics.SENSOR_INFO_PHYSICAL_SIZE) ?: return@runCatching null
             val pixels = c.get(CameraCharacteristics.SENSOR_INFO_PIXEL_ARRAY_SIZE) ?: return@runCatching null
             val active = c.get(CameraCharacteristics.SENSOR_INFO_ACTIVE_ARRAY_SIZE) ?: return@runCatching null
-            val focal = c.get(CameraCharacteristics.LENS_INFO_AVAILABLE_FOCAL_LENGTHS)?.minOrNull() ?: return@runCatching null
+            val focals = c.get(CameraCharacteristics.LENS_INFO_AVAILABLE_FOCAL_LENGTHS)?.takeIf { it.isNotEmpty() } ?: return@runCatching null
+            val focal = focals.min()
             val size = cameraActiveSizeMm(physical.width, physical.height, pixels.width, pixels.height, active.width(), active.height())
                 ?: return@runCatching null
             // The sensor's long side, so a fan is the field of view across a landscape photo.
             val degrees = cameraFieldOfView(focal, maxOf(size.first, size.second)) ?: return@runCatching null
-            LensFan(facing == CameraCharacteristics.LENS_FACING_BACK, degrees, cameraEquivalentFocal35(focal, size.first, size.second))
+            LensFan(
+                id, facing == CameraCharacteristics.LENS_FACING_BACK, degrees,
+                cameraEquivalentFocal35(focal, size.first, size.second), cameraEquivalentFocal35(focals.max(), size.first, size.second),
+            )
         }.getOrNull()
     }
 }
@@ -100,27 +118,34 @@ internal fun CameraFanDiagram() {
 private fun FanSide(back: Boolean, fans: List<LensFan>) {
     val scheme = MaterialTheme.colorScheme
     val measurer = rememberTextMeasurer()
-    val labelStyle = MaterialTheme.typography.labelMedium.copy(color = scheme.onSurface)
-    val labels = fans.map { f -> "${f.degrees.roundToInt()}°" + (f.equivalentMm?.let { " · ${it.roundToInt()} mm" } ?: "") }
+    val tagStyle = MaterialTheme.typography.labelMedium.copy(color = scheme.onSurface)
+    val camera = stringResource(R.string.cam_diagram_camera)
+    val lines = fans.map { f -> listOfNotNull(String.format(camera, f.id), "${f.degrees.roundToInt()}°", lensFanMm(f)).joinToString(" · ") }
     val title = stringResource(if (back) R.string.cam_diagram_back else R.string.cam_diagram_front)
     Text(title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 4.dp))
-    Canvas(Modifier.fillMaxWidth().height(130.dp).semantics { contentDescription = "$title: ${labels.joinToString(", ")}" }) {
+    Canvas(Modifier.fillMaxWidth().height(130.dp).semantics { contentDescription = "$title: ${lines.joinToString(", ")}" }) {
         val apex = Offset(size.width / 2, size.height - 4.dp.toPx())
         val r = size.height - 12.dp.toPx()
-        fans.forEachIndexed { i, f ->
+        val placed = mutableListOf<Rect>()
+        fans.forEach { f ->
             val sweep = f.degrees.toFloat().coerceAtMost(178f)
             val start = -90f - sweep / 2
             val topLeft = Offset(apex.x - r, apex.y - r)
             drawArc(scheme.primary.copy(alpha = 0.10f), start, sweep, true, topLeft, Size(r * 2, r * 2))
             drawArc(scheme.primary, start, sweep, true, topLeft, Size(r * 2, r * 2), style = Stroke(1.5.dp.toPx()))
-            // The label sits just outside the fan's right edge, so each one names its own fan.
+            // Only the id sits at the fan's right edge, short enough to stay clear of the other fans; the list under
+            // the drawing gives each id's figures. Two cameras with the same angle share an edge, so a tag that would
+            // cover one already drawn moves right.
             val edge = Math.toRadians((start + sweep).toDouble())
-            val at = Offset(apex.x + (r * cos(edge)).toFloat(), apex.y + (r * sin(edge)).toFloat())
-            val text = measurer.measure(labels[i], labelStyle)
-            val x = (at.x + 4.dp.toPx()).coerceAtMost(size.width - text.size.width)
-            val y = (at.y - text.size.height).coerceIn(0f, size.height - text.size.height)
-            drawText(text, topLeft = Offset(x, y))
+            val text = measurer.measure(f.id, tagStyle)
+            var x = apex.x + (r * cos(edge)).toFloat() + 4.dp.toPx()
+            val y = (apex.y + (r * sin(edge)).toFloat() - text.size.height).coerceIn(0f, size.height - text.size.height)
+            fun box() = Rect(x, y, x + text.size.width, y + text.size.height)
+            while (placed.any { it.overlaps(box()) }) x += text.size.width + 4.dp.toPx()
+            placed += box()
+            drawText(text, topLeft = Offset(x.coerceAtMost(size.width - text.size.width), y))
         }
         drawCircle(scheme.primary, 3.dp.toPx(), apex)
     }
+    lines.forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }
 }

@@ -71,7 +71,8 @@
     <string name="cam_field_of_view">Field of view</string>
     <string name="cam_diagram_back">Back cameras, seen from above</string>
     <string name="cam_diagram_front">Front cameras, seen from above</string>
-    <string name="cam_diagram_note">Each fan is one lens\'s field of view across a landscape photo, from its focal length and sensor size, with the 35 mm equivalent. Digital zoom is not shown.</string>
+    <string name="cam_diagram_note">Each fan is one camera the phone reports, with its id as in the rows below: its field of view across a landscape photo, from the focal length and sensor size it reports, and the 35 mm equivalent. A phone can report a cropped mode of one sensor as a camera of its own, so there can be more fans than lenses on the back. Digital zoom is not shown.</string>
+    <string name="cam_diagram_camera" formatted="false">camera %s</string>
     <string name="cam_apertures">Apertures</string>
     <string name="cam_filter_densities">Neutral density filters</string>
     <string name="cam_min_focus">Minimum focus distance</string>

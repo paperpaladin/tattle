@@ -43,10 +43,19 @@ class DiagramTest {
         assertEquals(300f / 1080, side.cutoutSize!!.width, 0.001f)
     }
 
-    @Test fun `lens fans are widest first, one side, near repeats dropped`() {
-        val lenses = listOf(LensFan(true, 77.0, 24.0), LensFan(true, 108.0, 13.0), LensFan(true, 76.0, 25.0), LensFan(false, 85.0, 20.0), LensFan(true, 22.0, 120.0))
-        assertEquals(listOf(108.0, 77.0, 22.0), lensFans(lenses, back = true).map { it.degrees })
-        assertEquals(listOf(85.0), lensFans(lenses, back = false).map { it.degrees })
+    @Test fun `every reported camera is drawn, widest first, one side only`() {
+        val lenses = listOf(
+            LensFan("2", true, 77.0, 24.0), LensFan("3", true, 108.0, 13.0), LensFan("4", true, 76.0, 25.0),
+            LensFan("1", false, 85.0, 20.0), LensFan("5", true, 77.0, 24.0),
+        )
+        assertEquals(listOf("3", "2", "5", "4"), lensFans(lenses, back = true).map { it.id })
+        assertEquals(listOf("1"), lensFans(lenses, back = false).map { it.id })
+    }
+
+    @Test fun `a camera with optical zoom shows its range`() {
+        assertEquals("24 mm", lensFanMm(LensFan("0", true, 80.0, 24.2)))
+        assertEquals("24-70 mm", lensFanMm(LensFan("0", true, 80.0, 24.2, 70.4)))
+        assertNull(lensFanMm(LensFan("0", true, 80.0, null)))
     }
 
     @Test fun `refresh rates are those of the current resolution, rounded and in order`() {
