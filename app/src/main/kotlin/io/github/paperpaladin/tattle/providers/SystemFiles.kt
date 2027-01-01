@@ -30,10 +30,15 @@ private val PLAIN_FILES = listOf(
 // "Apps cannot access /proc/net" on Android 10 or later, for all apps (Android 10 privacy changes).
 private val PROC_NET_FILES = listOf("arp", "dev", "route", "if_inet6", "tcp", "udp")
 
+// Mount points hold the serial of a card, and the address tables hold MAC and IP addresses. Android 9 and
+// earlier let an app read them.
+private val PERSONAL_FILES = setOf("/proc/self/mounts", "/proc/self/mountinfo") +
+    listOf("arp", "route", "if_inet6", "tcp", "udp").map { "/proc/net/$it" }
+
 // ponytail: readText() loads the whole file before the cut. Every path here is a small
 // config or /proc file. Read through a capped buffer if a large file is ever added.
 private fun fileRow(path: String, stability: Stability? = null, sensitive: Boolean = false): Field =
-    field(SystemParsers.fileFieldId(path), path, path, stability = stability, sensitive = sensitive) {
+    field(SystemParsers.fileFieldId(path), path, path, stability = stability, sensitive = sensitive || path in PERSONAL_FILES) {
         // A file that does not exist (soc0 is Qualcomm's) is not present, not blocked. The message tells the two apart.
         try {
             SystemParsers.truncate(File(path).readText().trim())
