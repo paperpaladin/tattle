@@ -172,7 +172,7 @@ private fun gnssCapabilityFields(context: Context): List<Field> {
     rows += field("gnss.antennas", s(R.string.gnss_antennas), "LocationManager.getGnssAntennaInfos(), API 31", stability = hw, minSdk = 31) {
         val lm = context.getSystemService(LocationManager::class.java) ?: return@field gnssNoManager(context)
         val list = lm.gnssAntennaInfos.orEmpty()
-        if (list.isEmpty()) FieldValue.Unavailable(s(R.string.gnss_no_antennas)) else s(R.string.gnss_antennas_value, list.size, list.joinToString(", ") { "${it.carrierFrequencyMHz} MHz" })
+        if (list.isEmpty()) FieldValue.Unavailable(s(R.string.gnss_no_antennas)) else context.resources.getQuantityString(R.plurals.gnss_antennas_value, list.size, list.size, list.joinToString(", ") { "${it.carrierFrequencyMHz} MHz" })
     }
     return rows
 }

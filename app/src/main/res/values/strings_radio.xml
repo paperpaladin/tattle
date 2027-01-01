@@ -160,7 +160,10 @@
     <string name="gnss_cap_signal_types">Signal types the chip can track</string>
     <string name="gnss_no_signal_types">the chip listed no signal types</string>
     <string name="gnss_antennas">GNSS antennas</string>
-    <string name="gnss_antennas_value">%1$d antennas, carrier frequencies %2$s</string>
+    <plurals name="gnss_antennas_value">
+        <item quantity="one">%1$d antenna, carrier frequencies %2$s</item>
+        <item quantity="other">%1$d antennas, carrier frequencies %2$s</item>
+    </plurals>
     <string name="gnss_no_antennas">the chip reported no antenna information</string>
     <string name="gnss_location_enabled">Location switched on</string>
     <string name="gnss_location_mode">Location mode setting</string>
