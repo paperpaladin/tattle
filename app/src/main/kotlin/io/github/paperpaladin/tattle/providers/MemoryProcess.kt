@@ -9,7 +9,8 @@ import io.github.paperpaladin.tattle.model.Field
 import io.github.paperpaladin.tattle.model.FieldValue
 import io.github.paperpaladin.tattle.model.field
 
-private fun kilobytes(kb: Long): FieldValue = FieldValue.Ok(kb.toString(), "kB (${MemoryLogic.humanBytes(kb * 1024)})")
+// The platform's kilobytes are 1024 bytes, so the unit is KiB: "1000 kB" beside "1.02 MB" contradicted itself.
+internal fun kilobytes(kb: Long): FieldValue = FieldValue.Ok(kb.toString(), "KiB (${MemoryLogic.humanBytes(kb * 1024)})")
 
 /**
  * Memory figures for this app's own process. None is in the inventory. An app can always

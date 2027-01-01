@@ -166,4 +166,11 @@ class MemoryLogicTest {
         assertEquals("22.35 GiB, 24.00 GB", MemoryLogic.humanBytes(24_000_000_000L))
         assertEquals(25_165_824_000L, MemoryLogic.parseMeminfo("MemTotal:       24576000 kB\r\n").single().value)
     }
+
+    @Test fun processMemoryInKibibytesIsNamedAsSuch() {
+        assertEquals(
+            io.github.paperpaladin.tattle.model.FieldValue.Ok("1000", "KiB (1000.00 KiB, 1.02 MB)"),
+            kilobytes(1000),
+        )
+    }
 }
