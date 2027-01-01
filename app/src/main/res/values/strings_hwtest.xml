@@ -176,6 +176,8 @@
     <string name="hwtest_gnss_waiting">Waiting for a fix: %1$d s</string>
     <string name="hwtest_gnss_fixed">First fix after %1$d s</string>
     <string name="hwtest_gnss_fix_facts">Accuracy %1$s m, age of the fix %2$d ms</string>
+    <string name="hwtest_gnss_speed">Speed: %1$s km/h (%2$s m/s), from GPS, updated each second</string>
+    <string name="hwtest_gnss_no_speed">Speed: not in this fix yet</string>
     <string name="hwtest_gnss_unknown">not reported</string>
     <string name="hwtest_gnss_no_status">No satellite report yet.</string>
     <string name="hwtest_gnss_sats">Satellites in view: %1$d. Used in the fix: %2$d.</string>

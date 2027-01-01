@@ -57,11 +57,15 @@ private fun GnssBody(finish: Finish) {
     var inView by remember { mutableIntStateOf(-1) }
     var used by remember { mutableIntStateOf(0) }
     var fix by remember { mutableStateOf<FixFacts?>(null) }
+    // Speed over ground from the latest fix, in metres a second; null until a fix carries one.
+    var speed by remember { mutableStateOf<Float?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
 
     DisposableEffect(Unit) {
         val listener = object : LocationListener {
             override fun onLocationChanged(location: Location) {
+                // Only the speed figure is kept from each fix, not the position.
+                speed = if (location.hasSpeed()) location.speed else null
                 if (fix == null) {
                     // Only the numbers are kept. The Location object goes out of scope with this call.
                     fix = FixFacts(
@@ -124,6 +128,10 @@ private fun GnssBody(finish: Finish) {
         } else {
             Text(stringResource(R.string.hwtest_gnss_fixed, f.seconds), style = MaterialTheme.typography.titleMedium)
             Text(stringResource(R.string.hwtest_gnss_fix_facts, f.accuracyMetres?.let { oneDp(it.toDouble()) } ?: stringResource(R.string.hwtest_gnss_unknown), f.ageMs))
+            Text(
+                speed?.let { stringResource(R.string.hwtest_gnss_speed, oneDp(it * 3.6), oneDp(it.toDouble())) } ?: stringResource(R.string.hwtest_gnss_no_speed),
+                style = MaterialTheme.typography.titleMedium,
+            )
         }
         Text(
             if (inView < 0) stringResource(R.string.hwtest_gnss_no_status) else stringResource(R.string.hwtest_gnss_sats, inView, used),
