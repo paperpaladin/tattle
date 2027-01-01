@@ -29,7 +29,14 @@ What has been checked, all on emulators for Android 8, 10, 12, 13 and 16:
 - Grant to reveal, the live monitors, the floating overlay, the JSON export with redaction, and the Shizuku route, each driven on screen on the Android 16 emulator.
 - The release build is reproducible.
 
-A release is signed outside the Gradle build, so the key never enters the repository and the unsigned APK stays reproducible. `scripts/sign-release.sh` builds the unsigned APK, signs a copy with the keystore named in `TATTLE_KEYSTORE`, asks for its password on the terminal, and prints the certificate's SHA-256 fingerprint. It refuses a keystore that sits inside the repository. No release key exists yet; the script was run once with a throwaway key that was then deleted. When there is a real key, its fingerprint belongs here, so that an install can be checked against it.
+A release is signed outside the Gradle build, so the key never enters the repository and the unsigned APK stays reproducible. `scripts/sign-release.sh` builds the unsigned APK, signs a copy with the keystore named in `TATTLE_KEYSTORE`, asks for its password on the terminal, and prints the certificate's SHA-256 fingerprint. It refuses a keystore that sits inside the repository. Releases on GitHub are signed with this certificate. An APK can be checked against it with `apksigner verify --print-certs`, or on the phone with an app such as AppVerifier:
+
+```
+com.paperpaladin.tattle
+15:1B:DF:74:D0:76:B2:00:DE:AE:66:35:4C:F1:F8:15:DE:B7:A0:61:16:04:BC:8A:8E:10:65:AE:B3:91:67:AE
+```
+
+The F-Droid build (`com.paperpaladin.tattle.fdroid`) is signed by F-Droid with its own key, so its fingerprint differs.
 
 What has been checked on one physical phone, a Samsung Galaxy Note9 with Android 10:
 
