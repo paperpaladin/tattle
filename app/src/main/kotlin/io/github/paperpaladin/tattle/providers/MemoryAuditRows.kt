@@ -64,7 +64,7 @@ internal fun memoryAuditRows(context: Context): List<Field> {
         if (!holds(context, mediaPermission)) return@field FieldValue.NeedsPermission(mediaPermission)
         val owners = auditQueryColumn(context, MediaStore.Images.Media.EXTERNAL_CONTENT_URI, MediaStore.MediaColumns.OWNER_PACKAGE_NAME, 200, "date_added DESC")
         val named = owners.filterNotNull().groupingBy { it }.eachCount().entries.sortedByDescending { it.value }
-        if (named.isEmpty()) FieldValue.Unavailable(s(R.string.audit_owner_none, owners.size)) else named.joinToString(", ") { "${it.key} (${it.value})" }
+        if (named.isEmpty()) FieldValue.Unavailable(context.resources.getQuantityString(R.plurals.audit_owner_none, owners.size, owners.size)) else named.joinToString(", ") { "${it.key} (${it.value})" }
     }
 
     // Personal data providers. The ones behind a runtime permission use the shared countField().

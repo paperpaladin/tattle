@@ -111,7 +111,10 @@
     <!-- Storage and personal data -->
     <string name="audit_recent_volumes">Storage volumes seen recently</string>
     <string name="audit_owner_packages">Apps that saved the newest 200 pictures</string>
-    <string name="audit_owner_none">no owner name came back for %1$d pictures</string>
+    <plurals name="audit_owner_none">
+        <item quantity="one">no owner name came back for %1$d picture</item>
+        <item quantity="other">no owner name came back for %1$d pictures</item>
+    </plurals>
     <string name="audit_profile_contact">Contacts in the owner\'s own contact card</string>
     <string name="audit_sim_contacts">Contacts stored on the SIM</string>
     <string name="audit_calendar_accounts">Accounts that own calendars</string>
