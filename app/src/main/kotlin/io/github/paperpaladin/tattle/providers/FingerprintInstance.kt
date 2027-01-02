@@ -96,7 +96,7 @@ private fun selfMadeFields(context: Context): List<Field> {
         // media access.
         field(
             "fp.instance.media_store_file", s(R.string.fp_instance_media_file), "ContentResolver.insert(MediaStore.Images or MediaStore.Downloads)",
-            Access.RuntimePermission(Manifest.permission.READ_MEDIA_IMAGES), Stability.UNTIL_FACTORY_RESET,
+            Access.RuntimePermission(MemoryLogic.mediaPermission(MemoryLogic.MediaKind.IMAGES, Build.VERSION.SDK_INT)), Stability.UNTIL_FACTORY_RESET,
         ) { FieldValue.Unavailable(s(R.string.fp_instance_media_reason)) },
     )
 }
