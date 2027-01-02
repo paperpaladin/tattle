@@ -49,7 +49,10 @@ fun groupTitle(prefix: String, dropHead: Boolean = false): String {
     val head = GROUP_NAMES[first] ?: first.replace('_', ' ').replaceFirstChar(Char::uppercase)
     if (rest.isEmpty()) return head
     if (first == "app") return rest
-    val parts = rest.split('.').map { GROUP_PARTS[it] ?: it.replace('_', ' ') }
+    val parts = rest.split('.').map {
+        // A display's fields are grouped by its number, which alone says nothing to a reader.
+        if (first == "display" && it.all(Char::isDigit)) "Display $it" else GROUP_PARTS[it] ?: it.replace('_', ' ')
+    }
     return (if (dropHead) parts.mapIndexed { i, p -> if (i == 0) p.replaceFirstChar(Char::uppercase) else p } else listOf(head) + parts)
         .joinToString(" · ")
 }

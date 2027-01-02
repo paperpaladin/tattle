@@ -21,6 +21,7 @@ class MenuTest {
     fun groupHeadingsAreNamedAndAnUnknownPrefixStaysReadable() {
         assertEquals("GPU · Vulkan", groupTitle("gpu.vk"))
         assertEquals("Thermal", groupTitle("thermal"))
+        assertEquals("Display 0", groupTitle("display.0", dropHead = true))
         assertEquals("Camera · 0", groupTitle("camera.0"))
         assertEquals("GPU · Vulkan · dev0", groupTitle("gpu.vk.dev0"))
         assertEquals("Vulkan · dev0", groupTitle("gpu.vk.dev0", dropHead = true))
