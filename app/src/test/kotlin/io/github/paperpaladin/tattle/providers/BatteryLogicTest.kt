@@ -154,4 +154,10 @@ class BatteryLogicTest {
         // The power figure is then the right size for a phone, not thousands of watts.
         assertEquals(-6.525, BatteryLogic.watts(-1500.0, BatteryLogic.millivolts(4350000)), 1e-9)
     }
+
+    @Test
+    fun healthOverHundredSaysSo() {
+        assertEquals("%", BatteryLogic.healthUnit(100.0))
+        assertEquals("% (over design capacity)", BatteryLogic.healthUnit(103.2))
+    }
 }

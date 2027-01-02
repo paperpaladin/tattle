@@ -106,6 +106,9 @@ internal object BatteryLogic {
     /** EXTRA_TEMPERATURE is in tenths of a degree Celsius: 305 is 30.5. */
     fun tenthsToCelsius(tenths: Int): Double = tenths / 10.0
 
+    /** The estimate can pass 100 (rough charge counter, or a battery above its rated size); say so rather than imply health above full. */
+    fun healthUnit(percent: Double): String = if (percent > 100) "% (over design capacity)" else "%"
+
     fun oneDecimal(value: Double): String = String.format(Locale.ROOT, "%.1f", value)
 
     fun threeDecimals(value: Double): String = String.format(Locale.ROOT, "%.3f", value)

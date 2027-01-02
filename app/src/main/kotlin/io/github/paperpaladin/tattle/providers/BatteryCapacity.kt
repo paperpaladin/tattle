@@ -70,7 +70,7 @@ internal fun batteryCapacityFields(context: Context, sticky: Result<Intent>): Li
             val real = estimate.getOrThrow() ?: return@field noEstimate
             val designed = design.getOrThrow()
             if (designed <= 0) FieldValue.Unavailable("design capacity is $designed")
-            else FieldValue.Ok(BatteryLogic.oneDecimal(real * 100 / designed), "%")
+            else (real * 100 / designed).let { FieldValue.Ok(BatteryLogic.oneDecimal(it), BatteryLogic.healthUnit(it)) }
         },
     )
 }
