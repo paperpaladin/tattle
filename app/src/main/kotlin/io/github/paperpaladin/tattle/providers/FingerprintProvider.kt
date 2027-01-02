@@ -85,7 +85,7 @@ internal fun <T> withTimeout(seconds: Long = 3, block: () -> T): T {
  * are built from what the summary read, so a failed read leaves the one Blocked summary row.
  */
 // The annotation tells lint that the read only runs when the device is at minSdk or later.
-@ChecksSdkIntAtLeast(parameter = 7, lambda = 9)
+@ChecksSdkIntAtLeast(parameter = 8, lambda = 10)
 internal inline fun listRows(
     context: Context,
     id: String,
