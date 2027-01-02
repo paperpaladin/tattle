@@ -129,7 +129,8 @@ private fun buildFields(context: Context): List<Field> {
         field(
             "build.serial", s(R.string.f_serial),
             "Build.getSerial(), needs READ_PRIVILEGED_PHONE_STATE since API 29",
-            access = Access.Shizuku, stability = Stability.PERMANENT_HARDWARE, sensitive = true,
+            access = if (Build.VERSION.SDK_INT >= 29) Access.Shizuku else Access.RuntimePermission(Manifest.permission.READ_PHONE_STATE),
+            stability = Stability.PERMANENT_HARDWARE, sensitive = true,
         ) { Build.getSerial() },
     )
 }
