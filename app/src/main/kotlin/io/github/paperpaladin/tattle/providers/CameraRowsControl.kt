@@ -31,7 +31,10 @@ internal fun CameraRows.controlRows(): List<Field> = listOf(
     row("control.ae_compensation", R.string.cam_ae_compensation, "CameraCharacteristics.CONTROL_AE_COMPENSATION_RANGE and CONTROL_AE_COMPENSATION_STEP") {
         val range = get(CC.CONTROL_AE_COMPENSATION_RANGE)
         val step = get(CC.CONTROL_AE_COMPENSATION_STEP)
-        if (range == null) null else cameraOk("${cameraRange(range.lower, range.upper)} steps" + (step?.let { " of ${trimNumber(it.toDouble(), 3)} EV" } ?: ""))
+        if (range == null) null else cameraOk(
+            if (step == null) context.getString(R.string.cam_ae_comp_steps, cameraRange(range.lower, range.upper))
+            else context.getString(R.string.cam_ae_comp_steps_of, cameraRange(range.lower, range.upper), trimNumber(step.toDouble(), 3)),
+        )
     },
     row("control.ae_lock", R.string.cam_ae_lock, "CameraCharacteristics.CONTROL_AE_LOCK_AVAILABLE") { get(CC.CONTROL_AE_LOCK_AVAILABLE) },
     row("control.awb_lock", R.string.cam_awb_lock, "CameraCharacteristics.CONTROL_AWB_LOCK_AVAILABLE") { get(CC.CONTROL_AWB_LOCK_AVAILABLE) },

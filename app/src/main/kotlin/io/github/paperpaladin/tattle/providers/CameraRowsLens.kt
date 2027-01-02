@@ -52,11 +52,12 @@ internal fun CameraRows.lensRows(): List<Field> = listOf(
     row("lens.min_focus", R.string.cam_min_focus, "CameraCharacteristics.LENS_INFO_MINIMUM_FOCUS_DISTANCE") {
         get(CC.LENS_INFO_MINIMUM_FOCUS_DISTANCE)?.let {
             // The key is in dioptres (1/m). Zero means a fixed-focus lens that cannot focus closer than infinity.
-            if (it <= 0f) cameraOk("0 (fixed focus)", "dioptres") else cameraOk("${trimNumber(it, 2)} (${trimNumber(100f / it, 1)} cm)", "dioptres")
+            val dioptres = context.getString(R.string.cam_unit_dioptres)
+            if (it <= 0f) cameraOk(context.getString(R.string.cam_fixed_focus), dioptres) else cameraOk("${trimNumber(it, 2)} (${trimNumber(100f / it, 1)} cm)", dioptres)
         }
     },
     row("lens.hyperfocal", R.string.cam_hyperfocal, "CameraCharacteristics.LENS_INFO_HYPERFOCAL_DISTANCE") {
-        get(CC.LENS_INFO_HYPERFOCAL_DISTANCE)?.let { cameraOk(trimNumber(it, 2), "dioptres") }
+        get(CC.LENS_INFO_HYPERFOCAL_DISTANCE)?.let { cameraOk(trimNumber(it, 2), context.getString(R.string.cam_unit_dioptres)) }
     },
     row("lens.focus_calibration", R.string.cam_focus_calibration, "CameraCharacteristics.LENS_INFO_FOCUS_DISTANCE_CALIBRATION") {
         get(CC.LENS_INFO_FOCUS_DISTANCE_CALIBRATION)?.let(::cameraFocusCalibrationName)

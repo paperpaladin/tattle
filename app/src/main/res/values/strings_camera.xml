@@ -183,4 +183,9 @@
     <string name="cam_priorities_changed">Camera access priorities changed</string>
     <string name="cam_live_explanation_label">What an app can keep watching</string>
     <string name="cam_live_explanation">Tattle registered a torch callback and a camera availability callback for a fraction of a second, read the state they hold, and removed them. Neither needs a permission. An app can leave both registered and be told every time any app turns the flashlight on or off, and every time another app opens or closes a camera. The callbacks give the camera id, not the name of the app. Over time that shows when you take photos, make video calls or use the torch.</string>
+    <string name="cam_ae_comp_steps">%1$s steps</string>
+    <string name="cam_ae_comp_steps_of">%1$s steps of %2$s EV</string>
+    <string name="cam_unit_dioptres">dioptres</string>
+    <string name="cam_fixed_focus">0 (fixed focus)</string>
+    <string name="cam_min_frame_text">%1$s per frame at %2$s, up to %3$s fps</string>
 </resources>

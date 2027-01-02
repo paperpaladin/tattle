@@ -54,7 +54,9 @@ internal fun CameraRows.streamRows(): List<Field> {
                 null
             } else {
                 val nanos = map()!!.getOutputMinFrameDuration(ImageFormat.YUV_420_888, largest)
-                if (nanos <= 0L) null else "${cameraDuration(nanos)} per frame at ${largest.width}x${largest.height}, up to ${trimNumber(1e9 / nanos, 1)} fps"
+                if (nanos <= 0L) null else context.getString(
+                    R.string.cam_min_frame_text, cameraDuration(nanos), "${largest.width}x${largest.height}", trimNumber(1e9 / nanos, 1),
+                )
             }
         },
         maxResRow("jpeg", R.string.cam_sizes_max_jpeg, ImageFormat.JPEG),
