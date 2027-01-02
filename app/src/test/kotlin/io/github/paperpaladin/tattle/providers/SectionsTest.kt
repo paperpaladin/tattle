@@ -23,4 +23,10 @@ class SectionsTest {
             inDisplayOrder(listOf("a", "b", "c", "d"), listOf(s("c"), s("a"), s("b"), s("d"))).map { it.id },
         )
     }
+
+    @Test fun aRenamedIdNeverCollidesWithAnIdTheProviderWrote() {
+        fun f(id: String) = Field(id, id, FieldValue.Ok("v"), "s")
+        val ids = uniqueFieldIds(listOf(f("x"), f("x"), f("x.dup2"))).map { it.id }
+        assertEquals(3, ids.toSet().size)
+    }
 }

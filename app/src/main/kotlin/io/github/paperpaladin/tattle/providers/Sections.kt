@@ -115,9 +115,15 @@ private fun section(context: Context, id: String, title: Int, provider: (Context
  */
 internal fun uniqueFieldIds(fields: List<Field>): List<Field> {
     val seen = HashMap<String, Int>()
+    // A renamed id must not collide with an id the provider wrote itself, so those are taken first.
+    val taken = fields.mapTo(HashSet()) { it.id }
     return fields.map { f ->
         val n = seen.merge(f.id, 1, Int::plus)!!
-        if (n == 1) f else f.copy(id = "${f.id}.dup$n").also {
+        if (n == 1) return@map f
+        var k = n
+        while ("${f.id}.dup$k" in taken) k++
+        val id = "${f.id}.dup$k".also { taken += it }
+        f.copy(id = id).also {
             runCatching { Log.e("TattleSmokeProblem", "duplicate id renamed: ${f.id}") }
         }
     }
