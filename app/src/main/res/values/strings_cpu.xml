@@ -35,7 +35,7 @@
     <string name="cpu_load_proc_stat">/proc/stat, system-wide load</string>
     <string name="cpu_load_self">CPU load of this app, one core is 100 %</string>
     <string name="cpu_load_system">Per-core load of the whole system</string>
-    <string name="cpu_load_system_reason">/proc/stat is closed to apps, so the load of each core cannot be read here. It needs a privileged helper (Shizuku or root), which is a later milestone and not part of this build.</string>
+    <string name="cpu_load_system_reason">/proc/stat is closed to apps, so the load of each core cannot be read here. With Shizuku or root switched on under Tools, Elevated access, the load of each core is shown there.</string>
     <string name="cpu_clk_tck">Clock tick rate</string>
 
     <!-- Native detection -->
