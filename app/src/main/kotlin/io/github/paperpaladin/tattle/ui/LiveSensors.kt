@@ -11,6 +11,8 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Row
@@ -138,13 +140,15 @@ internal fun LiveSensorsPanel() {
         @Suppress("UNUSED_EXPRESSION") tick // read, so each tick redraws the values
         slots.forEach { s ->
             val v = s.values
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            // One phrase a sensor for a screen reader: its name and values, not the name, the coloured pieces and the graph.
+            val spoken = "${s.sensor.name}, " + (s.refused?.let { stringResource(it) } ?: v?.let { liveValueText(s.sensor.type, it, s.sensor.resolution >= 1f, scheme.onSurface, axisColours).text.trim().replace(Regex(" +"), " ") } ?: waiting)
+            Row(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = spoken }, verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f).padding(end = 12.dp)) {
                     // The unit sits with the name, so the value line below never grows or wraps when a number does.
                     val unit = liveUnit(s.sensor.type, v?.size ?: 0)
                     Text(
                         "${s.index} · ${s.sensor.name}" + (unit?.let { " · $it" } ?: ""), style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant,
-                        maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        maxLines = 2, overflow = TextOverflow.Ellipsis,
                     )
                     when {
                         s.refused != null -> Text(stringResource(s.refused!!), style = MaterialTheme.typography.bodySmall)
@@ -153,7 +157,6 @@ internal fun LiveSensorsPanel() {
                         else -> Text(
                             liveValueText(s.sensor.type, v, s.sensor.resolution >= 1f, scheme.onSurface, axisColours),
                             style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace,
-                            maxLines = 1, softWrap = false, overflow = TextOverflow.Clip,
                         )
                     }
                 }
