@@ -20,7 +20,8 @@ internal const val CELL_PHONE_NUMBERS = Manifest.permission.READ_PHONE_NUMBERS
 internal const val CELL_NETWORK_STATE = "android.permission.ACCESS_NETWORK_STATE"
 
 /** READ_BASIC_PHONE_STATE is a normal permission from API 33. Before that, the same reads need the runtime READ_PHONE_STATE. */
-internal val cellAccessBasic = Access.NormalPermission(CELL_BASIC_PHONE_STATE)
+internal val cellAccessBasic: Access =
+    if (Build.VERSION.SDK_INT >= 33) Access.NormalPermission(CELL_BASIC_PHONE_STATE) else Access.RuntimePermission(CELL_PHONE_STATE)
 internal val cellAccessNetworkState = Access.NormalPermission(CELL_NETWORK_STATE)
 internal val cellAccessPhone = Access.RuntimePermission(CELL_PHONE_STATE)
 internal val cellAccessFine = Access.RuntimePermission(CELL_FINE_LOCATION)
