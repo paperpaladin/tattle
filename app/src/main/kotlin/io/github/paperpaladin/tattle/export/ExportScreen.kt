@@ -81,7 +81,7 @@ fun ExportScreen(sections: List<Section>) {
             working = true
             error = null
             error = try {
-                val meta = currentMeta(context, level)
+                val meta = withContext(Dispatchers.IO) { currentMeta(context, level) }
                 val name = exportFileName(meta.deviceModel, meta.exportedAt, format)
                 val text = withContext(Dispatchers.Default) { renderExport(sections, level, includeApps, format, meta, labels) }
                 then(text, name)
