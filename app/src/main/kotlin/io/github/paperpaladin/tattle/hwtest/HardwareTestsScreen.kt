@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.hwtest
 
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -129,12 +132,13 @@ fun HardwareTestsScreen() {
                         },
                     )
                 }
-                TextButton(onClick = { open = id.name }) { Text(stringResource(R.string.hwtest_run)) }
+                val runName = stringResource(R.string.hwtest_run_named, labels.testName(id))
+                TextButton(onClick = { open = id.name }, modifier = Modifier.semantics { contentDescription = runName }) { Text(stringResource(R.string.hwtest_run)) }
             }
         }
         item {
             HorizontalDivider(Modifier.padding(top = 8.dp))
-            Text(stringResource(R.string.hwtest_report_heading), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 12.dp))
+            Text(stringResource(R.string.hwtest_report_heading), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
             Text(report, style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace, modifier = Modifier.padding(vertical = 8.dp))
             Row {
                 TextButton(onClick = { copyReport(context, report) }) { Text(stringResource(R.string.copy)) }

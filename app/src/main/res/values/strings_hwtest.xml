@@ -5,6 +5,7 @@
     <string name="hwtest_intro">Each test asks you to look at, touch or listen to the phone, and you mark it pass, fail or skip. Results stay in memory until you leave this screen. Nothing is saved to storage.</string>
     <string name="hwtest_run_all">Run all in order</string>
     <string name="hwtest_run">Run</string>
+    <string name="hwtest_run_named">Run %1$s</string>
     <string name="hwtest_clear">Clear results</string>
     <string name="hwtest_report_heading">Report</string>
     <string name="hwtest_report_title">Hardware tests</string>
