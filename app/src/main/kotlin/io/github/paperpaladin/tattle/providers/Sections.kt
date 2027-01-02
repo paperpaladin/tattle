@@ -54,7 +54,7 @@ fun loadSections(context: Context, first: Set<String> = emptySet(), onSection: (
         val started = order.sortedBy { if (it.first in first) 0 else if (it.first in SLOW_FIRST) 1 else 2 }
             .associate { (id, title, provider) -> id to pool.submit<Section> { section(context, id, title, provider) } }
         val pending = order.map { started.getValue(it.first) }
-        return pending.mapIndexed { i, future ->
+        val delivered = pending.mapIndexed { i, future ->
             // A provider stuck in a system call would otherwise hold back every section after it, and loading,
             // and with it Export, would never finish. The stuck thread is left; the other three carry on.
             val (id, title, _) = order[i]
@@ -67,9 +67,18 @@ fun loadSections(context: Context, first: Set<String> = emptySet(), onSection: (
                 stuck(context, id, title, (e.cause ?: e).toString())
             }.also(onSection)
         }
+        // Sections waiting on a grant were delivered first; the list that is returned keeps the display order.
+        return inDisplayOrder(providers.map { it.first }, delivered)
     } finally {
-        pool.shutdown()
+        // Not shutdown(): when the caller is interrupted or onSection throws, the sections still queued must not start.
+        pool.shutdownNow()
     }
+}
+
+/** Pure, for tests: [done] put back in the order of [displayIds], whatever order they were delivered in. */
+internal fun inDisplayOrder(displayIds: List<String>, done: List<Section>): List<Section> {
+    val byId = done.associateBy { it.id }
+    return displayIds.mapNotNull { byId[it] }
 }
 
 /** Pure, for tests: [list] with the section of the same id swapped for [s], or [s] added at the end. */
