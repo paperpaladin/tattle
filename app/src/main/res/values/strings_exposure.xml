@@ -29,8 +29,8 @@
         <item quantity="other">%1$d values, %2$d readable now and %3$d not. These need a switch you turn on yourself in system settings, such as Usage access.</item>
     </plurals>
     <plurals name="tier_elevated_about">
-        <item quantity="one">%1$d value, %2$d readable and %3$d not. An ordinary app cannot read these. They are shown as refused until the Shizuku or root option is added and switched on.</item>
-        <item quantity="other">%1$d values, %2$d readable and %3$d not. An ordinary app cannot read these. They are shown as refused until the Shizuku or root option is added and switched on.</item>
+        <item quantity="one">%1$d value, %2$d readable and %3$d not. An ordinary app cannot read these. They are shown as refused until you switch on the Shizuku or root option.</item>
+        <item quantity="other">%1$d values, %2$d readable and %3$d not. An ordinary app cannot read these. They are shown as refused until you switch on the Shizuku or root option.</item>
     </plurals>
 
     <string name="lab_title">Fingerprint lab</string>
