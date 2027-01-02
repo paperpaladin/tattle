@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.ui
 
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.heading
 import android.annotation.SuppressLint
@@ -299,11 +300,12 @@ private fun GroupedFieldList(section: Section) {
             }
             val open = name in expanded
             item(key = "group:$name") {
+                val groupState = stringResource(if (open) R.string.group_open else R.string.group_closed)
                 Surface(
                     onClick = { expanded = if (open) expanded - name else expanded + name },
                     shape = RoundedCornerShape(16.dp),
                     color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).semantics { stateDescription = groupState },
                 ) {
                     Row(Modifier.padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
@@ -316,7 +318,7 @@ private fun GroupedFieldList(section: Section) {
                         }
                         Icon(
                             painterResource(R.drawable.ic_expand_more),
-                            stringResource(if (open) R.string.group_open else R.string.group_closed),
+                            null,
                             Modifier.rotate(if (open) 180f else 0f),
                         )
                     }
