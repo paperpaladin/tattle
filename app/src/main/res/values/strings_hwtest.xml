@@ -48,7 +48,7 @@
     <string name="hwtest_name_sensor_compass">Sensor: compass</string>
     <string name="hwtest_name_sensor_accelerometer">Sensor: accelerometer</string>
     <string name="hwtest_name_sensor_gyroscope">Sensor: gyroscope</string>
-    <string name="hwtest_name_gnss_first_fix">GNSS: time to first fix</string>
+    <string name="hwtest_name_gnss_first_fix">GPS: time to first fix</string>
     <string name="hwtest_name_biometric">Biometric prompt</string>
     <string name="hwtest_name_charging">Charging current</string>
     <string name="hwtest_name_headphone_jack">Headphone jack</string>

@@ -3,7 +3,7 @@
 <resources>
     <!-- Settings, locale and time. Labels are settings_*, explanations are explain_<field id with dots as underscores>.
          An explanation named after a group applies to every row whose id starts with that group. -->
-    <string name="section_settings">Settings, locale and time</string>
+    <string name="section_settings">Settings, language and time</string>
 
     <!-- Settings tables -->
     <string name="settings_key_label">%1$s setting %2$s</string>

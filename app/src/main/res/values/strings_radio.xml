@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
-    <string name="section_radio">Bluetooth, NFC, GNSS and USB</string>
+    <string name="section_radio">Bluetooth, NFC, GPS and USB</string>
 
     <string name="radio_group_failed">Group %1$s could not be built</string>
     <string name="radio_none_in_window">nothing arrived in %1$d ms</string>

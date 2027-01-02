@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
-    <string name="section_cellular">Cellular</string>
+    <string name="section_cellular">Mobile network</string>
 
     <string name="cell_row">%1$s (%2$s)</string>
     <string name="cell_no_manager">the system returned no TelephonyManager</string>
