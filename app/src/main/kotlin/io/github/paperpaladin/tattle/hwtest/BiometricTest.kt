@@ -22,6 +22,12 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import io.github.paperpaladin.tattle.R
 
+/** Errors that mean there is nothing to test: no sensor, none enrolled, or the sensor is not usable now. */
+internal fun biometricErrorMeansUnavailable(code: Int): Boolean = code in UNAVAILABLE_CODES
+
+// BIOMETRIC_ERROR_HW_UNAVAILABLE, ERROR_LOCKOUT, ERROR_LOCKOUT_PERMANENT, ERROR_NO_BIOMETRICS, ERROR_HW_NOT_PRESENT.
+private val UNAVAILABLE_CODES = setOf(1, 7, 9, 11, 12)
+
 /** The system biometric prompt with a negative button. Android 9 and later; earlier versions have no platform prompt. */
 @Composable
 internal fun BiometricTest(finish: Finish) {
@@ -66,7 +72,11 @@ private fun BiometricBody(activity: Activity, finish: Finish) {
                     }
 
                     override fun onAuthenticationError(errorCode: Int, errString: CharSequence?) {
-                        outcome = resources.getString(R.string.hwtest_biometric_error, errorCode, errString.toString())
+                        if (biometricErrorMeansUnavailable(errorCode)) {
+                            finish(TestResult.SKIP, resources.getString(R.string.hwtest_biometric_unavailable, errString.toString()))
+                        } else {
+                            outcome = resources.getString(R.string.hwtest_biometric_error, errorCode, errString.toString())
+                        }
                     }
                 },
             )
