@@ -27,10 +27,9 @@ private const val APPS_SCAN_MAX_LIB_NAMES = 40
  */
 internal fun appsScanFiles(packages: List<AppsPackage>): Map<String, AppsFileScan> {
     val started = SystemClock.elapsedRealtime()
-    val out = HashMap<String, AppsFileScan>(packages.size * 2)
     val ordered = packages.sortedWith(compareBy({ it.isSystem || it.isUpdatedSystem }, { it.packageName }))
-    for (p in ordered) {
-        out[p.packageName] = if (SystemClock.elapsedRealtime() - started >= APPS_SCAN_TOTAL_MS) {
+    val scans = appsParallelMap(ordered) { p ->
+        if (SystemClock.elapsedRealtime() - started >= APPS_SCAN_TOTAL_MS) {
             AppsFileScan(skipped = "not examined, time budget spent")
         } else {
             try {
@@ -40,7 +39,7 @@ internal fun appsScanFiles(packages: List<AppsPackage>): Map<String, AppsFileSca
             }
         }
     }
-    return out
+    return ordered.indices.associate { ordered[it].packageName to scans[it] }
 }
 
 private fun appsScanOne(p: AppsPackage): AppsFileScan {

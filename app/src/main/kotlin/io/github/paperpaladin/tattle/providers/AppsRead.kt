@@ -12,6 +12,9 @@ import android.os.Build
 import android.os.SystemClock
 import java.io.ByteArrayInputStream
 import java.security.MessageDigest
+import java.util.concurrent.Callable
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicInteger
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 
@@ -53,9 +56,9 @@ internal fun appsLoad(context: Context): AppsLoad {
     val detailFlags = PackageManager.GET_PERMISSIONS or signingFlag
     val componentFlags = PackageManager.GET_ACTIVITIES or PackageManager.GET_SERVICES or
         PackageManager.GET_RECEIVERS or PackageManager.GET_PROVIDERS
-    var detailed = 0
-    var noComponents = 0
-    val packages = listed.map { info ->
+    val detailedCount = AtomicInteger()
+    val noComponentsCount = AtomicInteger()
+    val packages = appsParallelMap(listed) { info ->
         val inBudget = SystemClock.elapsedRealtime() - started < APPS_DETAIL_BUDGET_MS
         var full: PackageInfo? = null
         var componentsRead = false
@@ -64,12 +67,25 @@ internal fun appsLoad(context: Context): AppsLoad {
             componentsRead = full != null
             if (full == null) full = runCatching { appsPackageInfo(pm, info.packageName, detailFlags, sdk) }.getOrNull()
         }
-        if (full != null) detailed++
-        if (!componentsRead) noComponents++
+        if (full != null) detailedCount.incrementAndGet()
+        if (!componentsRead) noComponentsCount.incrementAndGet()
         appsPackage(pm, info, full, componentsRead, inBudget, sdk)
     }
     val dangerous = appsDangerousPermissions(pm, packages)
-    return AppsLoad(packages, detailed, noComponents, dangerous, SystemClock.elapsedRealtime() - started)
+    return AppsLoad(packages, detailedCount.get(), noComponentsCount.get(), dangerous, SystemClock.elapsedRealtime() - started)
+}
+
+/**
+ * [transform] over [items] on a few threads, results in the order of [items]. Each call waits on the package
+ * manager's binder, so a few at once is faster than one after another, and the time budgets still apply.
+ */
+internal fun <T, R> appsParallelMap(items: List<T>, threads: Int = 4, transform: (T) -> R): List<R> {
+    val pool = Executors.newFixedThreadPool(threads)
+    try {
+        return items.map { item -> pool.submit(Callable { transform(item) }) }.map { it.get() }
+    } finally {
+        pool.shutdown()
+    }
 }
 
 @Suppress("DEPRECATION")
@@ -143,6 +159,8 @@ private fun appsInstall(pm: PackageManager, name: String, sdk: Int): AppsInstall
     }
 }.getOrNull()
 
+private val subjectByHash = java.util.concurrent.ConcurrentHashMap<String, String>()
+
 /** SHA-256 of each signing certificate, and the subject of the first. The certificate bytes never leave this function. */
 @Suppress("DEPRECATION")
 private fun appsSigning(p: PackageInfo, sdk: Int): AppsSigning {
@@ -159,11 +177,14 @@ private fun appsSigning(p: PackageInfo, sdk: Int): AppsSigning {
         multiple = signers.size > 1
     }
     val hashes = signers.map { sig -> MessageDigest.getInstance("SHA-256").digest(sig.toByteArray()).joinToString("") { "%02x".format(it) } }
+    // Most system apps share one of a few signing certificates, so each is parsed once, keyed by its hash.
     val subject = signers.firstOrNull()?.let { sig ->
-        runCatching {
-            val cert = CertificateFactory.getInstance("X.509").generateCertificate(ByteArrayInputStream(sig.toByteArray())) as X509Certificate
-            cert.subjectX500Principal.name
-        }.getOrNull()
+        subjectByHash.computeIfAbsent(hashes.first()) {
+            runCatching {
+                val cert = CertificateFactory.getInstance("X.509").generateCertificate(ByteArrayInputStream(sig.toByteArray())) as X509Certificate
+                cert.subjectX500Principal.name
+            }.getOrDefault("")
+        }.ifEmpty { null }
     }
     return AppsSigning(hashes, multiple, history > 1, history, subject)
 }

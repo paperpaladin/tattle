@@ -184,4 +184,10 @@ class AppsLogicTest {
         assertEquals("999 B", appsSize(999))
         assertEquals("12.3 MB", appsSize(12_300_000))
     }
+
+    @Test
+    fun parallelMapKeepsTheOrderOfTheInput() {
+        val items = (1..50).toList()
+        assertEquals(items.map { it * 2 }, appsParallelMap(items) { Thread.sleep((50 - it).toLong() % 3); it * 2 })
+    }
 }
