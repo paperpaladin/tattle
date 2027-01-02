@@ -8,7 +8,10 @@ import androidx.lifecycle.Lifecycle
 import android.app.NotificationManager
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -114,10 +117,11 @@ fun MonitorScreen() {
     LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         item {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                FlowRow(verticalArrangement = Arrangement.Center, itemVerticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.monitor_window), style = MaterialTheme.typography.labelLarge)
                     for (seconds in WINDOWS) {
-                        TextButton(onClick = { window = seconds }) {
+                        // Bold and colour show the chosen window; selected says so to a screen reader.
+                        TextButton(onClick = { window = seconds }, modifier = Modifier.semantics { selected = seconds == window }) {
                             Text(
                                 stringResource(R.string.monitor_seconds, seconds),
                                 fontWeight = if (seconds == window) FontWeight.Bold else FontWeight.Normal,
