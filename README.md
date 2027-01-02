@@ -11,16 +11,16 @@ In development. Everything below is built. How far each part has been checked is
 - Device and build, system and software
 - CPU and SoC, GPU, memory and storage, battery and power, display
 - Sensors, cameras, audio, media codecs
-- Networks and Wi-Fi, cellular, Bluetooth, NFC, GNSS and USB
+- Networks and Wi-Fi, mobile network, Bluetooth, NFC, GPS and USB
 - Identifiers: ANDROID_ID, MediaDrm, the Google-tied IDs, the hardware IDs Android refuses, key attestation
 - Fingerprint: the signals device-fingerprinting code collects, with a combined hash at three stability levels
 - Browser: what a web page or an embedded WebView can compute, run on a page bundled in the app with all network access blocked
-- Settings, locale and time; users, security and accessibility; input and haptics; installed apps
+- Settings, language and time; users, security and accessibility; input and haptics; installed apps
 - Privacy exposure: every value regrouped by what an app needs to read it, and a fingerprint lab
 - Tools: live monitors with a task panel, hardware tests, a floating overlay, export, and optional Shizuku or root access
 - Two home-screen widgets
 
-The app opens on a dashboard: live cards for the processor, battery, memory, storage and network, read once a second while the page is on screen. Tabs under the title lead to five more pages: Hardware, which opens with a labelled drawing of the phone; System; Network; Privacy, with the exposure view; and Tools.
+The app opens on a dashboard: live cards for the processor, battery, memory, storage and network, read once a second while the page is on screen. Tabs under the title lead to five more pages: Hardware, which opens with a labelled drawing of the phone; Privacy, with the exposure view; System; Network; and Tools.
 
 What has been checked, all on emulators for Android 8, 10, 12, 13 and 16:
 
