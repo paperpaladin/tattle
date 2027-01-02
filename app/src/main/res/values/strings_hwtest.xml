@@ -102,6 +102,7 @@
     <string name="hwtest_audio_record_device">Record from %1$s %2$s</string>
     <string name="hwtest_audio_recording">Recording for three seconds, then playing back.</string>
     <string name="hwtest_audio_recorded">Recorded. Loudest sample %1$d%% of full scale.</string>
+    <string name="hwtest_audio_silent">Nothing was recorded but silence. The microphone may be muted, blocked by a privacy switch or in use by another app.</string>
     <plurals name="hwtest_audio_mics_note">
         <item quantity="one">%1$d of %2$d input recorded</item>
         <item quantity="other">%1$d of %2$d inputs recorded</item>

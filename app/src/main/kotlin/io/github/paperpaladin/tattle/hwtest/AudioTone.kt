@@ -42,3 +42,15 @@ internal fun peakPercent(samples: ShortArray, count: Int = samples.size): Int {
     for (i in 0 until min(count, samples.size)) peak = maxOf(peak, abs(samples[i].toInt()))
     return (peak * 100.0 / Short.MAX_VALUE).roundToInt()
 }
+
+/**
+ * Whether a recording is digital silence: the loudest sample is within a few steps of zero. A working
+ * microphone in a quiet room still shows some noise, so this means the input was muted, blocked by a
+ * privacy switch or taken by another app.
+ */
+internal fun recordingIsSilent(samples: ShortArray, count: Int = samples.size): Boolean {
+    for (i in 0 until min(count, samples.size)) if (abs(samples[i].toInt()) > SILENT_PEAK) return false
+    return true
+}
+
+private const val SILENT_PEAK = 2

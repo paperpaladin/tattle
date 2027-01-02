@@ -2,6 +2,7 @@
 package io.github.paperpaladin.tattle.hwtest
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -30,6 +31,16 @@ class AudioToneTest {
     fun silenceHasNoPeak() {
         assertEquals(0, peakPercent(ShortArray(100)))
         assertEquals(0, peakPercent(ShortArray(0)))
+    }
+
+    @Test
+    fun silenceIsDetectedButRoomNoiseIsNot() {
+        assertTrue(recordingIsSilent(ShortArray(100)))
+        assertTrue(recordingIsSilent(ShortArray(0)))
+        assertFalse(recordingIsSilent(ShortArray(100) { if (it == 50) 40 else 0 }))
+        assertFalse(recordingIsSilent(ShortArray(100) { -30 }))
+        // Only the samples actually read count.
+        assertTrue(recordingIsSilent(ShortArray(100) { if (it > 10) 900 else 0 }, 10))
     }
 
     private fun assertEquals(expected: Int, actual: Int, delta: Double) =

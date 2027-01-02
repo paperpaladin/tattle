@@ -201,8 +201,12 @@ private fun MicrophonesBody(finish: Finish) {
         scope.launch {
             val text = try {
                 val peak = withContext(Dispatchers.IO) { recordAndPlay(hold, device) }
-                recordedIds += device.id
-                resources.getString(R.string.hwtest_audio_recorded, peak)
+                if (peak < 0) {
+                    resources.getString(R.string.hwtest_audio_silent)
+                } else {
+                    recordedIds += device.id
+                    resources.getString(R.string.hwtest_audio_recorded, peak)
+                }
             } catch (t: Throwable) {
                 t.toString()
             }
@@ -227,7 +231,7 @@ private fun MicrophonesBody(finish: Finish) {
     }
 }
 
-/** Records [RECORD_MS] from [device], plays it back and returns the loudest sample as a percentage. Blocks. */
+/** Records [RECORD_MS] from [device], plays it back and returns the loudest sample as a percentage, or -1 when the recording was silence. Blocks. */
 private suspend fun recordAndPlay(hold: MicHolder, device: AudioDeviceInfo): Int {
     val rate = TONE_SAMPLE_RATE
     val minimum = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
@@ -256,6 +260,8 @@ private suspend fun recordAndPlay(hold: MicHolder, device: AudioDeviceInfo): Int
     } finally {
         hold.releaseRecorder()
     }
+    // Silence is not played back, and is not reported as a recording.
+    if (recordingIsSilent(samples, read)) return -1
     val peak = peakPercent(samples, read)
     // Left mid-recording: do not play the room back out loud after the screen has gone, nor make a track nothing frees.
     if (hold.closed) return peak
