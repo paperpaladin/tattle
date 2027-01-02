@@ -78,6 +78,8 @@ private fun CamerasBody(finish: Finish) {
         stringResource(R.string.hwtest_cameras_help),
         finish,
         note = { resources.getQuantityString(R.plurals.hwtest_cameras_note, targets.size, streamed.distinct().size, targets.size) },
+        // No camera has shown a picture (all busy, disabled or failing): nothing to pass.
+        passEnabled = streamed.isNotEmpty(),
     ) {
         val facing = runCatching { manager.getCameraCharacteristics(target.id).get(CameraCharacteristics.LENS_FACING) }.getOrNull()
         Text(
