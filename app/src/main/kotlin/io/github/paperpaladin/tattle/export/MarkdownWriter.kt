@@ -5,9 +5,10 @@ import io.github.paperpaladin.tattle.model.Section
 
 /**
  * Text from the phone (a Wi-Fi or Bluetooth name, an app label) can hold anything. Markdown viewers show raw HTML,
- * so <, > and & become entities, and a backslash is doubled so it cannot cancel the escape of a pipe after it.
+ * so <, > and & become entities, a backtick is escaped so it opens no code span, and a backslash is doubled so it
+ * cannot cancel the escape of a pipe after it.
  */
-private fun plain(s: String) = s.replace("\\", "\\\\").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+private fun plain(s: String) = s.replace("\\", "\\\\").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("`", "\\`")
 
 /** A table cell: pipes escaped, line breaks turned into <br> so the row stays on one line. */
 internal fun cell(s: String) = plain(s).replace("|", "\\|").replace("\r\n", "<br>").replace("\n", "<br>").replace("\r", "<br>")
