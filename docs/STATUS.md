@@ -219,7 +219,7 @@ To check on a Pixel with GrapheneOS, starting with `scripts/device-check.sh`:
 
 - Run everything on a Pixel with GrapheneOS, and on Android 17.
 - Judge the hardware tests by eye and ear.
-- A release signing key, which the owner makes and keeps (the command is in `scripts/sign-release.sh`, which then signs a release with it), its fingerprint in the README, then a signed release and the F-Droid metadata file. That file builds the `fdroid` flavour (`gradle: [fdroid]`), whose applicationId is `com.paperpaladin.tattle.fdroid`. The repository is public at https://github.com/paperpaladin/tattle, which that file needs as its source URL.
+- Distribution outside GitHub. Version 0.1.0 is signed and released on GitHub (the signing fingerprint is in the README). An F-Droid merge request for the `fdroid` flavour (`com.paperpaladin.tattle.fdroid`, `gradle: [fdroid]`) was closed on 1 January 2027 because F-Droid wants the source public for six months first; the repository went public on 19 December 2026. IzzyOnDroid and an Obtainium link are still to look at.
 - Foldable posture needs `androidx.window` and an Activity context.
 - A clipboard "read on tap" button. The provider deliberately reads only clipboard metadata.
 - The visibility toggle in the Apps section, showing what an app without `QUERY_ALL_PACKAGES` would see. It needs a second build without the permission.
