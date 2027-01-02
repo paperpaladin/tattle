@@ -188,7 +188,6 @@ private fun CpuCard(samples: List<Sample>, now: Sample?, onClick: () -> Unit) {
                             Text(
                                 khz(now, i)?.let { stringResource(R.string.dash_cpu_mhz, (it / 1000).toInt()) } ?: "–",
                                 style = MaterialTheme.typography.labelMedium,
-                                maxLines = 1,
                             )
                             LinearProgressIndicator(
                                 progress = { share(now, i)?.coerceIn(0f, 1f) ?: 0f },
