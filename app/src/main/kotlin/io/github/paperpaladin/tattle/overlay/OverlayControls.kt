@@ -9,7 +9,13 @@ import android.provider.Settings
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
@@ -77,14 +83,20 @@ fun OverlayControls() {
             TextButton(onClick = { openOverlaySettings(context) }) { Text(stringResource(R.string.overlay_open_settings)) }
         }
 
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(stringResource(R.string.overlay_switch), Modifier.weight(1f))
-            // Off and unreachable while the access is missing. A shown overlay can always be switched off.
-            Switch(
-                checked = shown,
+        // The whole row is the switch, so a screen reader names it by its label and the label can be tapped.
+        // Off and unreachable while the access is missing. A shown overlay can always be switched off.
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(
+                value = shown,
                 enabled = canDraw || shown,
-                onCheckedChange = { if (it) OverlayController.show(context) else OverlayController.hide(context) },
-            )
+                role = Role.Switch,
+                onValueChange = { if (it) OverlayController.show(context) else OverlayController.hide(context) },
+            ),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(stringResource(R.string.overlay_switch), Modifier.weight(1f))
+            Switch(checked = shown, enabled = canDraw || shown, onCheckedChange = null)
         }
         failure?.let { Text(stringResource(R.string.overlay_show_failed, it), color = MaterialTheme.colorScheme.error) }
 
@@ -106,10 +118,16 @@ fun OverlayControls() {
 @Composable
 private fun Choice(heading: String, selected: Int, labels: List<Int>, onSelect: (Int) -> Unit) {
     Text(heading, style = MaterialTheme.typography.labelLarge)
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+    // Each option is one selectable row, so its name is read with the button and the options wrap at large text.
+    FlowRow(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(0.dp)) {
         labels.forEachIndexed { step, label ->
-            RadioButton(selected = step == selected, onClick = { onSelect(step) })
-            Text(stringResource(label), Modifier.padding(end = 8.dp))
+            Row(
+                Modifier.heightIn(min = 48.dp).selectable(selected = step == selected, role = Role.RadioButton, onClick = { onSelect(step) }).padding(end = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                RadioButton(selected = step == selected, onClick = null, modifier = Modifier.padding(horizontal = 12.dp))
+                Text(stringResource(label))
+            }
         }
     }
 }
