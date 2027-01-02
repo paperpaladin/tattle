@@ -360,7 +360,9 @@ private fun FieldRow(field: Field) {
             value,
             style = MaterialTheme.typography.bodyMedium,
             fontFamily = FontFamily.Monospace,
-            color = if (field.value is FieldValue.Ok) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error,
+            // Not red: a missing value is usually normal for the phone (no external screen, a newer Android feature),
+            // and red reads to most people as something wrong with it.
+            color = if (field.value is FieldValue.Ok) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
             // A long value, such as a list of 200 properties, is cut to a few lines until the row is tapped.
             maxLines = if (expanded) Int.MAX_VALUE else 4,
             overflow = TextOverflow.Ellipsis,
