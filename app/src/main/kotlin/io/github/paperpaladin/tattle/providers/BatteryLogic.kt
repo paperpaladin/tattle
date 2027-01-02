@@ -94,11 +94,13 @@ internal object BatteryLogic {
      * Full capacity implied by the charge counter and the level: what is in the battery now,
      * divided by the fraction it is said to be full. Null when the inputs cannot give an answer.
      */
-    // ponytail: takes the counter as microampere-hours, as the reference says. An OEM that
-    // reports another unit gives a wrong figure here; the raw counter has its own row to compare.
-    fun estimatedFullCapacityMah(chargeCounterMicroAh: Int, level: Int, scale: Int): Double? =
-        if (chargeCounterMicroAh <= 0 || level <= 0 || scale <= 0) null
-        else chargeCounterMicroAh / 1000.0 * scale / level
+    // Takes the counter as microampere-hours, as the reference says. A result under 100 mAh is no phone, tablet or
+    // watch battery, so it is taken as a counter already in milliampere-hours (uncertain which makers do that).
+    fun estimatedFullCapacityMah(chargeCounterMicroAh: Int, level: Int, scale: Int): Double? {
+        if (chargeCounterMicroAh <= 0 || level <= 0 || scale <= 0) return null
+        val asMicro = chargeCounterMicroAh / 1000.0 * scale / level
+        return if (asMicro < 100) asMicro * 1000 else asMicro
+    }
 
     /** Null when the level is missing (-1), the scale is not positive, or the level is above the scale: no battery is over 100%. */
     fun percent(level: Int, scale: Int): Double? = if (level < 0 || scale <= 0 || level > scale) null else level * 100.0 / scale

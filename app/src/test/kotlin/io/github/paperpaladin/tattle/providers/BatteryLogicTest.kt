@@ -62,6 +62,11 @@ class BatteryLogicTest {
         assertNull(BatteryLogic.estimatedFullCapacityMah(2_000_000, 50, 0))
     }
 
+    @Test fun chargeCounterAlreadyInMilliampHoursIsNotReadAsMicro() {
+        // 2500 mAh left at 50% of a 5000 mAh battery, counter reported in mAh rather than µAh.
+        assertEquals(5000.0, BatteryLogic.estimatedFullCapacityMah(2500, 50, 100)!!, 1e-9)
+    }
+
     @Test fun percent() {
         assertEquals(50.0, BatteryLogic.percent(100, 200)!!, 0.0)
         assertNull(BatteryLogic.percent(-1, 100))
