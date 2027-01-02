@@ -203,6 +203,10 @@ internal fun WifiBandsDiagram(fields: List<Field>) {
     }
 }
 
+/** Three boxes to a row, or two with large text, so a word such as Barometer is never broken in the middle. */
+@Composable
+private fun gridColumns(): Int = if (LocalDensity.current.fontScale > 1.3f) 2 else 3
+
 /**
  * A box in three states: filled for yes, outlined for no, grey outline for not reported. The colour is never the only
  * sign: the second line says the state in words.
@@ -305,7 +309,7 @@ internal fun SensorDiagram() {
     val no = stringResource(R.string.diagram_sensor_no)
     DiagramColumn(R.string.diagram_sensor_note) {
         Text(stringResource(R.string.diagram_sensor_title), style = MaterialTheme.typography.titleSmall)
-        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), maxItemsInEachRow = 3) {
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), maxItemsInEachRow = gridColumns()) {
             diagramSensors().forEach { (type, label) ->
                 val on = type in have
                 StateBox(stringResource(label), if (on) yes else no, on, Modifier.weight(1f))
@@ -329,7 +333,7 @@ private fun FeatureGrid(title: Int, note: Int, items: List<Pair<String, Boolean?
     val unknown = stringResource(R.string.diagram_wifi_unknown)
     DiagramColumn(note) {
         Text(stringResource(title), style = MaterialTheme.typography.titleSmall)
-        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), maxItemsInEachRow = 3) {
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), maxItemsInEachRow = gridColumns()) {
             items.forEach { (label, on) -> StateBox(label, when (on) { true -> yes; false -> no; null -> unknown }, on, Modifier.weight(1f)) }
         }
     }
