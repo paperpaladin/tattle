@@ -10,6 +10,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SettingsLogicTest {
+    private val dstWords = DstWords("clocks forward %s", "clocks back %s", "no change in offset", "%d h", "%d min")
+
     @Test fun thresholdIsParsedFromTheRefusal() {
         val text = "java.lang.SecurityException: Settings key: <adb_wifi_enabled> is only readable to apps with targetSdkVersion lower than or equal to: 30"
         assertEquals(30, settingsThreshold(text))
@@ -85,11 +87,11 @@ class SettingsLogicTest {
 
     @Test fun dstTransition() {
         val spring = LocalDateTime.of(2027, 3, 14, 2, 0).toEpochSecond(ZoneOffset.ofHours(-5))
-        assertEquals("2027-03-14 02:00 (UTC-05:00), clocks forward 1 h to UTC-04:00", settingsDstTransition(spring, -5 * 3600, -4 * 3600))
+        assertEquals("2027-03-14 02:00 (UTC-05:00), clocks forward 1 h to UTC-04:00", settingsDstTransition(spring, -5 * 3600, -4 * 3600, dstWords))
         val autumn = LocalDateTime.of(2027, 10, 31, 2, 0).toEpochSecond(ZoneOffset.ofHours(1))
-        assertEquals("2027-10-31 02:00 (UTC+01:00), clocks back 1 h to UTC+00:00", settingsDstTransition(autumn, 3600, 0))
-        assertEquals("1970-01-01 05:30 (UTC+05:30), no change in offset to UTC+05:30", settingsDstTransition(0, 19800, 19800))
-        assertEquals("1970-01-01 00:00 (UTC+00:00), clocks forward 30 min to UTC+00:30", settingsDstTransition(0, 0, 1800))
+        assertEquals("2027-10-31 02:00 (UTC+01:00), clocks back 1 h to UTC+00:00", settingsDstTransition(autumn, 3600, 0, dstWords))
+        assertEquals("1970-01-01 05:30 (UTC+05:30), no change in offset to UTC+05:30", settingsDstTransition(0, 19800, 19800, dstWords))
+        assertEquals("1970-01-01 00:00 (UTC+00:00), clocks forward 30 min to UTC+00:30", settingsDstTransition(0, 0, 1800, dstWords))
     }
 
     // Arabic (Egypt) formats %d with Arabic-Indic digits unless the locale is fixed.
@@ -97,7 +99,7 @@ class SettingsLogicTest {
         val saved = java.util.Locale.getDefault()
         try {
             java.util.Locale.setDefault(java.util.Locale.forLanguageTag("ar-EG"))
-            assertEquals("1970-01-01 05:30 (UTC+05:30), no change in offset to UTC+05:30", settingsDstTransition(0, 19800, 19800))
+            assertEquals("1970-01-01 05:30 (UTC+05:30), no change in offset to UTC+05:30", settingsDstTransition(0, 19800, 19800, dstWords))
         } finally {
             java.util.Locale.setDefault(saved)
         }

@@ -37,7 +37,12 @@ fun settingsTimeFields(context: Context): List<Field> {
     ) {
         val t = ZoneId.systemDefault().rules.nextTransition(Instant.ofEpochMilli(now))
             ?: return@field FieldValue.Unavailable(s(R.string.settings_dst_none))
-        settingsDstTransition(t.instant.epochSecond, t.offsetBefore.totalSeconds, t.offsetAfter.totalSeconds)
+        settingsDstTransition(t.instant.epochSecond, t.offsetBefore.totalSeconds, t.offsetAfter.totalSeconds,
+            DstWords(
+                s(R.string.settings_dst_forward), s(R.string.settings_dst_back), s(R.string.settings_dst_unchanged),
+                s(R.string.settings_dst_hours), s(R.string.settings_dst_minutes),
+            ),
+        )
     }
     rows += field(
         "time.dst.in_effect", s(R.string.settings_dst_state), "TimeZone.inDaylightTime(Date), useDaylightTime(), getDSTSavings()",

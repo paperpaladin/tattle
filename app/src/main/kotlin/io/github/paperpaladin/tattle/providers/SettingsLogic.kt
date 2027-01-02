@@ -214,20 +214,25 @@ private fun offsetText(seconds: Int): String {
     return String.format(Locale.ROOT, "UTC%s%02d:%02d", sign, abs / 3600, abs % 3600 / 60)
 }
 
-private fun deltaText(seconds: Int): String =
-    if (seconds % 3600 == 0) "${seconds / 3600} h" else "${seconds / 60} min"
+/** The translated templates a zone transition is written with. Hours and minutes take a number, the others a duration. */
+class DstWords(
+    val forward: String, val back: String, val unchanged: String, val hours: String, val minutes: String,
+)
+
+private fun deltaText(seconds: Int, words: DstWords): String =
+    if (seconds % 3600 == 0) String.format(Locale.ROOT, words.hours, seconds / 3600) else String.format(Locale.ROOT, words.minutes, seconds / 60)
 
 /**
  * A zone transition as text: the local time on the old clock, the offsets and the direction, as in
  * "2027-03-14 02:00 (UTC-05:00), clocks forward 1 h to UTC-04:00".
  */
-fun settingsDstTransition(epochSecond: Long, offsetBeforeSeconds: Int, offsetAfterSeconds: Int): String {
+fun settingsDstTransition(epochSecond: Long, offsetBeforeSeconds: Int, offsetAfterSeconds: Int, words: DstWords): String {
     val local = LocalDateTime.ofEpochSecond(epochSecond, 0, ZoneOffset.ofTotalSeconds(offsetBeforeSeconds))
     val delta = offsetAfterSeconds - offsetBeforeSeconds
     val change = when {
-        delta > 0 -> "clocks forward ${deltaText(delta)}"
-        delta < 0 -> "clocks back ${deltaText(-delta)}"
-        else -> "no change in offset"
+        delta > 0 -> String.format(Locale.ROOT, words.forward, deltaText(delta, words))
+        delta < 0 -> String.format(Locale.ROOT, words.back, deltaText(-delta, words))
+        else -> words.unchanged
     }
     return String.format(
         Locale.ROOT, "%04d-%02d-%02d %02d:%02d (%s), %s to %s",

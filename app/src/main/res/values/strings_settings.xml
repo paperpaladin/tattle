@@ -47,6 +47,11 @@
 
     <!-- Time and alarms -->
     <string name="settings_dst_next">Next daylight saving or zone transition</string>
+    <string name="settings_dst_forward">clocks forward %1$s</string>
+    <string name="settings_dst_back">clocks back %1$s</string>
+    <string name="settings_dst_unchanged">no change in offset</string>
+    <string name="settings_dst_hours">%1$d h</string>
+    <string name="settings_dst_minutes">%1$d min</string>
     <string name="settings_dst_none">no further transition is known for this zone</string>
     <string name="settings_dst_state">Daylight saving state</string>
     <string name="settings_network_time">Network time clock</string>
