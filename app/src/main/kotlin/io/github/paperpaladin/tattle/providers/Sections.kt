@@ -49,7 +49,10 @@ fun loadSections(context: Context, first: Set<String> = emptySet(), onSection: (
     // After a grant, the sections waiting on it are read first, so the revealed value shows without waiting for all.
     val order = providers.sortedBy { if (it.first in first) 0 else 1 }
     try {
-        val pending = order.map { (id, title, provider) -> pool.submit<Section> { section(context, id, title, provider) } }
+        // The long sections start first, so they do not begin last and leave three threads idle. Delivery stays in order.
+        val started = order.sortedBy { if (it.first in SLOW_FIRST) 0 else 1 }
+            .associate { (id, title, provider) -> id to pool.submit<Section> { section(context, id, title, provider) } }
+        val pending = order.map { started.getValue(it.first) }
         return pending.mapIndexed { i, future ->
             // A provider stuck in a system call would otherwise hold back every section after it, and loading,
             // and with it Export, would never finish. The stuck thread is left; the other three carry on.
@@ -71,6 +74,8 @@ fun loadSections(context: Context, first: Set<String> = emptySet(), onSection: (
 /** Pure, for tests: [list] with the section of the same id swapped for [s], or [s] added at the end. */
 fun replaceSection(list: List<Section>, s: Section): List<Section> =
     if (list.any { it.id == s.id }) list.map { if (it.id == s.id) s else it } else list + s
+
+private val SLOW_FIRST = setOf("apps", "settings", "system")
 
 // The slowest section seen, Apps, takes about nine seconds on an emulator.
 private const val SECTION_LIMIT_SECONDS = 60L
