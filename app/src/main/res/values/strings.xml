@@ -141,4 +141,5 @@
     <string name="hard_serial_plain">Built into the hardware, so it never changes, not even with a factory reset. Only some phones let apps read it.</string>
     <string name="hard_blocked">The IMEI and the phone\'s serial number are blocked for apps on Android 10 and later.</string>
     <string name="hard_more">See every identifier</string>
+    <string name="explain_device_name">The name you gave the phone, shown to nearby Bluetooth devices and on your network. It often contains your name. Android stores it once for the whole phone, so every user profile and every app sees the same name, with no permission.</string>
 </resources>

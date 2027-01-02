@@ -47,7 +47,7 @@
     <string name="lab_makeup">Where the values come from</string>
     <string name="lab_no_inputs">no value qualified</string>
 
-    <string name="explain_exposure_lab_hardware">Values fixed by the hardware and its drivers: sensor list, camera details, GPU limits, codec list and the like. Phones of the same model on the same firmware largely share them, so this hash narrows you to a model more than to one phone.</string>
-    <string name="explain_exposure_lab_reinstall">Adds values that stay the same until a factory reset or that are tied to the app\'s signing key. If this hash is unchanged after you reinstall, it identifies this phone to the app for as long as those values last.</string>
-    <string name="explain_exposure_lab_with_settings">Adds your own choices: languages, font size, keyboards, ringtone and other settings. These make the hash far more individual, and it changes whenever you change one of them.</string>
+    <string name="explain_exposure_lab_hardware">Values fixed by the hardware and its drivers: sensor list, camera details, GPU limits, codec list and the like. Phones of the same model on the same firmware largely share them, so this hash narrows you to a model more than to one phone. It is also the same in every user profile on this phone, so it can link an app in your main profile to the same app in a secondary or work profile.</string>
+    <string name="explain_exposure_lab_reinstall">Adds values that stay the same until a factory reset or that are tied to the app\'s signing key. If this hash is unchanged after you reinstall, it identifies this phone to the app for as long as those values last. It is different in each user profile, because it includes IDs that Android gives each profile.</string>
+    <string name="explain_exposure_lab_with_settings">Adds your own choices: languages, font size, keyboards, ringtone and other settings. These make the hash far more individual, and it changes whenever you change one of them. Settings are kept for each user profile, so this hash is different in each profile too.</string>
 </resources>

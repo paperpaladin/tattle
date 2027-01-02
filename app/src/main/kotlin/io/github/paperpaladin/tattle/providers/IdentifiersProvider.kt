@@ -88,6 +88,7 @@ fun identifierFields(context: Context): List<Field> {
             s(R.string.id_finding_widevine_text)
         },
         field("id.finding.shared", s(R.string.id_finding_shared), s(R.string.id_finding_source)) { s(R.string.id_finding_shared_text) },
+        field("id.finding.profiles", s(R.string.id_finding_profiles), s(R.string.id_finding_profiles_source)) { s(R.string.id_finding_profiles_text) },
     )
 
     val scoped = listOf(

@@ -151,5 +151,8 @@
     <string name="id_finding_widevine">Finding: the Widevine ID follows the application ID</string>
     <string name="id_finding_widevine_text">Same after a reinstall. Different under a different application ID. Same when only the signing key changed. So it identifies this phone to one app for as long as the app keeps its name, and reinstalling does not reset it.</string>
     <string name="id_finding_shared">Finding: what every app sees alike</string>
+    <string name="id_finding_profiles">Finding: what links your user profiles</string>
+    <string name="id_finding_profiles_source">Experiment with a second user on the Android 16 emulator, 1 January 2027, and the Settings.Global documentation in the Android source</string>
+    <string name="id_finding_profiles_text">A phone can have more than one user profile, such as a secondary user or a work profile. With the same app installed in two profiles on one phone, ANDROID_ID and the Widevine ID were different in each profile. The hardware fingerprint hash and the device name were the same in both. Android keeps the device name and its other Global settings for the whole phone, and its own documentation says they apply identically to all users, so any app can read them in every profile and match one profile to another.</string>
     <string name="id_finding_shared_text">The advertising ID and the hardware fingerprint hash were identical in all four installs. The MediaStore version on Android 16 was different in every install, including a plain reinstall.</string>
 </resources>
