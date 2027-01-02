@@ -123,7 +123,10 @@ fun TattleApp(
     val tool = openId?.takeIf { it.startsWith("tool.") }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val home = open == null && tool == null
+    // A section that is still loading, or that no longer exists, is not the home page: Back and the arrow must
+    // still leave it.
+    val home = openId == null
+    LaunchedEffect(loading, open, tool, openId) { if (!loading && openId != null && open == null && tool == null) openId = null }
     // The search runs off the main thread, 150 ms after the last keystroke: run on every keystroke over every
     // section (12,000 rows on a Pixel 7a) it held up the keyboard, so letters arrived late or were dropped. A new
     // keystroke cancels a search still running, and the last results stay on screen until the next are ready.
@@ -229,6 +232,7 @@ fun TattleApp(
                 // Inside a section the search stays in it. From a home page it covers every section.
                 query.isNotBlank() -> found?.let { FieldList(it, showHeaders = open == null) } ?: Loading()
                 open != null -> GroupedFieldList(open)
+                openId != null -> Loading()
                 else -> HomePage(page, exposure, sections, loading, amoled, onAmoled, homeLists) {
                     // A card tapped while the search field is open and empty: the search is over.
                     searching = false
