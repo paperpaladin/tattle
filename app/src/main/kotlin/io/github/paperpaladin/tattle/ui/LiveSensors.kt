@@ -10,6 +10,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Row
@@ -130,6 +131,7 @@ internal fun LiveSensorsPanel() {
 
     val waiting = stringResource(R.string.live_sensor_waiting)
     val scheme = MaterialTheme.colorScheme
+    val axisColours = if (scheme.background.luminance() > 0.5f) AXIS_COLOURS_LIGHT else AXIS_COLOURS
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(stringResource(R.string.live_sensor_title), style = MaterialTheme.typography.titleSmall)
         Text(stringResource(R.string.live_sensor_note), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
@@ -149,7 +151,7 @@ internal fun LiveSensorsPanel() {
                         v == null -> Text(waiting, style = MaterialTheme.typography.bodySmall)
                         // One line, fixed-width numbers: the row keeps its size however the values change.
                         else -> Text(
-                            liveValueText(s.sensor.type, v, s.sensor.resolution >= 1f, scheme.onSurface),
+                            liveValueText(s.sensor.type, v, s.sensor.resolution >= 1f, scheme.onSurface, axisColours),
                             style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace,
                             maxLines = 1, softWrap = false, overflow = TextOverflow.Clip,
                         )
@@ -161,7 +163,7 @@ internal fun LiveSensorsPanel() {
                     val series = (0 until count).map { axis -> points.map { it.getOrNull(axis) } }
                     LineGraph(
                         series, liveRange(points), LIVE_HISTORY, s.sensor.name,
-                        if (count == 1) listOf(scheme.primary) else AXIS_COLOURS,
+                        if (count == 1) listOf(scheme.primary) else axisColours,
                         Modifier.width(96.dp), strokeWidth = 1.5.dp, height = 32.dp,
                     )
                 }
@@ -176,6 +178,9 @@ private const val LIVE_HISTORY = 60
 
 /** x, y and z, in the usual red, green and blue; each axis letter in the values is coloured the same. */
 private val AXIS_COLOURS = listOf(Color(0xFFE5534B), Color(0xFF3FB950), Color(0xFF539BF5))
+
+/** Darker versions for a light background, where the set above is only 2.5 to 3.7 to 1 and the axis letters are text. */
+private val AXIS_COLOURS_LIGHT = listOf(Color(0xFFB3261E), Color(0xFF1B7A2B), Color(0xFF1A5FB4))
 
 /**
  * Pure, for tests: the graph's vertical range, from the lowest to the highest value shown, with a little room.
@@ -213,18 +218,18 @@ private fun liveUnit(type: Int, size: Int): String? =
     SensorLogic.layout(type)?.take(minOf(3, size))?.map { it.unit }?.distinct()?.singleOrNull()?.takeIf { it.isNotEmpty() }
 
 /** At most three values, each after its axis letter in its graph colour, each in a fixed-width slot. */
-private fun liveValueText(type: Int, values: FloatArray, whole: Boolean, ink: Color): AnnotatedString = buildAnnotatedString {
+private fun liveValueText(type: Int, values: FloatArray, whole: Boolean, ink: Color, axisColours: List<Color>): AnnotatedString = buildAnnotatedString {
     val slots = SensorLogic.layout(type)
     val n = minOf(3, values.size)
     for (i in 0 until n) {
         if (i > 0) append(" ")
         val axis = slots?.getOrNull(i)?.axis?.takeIf { it.length <= 3 }
         if (axis != null && n > 1) {
-            withStyle(SpanStyle(color = AXIS_COLOURS[i])) { append(axis) }
+            withStyle(SpanStyle(color = axisColours[i])) { append(axis) }
         }
         val number = liveNumber(values[i], whole)
         // Without a short axis letter the number itself takes its line's colour, so each still matches the graph.
-        withStyle(SpanStyle(color = if (axis == null && n > 1) AXIS_COLOURS[i] else ink)) {
+        withStyle(SpanStyle(color = if (axis == null && n > 1) axisColours[i] else ink)) {
             append(if (n > 1) number.padStart(LIVE_NUMBER_WIDTH) else number)
         }
     }
