@@ -23,9 +23,18 @@ static size_t used;
 // One call at a time: two sections loading at once would otherwise write into the same buffer.
 static pthread_mutex_t out_lock = PTHREAD_MUTEX_INITIALIZER;
 
+// NewStringUTF wants modified UTF-8, and the x86 vendor and brand strings come straight from CPUID
+// (a hypervisor can put anything there). Anything but printable ASCII is written as a question mark.
 static void line(const char *prefix, const char *key, const char *value) {
     if (used >= OUT_SIZE) return;
-    int w = snprintf(out + used, OUT_SIZE - used, "%s%s=%s\n", prefix, key, value);
+    char clean[128];
+    size_t i = 0;
+    for (; i + 1 < sizeof clean && value[i]; i++) {
+        unsigned char c = (unsigned char)value[i];
+        clean[i] = (c >= 0x20 && c < 0x7f) ? (char)c : '?';
+    }
+    clean[i] = '\0';
+    int w = snprintf(out + used, OUT_SIZE - used, "%s%s=%s\n", prefix, key, clean);
     if (w > 0) used = (used + (size_t)w < OUT_SIZE) ? used + (size_t)w : OUT_SIZE;
 }
 
