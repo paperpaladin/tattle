@@ -16,7 +16,9 @@ import io.github.paperpaladin.tattle.model.field
  */
 internal const val APPS_PLAY_TARGET_FLOOR = 36
 
-internal val appsListAccess = Access.NormalPermission(Manifest.permission.QUERY_ALL_PACKAGES)
+/** Package visibility starts with Android 11. Before it, any app can list every installed app with no permission. */
+internal val appsListAccess: Access =
+    if (android.os.Build.VERSION.SDK_INT >= 30) Access.NormalPermission(Manifest.permission.QUERY_ALL_PACKAGES) else Access.None
 internal val appsListStability = Stability.USER_CHANGEABLE
 
 private const val APPS_LIST_SOURCE = "PackageManager.getInstalledPackages(), ApplicationInfo.flags"

@@ -7,7 +7,6 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.provider.Settings
 import io.github.paperpaladin.tattle.R
-import io.github.paperpaladin.tattle.model.Access
 import io.github.paperpaladin.tattle.model.Field
 import io.github.paperpaladin.tattle.model.FieldValue
 import io.github.paperpaladin.tattle.model.Stability
@@ -91,12 +90,12 @@ internal fun gpuAngleFields(context: Context, graphics: Result<GpuGraphics>): Li
             Settings.Global.getString(context.contentResolver, key) ?: FieldValue.Unavailable(s(R.string.gpu_not_set_or_hidden))
         }
     }
-    val access = Access.NormalPermission("android.permission.QUERY_ALL_PACKAGES")
+    val access = appsListAccess
     out += field("gpu.angle.package", s(R.string.gpu_angle_package), "PackageManager.getInstalledPackages(0), names containing \"angle\"", access) {
         val found = context.packageManager.getInstalledPackages(0).filter { it.packageName.contains("angle", ignoreCase = true) }
         if (found.isEmpty()) "no installed package has \"angle\" in its name" else found.joinToString(", ") { "${it.packageName} ${it.versionName}" }
     }
-    out += field("gpu.angle.package.com_android_angle", s(R.string.gpu_angle_package_system), "PackageManager.getPackageInfo(\"com.android.angle\", 0)") {
+    out += field("gpu.angle.package.com_android_angle", s(R.string.gpu_angle_package_system), "PackageManager.getPackageInfo(\"com.android.angle\", 0)", appsListAccess) {
         try {
             val info = context.packageManager.getPackageInfo("com.android.angle", 0)
             "installed, version ${info.versionName}"

@@ -95,7 +95,7 @@ private fun ringtoneFields(context: Context): List<Field> {
 private fun appFields(context: Context): List<Field> {
     val apps = runCatching { context.packageManager.getInstalledApplications(0) }
     val system = ApplicationInfo.FLAG_SYSTEM or ApplicationInfo.FLAG_UPDATED_SYSTEM_APP
-    val access = Access.NormalPermission(Manifest.permission.QUERY_ALL_PACKAGES)
+    val access = appsListAccess
     val source = "PackageManager.getInstalledApplications(0), ApplicationInfo.flags & FLAG_SYSTEM"
     return listOf(
         // Preinstalled apps differ by maker, carrier and region, and change with OS updates.
@@ -235,7 +235,7 @@ private fun wallpaperFields(context: Context): List<Field> {
 private fun ttsFields(context: Context): List<Field> = listRows(context, 
     "fp.tts.engines", context.getString(R.string.fp_tts_engines),
     "PackageManager.queryIntentServices(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE)",
-    Stability.USER_CHANGEABLE, sensitive = true, Access.NormalPermission(Manifest.permission.QUERY_ALL_PACKAGES),
+    Stability.USER_CHANGEABLE, sensitive = true, appsListAccess,
 ) {
     context.packageManager.queryIntentServices(Intent(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE), 0).map {
         it.serviceInfo.packageName to it.serviceInfo.name

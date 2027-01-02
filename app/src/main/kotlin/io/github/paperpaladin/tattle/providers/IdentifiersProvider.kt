@@ -237,7 +237,7 @@ fun identifierFields(context: Context): List<Field> {
         // Without QUERY_ALL_PACKAGES, an app targeting 30+ only sees a filtered list.
         field(
             "id.other.installed_packages", s(R.string.id_installed_packages), "PackageManager.getInstalledPackages()",
-            stability = Stability.USER_CHANGEABLE, sensitive = true,
+            appsListAccess, Stability.USER_CHANGEABLE, sensitive = true,
         ) {
             val names = context.packageManager.getInstalledPackages(0).map { it.packageName }.sorted()
             "${names.size}, SHA-256 of the sorted names ${sha256Hex(names.joinToString("\n").toByteArray())}"
