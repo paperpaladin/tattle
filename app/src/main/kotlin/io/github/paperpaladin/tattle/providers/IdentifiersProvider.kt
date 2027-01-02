@@ -74,8 +74,12 @@ fun identifierFields(context: Context): List<Field> {
     val wifi = context.applicationContext.getSystemService(WifiManager::class.java)
 
     // A hardware identifier that only a privileged app can read. The call is made anyway.
-    fun privileged(id: String, label: Int, source: String, stability: Stability, read: () -> Any?) =
-        field(id, s(label), source, Access.Shizuku, stability, sensitive = true, read = read)
+    fun privileged(id: String, label: Int, source: String, stability: Stability, access: Access = Access.Shizuku, read: () -> Any?) =
+        field(id, s(label), source, access, stability, sensitive = true, read = read)
+
+    // Android 8 and 9 let an app with the runtime READ_PHONE_STATE read these. From Android 10 they need a privileged permission.
+    val deviceIds: Access =
+        if (Build.VERSION.SDK_INT >= 29) Access.Shizuku else Access.RuntimePermission(Manifest.permission.READ_PHONE_STATE)
 
     // Documented findings, not live reads: what the same code saw when installed under another
     // applicationId and under another signing key. See scripts and the README for how it was done.
@@ -101,14 +105,14 @@ fun identifierFields(context: Context): List<Field> {
     )
 
     val blocked = listOf(
-        privileged("id.telephony.imei", R.string.id_imei, "TelephonyManager.getImei()", Stability.PERMANENT_HARDWARE) { telephony.imei },
+        privileged("id.telephony.imei", R.string.id_imei, "TelephonyManager.getImei()", Stability.PERMANENT_HARDWARE, deviceIds) { telephony.imei },
         // Deprecated in API 36. The reference says null is returned on "Android 25Q2 or later".
-        privileged("id.telephony.meid", R.string.id_meid, "TelephonyManager.getMeid()", Stability.PERMANENT_HARDWARE) { telephony.meid },
+        privileged("id.telephony.meid", R.string.id_meid, "TelephonyManager.getMeid()", Stability.PERMANENT_HARDWARE, deviceIds) { telephony.meid },
         // IMSI and ICCID belong to the SIM, so they change when the SIM does.
-        privileged("id.telephony.imsi", R.string.id_imsi, "TelephonyManager.getSubscriberId()", Stability.USER_CHANGEABLE) {
+        privileged("id.telephony.imsi", R.string.id_imsi, "TelephonyManager.getSubscriberId()", Stability.USER_CHANGEABLE, deviceIds) {
             telephony.subscriberId
         },
-        privileged("id.telephony.iccid", R.string.id_iccid, "TelephonyManager.getSimSerialNumber()", Stability.USER_CHANGEABLE) {
+        privileged("id.telephony.iccid", R.string.id_iccid, "TelephonyManager.getSimSerialNumber()", Stability.USER_CHANGEABLE, deviceIds) {
             telephony.simSerialNumber
         },
         // The reference only lists carrier privileges for getEid().
@@ -117,7 +121,7 @@ fun identifierFields(context: Context): List<Field> {
             Access.Shizuku, Stability.PERMANENT_HARDWARE, sensitive = true, minSdk = 28,
         ) { context.getSystemService(EuiccManager::class.java)?.eid },
         privileged("id.build.serial_field", R.string.id_serial_field, "Build.SERIAL", Stability.PERMANENT_HARDWARE) { Build.SERIAL },
-        privileged("id.build.serial", R.string.id_serial, "Build.getSerial()", Stability.PERMANENT_HARDWARE) { Build.getSerial() },
+        privileged("id.build.serial", R.string.id_serial, "Build.getSerial()", Stability.PERMANENT_HARDWARE, deviceIds) { Build.getSerial() },
         // Attempts. The reference lists no permission for either. The TAC is the first eight
         // digits of the IMEI and identifies the model, not the single device.
         field(
