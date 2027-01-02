@@ -52,13 +52,20 @@ internal const val TOOL_MONITOR = "tool.monitor"
 internal const val TOOL_EXPORT = "tool.export"
 internal const val TOOL_OVERLAY = "tool.overlay"
 internal const val TOOL_HWTEST = "tool.hwtest"
+/** Pure, for tests: the Hardware cards with Sensors moved to third place. */
+internal fun sensorsThird(cards: List<Section>): List<Section> {
+    val sensors = cards.filter { it.id == "sensor" }
+    val rest = cards - sensors.toSet()
+    return rest.take(2) + sensors + rest.drop(2)
+}
+
 internal const val TOOL_ELEVATED = "tool.elevated"
 internal const val TOOL_SETTINGS = "tool.settings"
 
 internal val CardShape = RoundedCornerShape(20.dp)
 private val PagePadding = PaddingValues(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 16.dp)
 
-private val TABS = listOf(R.string.tab_dashboard, R.string.tab_hardware, R.string.tab_system, R.string.tab_network, R.string.tab_privacy, R.string.tab_tools)
+private val TABS = listOf(R.string.tab_dashboard, R.string.tab_hardware, R.string.tab_privacy, R.string.tab_system, R.string.tab_network, R.string.tab_tools)
 
 /**
  * One scroll position per home page. They live in the screen above the pages, so opening a card and coming back
@@ -95,23 +102,24 @@ internal fun HomePage(
     onOpen: (String) -> Unit,
 ) {
     val groups = menuGroups(sections)
-    when (page) {
-        0 -> Dashboard(onOpen)
-        1 -> LazyColumn(Modifier.fillMaxSize(), state = lists[page.coerceIn(lists.indices)], contentPadding = PagePadding) {
+    // Each page is picked by its tab, so the order of the tabs is only the order of TABS.
+    when (TABS.getOrNull(page)) {
+        R.string.tab_dashboard -> Dashboard(onOpen)
+        R.string.tab_hardware -> LazyColumn(Modifier.fillMaxSize(), state = lists[page.coerceIn(lists.indices)], contentPadding = PagePadding) {
             item { PhoneDiagram(onOpen) }
-            area(null, groups[Area.HARDWARE], onOpen)
+            area(null, sensorsThird(groups[Area.HARDWARE].orEmpty()), onOpen)
             if (loading) item { Loading() }
         }
-        2 -> LazyColumn(Modifier.fillMaxSize(), state = lists[page.coerceIn(lists.indices)], contentPadding = PagePadding) {
+        R.string.tab_system -> LazyColumn(Modifier.fillMaxSize(), state = lists[page.coerceIn(lists.indices)], contentPadding = PagePadding) {
             item { DeviceHeader(onOpen) }
             area(null, groups[Area.DEVICE], onOpen)
             if (loading) item { Loading() }
         }
-        3 -> LazyColumn(Modifier.fillMaxSize(), state = lists[page.coerceIn(lists.indices)], contentPadding = PagePadding) {
+        R.string.tab_network -> LazyColumn(Modifier.fillMaxSize(), state = lists[page.coerceIn(lists.indices)], contentPadding = PagePadding) {
             area(null, groups[Area.CONNECTIVITY], onOpen)
             if (loading) item { Loading() }
         }
-        4 -> LazyColumn(Modifier.fillMaxSize(), state = lists[page.coerceIn(lists.indices)], contentPadding = PagePadding) {
+        R.string.tab_privacy -> LazyColumn(Modifier.fillMaxSize(), state = lists[page.coerceIn(lists.indices)], contentPadding = PagePadding) {
             item {
                 Text(
                     stringResource(R.string.privacy_intro),
