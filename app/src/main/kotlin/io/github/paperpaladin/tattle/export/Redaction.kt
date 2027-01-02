@@ -18,6 +18,8 @@ val personalPrefixes: List<String> = listOf(
     "net.if", "net.vpn", "net.networks", "wifi.",
     "cell.cells.", "cell.subscriptions.", "cell.service.",
     "bt.bonded", "bt.companion", "bt.device", "usb.devices",
+    // Every running process, so the names list the installed apps as the app list does.
+    "elevated.ps.",
 )
 
 /** Digit-indexed network groups such as net.0.wifi. */

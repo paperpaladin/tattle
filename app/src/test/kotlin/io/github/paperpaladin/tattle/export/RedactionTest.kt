@@ -70,7 +70,7 @@ class RedactionTest {
 
     @Test
     fun personalPrefixesAreMaskedEvenWhenNotTagged() {
-        val rows = listOf("id.other.x", "fp.hash.hardware", "exposure.lab.1", "account.type.a", "clipboard.label", "wifi.connection.ssid", "net.if.wlan0.addr", "net.0.wifi.x", "bt.bonded.count")
+        val rows = listOf("id.other.x", "fp.hash.hardware", "exposure.lab.1", "account.type.a", "clipboard.label", "wifi.connection.ssid", "net.if.wlan0.addr", "net.0.wifi.x", "bt.bonded.count", "elevated.ps.top.1")
         val out = redact(listOf(sec("w", *rows.map { f(it, "value") }.toTypedArray())), RedactionLevel.IDENTIFIERS_REDACTED, false)
         for (id in rows) assertEquals(id, m, text(out, id))
     }
