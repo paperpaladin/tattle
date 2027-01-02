@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <!-- Reasons a row has no value -->
+    <string name="na_no_usable_charge_counter_or">no usable charge counter or level</string>
+    <string name="na_design_capacity_is">design capacity is %1$s</string>
+    <string name="na_1_discharging_or_not_enough">-1: discharging, or not enough data yet</string>
+    <string name="na_no_voltage_in_the_battery">no voltage in the battery broadcast</string>
+    <string name="na_null_not_supported_on_this">null: not supported on this device</string>
+    <string name="na_extra_is_not_in_the">extra \"%1$s\" is not in the broadcast</string>
+    <string name="na_level_or_scale_missing_or">level or scale missing, or level above scale</string>
+    <string name="na_not_a_temperature">not a temperature: %1$s</string>
+    <string name="na_the_performancehintmanager_service_is_not">the PerformanceHintManager service is not present</string>
+    <string name="na_the_device_reported">the device reported %1$s</string>
+    <string name="na_both_values_are_unknown">both values are \"unknown\"</string>
+    <string name="na_no_hardware_line_in_the">no Hardware line in the file (x86 kernels and many recent arm64 kernels do not print one)</string>
+    <string name="na_no_cpu_implementer_cpu_part">no \"CPU implementer\", \"CPU part\" or \"model name\" line for this processor</string>
+    <string name="na_no_bogomips_line_for_this">no BogoMIPS line for this processor</string>
+    <string name="na_no_usable_interval_or_clock">no usable interval or clock tick</string>
+    <string name="na_the_library_returned_no_arch">the library returned no arch line</string>
+    <string name="na_no_frequency_lines_in_the">no frequency lines in the file</string>
+    <string name="na_no_indexn_entries">no indexN entries</string>
+    <string name="na_no_mount_in_the_file">no mount in the file holds this path</string>
+    <string name="na_not_set_or_hidden_from">not set, or hidden from apps</string>
+    <string name="na_ro_crypto_state_is_not">ro.crypto.state is not set, or hidden from apps</string>
+    <string name="na_none_visible_to_this_app">none visible to this app</string>
+    <string name="na_no_removable_volume">no removable volume</string>
+    <string name="na_no_usbmanager_on_this_device">no UsbManager on this device</string>
+    <string name="na_no_usb_mass_storage_device">no USB mass storage device attached</string>
+    <string name="na_nothing_this_app_can_read">nothing this app can read names the storage: see the rows below</string>
+    <string name="na_null_this_volume_reports_no">null: this volume reports no UUID</string>
+    <string name="na_null_the_uuid_cannot_be">null: the UUID cannot be used with the storage statistics calls</string>
+    <string name="na_null_mediastore_does_not_index">null: MediaStore does not index this volume</string>
+    <string name="na_null_the_volume_is_not">null: the volume is not mounted</string>
+    <string name="na_no_line_could_be_parsed">no line could be parsed</string>
+    <string name="na_the_file_lists_no_swap">the file lists no swap device</string>
+    <string name="na_no_swaptotal_line">no SwapTotal line</string>
+    <string name="na_no_swapfree_line">no SwapFree line</string>
+    <string name="na_swaptotal_is_0_no_swap">SwapTotal is 0: no swap is in use</string>
+    <string name="na_event_in_ms_so_no">%1$s event in %2$s ms, so no interval to measure</string>
+    <string name="na_the_sensor_does_not_report">the sensor does not report additional-info support, and none arrived</string>
+    <string name="na_the_sensor_supports_additional_info">the sensor supports additional info, but no frame arrived in %1$s ms</string>
+    <string name="na_needs_a_rotation_vector_sensor">needs a rotation vector sensor, or an accelerometer and a magnetometer, that delivered events</string>
+    <string name="na_gave_no_usable_direction">%1$s gave no usable direction</string>
+    <string name="na_no_pressure_sensor_delivered_an">no pressure sensor delivered an event</string>
+    <string name="na_fixed_strength_no_strength_control">fixed strength: no strength control</string>
+    <string name="na_null_powered_charging_or_no">null: powered, charging, or no prediction</string>
+    <string name="na_nan_not_supported_or_asked">NaN: not supported, or asked more than about once a second</string>
+    <string name="na_no_packages">no packages</string>
+    <string name="na_no_country_in_the_locale">no country in the locale, so no currency</string>
+    <string name="na_the_permission_is_granted_so">the permission is granted, so the query no longer shows this</string>
+    <string name="na_none">none</string>
+    <string name="na_no_currency_for_this_region">no currency for this region</string>
+    <string name="na_not_present_or_not_visible">not present, or not visible to this app (%1$s)</string>
+    <string name="na_no_webview_package">no WebView package</string>
+    <string name="na_the_page_returned_no_result">the page returned no result for this signal</string>
+</resources>

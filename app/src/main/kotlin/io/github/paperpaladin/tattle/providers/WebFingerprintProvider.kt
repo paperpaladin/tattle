@@ -232,7 +232,7 @@ fun webFingerprintFields(context: Context): List<Field> {
             val result = run.results[signal.id]
             // After a timeout, a signal that had finished is still shown. The others show the timeout.
             if (result == null && run.timeout != null) throw run.timeout
-            webValue(result, signal.hash)
+            webValue(result, signal.hash, context.getString(R.string.na_the_page_returned_no_result))
         }
     }
     val inputs = signals.filter { it.stability != null }
@@ -252,8 +252,8 @@ fun webFingerprintFields(context: Context): List<Field> {
 }
 
 /** Maps what the page reported for one signal to a FieldValue. A missing result is shown, not hidden. */
-internal fun webValue(result: WebResult?, hash: Boolean): FieldValue = when {
-    result == null -> FieldValue.Unavailable("the page returned no result for this signal")
+internal fun webValue(result: WebResult?, hash: Boolean, missing: String): FieldValue = when {
+    result == null -> FieldValue.Unavailable(missing)
     result.e != null -> FieldValue.Blocked(result.e)
     result.u != null -> FieldValue.Unavailable(result.u)
     hash && !result.v.isNullOrEmpty() -> FieldValue.Ok(sha256Hex(result.v.toByteArray()))

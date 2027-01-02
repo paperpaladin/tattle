@@ -89,7 +89,7 @@ internal fun cpuClusterField(context: Context, cores: List<CpuCore>): Field =
     }
 
 /** All sysfs rows for one core. */
-internal fun cpuCoreFields(n: Int): List<Field> {
+internal fun cpuCoreFields(context: Context, n: Int): List<Field> {
     val base = "$CPU/cpu$n"
     val freq = "$base/cpufreq"
     val topo = "$base/topology"
@@ -101,28 +101,28 @@ internal fun cpuCoreFields(n: Int): List<Field> {
         cpuFileRow("cpu.$n.governor", "$freq/scaling_governor"),
         // The list of steps the governor may pick from; it differs between models of one SoC.
         cpuFileRow("cpu.$n.available_frequencies", "$freq/scaling_available_frequencies", "kHz", Stability.PERMANENT_HARDWARE),
-        cpuTimeInStateRow(n, "$freq/stats/time_in_state"),
+        cpuTimeInStateRow(context, n, "$freq/stats/time_in_state"),
         cpuFileRow("cpu.$n.cluster_id", "$topo/cluster_id", stability = Stability.PERMANENT_HARDWARE),
         cpuFileRow("cpu.$n.core_siblings", "$topo/core_siblings", stability = Stability.PERMANENT_HARDWARE),
         cpuFileRow("cpu.$n.core_siblings_list", "$topo/core_siblings_list", stability = Stability.PERMANENT_HARDWARE),
         cpuFileRow("cpu.$n.package_id", "$topo/physical_package_id", stability = Stability.PERMANENT_HARDWARE),
         cpuFileRow("cpu.$n.core_id", "$topo/core_id", stability = Stability.PERMANENT_HARDWARE),
-    ) + cpuCacheFields(n, "$base/cache")
+    ) + cpuCacheFields(context, n, "$base/cache")
 }
 
-private fun cpuTimeInStateRow(n: Int, path: String): Field = field("cpu.$n.time_in_state", path, path) {
+private fun cpuTimeInStateRow(context: Context, n: Int, path: String): Field = field("cpu.$n.time_in_state", path, path) {
     val rows = CpuLogic.parseTimeInState(readTrimmed(path))
-    if (rows.isEmpty()) FieldValue.Unavailable("no frequency lines in the file") else CpuLogic.timeInStateLines(rows)
+    if (rows.isEmpty()) FieldValue.Unavailable(context.getString(R.string.na_no_frequency_lines_in_the)) else CpuLogic.timeInStateLines(rows)
 }
 
 // The listing row, then one row for each indexN directory in it. If the listing is refused,
 // index0 is tried by name so there is always one direct attempt.
-private fun cpuCacheFields(n: Int, dir: String): List<Field> {
+private fun cpuCacheFields(context: Context, n: Int, dir: String): List<Field> {
     var names = emptyList<String>()
     val listing = field("cpu.$n.cache", "$dir/", "File(\"$dir\").list()") {
         names = (File(dir).list() ?: throw IOException("list() returned null: not a directory, or not readable"))
             .filter { Regex("index\\d+").matches(it) }.sortedBy { it.removePrefix("index").toInt() }
-        if (names.isEmpty()) FieldValue.Unavailable("no indexN entries") else "${names.size} levels: ${names.joinToString(", ")}"
+        if (names.isEmpty()) FieldValue.Unavailable(context.getString(R.string.na_no_indexn_entries)) else "${names.size} levels: ${names.joinToString(", ")}"
     }
     return listOf(listing) + names.ifEmpty { listOf("index0") }.map { index ->
         val path = "$dir/$index"

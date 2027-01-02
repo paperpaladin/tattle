@@ -115,7 +115,7 @@ fun settingsLocaleFields(context: Context): List<Field> {
         stability = Stability.USER_CHANGEABLE,
     ) {
         // Null for a region with no currency of its own, such as 419 (Latin America).
-        val currency = Currency.getInstance(ULocale.forLocale(locale)) ?: return@field FieldValue.Unavailable("no currency for this region")
+        val currency = Currency.getInstance(ULocale.forLocale(locale)) ?: return@field FieldValue.Unavailable(context.getString(R.string.na_no_currency_for_this_region))
         "${currency.currencyCode}, symbol ${currency.getSymbol(locale)}, ${currency.getName(locale, Currency.LONG_NAME, null)}, ${currency.defaultFractionDigits} fraction digits"
     }
 

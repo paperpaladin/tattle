@@ -31,7 +31,7 @@ internal fun filesystemFields(context: Context, mounts: Result<List<MemoryLogic.
     return paths.map { (name, path) ->
         field("storage.fs.$name", context.getString(R.string.sto_fs_of, path), src) {
             val mount = MemoryLogic.mountFor(mounts.getOrThrow(), path)
-                ?: return@field FieldValue.Unavailable("no mount in the file holds this path")
+                ?: return@field FieldValue.Unavailable(context.getString(R.string.na_no_mount_in_the_file))
             "${mount.fsType} (${mount.device} on ${mount.mountPoint})"
         }
     } + listOf(
@@ -41,8 +41,8 @@ internal fun filesystemFields(context: Context, mounts: Result<List<MemoryLogic.
 }
 
 // getprop leaves out a property that SELinux hides from apps, so "not set" and "hidden" look the same.
-private fun prop(props: Result<Map<String, String>>, key: String): Any =
-    props.getOrThrow()[key] ?: FieldValue.Unavailable("not set, or hidden from apps")
+private fun prop(context: Context, props: Result<Map<String, String>>, key: String): Any =
+    props.getOrThrow()[key] ?: FieldValue.Unavailable(context.getString(R.string.na_not_set_or_hidden_from))
 
 /**
  * Encryption. The device tab already lists ro.crypto.state and ro.crypto.type among the
@@ -61,13 +61,13 @@ internal fun encryptionFields(context: Context, props: Result<Map<String, String
         field("storage.encryption.type", s(R.string.sto_enc_type), "getprop ro.crypto.state, ro.crypto.type") {
             val map = props.getOrThrow()
             MemoryLogic.encryptionType(map["ro.crypto.state"], map["ro.crypto.type"])
-                ?: FieldValue.Unavailable("ro.crypto.state is not set, or hidden from apps")
+                ?: FieldValue.Unavailable(context.getString(R.string.na_ro_crypto_state_is_not))
         },
-        field("storage.encryption.state_prop", s(R.string.sto_enc_state_prop), "getprop ro.crypto.state") { prop(props, "ro.crypto.state") },
-        field("storage.encryption.type_prop", s(R.string.sto_enc_type_prop), "getprop ro.crypto.type") { prop(props, "ro.crypto.type") },
+        field("storage.encryption.state_prop", s(R.string.sto_enc_state_prop), "getprop ro.crypto.state") { prop(context, props, "ro.crypto.state") },
+        field("storage.encryption.type_prop", s(R.string.sto_enc_type_prop), "getprop ro.crypto.type") { prop(context, props, "ro.crypto.type") },
         // Metadata encryption covers what file-based encryption leaves readable: names, sizes and layout.
         field("storage.encryption.metadata", s(R.string.sto_enc_metadata), "getprop ro.crypto.metadata.enabled") {
-            prop(props, "ro.crypto.metadata.enabled")
+            prop(context, props, "ro.crypto.metadata.enabled")
         },
         // Not in the inventory. API 24: whether data under this one directory is encrypted at rest.
         field("storage.encryption.app_data", s(R.string.sto_enc_app_data), "StorageManager.isEncrypted(Context.getDataDir())") {

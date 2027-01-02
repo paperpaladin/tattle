@@ -36,19 +36,19 @@ internal fun storageTypeFields(
             "File(\"/sys/block\").list(), /sys/block/mmcblk0/device/type, getprop ro.boot.bootdevice, ro.boot.boot_devices",
         ) {
             MemoryLogic.storageType(blocks.getOrDefault(emptyList()), bootDevice(), mmcType.getOrNull())
-                ?: FieldValue.Unavailable("nothing this app can read names the storage: see the rows below")
+                ?: FieldValue.Unavailable(context.getString(R.string.na_nothing_this_app_can_read))
         },
         field("storage.type.sys_block", "/sys/block/", "File(\"/sys/block\").list()") {
             blocks.getOrThrow().let { SystemParsers.truncate("${entryCount(context, it.size)}: ${it.joinToString(", ")}") }
         },
         field("storage.type.boot_device", s(R.string.sto_type_boot_device), "getprop ro.boot.bootdevice, ro.boot.boot_devices") {
             props.getOrThrow()
-            bootDevice() ?: FieldValue.Unavailable("not set, or hidden from apps")
+            bootDevice() ?: FieldValue.Unavailable(context.getString(R.string.na_not_set_or_hidden_from))
         },
         // The device node behind /data. On current phones it is a device-mapper node (dm-N), which hides the disk under it.
         field("storage.type.data_device", s(R.string.sto_type_data_device), "/proc/self/mounts") {
             MemoryLogic.mountFor(mounts.getOrThrow(), Environment.getDataDirectory().path)?.device
-                ?: FieldValue.Unavailable("no mount in the file holds this path")
+                ?: FieldValue.Unavailable(context.getString(R.string.na_no_mount_in_the_file))
         },
         // eMMC: "MMC" here means an eMMC chip and "SD" a card. The name is the chip's product name.
         field("storage.type.mmc_type", "/sys/block/mmcblk0/device/type", "/sys/block/mmcblk0/device/type") { mmcType.getOrThrow() },

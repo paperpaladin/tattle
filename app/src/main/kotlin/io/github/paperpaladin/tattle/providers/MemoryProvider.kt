@@ -24,7 +24,7 @@ fun memoryFields(context: Context): List<Field> {
     return listOf(
         ramFields(context),
         processMemoryFields(context),
-        meminfoFields(meminfo),
+        meminfoFields(context, meminfo),
         swapFields(context, meminfo),
         statFsFields(context),
         storageStatsFields(context),

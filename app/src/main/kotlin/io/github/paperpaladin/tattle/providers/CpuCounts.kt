@@ -39,9 +39,9 @@ internal fun cpuCountFields(context: Context): List<Field> = listOf(
     field("cpu.perf_hint_rate", context.getString(R.string.cpu_hint_rate),
         "PerformanceHintManager.getPreferredUpdateRateNanos()", minSdk = 31) {
         val manager = context.getSystemService(PerformanceHintManager::class.java)
-            ?: return@field FieldValue.Unavailable("the PerformanceHintManager service is not present")
+            ?: return@field FieldValue.Unavailable(context.getString(R.string.na_the_performancehintmanager_service_is_not))
         val nanos = manager.preferredUpdateRateNanos
-        if (nanos <= 0) FieldValue.Unavailable("the device reported $nanos") else FieldValue.Ok(nanos.toString(), "ns")
+        if (nanos <= 0) FieldValue.Unavailable(context.getString(R.string.na_the_device_reported, nanos.toString())) else FieldValue.Ok(nanos.toString(), "ns")
     },
 )
 
@@ -55,7 +55,7 @@ internal fun cpuSocFields(context: Context): List<Field> = listOf(
         stability = Stability.PERMANENT_HARDWARE, minSdk = 31) {
         // The two values are the same ones the device tab shows as build.soc_manufacturer and build.soc_model.
         val known = listOf(Build.SOC_MANUFACTURER, Build.SOC_MODEL).filter { it != Build.UNKNOWN && it.isNotBlank() }
-        if (known.isEmpty()) FieldValue.Unavailable("both values are \"unknown\"") else known.joinToString(" ")
+        if (known.isEmpty()) FieldValue.Unavailable(context.getString(R.string.na_both_values_are_unknown)) else known.joinToString(" ")
     },
 ) + listOf(
     "name" to R.string.soc_name, "vendor" to R.string.soc_vendor,

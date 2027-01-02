@@ -32,7 +32,7 @@ internal fun cpuLoadFields(context: Context): List<Field> = listOf(
         Thread.sleep(SAMPLE_MILLIS)
         val after = CpuLogic.selfCpuTicks(File("/proc/self/stat").readText()) ?: throw IllegalStateException("cannot parse /proc/self/stat")
         val load = CpuLogic.loadPercent(before, after, tick, System.nanoTime() - t0)
-            ?: return@field FieldValue.Unavailable("no usable interval or clock tick")
+            ?: return@field FieldValue.Unavailable(context.getString(R.string.na_no_usable_interval_or_clock))
         FieldValue.Ok(String.format(Locale.ROOT, "%.1f", load), "%")
     },
     field("cpu.load.system", context.getString(R.string.cpu_load_system), "/proc/stat through Shizuku or root (not implemented)", access = Access.Shizuku) {

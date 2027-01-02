@@ -23,18 +23,18 @@ internal fun removableStorageFields(context: Context, mounts: Result<List<Memory
         // Whether an app's mount namespace shows either is part of what this row finds out.
         field("storage.adoptable.mounts", s(R.string.sto_adoptable_mounts), "/proc/self/mounts, mount points under /mnt/expand", sensitive = true) {
             mounts.getOrThrow().filter { it.mountPoint.startsWith("/mnt/expand/") }
-                .map { "${it.mountPoint} (${it.fsType})" }.ifEmpty { return@field FieldValue.Unavailable("none visible to this app") }
+                .map { "${it.mountPoint} (${it.fsType})" }.ifEmpty { return@field FieldValue.Unavailable(context.getString(R.string.na_none_visible_to_this_app)) }
         },
         field("storage.portable.mounts", s(R.string.sto_portable_mounts), "/proc/self/mounts, mount points under /mnt/media_rw", sensitive = true) {
             mounts.getOrThrow().filter { it.mountPoint.startsWith("/mnt/media_rw/") }
-                .map { "${it.mountPoint} (${it.fsType})" }.ifEmpty { return@field FieldValue.Unavailable("none visible to this app") }
+                .map { "${it.mountPoint} (${it.fsType})" }.ifEmpty { return@field FieldValue.Unavailable(context.getString(R.string.na_none_visible_to_this_app)) }
         },
         // A removable, non-emulated volume is a card or a USB drive in use as portable storage.
         field("storage.portable.volumes", s(R.string.sto_portable_volumes), "StorageManager.getStorageVolumes(), isRemovable() and not isEmulated()") {
             context.getSystemService(StorageManager::class.java).storageVolumes
                 .filter { it.isRemovable && !it.isEmulated }
                 .map { "${it.getDescription(context)} (${it.state})" }
-                .ifEmpty { return@field FieldValue.Unavailable("no removable volume") }
+                .ifEmpty { return@field FieldValue.Unavailable(context.getString(R.string.na_no_removable_volume)) }
         },
         field("storage.usb.host", s(R.string.sto_usb_host), "PackageManager.hasSystemFeature(FEATURE_USB_HOST)") {
             context.packageManager.hasSystemFeature(PackageManager.FEATURE_USB_HOST)
@@ -44,11 +44,11 @@ internal fun removableStorageFields(context: Context, mounts: Result<List<Memory
         // so the serial is not read here.
         field("storage.usb.mass_storage", s(R.string.sto_usb_mass_storage), "UsbManager.getDeviceList(), UsbInterface.getInterfaceClass() == USB_CLASS_MASS_STORAGE") {
             val usb = context.getSystemService(UsbManager::class.java)
-                ?: return@field FieldValue.Unavailable("no UsbManager on this device")
+                ?: return@field FieldValue.Unavailable(context.getString(R.string.na_no_usbmanager_on_this_device))
             usb.deviceList.values
                 .filter { device -> (0 until device.interfaceCount).any { device.getInterface(it).interfaceClass == UsbConstants.USB_CLASS_MASS_STORAGE } }
                 .map { "${it.productName ?: it.deviceName} (vendor ${it.vendorId}, product ${it.productId})" }
-                .ifEmpty { return@field FieldValue.Unavailable("no USB mass storage device attached") }
+                .ifEmpty { return@field FieldValue.Unavailable(context.getString(R.string.na_no_usb_mass_storage_device)) }
         },
     )
 }

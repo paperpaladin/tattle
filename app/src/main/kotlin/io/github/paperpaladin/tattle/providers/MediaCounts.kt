@@ -99,7 +99,7 @@ internal fun mediaCountFields(context: Context): List<Field> {
             // media file, so a SecurityException is expected there. Either way the row shows
             // what came back. Once the permission is granted this cannot be measured.
             field("$id.without_permission", context.getString(R.string.cnt_without_permission, s(label)), source) {
-                if (granted || partial) FieldValue.Unavailable("the permission is granted, so the query no longer shows this")
+                if (granted || partial) FieldValue.Unavailable(context.getString(R.string.na_the_permission_is_granted_so))
                 else countRows(context, uri)
             },
         )

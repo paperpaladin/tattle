@@ -1,21 +1,23 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.providers
 
+import android.content.Context
 import io.github.paperpaladin.tattle.model.Field
 import io.github.paperpaladin.tattle.model.FieldValue
 import io.github.paperpaladin.tattle.model.Stability
 import io.github.paperpaladin.tattle.model.field
+import io.github.paperpaladin.tattle.R
 
 /**
  * /proc/meminfo as one row per line, in bytes. The system tab shows the same file as raw
  * text; this is the parsed form. The label is the kernel's own name for the value.
  */
-internal fun meminfoFields(meminfo: Result<List<MemoryLogic.MeminfoEntry>>): List<Field> {
+internal fun meminfoFields(context: Context, meminfo: Result<List<MemoryLogic.MeminfoEntry>>): List<Field> {
     val entries = meminfo.getOrElse {
         return listOf(field("memory.meminfo", "/proc/meminfo", "/proc/meminfo") { throw it })
     }
     if (entries.isEmpty()) {
-        return listOf(field("memory.meminfo", "/proc/meminfo", "/proc/meminfo") { FieldValue.Unavailable("no line could be parsed") })
+        return listOf(field("memory.meminfo", "/proc/meminfo", "/proc/meminfo") { FieldValue.Unavailable(context.getString(R.string.na_no_line_could_be_parsed)) })
     }
     return entries.map { entry ->
         // MemTotal is the same number as totalMem above.

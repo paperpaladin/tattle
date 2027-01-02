@@ -80,7 +80,7 @@ internal fun sensorReadingFields(
                 val sample = snap.samples[s] ?: return@run quiet(snap)
                 SensorLogic.measuredHz(sample.count, sample.firstNs, sample.lastNs)
                     ?.let { FieldValue.Ok(SensorLogic.oneDecimal(it), "Hz") }
-                    ?: FieldValue.Unavailable("${sample.count} event in ${snap.windowMs} ms, so no interval to measure")
+                    ?: FieldValue.Unavailable(context.getString(R.string.na_event_in_ms_so_no, sample.count.toString(), snap.windowMs.toString()))
             }
         },
         field(id("requested_rate"), label(R.string.sensor_requested_rate), "SensorManager.SENSOR_DELAY_FASTEST, Sensor.getMinDelay()") {
@@ -93,9 +93,9 @@ internal fun sensorReadingFields(
                 val sample = snap.samples[s]
                 when {
                     !s.isAdditionalInfoSupported && (sample?.frameCount ?: 0) == 0 ->
-                        FieldValue.Unavailable("the sensor does not report additional-info support, and none arrived")
+                        FieldValue.Unavailable(context.getString(R.string.na_the_sensor_does_not_report))
                     sample == null || sample.frameCount == 0 ->
-                        FieldValue.Unavailable("the sensor supports additional info, but no frame arrived in ${snap.windowMs} ms")
+                        FieldValue.Unavailable(context.getString(R.string.na_the_sensor_supports_additional_info, snap.windowMs.toString()))
                     else -> {
                         val more = sample.frameCount - sample.frames.size
                         FieldValue.Ok(sample.frames.joinToString("\n") + if (more > 0) "\n+$more more frames" else "")
@@ -130,9 +130,9 @@ internal fun sensorDerivedFields(context: Context, sensors: List<Sensor>, snapsh
                 deg = SensorLogic.headingFromAccelMagnet(accel, magnet)
                 from = "accelerometer and magnetometer"
             } else {
-                return@field FieldValue.Unavailable("needs a rotation vector sensor, or an accelerometer and a magnetometer, that delivered events")
+                return@field FieldValue.Unavailable(context.getString(R.string.na_needs_a_rotation_vector_sensor))
             }
-            if (deg == null) FieldValue.Unavailable("$from gave no usable direction")
+            if (deg == null) FieldValue.Unavailable(context.getString(R.string.na_gave_no_usable_direction, from))
             else FieldValue.Ok(SensorLogic.oneDecimal(deg), "° from magnetic north ($from)")
         },
         field(
@@ -141,7 +141,7 @@ internal fun sensorDerivedFields(context: Context, sensors: List<Sensor>, snapsh
         ) {
             val snap = snapshot.getOrThrow()
             val p = last(snap, 6)?.firstOrNull()
-                ?: return@field FieldValue.Unavailable("no pressure sensor delivered an event")
+                ?: return@field FieldValue.Unavailable(context.getString(R.string.na_no_pressure_sensor_delivered_an))
             FieldValue.Ok(SensorLogic.oneDecimal(SensorLogic.altitudeMetres(p.toDouble())), "m against 1013.25 hPa, so it moves with the weather")
         },
     )

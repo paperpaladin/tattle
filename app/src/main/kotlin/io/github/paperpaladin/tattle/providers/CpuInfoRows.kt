@@ -20,7 +20,7 @@ internal fun cpuInfoFields(context: Context, info: Result<CpuInfo>): List<Field>
         ?: return listOf(field("cpu.cpuinfo", CPUINFO, CPUINFO) { info.getOrThrow() })
     val hardware = field("cpu.cpuinfo.hardware", context.getString(R.string.cpu_hardware), "$CPUINFO, \"Hardware\" line",
         stability = Stability.PERMANENT_HARDWARE) {
-        parsed.hardware ?: FieldValue.Unavailable("no Hardware line in the file (x86 kernels and many recent arm64 kernels do not print one)")
+        parsed.hardware ?: FieldValue.Unavailable(context.getString(R.string.na_no_hardware_line_in_the))
     }
     val perCore = parsed.processors.flatMap { p ->
         val n = p.index
@@ -31,7 +31,7 @@ internal fun cpuInfoFields(context: Context, info: Result<CpuInfo>): List<Field>
                 val imp = p.implementer
                 val part = p.part
                 if (imp != null && part != null) CpuCoreNames.describe(imp, part)
-                else p.get("model name") ?: FieldValue.Unavailable("no \"CPU implementer\", \"CPU part\" or \"model name\" line for this processor")
+                else p.get("model name") ?: FieldValue.Unavailable(context.getString(R.string.na_no_cpu_implementer_cpu_part))
             },
             // The Arm and x86 rows below only apply to their own kind of block.
             if (arm) field("cpu.$n.midr", context.getString(R.string.cpu_midr_n, n), "$CPUINFO, \"CPU implementer\", \"CPU variant\", \"CPU part\", \"CPU revision\"",
@@ -40,7 +40,7 @@ internal fun cpuInfoFields(context: Context, info: Result<CpuInfo>): List<Field>
                 "implementer $imp, variant ${p.get("CPU variant") ?: "?"}, part ${p.get("CPU part") ?: "?"}, revision ${p.get("CPU revision") ?: "?"}"
             } else null,
             if (arm) field("cpu.$n.bogomips", context.getString(R.string.cpu_bogomips_n, n), "$CPUINFO, \"BogoMIPS\"") {
-                val v = p.get("BogoMIPS") ?: return@field FieldValue.Unavailable("no BogoMIPS line for this processor")
+                val v = p.get("BogoMIPS") ?: return@field FieldValue.Unavailable(context.getString(R.string.na_no_bogomips_line_for_this))
                 FieldValue.Ok(v, "BogoMIPS")
             } else null,
             if (!arm) field("cpu.$n.x86", context.getString(R.string.cpu_x86_n, n), "$CPUINFO, \"vendor_id\", \"cpu family\", \"model\", \"stepping\"",

@@ -24,7 +24,7 @@ internal fun cpuNativeFields(context: Context, cpuinfo: Result<CpuInfo>): List<F
     val detected = runCatching { CpuLogic.parseNative(CpuNative.detect()) }
     val listed = cpuinfo.getOrNull()?.allFeatures ?: emptySet()
     val archRow = field("cpu.native.arch", context.getString(R.string.cpu_native_info, "architecture"), NATIVE) {
-        detected.getOrThrow()["arch"] ?: FieldValue.Unavailable("the library returned no arch line")
+        detected.getOrThrow()["arch"] ?: FieldValue.Unavailable(context.getString(R.string.na_the_library_returned_no_arch))
     }
     val map = detected.getOrNull() ?: emptyMap()
     val info = map.filterKeys { it != "arch" && !it.startsWith(FEATURE_PREFIX) }.map { (key, value) ->

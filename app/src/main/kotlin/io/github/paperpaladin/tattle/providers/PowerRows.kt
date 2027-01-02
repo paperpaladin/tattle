@@ -45,7 +45,7 @@ internal fun powerManagerFields(context: Context): List<Field> {
         // means the device is powered or charging, or the system has no prediction.
         field("power.discharge_prediction", s(R.string.pow_discharge_prediction), "PowerManager.getBatteryDischargePrediction()", minSdk = 31) {
             pm().batteryDischargePrediction?.let { SystemParsers.formatDuration(it.toMillis()) }
-                ?: FieldValue.Unavailable("null: powered, charging, or no prediction")
+                ?: FieldValue.Unavailable(context.getString(R.string.na_null_powered_charging_or_no))
         },
         // Not in the inventory.
         field(
@@ -60,7 +60,7 @@ internal fun powerManagerFields(context: Context): List<Field> {
         // quick refresh of this section can show NaN on a device that does support it.
         field("thermal.headroom", s(R.string.pow_thermal_headroom), "PowerManager.getThermalHeadroom(0)", minSdk = 30) {
             val headroom = pm().getThermalHeadroom(0)
-            if (headroom.isNaN()) FieldValue.Unavailable("NaN: not supported, or asked more than about once a second")
+            if (headroom.isNaN()) FieldValue.Unavailable(context.getString(R.string.na_nan_not_supported_or_asked))
             else FieldValue.Ok(headroom.toString(), "of the severe throttling point")
         },
         // Not in the inventory. API 35. Throws UnsupportedOperationException where the feature is off.

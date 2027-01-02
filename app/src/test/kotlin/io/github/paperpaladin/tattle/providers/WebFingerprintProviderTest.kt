@@ -13,22 +13,22 @@ import org.junit.Test
 class WebFingerprintProviderTest {
     private val abcSha256 = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
 
-    @Test fun valueIsShownAsText() = assertEquals(FieldValue.Ok("Linux armv81"), webValue(WebResult(v = "Linux armv81"), hash = false))
+    @Test fun valueIsShownAsText() = assertEquals(FieldValue.Ok("Linux armv81"), webValue(WebResult(v = "Linux armv81"), hash = false, "missing"))
 
-    @Test fun hashRowShowsTheSha256OfTheValue() = assertEquals(FieldValue.Ok(abcSha256), webValue(WebResult(v = "abc"), hash = true))
+    @Test fun hashRowShowsTheSha256OfTheValue() = assertEquals(FieldValue.Ok(abcSha256), webValue(WebResult(v = "abc"), hash = true, "missing"))
 
     @Test fun errorTextIsBlocked() =
-        assertEquals(FieldValue.Blocked("Error: no result after 3000 ms"), webValue(WebResult(e = "Error: no result after 3000 ms"), hash = true))
+        assertEquals(FieldValue.Blocked("Error: no result after 3000 ms"), webValue(WebResult(e = "Error: no result after 3000 ms"), hash = true, "missing"))
 
     @Test fun missingApiIsUnavailable() =
-        assertEquals(FieldValue.Unavailable("navigator.gpu is undefined"), webValue(WebResult(u = "navigator.gpu is undefined"), hash = false))
+        assertEquals(FieldValue.Unavailable("navigator.gpu is undefined"), webValue(WebResult(u = "navigator.gpu is undefined"), hash = false, "missing"))
 
     @Test fun emptyValueIsUnavailableEvenForAHashRow() {
-        assertEquals(FieldValue.Unavailable("empty"), webValue(WebResult(v = ""), hash = false))
-        assertEquals(FieldValue.Unavailable("empty"), webValue(WebResult(v = ""), hash = true))
+        assertEquals(FieldValue.Unavailable("empty"), webValue(WebResult(v = ""), hash = false, "missing"))
+        assertEquals(FieldValue.Unavailable("empty"), webValue(WebResult(v = ""), hash = true, "missing"))
     }
 
-    @Test fun signalThePageLeftOutIsUnavailable() = assertTrue(webValue(null, hash = false) is FieldValue.Unavailable)
+    @Test fun signalThePageLeftOutIsUnavailable() = assertTrue(webValue(null, hash = false, "missing") is FieldValue.Unavailable)
 
     private fun input(id: String, value: FieldValue) = Field(id, id, value, id, stability = Stability.USER_CHANGEABLE)
 

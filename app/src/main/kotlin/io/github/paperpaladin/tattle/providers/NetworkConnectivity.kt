@@ -72,8 +72,8 @@ private fun netOwnerText(context: Context, uid: Int): String {
     return if (names == null) "$uid" else "$uid ($names)"
 }
 
-private fun netProxyText(proxy: ProxyInfo?): Any =
-    if (proxy == null) FieldValue.Unavailable("none")
+private fun netProxyText(context: Context, proxy: ProxyInfo?): Any =
+    if (proxy == null) FieldValue.Unavailable(context.getString(R.string.na_none))
     else if (proxy.pacFileUrl != Uri.EMPTY) "PAC ${proxy.pacFileUrl}" else "${proxy.host}:${proxy.port}"
 
 /** Capabilities, transport info and link properties of one network. */
@@ -218,7 +218,7 @@ private fun netLinkRows(context: Context, g: NetRows, lp: () -> android.net.Link
     rows += g.row("lp.domains", R.string.net_lp_domains, "LinkProperties.getDomains()", sensitive = true) {
         lp().domains ?: FieldValue.Unavailable(s(R.string.net_none))
     }
-    rows += g.row("lp.proxy", R.string.net_lp_proxy, "LinkProperties.getHttpProxy()", sensitive = true) { netProxyText(lp().httpProxy) }
+    rows += g.row("lp.proxy", R.string.net_lp_proxy, "LinkProperties.getHttpProxy()", sensitive = true) { netProxyText(context, lp().httpProxy) }
     rows += g.row("lp.mtu", R.string.net_lp_mtu, "LinkProperties.getMtu()", minSdk = 29) {
         val mtu = lp().mtu
         if (mtu == 0) FieldValue.Unavailable(s(R.string.net_mtu_default)) else FieldValue.Ok(mtu.toString(), "bytes")
@@ -255,7 +255,7 @@ private fun netGlobalRows(context: Context, cm: ConnectivityManager): List<Field
         g.gated(NET_STATE) { cm.isDefaultNetworkActive }
     }
     rows += g.row("default_proxy", R.string.net_default_proxy, "ConnectivityManager.getDefaultProxy()", sensitive = true) {
-        g.gated(NET_STATE) { netProxyText(cm.defaultProxy) }
+        g.gated(NET_STATE) { netProxyText(context, cm.defaultProxy) }
     }
     rows += g.row("watchlist_hash", R.string.net_watchlist, "ConnectivityManager.getNetworkWatchlistConfigHash()", minSdk = 28, stability = Stability.UNTIL_FACTORY_RESET) {
         g.gated(NET_STATE) {

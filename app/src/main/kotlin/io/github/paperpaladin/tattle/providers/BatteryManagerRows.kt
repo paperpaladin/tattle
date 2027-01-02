@@ -52,7 +52,7 @@ internal fun batteryManagerFields(context: Context, sticky: Result<Intent>): Lis
         field("battery.is_charging", s(R.string.bat_is_charging), "BatteryManager.isCharging()") { manager.getOrThrow().isCharging },
         field("battery.charge_time_remaining", s(R.string.bat_charge_time), "BatteryManager.computeChargeTimeRemaining()", minSdk = 28) {
             val millis = manager.getOrThrow().computeChargeTimeRemaining()
-            if (millis < 0) FieldValue.Unavailable("-1: discharging, or not enough data yet") else SystemParsers.formatDuration(millis)
+            if (millis < 0) FieldValue.Unavailable(context.getString(R.string.na_1_discharging_or_not_enough)) else SystemParsers.formatDuration(millis)
         },
     ) + currentFields(context, manager, sticky) + privilegedFields(context, manager)
 }
@@ -121,7 +121,7 @@ private fun currentFields(context: Context, manager: Result<BatteryManager>, sti
     ) + field("power.draw", s(R.string.bat_power), "normalised CURRENT_NOW * EXTRA_VOLTAGE") {
         val raw = manager.getOrThrow().intOrNull(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW)
             ?: return@field FieldValue.Unavailable(UNSUPPORTED)
-        if (millivolts <= 0) return@field FieldValue.Unavailable("no voltage in the battery broadcast")
+        if (millivolts <= 0) return@field FieldValue.Unavailable(context.getString(R.string.na_no_voltage_in_the_battery))
         // Negative while the battery is draining, positive while it is being charged.
         FieldValue.Ok(BatteryLogic.threeDecimals(BatteryLogic.watts(milliamps(raw), millivolts)), "W")
     }
@@ -173,7 +173,7 @@ private fun privilegedFields(context: Context, manager: Result<BatteryManager>):
             "battery.serial_number", s(R.string.bat_serial_number),
             "BatteryManager.getStringProperty($PROPERTY_SERIAL_NUMBER), hidden BATTERY_PROPERTY_SERIAL_NUMBER",
             Access.Shizuku, Stability.PERMANENT_HARDWARE, sensitive = true, minSdk = 35,
-        ) { manager.getOrThrow().getStringProperty(PROPERTY_SERIAL_NUMBER) ?: FieldValue.Unavailable("null: not supported on this device") },
+        ) { manager.getOrThrow().getStringProperty(PROPERTY_SERIAL_NUMBER) ?: FieldValue.Unavailable(context.getString(R.string.na_null_not_supported_on_this)) },
         // Not in the inventory. Says whether the battery is the original part or a replacement.
         int("battery.part_status", R.string.bat_part_status, "BATTERY_PROPERTY_PART_STATUS", PROPERTY_PART_STATUS, 35) {
             when (it) {

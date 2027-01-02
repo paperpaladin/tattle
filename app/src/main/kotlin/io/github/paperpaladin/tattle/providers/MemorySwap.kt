@@ -34,7 +34,7 @@ internal fun swapFields(context: Context, meminfo: Result<List<MemoryLogic.Memin
         },
         field("memory.swap.devices", s(R.string.mem_swap_devices), "/proc/swaps") {
             val swaps = MemoryLogic.parseSwaps(File("/proc/swaps").readText())
-            if (swaps.isEmpty()) return@field FieldValue.Unavailable("the file lists no swap device")
+            if (swaps.isEmpty()) return@field FieldValue.Unavailable(context.getString(R.string.na_the_file_lists_no_swap))
             swaps.map {
                 "${it.name} (${it.type}, ${MemoryLogic.humanBytes(it.sizeBytes)}, used ${MemoryLogic.humanBytes(it.usedBytes)}, priority ${it.priority})"
             }
@@ -42,9 +42,9 @@ internal fun swapFields(context: Context, meminfo: Result<List<MemoryLogic.Memin
         // The meminfo rows above carry SwapTotal and SwapFree. This is the difference.
         field("memory.swap.used", s(R.string.mem_swap_used), "/proc/meminfo, SwapTotal - SwapFree") {
             val byName = meminfo.getOrThrow().associate { it.name to it.value }
-            val total = byName["SwapTotal"] ?: return@field FieldValue.Unavailable("no SwapTotal line")
-            val free = byName["SwapFree"] ?: return@field FieldValue.Unavailable("no SwapFree line")
-            if (total == 0L) FieldValue.Unavailable("SwapTotal is 0: no swap is in use") else bytesValue(total - free)
+            val total = byName["SwapTotal"] ?: return@field FieldValue.Unavailable(context.getString(R.string.na_no_swaptotal_line))
+            val free = byName["SwapFree"] ?: return@field FieldValue.Unavailable(context.getString(R.string.na_no_swapfree_line))
+            if (total == 0L) FieldValue.Unavailable(context.getString(R.string.na_swaptotal_is_0_no_swap)) else bytesValue(total - free)
         },
         // 0 to 100 on older kernels, up to 200 on newer ones: how readily the kernel swaps.
         field("memory.swap.swappiness", s(R.string.mem_swappiness), "/proc/sys/vm/swappiness") {

@@ -39,11 +39,11 @@ private const val CHANGED = "Intent.ACTION_BATTERY_CHANGED"
 
 // An int extra, or a plain statement that this device's broadcast does not carry it.
 private fun intExtra(
-    sticky: Result<Intent>, id: String, label: String, name: String, key: String,
+    context: Context, sticky: Result<Intent>, id: String, label: String, name: String, key: String,
     minSdk: Int = 0, stability: Stability? = null, show: (Int) -> Any?,
 ): Field = field(id, label, "$CHANGED, BatteryManager.$name", stability = stability, minSdk = minSdk) {
     val intent = sticky.getOrThrow()
-    if (intent.hasExtra(key)) show(intent.getIntExtra(key, -1)) else FieldValue.Unavailable("extra \"$key\" is not in the broadcast")
+    if (intent.hasExtra(key)) show(intent.getIntExtra(key, -1)) else FieldValue.Unavailable(context.getString(R.string.na_extra_is_not_in_the, key))
 }
 
 // The newer EXTRA_ names are compile-time strings, and each read is held back by minSdk.
@@ -56,26 +56,26 @@ private fun stickyFields(context: Context, sticky: Result<Intent>): List<Field> 
             val percent = BatteryLogic.percent(
                 intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1), intent.getIntExtra(BatteryManager.EXTRA_SCALE, -1),
             )
-            if (percent == null) FieldValue.Unavailable("level or scale missing, or level above scale") else FieldValue.Ok(BatteryLogic.oneDecimal(percent), "%")
+            if (percent == null) FieldValue.Unavailable(context.getString(R.string.na_level_or_scale_missing_or)) else FieldValue.Ok(BatteryLogic.oneDecimal(percent), "%")
         },
-        intExtra(sticky, "battery.level", s(R.string.bat_level), "EXTRA_LEVEL", BatteryManager.EXTRA_LEVEL) { it },
-        intExtra(sticky, "battery.scale", s(R.string.bat_scale), "EXTRA_SCALE", BatteryManager.EXTRA_SCALE) { it },
-        intExtra(sticky, "battery.status", s(R.string.bat_status), "EXTRA_STATUS", BatteryManager.EXTRA_STATUS) {
+        intExtra(context, sticky, "battery.level", s(R.string.bat_level), "EXTRA_LEVEL", BatteryManager.EXTRA_LEVEL) { it },
+        intExtra(context, sticky, "battery.scale", s(R.string.bat_scale), "EXTRA_SCALE", BatteryManager.EXTRA_SCALE) { it },
+        intExtra(context, sticky, "battery.status", s(R.string.bat_status), "EXTRA_STATUS", BatteryManager.EXTRA_STATUS) {
             BatteryLogic.statusName(it)
         },
-        intExtra(sticky, "battery.health", s(R.string.bat_health), "EXTRA_HEALTH", BatteryManager.EXTRA_HEALTH) {
+        intExtra(context, sticky, "battery.health", s(R.string.bat_health), "EXTRA_HEALTH", BatteryManager.EXTRA_HEALTH) {
             BatteryLogic.healthName(it)
         },
         // BATTERY_PLUGGED_WIRELESS is API 17 and BATTERY_PLUGGED_DOCK is API 33.
-        intExtra(sticky, "battery.plugged", s(R.string.bat_plugged), "EXTRA_PLUGGED", BatteryManager.EXTRA_PLUGGED) {
+        intExtra(context, sticky, "battery.plugged", s(R.string.bat_plugged), "EXTRA_PLUGGED", BatteryManager.EXTRA_PLUGGED) {
             BatteryLogic.pluggedName(it)
         },
         // The reference gives no unit for the voltage or the temperature. Millivolts and tenths
         // of a degree Celsius are what AOSP's BatteryService sends.
-        intExtra(sticky, "battery.voltage", s(R.string.bat_voltage), "EXTRA_VOLTAGE", BatteryManager.EXTRA_VOLTAGE) {
+        intExtra(context, sticky, "battery.voltage", s(R.string.bat_voltage), "EXTRA_VOLTAGE", BatteryManager.EXTRA_VOLTAGE) {
             FieldValue.Ok(BatteryLogic.millivolts(it).toString(), "mV")
         },
-        intExtra(sticky, "battery.temperature", s(R.string.bat_temperature), "EXTRA_TEMPERATURE", BatteryManager.EXTRA_TEMPERATURE) {
+        intExtra(context, sticky, "battery.temperature", s(R.string.bat_temperature), "EXTRA_TEMPERATURE", BatteryManager.EXTRA_TEMPERATURE) {
             FieldValue.Ok(BatteryLogic.oneDecimal(BatteryLogic.tenthsToCelsius(it)), "°C")
         },
         field("battery.technology", s(R.string.bat_technology), "$CHANGED, BatteryManager.EXTRA_TECHNOLOGY") {
@@ -93,17 +93,17 @@ private fun stickyFields(context: Context, sticky: Result<Intent>): List<Field> 
         // capacity it helps to tell one handset from another of the same model. But it rises with
         // every charge, so it has no Stability value: as PERMANENT_HARDWARE it changed the hardware hash.
         intExtra(
-            sticky, "battery.cycle_count", s(R.string.bat_cycle_count), "EXTRA_CYCLE_COUNT", BatteryManager.EXTRA_CYCLE_COUNT,
+            context, sticky, "battery.cycle_count", s(R.string.bat_cycle_count), "EXTRA_CYCLE_COUNT", BatteryManager.EXTRA_CYCLE_COUNT,
             minSdk = 34,
         ) { it },
         // Not in the inventory. The reference lists the extra (API 34) without its values.
         intExtra(
-            sticky, "battery.charging_status", s(R.string.bat_charging_status), "EXTRA_CHARGING_STATUS",
+            context, sticky, "battery.charging_status", s(R.string.bat_charging_status), "EXTRA_CHARGING_STATUS",
             BatteryManager.EXTRA_CHARGING_STATUS, minSdk = 34,
         ) { BatteryLogic.chargingPolicyName(it) },
         // Not in the inventory. API 36.
         intExtra(
-            sticky, "battery.capacity_level", s(R.string.bat_capacity_level), "EXTRA_CAPACITY_LEVEL",
+            context, sticky, "battery.capacity_level", s(R.string.bat_capacity_level), "EXTRA_CAPACITY_LEVEL",
             BatteryManager.EXTRA_CAPACITY_LEVEL, minSdk = 36,
         ) { BatteryLogic.capacityLevelName(it) },
         // The broadcast also carries extras with no public constant (max_charging_current,

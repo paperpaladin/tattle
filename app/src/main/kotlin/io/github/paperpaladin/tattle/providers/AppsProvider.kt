@@ -37,7 +37,7 @@ fun appsTabFields(context: Context): List<Field> {
         if (l == null) {
             listOf(field("app.list", context.getString(R.string.apps_list), "PackageManager.getInstalledPackages()", appsListAccess, appsListStability, true) {
                 load.getOrThrow()
-                FieldValue.Unavailable("no packages")
+                FieldValue.Unavailable(context.getString(R.string.na_no_packages))
             })
         } else {
             appsPackageFields(context, l, scans.getOrDefault(emptyMap()))

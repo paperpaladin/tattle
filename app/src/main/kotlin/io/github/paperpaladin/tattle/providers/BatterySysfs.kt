@@ -8,6 +8,7 @@ import io.github.paperpaladin.tattle.model.field
 import android.content.Context
 import java.io.File
 import java.io.IOException
+import io.github.paperpaladin.tattle.R
 
 // Kernel files an ordinary app may or may not read. Each path is its own attempted read, and
 // the row shows the content or the exact exception. On most current devices SELinux denies
@@ -70,7 +71,7 @@ internal fun thermalZoneFields(context: Context): List<Field> {
         field("thermal.zone.$index", type, "$zone/type, $zone/temp") {
             val text = File("$zone/temp").readText().trim()
             BatteryLogic.thermalZoneCelsius(text)?.let { FieldValue.Ok(BatteryLogic.oneDecimal(it), "°C (raw $text)") }
-                ?: FieldValue.Unavailable("not a temperature: $text")
+                ?: FieldValue.Unavailable(context.getString(R.string.na_not_a_temperature, text))
         }
     }
 }

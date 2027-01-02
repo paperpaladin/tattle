@@ -92,7 +92,7 @@ private fun versionFields(context: Context, props: Result<Map<String, String>>):
             try {
                 pm.getPackageInfo(MODULE_METADATA, 0).versionName
             } catch (e: PackageManager.NameNotFoundException) {
-                FieldValue.Unavailable("not present, or not visible to this app ($e)")
+                FieldValue.Unavailable(context.getString(R.string.na_not_present_or_not_visible, e))
             }
         },
     )
@@ -157,10 +157,10 @@ private fun webViewFields(context: Context): List<Field> {
     val pkg = runCatching { WebView.getCurrentWebViewPackage() }
     return listOf(
         field("webview.package", s(R.string.sys_webview_package), "WebView.getCurrentWebViewPackage().packageName") {
-            pkg.getOrThrow()?.packageName ?: FieldValue.Unavailable("no WebView package")
+            pkg.getOrThrow()?.packageName ?: FieldValue.Unavailable(context.getString(R.string.na_no_webview_package))
         },
         field("webview.version", s(R.string.sys_webview_version), "WebView.getCurrentWebViewPackage().versionName") {
-            pkg.getOrThrow()?.versionName ?: FieldValue.Unavailable("no WebView package")
+            pkg.getOrThrow()?.versionName ?: FieldValue.Unavailable(context.getString(R.string.na_no_webview_package))
         },
         // The reference states no thread requirement, but this call loads the WebView provider
         // into the process, which can take seconds, and off the main thread Chromium may wait

@@ -121,7 +121,7 @@ internal fun cameraLiveFields(context: Context, manager: CameraManager, ids: Lis
             ) {
                 // Most flashes have one fixed strength (maximum level 1), and then there is no level to ask for.
                 val max = manager.getCameraCharacteristics(id).get(CameraCharacteristics.FLASH_INFO_STRENGTH_MAXIMUM_LEVEL) ?: 1
-                if (max <= 1) FieldValue.Unavailable("fixed strength: no strength control")
+                if (max <= 1) FieldValue.Unavailable(context.getString(R.string.na_fixed_strength_no_strength_control))
                 else FieldValue.Ok("${manager.getTorchStrengthLevel(id)} of $max", "level")
             }
         }

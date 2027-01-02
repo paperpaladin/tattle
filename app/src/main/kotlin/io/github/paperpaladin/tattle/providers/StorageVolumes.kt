@@ -34,21 +34,21 @@ internal fun volumeFields(context: Context): List<Field> {
             field(
                 "storage.volume.$i.uuid", s(R.string.sto_vol_uuid, n), src + "getUuid()",
                 stability = Stability.UNTIL_FACTORY_RESET, sensitive = true,
-            ) { volume.uuid ?: FieldValue.Unavailable("null: this volume reports no UUID") },
+            ) { volume.uuid ?: FieldValue.Unavailable(context.getString(R.string.na_null_this_volume_reports_no)) },
             field(
                 "storage.volume.$i.storage_uuid", s(R.string.sto_vol_storage_uuid, n), src + "getStorageUuid()",
                 stability = Stability.UNTIL_FACTORY_RESET, sensitive = true, minSdk = 31,
-            ) { volume.storageUuid ?: FieldValue.Unavailable("null: the UUID cannot be used with the storage statistics calls") },
+            ) { volume.storageUuid ?: FieldValue.Unavailable(context.getString(R.string.na_null_the_uuid_cannot_be)) },
             field("storage.volume.$i.primary", s(R.string.sto_vol_primary, n), src + "isPrimary()") { volume.isPrimary },
             field("storage.volume.$i.removable", s(R.string.sto_vol_removable, n), src + "isRemovable()") { volume.isRemovable },
             field("storage.volume.$i.emulated", s(R.string.sto_vol_emulated, n), src + "isEmulated()") { volume.isEmulated },
             field("storage.volume.$i.state", s(R.string.sto_vol_state, n), src + "getState()") { volume.state },
             field("storage.volume.$i.media_store_name", s(R.string.sto_vol_media_name, n), src + "getMediaStoreVolumeName()", sensitive = true, minSdk = 30) {
-                volume.mediaStoreVolumeName ?: FieldValue.Unavailable("null: MediaStore does not index this volume")
+                volume.mediaStoreVolumeName ?: FieldValue.Unavailable(context.getString(R.string.na_null_mediastore_does_not_index))
             },
             // The path holds the volume UUID when the volume is a card or drive.
             field("storage.volume.$i.directory", s(R.string.sto_vol_directory, n), src + "getDirectory()", sensitive = true, minSdk = 30) {
-                volume.directory?.path ?: FieldValue.Unavailable("null: the volume is not mounted")
+                volume.directory?.path ?: FieldValue.Unavailable(context.getString(R.string.na_null_the_volume_is_not))
             },
         )
     } + listOf(

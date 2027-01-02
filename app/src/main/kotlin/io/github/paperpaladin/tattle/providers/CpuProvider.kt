@@ -20,6 +20,6 @@ fun cpuFields(context: Context): List<Field> {
         cpuNativeFields(context, cpuinfo) +
         cpuClusterField(context, cpuReadCores(indexes)) +
         cpuGlobalListFields() +
-        indexes.flatMap(::cpuCoreFields) +
+        indexes.flatMap { cpuCoreFields(context, it) } +
         cpuLoadFields(context) + cpuAuditRows(context)
 }

@@ -42,7 +42,7 @@ internal fun batteryCapacityFields(context: Context, sticky: Result<Intent>): Li
             counter, intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1), intent.getIntExtra(BatteryManager.EXTRA_SCALE, -1),
         )
     }
-    val noEstimate = FieldValue.Unavailable("no usable charge counter or level")
+    val noEstimate = FieldValue.Unavailable(context.getString(R.string.na_no_usable_charge_counter_or))
     return listOf(
         field(
             "battery.design_capacity", s(R.string.bat_design_capacity), "$POWER_PROFILE.getBatteryCapacity(), by reflection",
@@ -69,7 +69,7 @@ internal fun batteryCapacityFields(context: Context, sticky: Result<Intent>): Li
         ) {
             val real = estimate.getOrThrow() ?: return@field noEstimate
             val designed = design.getOrThrow()
-            if (designed <= 0) FieldValue.Unavailable("design capacity is $designed")
+            if (designed <= 0) FieldValue.Unavailable(context.getString(R.string.na_design_capacity_is, designed.toString()))
             else (real * 100 / designed).let { FieldValue.Ok(BatteryLogic.oneDecimal(it), BatteryLogic.healthUnit(it)) }
         },
     )
