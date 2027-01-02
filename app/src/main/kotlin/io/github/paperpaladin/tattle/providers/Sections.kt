@@ -50,7 +50,8 @@ fun loadSections(context: Context, first: Set<String> = emptySet(), onSection: (
     val order = providers.sortedBy { if (it.first in first) 0 else 1 }
     try {
         // The long sections start first, so they do not begin last and leave three threads idle. Delivery stays in order.
-        val started = order.sortedBy { if (it.first in SLOW_FIRST) 0 else 1 }
+        // Sections waiting on a grant still start before the long ones.
+        val started = order.sortedBy { if (it.first in first) 0 else if (it.first in SLOW_FIRST) 1 else 2 }
             .associate { (id, title, provider) -> id to pool.submit<Section> { section(context, id, title, provider) } }
         val pending = order.map { started.getValue(it.first) }
         return pending.mapIndexed { i, future ->
