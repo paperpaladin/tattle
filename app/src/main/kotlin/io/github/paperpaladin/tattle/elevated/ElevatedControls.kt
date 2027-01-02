@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.elevated
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.heightIn
@@ -90,7 +92,7 @@ fun ElevatedControls() {
     }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.elevated_title), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.elevated_title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
         Text(stringResource(R.string.elevated_summary), style = MaterialTheme.typography.bodyMedium)
 
         ModeChoice(mode == ElevatedMode.OFF, R.string.elevated_mode_off, R.string.elevated_mode_off_text) {
@@ -107,7 +109,7 @@ fun ElevatedControls() {
             ElevatedSettings.setMode(context, mode)
         }
 
-        Text(stringResource(R.string.elevated_shizuku_heading), style = MaterialTheme.typography.labelLarge)
+        Text(stringResource(R.string.elevated_shizuku_heading), Modifier.semantics { heading() }, style = MaterialTheme.typography.labelLarge)
         shizuku?.let { shizuku ->
         val version = shizuku.serverVersion?.toString() ?: stringResource(R.string.elevated_shizuku_unknown_version)
         val uid = when (shizuku.serverUid) {
@@ -142,7 +144,7 @@ fun ElevatedControls() {
         }
         grantNote?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
 
-        Text(stringResource(R.string.elevated_root_heading), style = MaterialTheme.typography.labelLarge)
+        Text(stringResource(R.string.elevated_root_heading), Modifier.semantics { heading() }, style = MaterialTheme.typography.labelLarge)
         Text(stringResource(R.string.elevated_root_test_hint), style = MaterialTheme.typography.bodyMedium)
         TextButton(
             enabled = mode != ElevatedMode.OFF && !testing,

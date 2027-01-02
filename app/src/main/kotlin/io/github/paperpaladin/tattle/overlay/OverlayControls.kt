@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.overlay
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -71,7 +73,7 @@ fun OverlayControls() {
     val opacityStep by OverlayController.opacityStep.collectAsState()
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.overlay_title), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.overlay_title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
         Text(stringResource(R.string.overlay_summary), style = MaterialTheme.typography.bodyMedium)
 
         Text(
@@ -117,7 +119,7 @@ fun OverlayControls() {
 /** Three radio buttons in a row under a heading. */
 @Composable
 private fun Choice(heading: String, selected: Int, labels: List<Int>, onSelect: (Int) -> Unit) {
-    Text(heading, style = MaterialTheme.typography.labelLarge)
+    Text(heading, Modifier.semantics { heading() }, style = MaterialTheme.typography.labelLarge)
     // Each option is one selectable row, so its name is read with the button and the options wrap at large text.
     FlowRow(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(0.dp)) {
         labels.forEachIndexed { step, label ->

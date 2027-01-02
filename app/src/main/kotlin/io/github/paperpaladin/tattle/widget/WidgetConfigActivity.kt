@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.widget
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.selection.toggleable
@@ -132,7 +134,7 @@ private fun ConfigScreen(
             modifier = Modifier.systemBarsPadding().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(stringResource(R.string.widget_config_title), style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.widget_config_title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
             Text(stringResource(R.string.widget_config_update_note), style = MaterialTheme.typography.bodyMedium)
             Text(
                 stringResource(R.string.widget_config_count, selection.size, WidgetLogic.MAX_SELECTED),
