@@ -175,4 +175,6 @@
     <string name="audio_headset_unplugged">unplugged</string>
     <string name="audio_headset_name">Headset name</string>
     <string name="audio_headset_mic">Headset has a microphone</string>
+    <string name="audio_unit_steps">steps</string>
+    <string name="audio_device_index">%1$s, device %2$d</string>
 </resources>

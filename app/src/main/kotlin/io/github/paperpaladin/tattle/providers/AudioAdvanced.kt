@@ -145,7 +145,7 @@ private fun audioDirectRows(context: Context, audio: AudioManager): List<Field> 
     val outputs = runCatching { audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS).toList() }.getOrDefault(emptyList())
     outputs.forEachIndexed { index, d ->
         rows += field(
-            "audio.mixer.$index", s(R.string.audio_row, s(R.string.audio_mixer), "${audioDeviceTypeName(d.type)}, device $index"),
+            "audio.mixer.$index", s(R.string.audio_row, s(R.string.audio_mixer), s(R.string.audio_device_index, audioDeviceTypeName(d.type), index)),
             "AudioManager.getSupportedMixerAttributes(AudioDeviceInfo)", stability = hw, minSdk = 34,
         ) {
             audio.getSupportedMixerAttributes(d).joinToString("; ") {

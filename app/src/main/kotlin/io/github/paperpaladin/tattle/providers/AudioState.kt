@@ -27,13 +27,13 @@ internal fun audioStateFields(context: Context, audio: AudioManager): List<Field
         val id = "audio.volume.${name.lowercase().replace(' ', '_')}"
         fun label(what: Int) = s(R.string.audio_row, s(what), name)
         rows += field("$id.current", label(R.string.audio_vol_current), "AudioManager.getStreamVolume($stream)", stability = user) {
-            FieldValue.Ok(audio.getStreamVolume(stream).toString(), "steps")
+            FieldValue.Ok(audio.getStreamVolume(stream).toString(), s(R.string.audio_unit_steps))
         }
         rows += field("$id.min", label(R.string.audio_vol_min), "AudioManager.getStreamMinVolume($stream)", minSdk = 28) {
-            FieldValue.Ok(audio.getStreamMinVolume(stream).toString(), "steps")
+            FieldValue.Ok(audio.getStreamMinVolume(stream).toString(), s(R.string.audio_unit_steps))
         }
         rows += field("$id.max", label(R.string.audio_vol_max), "AudioManager.getStreamMaxVolume($stream)") {
-            FieldValue.Ok(audio.getStreamMaxVolume(stream).toString(), "steps")
+            FieldValue.Ok(audio.getStreamMaxVolume(stream).toString(), s(R.string.audio_unit_steps))
         }
         rows += field("$id.muted", label(R.string.audio_vol_muted), "AudioManager.isStreamMute($stream)", stability = user) {
             audio.isStreamMute(stream)
