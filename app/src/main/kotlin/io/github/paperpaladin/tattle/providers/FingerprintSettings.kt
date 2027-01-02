@@ -181,6 +181,6 @@ private fun timeFields(context: Context): List<Field> {
         field(
             "fp.time.hour_format", s(R.string.fp_time_hour_format), "DateFormat.is24HourFormat()",
             stability = Stability.USER_CHANGEABLE, sensitive = true,
-        ) { if (DateFormat.is24HourFormat(context)) "24-hour" else "12-hour" },
+        ) { s(if (DateFormat.is24HourFormat(context)) R.string.fp_time_24_hour else R.string.fp_time_12_hour) },
     )
 }

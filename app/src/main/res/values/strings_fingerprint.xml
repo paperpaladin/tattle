@@ -119,6 +119,8 @@
     <string name="fp_time_zone">Time zone</string>
     <string name="fp_time_zone_name">Time zone name and offset</string>
     <string name="fp_time_hour_format">Clock format</string>
+    <string name="fp_time_24_hour">24-hour</string>
+    <string name="fp_time_12_hour">12-hour</string>
 
     <string name="fp_instance_keystore">Self-made ID: a key in the Android Keystore</string>
     <string name="fp_instance_private_file">Self-made ID: a file in private storage</string>
