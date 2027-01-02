@@ -174,7 +174,7 @@ private fun Heading(res: Int) {
 @Composable
 private fun ChoiceRow(selected: Boolean, onSelect: () -> Unit, title: Int, hint: Int?) {
     Row(
-        Modifier.fillMaxWidth().selectable(selected = selected, onClick = onSelect, role = Role.RadioButton).padding(vertical = 6.dp),
+        Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(selected = selected, onClick = onSelect, role = Role.RadioButton).padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         RadioButton(selected = selected, onClick = null)
