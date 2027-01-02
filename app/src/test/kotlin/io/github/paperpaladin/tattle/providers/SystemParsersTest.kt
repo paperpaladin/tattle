@@ -133,4 +133,9 @@ class SystemParsersTest {
         val cut = SystemParsers.truncate("ab\uD83D\uDE00cd", max = 3)
         assertEquals("ab\n[first 3 of 6 characters]", cut)
     }
+
+    @Test
+    fun durationOfLongMinValueDoesNotOverflow() {
+        assertEquals("-" + SystemParsers.formatDuration(Long.MAX_VALUE), SystemParsers.formatDuration(Long.MIN_VALUE))
+    }
 }

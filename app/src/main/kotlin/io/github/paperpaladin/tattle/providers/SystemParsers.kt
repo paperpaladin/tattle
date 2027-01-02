@@ -29,7 +29,7 @@ internal object SystemParsers {
     /** 93784000 becomes "1 d 02:03:04". */
     fun formatDuration(millis: Long): String {
         // A reported duration can be negative on an odd device; the sign goes in front, not inside each field.
-        if (millis < 0) return "-" + formatDuration(-millis)
+        if (millis < 0) return "-" + formatDuration(if (millis == Long.MIN_VALUE) Long.MAX_VALUE else -millis)
         val s = millis / 1000
         val clock = String.format(Locale.ROOT, "%02d:%02d:%02d", s % 86400 / 3600, s % 3600 / 60, s % 60)
         return if (s >= 86400) "${s / 86400} d $clock" else clock
