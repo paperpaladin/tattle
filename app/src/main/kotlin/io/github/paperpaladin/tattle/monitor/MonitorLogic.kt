@@ -36,6 +36,9 @@ internal object MonitorLogic {
         .firstOrNull { it.startsWith("Threads:") }?.substringAfter(':')?.trim()?.toIntOrNull()
 
     /** A value as a fraction of a maximum, capped at 1.5. Null for an unknown or non-positive maximum. */
+    /** A maximum frequency of zero or less is a misread; null lets the graph use the highest seen instead. */
+    fun plausibleMax(khz: Long): Long? = khz.takeIf { it > 0 }
+
     fun fractionOf(value: Long?, max: Long?): Float? =
         if (value == null || max == null || max <= 0) null else (value.toFloat() / max).coerceIn(0f, 1.5f)
 

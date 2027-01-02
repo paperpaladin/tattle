@@ -59,7 +59,7 @@ internal class Sampler(context: Context) {
         }
         val maxes = coreIndexes.map { n ->
             coreMax[n] ?: try {
-                readKhz("/sys/devices/system/cpu/cpu$n/cpufreq/cpuinfo_max_freq").also { coreMax[n] = it }
+                MonitorLogic.plausibleMax(readKhz("/sys/devices/system/cpu/cpu$n/cpufreq/cpuinfo_max_freq"))?.also { coreMax[n] = it }
             } catch (e: Exception) {
                 null
             }

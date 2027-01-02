@@ -64,4 +64,11 @@ class MonitorLogicTest {
         // A series that goes negative (battery current) is never forced to zero.
         assertEquals(-11f, MonitorLogic.axisRange(listOf(-10f, 10f), true)!!.start, 1e-4f)
     }
+
+    @Test
+    fun zeroMaxFrequencyIsNotPlausible() {
+        assertNull(MonitorLogic.plausibleMax(0))
+        assertNull(MonitorLogic.plausibleMax(-5))
+        assertEquals(2800000L, MonitorLogic.plausibleMax(2800000))
+    }
 }
