@@ -141,7 +141,8 @@ internal fun LiveSensorsPanel() {
         slots.forEach { s ->
             val v = s.values
             // One phrase a sensor for a screen reader: its name and values, not the name, the coloured pieces and the graph.
-            val spoken = "${s.sensor.name}, " + (s.refused?.let { stringResource(it) } ?: v?.let { liveValueText(s.sensor.type, it, s.sensor.resolution >= 1f, scheme.onSurface, axisColours).text.trim().replace(Regex(" +"), " ") } ?: waiting)
+            val valueText = if (s.refused == null) v?.let { liveValueText(s.sensor.type, it, s.sensor.resolution >= 1f, scheme.onSurface, axisColours) } else null
+            val spoken = "${s.sensor.name}, " + (s.refused?.let { stringResource(it) } ?: valueText?.text?.trim()?.replace(SPACES, " ") ?: waiting)
             Row(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = spoken }, verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f).padding(end = 12.dp)) {
                     // The unit sits with the name, so the value line below never grows or wraps when a number does.
@@ -155,7 +156,7 @@ internal fun LiveSensorsPanel() {
                         v == null -> Text(waiting, style = MaterialTheme.typography.bodySmall)
                         // One line, fixed-width numbers: the row keeps its size however the values change.
                         else -> Text(
-                            liveValueText(s.sensor.type, v, s.sensor.resolution >= 1f, scheme.onSurface, axisColours),
+                            valueText!!,
                             style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace,
                         )
                     }
@@ -174,6 +175,8 @@ internal fun LiveSensorsPanel() {
         }
     }
 }
+
+private val SPACES = Regex(" +")
 
 private const val LIVE_TICK_MS = 150L
 /** About nine seconds at one point every 150 ms. */
