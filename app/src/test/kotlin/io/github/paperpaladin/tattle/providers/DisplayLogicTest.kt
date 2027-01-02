@@ -34,15 +34,15 @@ class DisplayLogicTest {
     }
 
     @Test fun flags() {
-        assertEquals(listOf("none"), displayFlagNames(0))
+        assertEquals(listOf("none"), displayFlagNames(0, "none"))
         assertEquals(
             listOf("supports protected buffers", "secure"),
-            displayFlagNames(Display.FLAG_SECURE or Display.FLAG_SUPPORTS_PROTECTED_BUFFERS),
+            displayFlagNames(Display.FLAG_SECURE or Display.FLAG_SUPPORTS_PROTECTED_BUFFERS, "none"),
         )
-        assertEquals(listOf("private", "presentation", "round"), displayFlagNames(4 or 8 or 16))
+        assertEquals(listOf("private", "presentation", "round"), displayFlagNames(4 or 8 or 16, "none"))
         // Bits with no public name are kept, as hex.
-        assertEquals(listOf("secure", "0x80"), displayFlagNames(Display.FLAG_SECURE or 0x80))
-        assertEquals(listOf("0x40000000"), displayFlagNames(1 shl 30))
+        assertEquals(listOf("secure", "0x80"), displayFlagNames(Display.FLAG_SECURE or 0x80, "none"))
+        assertEquals(listOf("0x40000000"), displayFlagNames(1 shl 30, "none"))
     }
 
     @Test fun statesAndRotations() {
@@ -56,11 +56,11 @@ class DisplayLogicTest {
     }
 
     @Test fun hdr() {
-        assertEquals("Dolby Vision, HDR10, HLG, HDR10+", hdrTypeNames(intArrayOf(1, 2, 3, 4)))
+        assertEquals("Dolby Vision, HDR10, HLG, HDR10+", hdrTypeNames(intArrayOf(1, 2, 3, 4), "none"))
         assertEquals("HLG+", hdrTypeName(6))
         assertEquals("unknown (9)", hdrTypeName(9))
-        assertEquals("none", hdrTypeNames(intArrayOf()))
-        assertEquals("none", hdrTypeNames(null))
+        assertEquals("none", hdrTypeNames(intArrayOf(), "none"))
+        assertEquals("none", hdrTypeNames(null, "none"))
         assertEquals("500", luminance(500f))
         assertEquals("0.0005", luminance(0.0005f))
         assertNull(luminance(-1f))

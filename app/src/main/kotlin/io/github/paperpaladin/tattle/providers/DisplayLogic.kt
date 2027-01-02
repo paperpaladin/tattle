@@ -47,7 +47,7 @@ fun aspectRatio(widthPx: Int, heightPx: Int): String? {
  * Names of the public Display.FLAG_ bits. The platform also sets hidden flags (trusted, own focus and
  * others) whose values are not in the reference, so any remaining bits are shown as one hex number.
  */
-fun displayFlagNames(flags: Int): List<String> {
+fun displayFlagNames(flags: Int, none: String): List<String> {
     val public = listOf(
         Display.FLAG_SUPPORTS_PROTECTED_BUFFERS to "supports protected buffers",
         Display.FLAG_SECURE to "secure",
@@ -57,7 +57,7 @@ fun displayFlagNames(flags: Int): List<String> {
     )
     val names = public.filter { flags and it.first != 0 }.map { it.second }
     val rest = public.fold(flags) { left, (bit, _) -> left and bit.inv() }
-    return (if (rest == 0) names else names + "0x${Integer.toHexString(rest)}").ifEmpty { listOf("none") }
+    return (if (rest == 0) names else names + "0x${Integer.toHexString(rest)}").ifEmpty { listOf(none) }
 }
 
 private fun named(value: Int, vararg names: Pair<Int, String>): String =
@@ -87,8 +87,8 @@ fun hdrTypeName(type: Int): String = named(
     Display.HdrCapabilities.HDR_TYPE_HLG_PLUS to "HLG+",
 )
 
-fun hdrTypeNames(types: IntArray?): String =
-    if (types == null || types.isEmpty()) "none" else types.joinToString(", ") { hdrTypeName(it) }
+fun hdrTypeNames(types: IntArray?, none: String): String =
+    if (types == null || types.isEmpty()) none else types.joinToString(", ") { hdrTypeName(it) }
 
 /** A luminance in cd/m², or null for the platform's "not reported" values (negative or NaN). */
 fun luminance(value: Float): String? = if (value.isNaN() || value < 0f) null else trimNumber(value, 4)
@@ -105,7 +105,7 @@ fun formatMode(
     if (alternativeRates != null && alternativeRates.isNotEmpty()) {
         append(", also ${alternativeRates.sorted().joinToString(", ") { trimNumber(it) }} Hz")
     }
-    if (hdrTypes != null) append(", HDR: ${hdrTypeNames(hdrTypes)}")
+    if (hdrTypes != null) append(", HDR: ${hdrTypeNames(hdrTypes, "none")}")
 }
 
 fun screenSizeClass(screenLayout: Int): String = named(

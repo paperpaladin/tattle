@@ -64,7 +64,7 @@ internal fun DisplayRows.modes(): List<Field> = listOf(
         "frame_rate_velocity", R.string.dp_frame_rate_velocity, "Display.getFrameRateVelocityMapping()",
         minSdk = 37, stability = Stability.PERMANENT_HARDWARE,
     ) {
-        display.frameRateVelocityMapping.map { "${trimNumber(it.framePerSecond)} fps from ${trimNumber(it.dpPerSecond)} dp/s" }
+        display.frameRateVelocityMapping.map { s(R.string.dp_frame_rate_velocity_entry, trimNumber(it.framePerSecond), trimNumber(it.dpPerSecond)) }
             .ifEmpty { FieldValue.Unavailable(s(R.string.dp_none)) }
     },
     row(
@@ -111,12 +111,12 @@ internal fun DisplayRows.hdr(): List<Field> {
         // Deprecated in API 34 in favour of the per-mode list in the next row. HDR10+ was added to the
         // constants in API 29 and HLG+ in API 37, so older releases cannot report those two.
         row("hdr.types", R.string.dp_hdr_types, "Display.getHdrCapabilities().getSupportedHdrTypes()", stability = hardware) {
-            caps.getOrThrow()?.let { hdrTypeNames(it.supportedHdrTypes) } ?: FieldValue.Unavailable(noHdr)
+            caps.getOrThrow()?.let { hdrTypeNames(it.supportedHdrTypes, s(R.string.dp_none)) } ?: FieldValue.Unavailable(noHdr)
         },
         row(
             "hdr.mode_types", R.string.dp_hdr_mode_types, "Display.getMode().getSupportedHdrTypes()",
             minSdk = 34, stability = hardware,
-        ) { hdrTypeNames(display.mode.supportedHdrTypes) },
+        ) { hdrTypeNames(display.mode.supportedHdrTypes, s(R.string.dp_none)) },
         row(
             "hdr.max_luminance", R.string.dp_hdr_max_luminance,
             "Display.getHdrCapabilities().getDesiredMaxLuminance()", stability = hardware,

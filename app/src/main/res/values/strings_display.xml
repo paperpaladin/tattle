@@ -5,6 +5,7 @@
 
     <string name="dp_on_display">%1$s, display %2$d</string>
     <string name="dp_none">none</string>
+    <string name="dp_frame_rate_velocity_entry">%1$s fps from %2$s dp/s</string>
     <string name="dp_needs_36_1">needs Android 16 QPR2 (API 36.1) or later</string>
 
     <string name="dp_displays">Displays visible to this app</string>

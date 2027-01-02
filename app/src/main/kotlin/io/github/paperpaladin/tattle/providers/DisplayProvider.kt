@@ -90,7 +90,7 @@ internal class DisplayRows(val context: Context, val display: Display, private v
     val prefix = display.displayId.toString()
     val realMetrics = runCatching { DisplayMetrics().also { display.getRealMetrics(it) } }
 
-    fun s(id: Int): String = context.getString(id)
+    fun s(id: Int, vararg args: Any): String = context.getString(id, *args)
 
     // With more than one display the same label would repeat, so each label then names its display.
     fun label(id: Int): String =
@@ -114,7 +114,7 @@ internal class DisplayRows(val context: Context, val display: Display, private v
         // The reference notes that FLAG_SECURE and FLAG_SUPPORTS_PROTECTED_BUFFERS only appear on an
         // external display once HDCP negotiation completes, so flags are not a stable value.
         row("flags", R.string.dp_flags, "Display.getFlags()") {
-            "${displayFlagNames(display.flags).joinToString(", ")} (0x${Integer.toHexString(display.flags)})"
+            "${displayFlagNames(display.flags, s(R.string.dp_none)).joinToString(", ")} (0x${Integer.toHexString(display.flags)})"
         },
         row("state", R.string.dp_state, "Display.getState()") { "${displayStateName(display.state)} (${display.state})" },
         row("rotation", R.string.dp_rotation, "Display.getRotation()") { rotationName(display.rotation) },
