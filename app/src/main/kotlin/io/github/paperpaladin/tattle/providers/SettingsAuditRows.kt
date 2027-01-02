@@ -35,7 +35,25 @@ private fun auditAtLeast372(): Boolean = Build.VERSION.SDK_INT >= 37 && Build.VE
 
 private const val TRANSLATION_WAIT_MS = 3000L
 
-internal fun settingsAuditRows(context: Context): List<Field> {
+/**
+ * The translation query, started at the top of the settings section so its wait overlaps the other reads
+ * instead of adding to them. Null when the system has no such manager.
+ */
+@androidx.annotation.RequiresApi(31)
+internal fun startTranslationRead(context: Context): TranslationRead? {
+    val manager = context.getSystemService(TranslationManager::class.java) ?: return null
+    val pool = java.util.concurrent.Executors.newSingleThreadExecutor()
+    val future = pool.submit<List<String>> {
+        manager.getOnDeviceTranslationCapabilities(TranslationSpec.DATA_FORMAT_TEXT, TranslationSpec.DATA_FORMAT_TEXT)
+            .map { "${it.sourceSpec.locale.toLanguageTag()} to ${it.targetSpec.locale.toLanguageTag()}" }
+    }
+    pool.shutdown()
+    return TranslationRead(future, android.os.SystemClock.elapsedRealtime())
+}
+
+internal class TranslationRead(val future: java.util.concurrent.Future<List<String>>, val startedAt: Long)
+
+internal fun settingsAuditRows(context: Context, translation: TranslationRead? = null): List<Field> {
     fun s(id: Int) = context.getString(id)
     val user = Stability.USER_CHANGEABLE
     return listOf(
@@ -74,14 +92,19 @@ internal fun settingsAuditRows(context: Context): List<Field> {
             "locale.translation_capabilities", s(R.string.audit_translation), "TranslationManager.getOnDeviceTranslationCapabilities(DATA_FORMAT_TEXT, DATA_FORMAT_TEXT), API 31",
             stability = user, sensitive = true, minSdk = 31,
         ) {
-            val manager = context.getSystemService(TranslationManager::class.java) ?: return@field FieldValue.Unavailable(s(R.string.audit_no_service))
+            val read = translation ?: return@field FieldValue.Unavailable(s(R.string.audit_no_service))
             // On Android 12 with no translation service (most phones that are not Pixels, GrapheneOS too) this
             // waits about a minute for an answer that never comes, which held up the whole section.
-            val capabilities = auditWithTimeout(TRANSLATION_WAIT_MS) {
-                manager.getOnDeviceTranslationCapabilities(TranslationSpec.DATA_FORMAT_TEXT, TranslationSpec.DATA_FORMAT_TEXT)
-            } ?: return@field FieldValue.Unavailable(context.getString(R.string.audit_translation_timeout, TRANSLATION_WAIT_MS / 1000))
+            val left = (TRANSLATION_WAIT_MS - (android.os.SystemClock.elapsedRealtime() - read.startedAt)).coerceAtLeast(0)
+            val capabilities = try {
+                read.future.get(left, java.util.concurrent.TimeUnit.MILLISECONDS)
+            } catch (e: java.util.concurrent.TimeoutException) {
+                read.future.cancel(true)
+                return@field FieldValue.Unavailable(context.getString(R.string.audit_translation_timeout, TRANSLATION_WAIT_MS / 1000))
+            } catch (e: java.util.concurrent.ExecutionException) {
+                throw e.cause ?: e
+            }
             capabilities
-                .map { "${it.sourceSpec.locale.toLanguageTag()} to ${it.targetSpec.locale.toLanguageTag()}" }
                 .ifEmpty { FieldValue.Unavailable(s(R.string.audit_none)) }
         },
     )

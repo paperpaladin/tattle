@@ -23,15 +23,17 @@ import io.github.paperpaladin.tattle.model.field
  * API levels and permissions were checked against api-versions.xml in android-37.2 and the SDK jar in
  * December 2026. Differences from the inventory are noted next to each group.
  */
-fun settingsTabFields(context: Context): List<Field> =
-    guarded("settings.tables") { settingsTableFields(context) } +
+fun settingsTabFields(context: Context): List<Field> {
+    val translation = if (android.os.Build.VERSION.SDK_INT >= 31) runCatching { startTranslationRead(context) }.getOrNull() else null
+    return guarded("settings.tables") { settingsTableFields(context) } +
         guarded("locale") { settingsLocaleFields(context) } +
         guarded("time") { settingsTimeFields(context) } +
         guarded("notify") { settingsNotifyFields(context) } +
         guarded("role") { settingsRoleFields(context) } +
         guarded("clipboard") { settingsClipboardFields(context) } +
         guarded("account") { settingsAccountFields(context) } +
-        guarded("settings.wallpaper") { settingsWallpaperFields(context) } + guarded("audit") { settingsAuditRows(context) }
+        guarded("settings.wallpaper") { settingsWallpaperFields(context) } + guarded("audit") { settingsAuditRows(context, translation) }
+}
 
 private fun guarded(id: String, build: () -> List<Field>): List<Field> =
     try {
