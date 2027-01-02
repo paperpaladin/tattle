@@ -86,7 +86,7 @@ import io.github.paperpaladin.tattle.model.Field
 import io.github.paperpaladin.tattle.model.FieldValue
 import io.github.paperpaladin.tattle.model.Section
 import io.github.paperpaladin.tattle.model.groupFields
-import io.github.paperpaladin.tattle.model.groupTitle
+import io.github.paperpaladin.tattle.model.groupHeading
 import io.github.paperpaladin.tattle.model.SearchIndex
 import io.github.paperpaladin.tattle.model.search
 import io.github.paperpaladin.tattle.monitor.MonitorScreen
@@ -310,7 +310,7 @@ private fun GroupedFieldList(section: Section) {
                 ) {
                     Row(Modifier.padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text(groupTitle(name, dropHead = sameHead), style = MaterialTheme.typography.titleSmall)
+                            Text(groupHeading(name, fields, dropHead = sameHead), style = MaterialTheme.typography.titleSmall)
                             Text(
                                 pluralStringResource(R.plurals.menu_count, fields.size, fields.size),
                                 style = MaterialTheme.typography.bodySmall,

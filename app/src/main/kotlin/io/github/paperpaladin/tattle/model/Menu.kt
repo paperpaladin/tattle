@@ -43,6 +43,14 @@ private val GROUP_PARTS = mapOf("vk" to "Vulkan", "gl" to "OpenGL ES", "egl" to 
  * package name alone. A prefix this does not know is shown with its underscores as spaces, so
  * nothing is hidden.
  */
+/** Groups numbered by the system, whose number alone says nothing to a reader. */
+private val NUMBERED_GROUPS = mapOf("display" to "Display", "camera" to "Camera", "codec" to "Codec")
+
+/** The heading for a group: its name row's value when it has one (a codec's name), otherwise [groupTitle]. */
+fun groupHeading(prefix: String, fields: List<Field>, dropHead: Boolean = false): String =
+    (fields.firstOrNull { it.id == "$prefix.name" }?.value as? FieldValue.Ok)?.text?.takeIf { it.isNotBlank() }
+        ?: groupTitle(prefix, dropHead)
+
 fun groupTitle(prefix: String, dropHead: Boolean = false): String {
     val first = prefix.substringBefore('.')
     val rest = prefix.substringAfter('.', "")
@@ -51,7 +59,8 @@ fun groupTitle(prefix: String, dropHead: Boolean = false): String {
     if (first == "app") return rest
     val parts = rest.split('.').map {
         // A display's fields are grouped by its number, which alone says nothing to a reader.
-        if (first == "display" && it.all(Char::isDigit)) "Display $it" else GROUP_PARTS[it] ?: it.replace('_', ' ')
+        val numbered = NUMBERED_GROUPS[first]?.takeIf { dropHead }
+        if (numbered != null && it.all(Char::isDigit)) "$numbered $it" else GROUP_PARTS[it] ?: it.replace('_', ' ')
     }
     return (if (dropHead) parts.mapIndexed { i, p -> if (i == 0) p.replaceFirstChar(Char::uppercase) else p } else listOf(head) + parts)
         .joinToString(" · ")
