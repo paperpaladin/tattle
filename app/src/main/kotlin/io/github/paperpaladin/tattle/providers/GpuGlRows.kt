@@ -44,7 +44,7 @@ internal fun gpuGlFields(context: Context, graphics: Result<GpuGraphics>): List<
     }
 
     // The extension list shows which driver and which optional features the GPU has.
-    out += listRows(
+    out += listRows(context, 
         "gpu.gl.extensions", s(R.string.gpu_gl_extensions), "$VIA, GLES20.glGetString(GL_EXTENSIONS)",
         stability = Stability.PERMANENT_HARDWARE,
     ) { gl.getOrThrow().extensions.map { it to LISTED } }
@@ -62,23 +62,23 @@ internal fun gpuGlFields(context: Context, graphics: Result<GpuGraphics>): List<
         stability = Stability.PERMANENT_HARDWARE,
     ) {
         val formats = gl.getOrThrow().compressedFormats.getOrThrow()
-        if (formats.isEmpty()) "none" else "${entryCount(formats.size)}: " + formats.joinToString(", ") { "0x" + Integer.toHexString(it).uppercase() }
+        if (formats.isEmpty()) "none" else "${entryCount(context, formats.size)}: " + formats.joinToString(", ") { "0x" + Integer.toHexString(it).uppercase() }
     }
 
     out += field("gpu.egl.vendor", s(R.string.gpu_egl_vendor), "EGL14.eglQueryString(EGL_VENDOR)", stability = Stability.PERMANENT_HARDWARE) {
         egl.getOrThrow().vendor
     }
     out += field("gpu.egl.version", s(R.string.gpu_egl_version), "EGL14.eglQueryString(EGL_VERSION)") { egl.getOrThrow().version }
-    out += listRows(
+    out += listRows(context, 
         "gpu.egl.client_apis", s(R.string.gpu_egl_apis), "EGL14.eglQueryString(EGL_CLIENT_APIS)",
         stability = Stability.PERMANENT_HARDWARE,
     ) { egl.getOrThrow().clientApis.map { it to LISTED } }
-    out += listRows(
+    out += listRows(context, 
         "gpu.egl.extensions", s(R.string.gpu_egl_extensions), "EGL14.eglQueryString(EGL_EXTENSIONS)",
         stability = Stability.PERMANENT_HARDWARE,
     ) { egl.getOrThrow().extensions.map { it to LISTED } }
     out += field("gpu.egl.configs", s(R.string.gpu_egl_configs), "EGL14.eglGetConfigs, eglGetConfigAttrib", stability = Stability.PERMANENT_HARDWARE) {
-        entryCount(egl.getOrThrow().configs.size)
+        entryCount(context, egl.getOrThrow().configs.size)
     }
     egl.getOrNull()?.configs?.forEachIndexed { i, config ->
         out += field(

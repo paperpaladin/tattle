@@ -99,12 +99,12 @@ internal fun appsSummaryFields(context: Context, loadResult: Result<AppsLoad>, s
     }
     rows += field(
         "apps.summary.hash_names", s(R.string.apps_hash_names), APPS_LIST_SOURCE, appsListAccess, appsListStability, sensitive = true,
-    ) { FingerprintHash.listSummary(loadResult.getOrThrow().packages.map { it.packageName }) }
+    ) { FingerprintHash.listSummary(context, loadResult.getOrThrow().packages.map { it.packageName }) }
     rows += field(
         "apps.summary.hash_versions", s(R.string.apps_hash_versions), "PackageInfo.longVersionCode, firstInstallTime", appsListAccess, appsListStability,
         sensitive = true,
     ) {
-        FingerprintHash.listSummary(loadResult.getOrThrow().packages.map { "${it.packageName}|${it.versionCode}|${it.firstInstall}" })
+        FingerprintHash.listSummary(context, loadResult.getOrThrow().packages.map { "${it.packageName}|${it.versionCode}|${it.firstInstall}" })
     }
     return rows
 }

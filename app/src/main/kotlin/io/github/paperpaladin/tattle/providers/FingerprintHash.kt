@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.providers
 
+import android.content.Context
+import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.model.Field
 import io.github.paperpaladin.tattle.model.FieldValue
 
@@ -48,8 +50,8 @@ object FingerprintHash {
     fun listHash(entries: Collection<String>): String = sha256Hex(entries.sorted().joinToString("\n").toByteArray())
 
     /** The text of a list summary row: the count, then the hash a tracker would keep. */
-    fun listSummary(entries: Collection<String>): String =
-        "${entryCount(entries.size)}, SHA-256 of the sorted entries ${listHash(entries)}"
+    fun listSummary(context: Context, entries: Collection<String>): String =
+        context.getString(R.string.list_summary_hash, entryCount(context, entries.size), listHash(entries))
 
     /**
      * One "id=value" line per input id, in the given order. An id with no field, or a field

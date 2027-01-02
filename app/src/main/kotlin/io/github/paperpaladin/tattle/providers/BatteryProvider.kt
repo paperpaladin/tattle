@@ -31,8 +31,8 @@ fun batteryFields(context: Context): List<Field> {
         batteryManagerFields(context, sticky) +
         batteryCapacityFields(context, sticky) +
         powerManagerFields(context) +
-        powerSupplyFields() +
-        thermalZoneFields() + batteryAuditRows(context)
+        powerSupplyFields(context) +
+        thermalZoneFields(context) + batteryAuditRows(context)
 }
 
 private const val CHANGED = "Intent.ACTION_BATTERY_CHANGED"

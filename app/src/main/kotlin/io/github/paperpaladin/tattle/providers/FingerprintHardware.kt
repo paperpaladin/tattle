@@ -105,7 +105,7 @@ private fun fpMemoryFields(context: Context): List<Field> {
     )
 }
 
-private fun fpSensorFields(context: Context): List<Field> = listRows(
+private fun fpSensorFields(context: Context): List<Field> = listRows(context, 
     "fp.sensors", context.getString(R.string.fp_sensors),
     "SensorManager.getSensorList(TYPE_ALL): getName(), getVendor(), getStringType(), getMaximumRange(), getResolution(), getPower()",
     Stability.PERMANENT_HARDWARE,
@@ -125,7 +125,7 @@ private fun facingName(facing: Int?): String = when (facing) {
 
 // From API 29 some keys need the CAMERA permission (CameraCharacteristics.getKeysNeedingPermission()).
 // The ones read here are documented as available without it. A missing key shows as null.
-private fun fpCameraFields(context: Context): List<Field> = listRows(
+private fun fpCameraFields(context: Context): List<Field> = listRows(context, 
     "fp.cameras", context.getString(R.string.fp_cameras),
     "CameraManager.getCameraIdList(), getCameraCharacteristics(): LENS_FACING, SENSOR_ORIENTATION, " +
         "SENSOR_INFO_PIXEL_ARRAY_SIZE, SENSOR_INFO_PHYSICAL_SIZE, LENS_INFO_AVAILABLE_FOCAL_LENGTHS, INFO_SUPPORTED_HARDWARE_LEVEL, FLASH_INFO_AVAILABLE",
@@ -153,7 +153,7 @@ private fun fpCameraFields(context: Context): List<Field> = listRows(
 }
 
 // The full capabilities of each codec belong to the audio and media tab. A tracker keeps the hash.
-private fun fpCodecFields(context: Context): List<Field> = listRows(
+private fun fpCodecFields(context: Context): List<Field> = listRows(context, 
     "fp.codecs", context.getString(R.string.fp_codecs),
     "MediaCodecList(ALL_CODECS).getCodecInfos(): getName(), isEncoder(), getSupportedTypes()", rows = false,
 ) {
@@ -165,7 +165,7 @@ private fun fpCodecFields(context: Context): List<Field> = listRows(
 }
 
 // The identifiers tab shows the descriptor of each input device. Fingerprinting code reads the name and vendor ID.
-private fun fpInputFields(context: Context): List<Field> = listRows(
+private fun fpInputFields(context: Context): List<Field> = listRows(context, 
     "fp.input.devices", context.getString(R.string.fp_input_devices),
     "InputDevice.getDeviceIds(), getDevice(): getName(), getVendorId(), getProductId(), getSources()",
     Stability.PERMANENT_HARDWARE,
@@ -187,7 +187,7 @@ private fun fpAudioFields(context: Context): List<Field> {
         },
     ) +
         // The product name of a connected Bluetooth headset is its user-visible name. No Bluetooth permission is involved.
-        listRows(
+        listRows(context, 
             "fp.audio.devices", s(R.string.fp_audio_devices),
             "AudioManager.getDevices(GET_DEVICES_INPUTS | GET_DEVICES_OUTPUTS): getProductName(), getType(), isSink()",
             Stability.USER_CHANGEABLE, sensitive = true,
@@ -256,7 +256,7 @@ private fun fpBatteryFields(context: Context): List<Field> {
 
 // The UUID of a removable volume is the file system's serial number. It stays the same until
 // the card is formatted, and it is readable with no permission.
-private fun fpStorageFields(context: Context): List<Field> = listRows(
+private fun fpStorageFields(context: Context): List<Field> = listRows(context, 
     "fp.storage.volumes", context.getString(R.string.fp_storage_volumes),
     "StorageManager.getStorageVolumes(): getDescription(), getUuid(), isPrimary(), isRemovable(), isEmulated(), getState()",
     Stability.USER_CHANGEABLE, sensitive = true,

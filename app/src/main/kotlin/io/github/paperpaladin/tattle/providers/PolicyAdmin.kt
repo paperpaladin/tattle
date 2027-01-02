@@ -44,7 +44,7 @@ internal fun policyAdminFields(context: Context): List<Field> {
     val nearby = Access.NormalPermission("android.permission.READ_NEARBY_STREAMING_POLICY")
     val rows = mutableListOf<Field>()
     rows += field("policy.explanation.admin", s(R.string.policy_explain_label), "DevicePolicyManager") { s(R.string.explain_policy_admin) }
-    rows += listRows(
+    rows += listRows(context, 
         "policy.admins.active", s(R.string.policy_admins_active), "DevicePolicyManager.getActiveAdmins()", u, sensitive = true,
     ) { dpm.activeAdmins.orEmpty().map { it.flattenToShortString() to "active admin" } }
     rows += field("policy.owner.device_owner_app", s(R.string.policy_device_owner_app), "DevicePolicyManager.isDeviceOwnerApp(packageName)", stability = u, sensitive = true) {

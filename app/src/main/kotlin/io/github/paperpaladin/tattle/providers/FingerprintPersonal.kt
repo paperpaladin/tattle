@@ -68,7 +68,7 @@ private fun ringtoneFields(context: Context): List<Field> {
     }
     // The reference notes that the list differs depending on READ_EXTERNAL_STORAGE. Without it
     // the built-in sounds are listed, which vary by maker and OS build.
-    val list = listRows(
+    val list = listRows(context, 
         "fp.ringtone.list", s(R.string.fp_ringtone_list), "RingtoneManager.setType(TYPE_ALL), getCursor()",
         sensitive = true,
     ) {
@@ -100,10 +100,10 @@ private fun appFields(context: Context): List<Field> {
     return listOf(
         // Preinstalled apps differ by maker, carrier and region, and change with OS updates.
         field("fp.apps.system", context.getString(R.string.fp_apps_system), source, access, sensitive = true) {
-            FingerprintHash.listSummary(apps.getOrThrow().filter { it.flags and system != 0 }.map { it.packageName })
+            FingerprintHash.listSummary(context, apps.getOrThrow().filter { it.flags and system != 0 }.map { it.packageName })
         },
         field("fp.apps.user", context.getString(R.string.fp_apps_user), source, access, Stability.USER_CHANGEABLE, sensitive = true) {
-            FingerprintHash.listSummary(apps.getOrThrow().filter { it.flags and system == 0 }.map { it.packageName })
+            FingerprintHash.listSummary(context, apps.getOrThrow().filter { it.flags and system == 0 }.map { it.packageName })
         },
     )
 }
@@ -127,13 +127,13 @@ private fun imeFields(context: Context): List<Field> {
         field(
             "fp.ime.enabled", s(R.string.fp_ime_enabled), "InputMethodManager.getEnabledInputMethodList()",
             stability = Stability.USER_CHANGEABLE, sensitive = true,
-        ) { FingerprintHash.listSummary(enabled.getOrThrow().map { it.id }) },
+        ) { FingerprintHash.listSummary(context, enabled.getOrThrow().map { it.id }) },
         field(
             "fp.ime.subtype_locales", s(R.string.fp_ime_subtype_locales),
             "InputMethodManager.getEnabledInputMethodSubtypeList(): getLanguageTag(), getMode()",
             stability = Stability.USER_CHANGEABLE, sensitive = true,
         ) { enabled.getOrThrow().flatMap { subtypeLocales(imm, it) }.distinct().sorted() },
-    ) + listRows(
+    ) + listRows(context, 
         "fp.ime.installed", s(R.string.fp_ime_installed), "InputMethodManager.getInputMethodList()",
         Stability.USER_CHANGEABLE, sensitive = true,
     ) {
@@ -146,7 +146,7 @@ private fun imeFields(context: Context): List<Field> {
 
 // Below API 29 there is no font API. The directory listing of /system/fonts in the system tab
 // (file.system.fonts) is what fingerprinting code falls back to.
-private fun fontFields(context: Context): List<Field> = listRows(
+private fun fontFields(context: Context): List<Field> = listRows(context, 
     "fp.fonts", context.getString(R.string.fp_fonts),
     "SystemFonts.getAvailableFonts(): getFile(), getStyle(), getLocaleList()", minSdk = 29,
 ) {
@@ -169,8 +169,8 @@ private fun accessibilityFields(context: Context): List<Field> {
         field(
             "fp.accessibility.installed_services", s(R.string.fp_accessibility_installed),
             "AccessibilityManager.getInstalledAccessibilityServiceList()", stability = Stability.USER_CHANGEABLE, sensitive = true,
-        ) { FingerprintHash.listSummary(manager.installedAccessibilityServiceList.map { it.id }) },
-    ) + listRows(
+        ) { FingerprintHash.listSummary(context, manager.installedAccessibilityServiceList.map { it.id }) },
+    ) + listRows(context, 
         "fp.accessibility.enabled_services", s(R.string.fp_accessibility_services),
         "AccessibilityManager.getEnabledAccessibilityServiceList(FEEDBACK_ALL_MASK)", Stability.USER_CHANGEABLE, sensitive = true,
     ) {
@@ -232,7 +232,7 @@ private fun wallpaperFields(context: Context): List<Field> {
 // The engines are found by their service intent, which needs package visibility. Nothing is
 // bound and no engine is started.
 @SuppressLint("QueryPermissionsNeeded")
-private fun ttsFields(context: Context): List<Field> = listRows(
+private fun ttsFields(context: Context): List<Field> = listRows(context, 
     "fp.tts.engines", context.getString(R.string.fp_tts_engines),
     "PackageManager.queryIntentServices(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE)",
     Stability.USER_CHANGEABLE, sensitive = true, Access.NormalPermission(Manifest.permission.QUERY_ALL_PACKAGES),
@@ -254,7 +254,7 @@ private fun ttsFields(context: Context): List<Field> = listRows(
 // which account-providing apps are installed.
 private fun accountFields(context: Context): List<Field> {
     val manager = AccountManager.get(context)
-    return listRows(
+    return listRows(context, 
         "fp.accounts.authenticator_types", context.getString(R.string.fp_accounts_types), "AccountManager.getAuthenticatorTypes()",
         Stability.USER_CHANGEABLE, sensitive = true,
     ) { manager.authenticatorTypes.map { it.type to it.packageName } } + field(

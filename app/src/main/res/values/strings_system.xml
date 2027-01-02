@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
+    <plurals name="entry_count">
+        <item quantity="one">%d entry</item>
+        <item quantity="other">%d entries</item>
+    </plurals>
+    <string name="list_summary_hash">%1$s, SHA-256 of the sorted entries %2$s</string>
     <string name="section_system">System and software</string>
 
     <string name="sys_android_version">Android version</string>

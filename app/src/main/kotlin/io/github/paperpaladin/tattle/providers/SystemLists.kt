@@ -29,7 +29,7 @@ internal fun systemSecurityFields(context: Context): List<Field> {
     var providers = emptyList<Provider>()
     val providerSummary = field("security.providers", s(R.string.sys_security_providers), "Security.getProviders()") {
         providers = Security.getProviders().toList()
-        entryCount(providers.size)
+        entryCount(context, providers.size)
     }
     val providerRows = providers.map { p ->
         field("security.provider.${p.name}", p.name, "Security.getProviders()") { "version ${p.version}: ${p.info}" }
@@ -83,7 +83,7 @@ internal fun systemSecurityFields(context: Context): List<Field> {
         },
     ) + userCas.map { caRow(it, true) } +
         field("ca.system", s(R.string.sys_ca_system), "$caSource.aliases(), prefix system:") {
-            entryCount(aliases.getOrThrow().first.size)
+            entryCount(context, aliases.getOrThrow().first.size)
         } +
         systemCas.map { caRow(it, false) }
 
@@ -103,7 +103,7 @@ internal fun systemPackageFields(context: Context): List<Field> {
         modules = pm.getInstalledModules(PackageManager.MATCH_ALL)
             .map { (it.packageName ?: "unknown") to "${it.name ?: "no name"}" + if (it.isHidden) " (hidden)" else "" }
             .distinctBy { it.first }.sortedBy { it.first }
-        entryCount(modules.size)
+        entryCount(context, modules.size)
     }
     val moduleRows = modules.map { (pkg, text) -> field("modules.$pkg", pkg, moduleSource) { text } }
 
@@ -116,7 +116,7 @@ internal fun systemPackageFields(context: Context): List<Field> {
         apexes = pm.getInstalledPackages(PackageManager.MATCH_APEX).filter { it.isApex }
             .map { it.packageName to "${it.versionName} (${it.longVersionCode})" }
             .distinctBy { it.first }.sortedBy { it.first }
-        entryCount(apexes.size)
+        entryCount(context, apexes.size)
     }
     val apexRows = apexes.map { (pkg, text) -> field("apex.$pkg", pkg, apexSource) { text } }
 
@@ -124,7 +124,7 @@ internal fun systemPackageFields(context: Context): List<Field> {
     val featureSource = "PackageManager.getSystemAvailableFeatures()"
     val featureSummary = field("features", s(R.string.sys_features), featureSource) {
         features = pm.systemAvailableFeatures.orEmpty().distinctBy { it.name }.sortedBy { it.name.orEmpty() }
-        entryCount(features.size)
+        entryCount(context, features.size)
     }
     val featureRows = features.map { f ->
         // The one entry without a name carries the OpenGL ES version.
@@ -134,13 +134,13 @@ internal fun systemPackageFields(context: Context): List<Field> {
 
     val libraryNames = field("library_names", s(R.string.sys_library_names), "PackageManager.getSystemSharedLibraryNames()") {
         val names = pm.systemSharedLibraryNames.orEmpty().sorted()
-        "${entryCount(names.size)}: ${names.joinToString(", ")}"
+        "${entryCount(context, names.size)}: ${names.joinToString(", ")}"
     }
     var libraries = emptyList<Pair<String, SharedLibraryInfo>>()
     val librarySource = "PackageManager.getSharedLibraries(0)"
     val librarySummary = field("libraries", s(R.string.sys_libraries), librarySource) {
         libraries = pm.getSharedLibraries(0).map { libraryId(it) to it }.distinctBy { it.first }.sortedBy { it.first }
-        entryCount(libraries.size)
+        entryCount(context, libraries.size)
     }
     val libraryRows = libraries.map { (id, lib) ->
         field(id, lib.name, librarySource) {
@@ -160,7 +160,7 @@ internal fun systemPackageFields(context: Context): List<Field> {
     val groupSource = "PackageManager.getAllPermissionGroups(0)"
     val groupSummary = field("permission_groups", s(R.string.sys_permission_groups), groupSource) {
         groups = pm.getAllPermissionGroups(0).distinctBy { it.name }.sortedBy { it.name }
-        entryCount(groups.size)
+        entryCount(context, groups.size)
     }
     val groupRows = groups.map { g ->
         field("permission_groups.${g.name}", g.name, groupSource) { "declared by ${g.packageName}" }
@@ -174,7 +174,7 @@ internal fun systemPackageFields(context: Context): List<Field> {
     val permissionSummary = field("permissions", s(R.string.sys_permissions), permissionSource) {
         permissions = (groups.map { it.name } + null).flatMap { pm.queryPermissionsByGroup(it, 0) }
             .distinctBy { it.name }.sortedBy { it.name }
-        entryCount(permissions.size)
+        entryCount(context, permissions.size)
     }
     val permissionRows = permissions.map { p ->
         field("permissions.${p.name}", p.name, permissionSource) {

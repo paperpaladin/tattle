@@ -99,7 +99,7 @@ fun settingsRoleFields(context: Context): List<Field> {
         "role.speech.on_device", s(R.string.settings_speech_on_device), "SpeechRecognizer.isOnDeviceRecognitionAvailable(Context)",
         stability = Stability.USER_CHANGEABLE, minSdk = 31,
     ) { SpeechRecognizer.isOnDeviceRecognitionAvailable(context) }
-    rows += listRows(
+    rows += listRows(context, 
         "role.speech.services", s(R.string.settings_speech_services), "PackageManager.queryIntentServices(RecognitionService.SERVICE_INTERFACE)",
         stability = Stability.USER_CHANGEABLE,
     ) {

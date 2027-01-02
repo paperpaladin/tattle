@@ -51,7 +51,7 @@ internal fun userRestrictionFields(context: Context): List<Field> {
             val bundle = um.userRestrictions
             userRestrictionText(bundle.keySet().associateWith { bundle.get(it) })
         },
-    ) + listRows(
+    ) + listRows(context, 
         "user.restrictions.checked", s(R.string.user_restrictions_checked), "UserManager.hasUserRestriction(String) for each documented key",
         Stability.USER_CHANGEABLE, sensitive = true,
     ) {

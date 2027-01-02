@@ -48,11 +48,11 @@ private fun fileRow(path: String, stability: Stability? = null, sensitive: Boole
     }
 
 // The listing row, then one file row for each name that passes the filter.
-private fun directoryRows(path: String, keep: (String) -> Boolean = { false }): List<Field> {
+private fun directoryRows(context: Context, path: String, keep: (String) -> Boolean = { false }): List<Field> {
     var names = emptyList<String>()
     val listing = field(SystemParsers.fileFieldId(path), "$path/", "File(\"$path\").list()") {
         names = File(path).list()?.sorted() ?: throw IOException("list() returned null: not a directory, or not readable")
-        SystemParsers.truncate("${entryCount(names.size)}: ${names.joinToString(", ")}")
+        SystemParsers.truncate("${entryCount(context, names.size)}: ${names.joinToString(", ")}")
     }
     return listOf(listing) + names.filter(keep).map { fileRow("$path/$it") }
 }
@@ -61,21 +61,21 @@ internal fun systemFileFields(context: Context): List<Field> {
     return PLAIN_FILES.map { fileRow(it) } +
         // The kernel command line usually carries androidboot.serialno, the hardware serial.
         fileRow("/proc/cmdline", Stability.PERMANENT_HARDWARE, sensitive = true) +
-        directoryRows("/proc/net") +
+        directoryRows(context, "/proc/net") +
         PROC_NET_FILES.map { fileRow("/proc/net/$it") } +
-        directoryRows("/sys/devices/soc0") +
+        directoryRows(context, "/sys/devices/soc0") +
         listOf("soc_id", "family", "revision").map { fileRow("/sys/devices/soc0/$it") } +
         fileRow("/sys/devices/soc0/serial_number", Stability.PERMANENT_HARDWARE, sensitive = true) +
         fileRow("/system/etc/hosts") +
         // The stock hosts file maps only localhost. More entries usually mean a hosts-based ad blocker.
         field("file.system.etc.hosts.custom", context.getString(R.string.sys_hosts_custom), "/system/etc/hosts") {
             val extra = SystemParsers.hostsCustomEntries(File("/system/etc/hosts").readText())
-            if (extra.isEmpty()) "none" else SystemParsers.truncate("${entryCount(extra.size)}: ${extra.joinToString("; ")}", 500)
+            if (extra.isEmpty()) "none" else SystemParsers.truncate("${entryCount(context, extra.size)}: ${extra.joinToString("; ")}", 500)
         } +
-        directoryRows("/system/etc/permissions") { it.endsWith(".xml") } +
-        directoryRows("/vendor/etc") { it.startsWith("media_codecs") && it.endsWith(".xml") } +
+        directoryRows(context, "/system/etc/permissions") { it.endsWith(".xml") } +
+        directoryRows(context, "/vendor/etc") { it.startsWith("media_codecs") && it.endsWith(".xml") } +
         fileRow("/vendor/etc/audio_policy_configuration.xml") +
-        directoryRows("/system/fonts") +
-        directoryRows("/system/app") +
-        directoryRows("/apex")
+        directoryRows(context, "/system/fonts") +
+        directoryRows(context, "/system/app") +
+        directoryRows(context, "/apex")
 }

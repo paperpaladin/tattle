@@ -112,7 +112,7 @@ private fun keyChainFields(context: Context): List<Field> {
 /** Apps being streamed to another device (API 34), one summary and one row per virtual device. */
 private fun virtualDeviceFields(context: Context): List<Field> {
     fun s(id: Int, vararg a: Any) = context.getString(id, *a)
-    return listRows(
+    return listRows(context, 
         "credential.virtual_devices", s(R.string.credential_virtual_devices), "VirtualDeviceManager.getVirtualDevices(), API 34",
         Stability.USER_CHANGEABLE, sensitive = true, minSdk = 34,
     ) {
@@ -128,7 +128,7 @@ private fun virtualDeviceFields(context: Context): List<Field> {
 /** The security state bundle (API 35): patch levels and kernel version as the platform reports them. */
 private fun securityStateFields(context: Context): List<Field> {
     fun s(id: Int, vararg a: Any) = context.getString(id, *a)
-    return listRows(
+    return listRows(context, 
         "policy.security_state", s(R.string.policy_security_state), "SecurityStateManager.getGlobalSecurityState(), API 35",
         Stability.USER_CHANGEABLE, minSdk = 35,
     ) {

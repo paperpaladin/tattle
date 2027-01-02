@@ -39,7 +39,7 @@ internal fun storageTypeFields(
                 ?: FieldValue.Unavailable("nothing this app can read names the storage: see the rows below")
         },
         field("storage.type.sys_block", "/sys/block/", "File(\"/sys/block\").list()") {
-            blocks.getOrThrow().let { SystemParsers.truncate("${entryCount(it.size)}: ${it.joinToString(", ")}") }
+            blocks.getOrThrow().let { SystemParsers.truncate("${entryCount(context, it.size)}: ${it.joinToString(", ")}") }
         },
         field("storage.type.boot_device", s(R.string.sto_type_boot_device), "getprop ro.boot.bootdevice, ro.boot.boot_devices") {
             props.getOrThrow()

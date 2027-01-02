@@ -68,7 +68,7 @@ internal fun glFields(context: Context): List<Field> {
         // The version string carries the driver build, so it changes with OS updates.
         field("fp.gl.version", s(R.string.fp_gl_version), "$via, GLES20.glGetString(GL_VERSION)") { gl.getOrThrow().version },
         field("fp.gl.extensions", s(R.string.fp_gl_extensions), "$via, GLES20.glGetString(GL_EXTENSIONS)") {
-            FingerprintHash.listSummary(gl.getOrThrow().extensions)
+            FingerprintHash.listSummary(context, gl.getOrThrow().extensions)
         },
         field("fp.gl.egl", s(R.string.fp_gl_egl), "EGL14.eglQueryString(EGL_VENDOR), eglQueryString(EGL_VERSION)") { gl.getOrThrow().egl },
     )

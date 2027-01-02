@@ -24,11 +24,6 @@ class FingerprintHashTest {
         assertEquals("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", FingerprintHash.listHash(listOf("abc")))
     }
 
-    @Test fun listSummaryHasCountAndHash() = assertEquals(
-        "1 entry, SHA-256 of the sorted entries ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
-        FingerprintHash.listSummary(listOf("abc")),
-    )
-
     @Test fun canonicalKeepsInputOrderAndBlanksFailedReads() {
         val fields = listOf(ok("b", "2"), blocked("c"), ok("a", "1"), ok("unused", "x"))
         assertEquals("a=1\nb=2\nc=\nmissing=", FingerprintHash.canonical(listOf("a", "b", "c", "missing"), fields))

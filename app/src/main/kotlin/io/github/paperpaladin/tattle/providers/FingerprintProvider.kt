@@ -87,6 +87,7 @@ internal fun <T> withTimeout(seconds: Long = 3, block: () -> T): T {
 // The annotation tells lint that the read only runs when the device is at minSdk or later.
 @ChecksSdkIntAtLeast(parameter = 7, lambda = 9)
 internal inline fun listRows(
+    context: Context,
     id: String,
     label: String,
     source: String,
@@ -101,7 +102,7 @@ internal inline fun listRows(
     var entries = emptyList<Pair<String, String>>()
     val summary = field(id, label, source, access, stability, sensitive, minSdk, sdkInt) {
         entries = read().sortedBy { it.first }
-        FingerprintHash.listSummary(entries.map { "${it.first}=${it.second}" })
+        FingerprintHash.listSummary(context, entries.map { "${it.first}=${it.second}" })
     }
     if (!rows) return listOf(summary)
     val ids = FingerprintHash.uniqueIds("$id.entry", entries.map { it.first })

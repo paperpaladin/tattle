@@ -42,11 +42,11 @@ internal fun gpuVulkanFields(context: Context, result: Result<GpuVkReport>): Lis
     }
     val r = result.getOrNull()
     if (r != null && r.available) {
-        out += listRows(
+        out += listRows(context, 
             "gpu.vk.instance.extensions", s(R.string.gpu_vk_instance_ext), "vkEnumerateInstanceExtensionProperties, $NATIVE",
             stability = Stability.PERMANENT_HARDWARE,
         ) { r.instanceExtensions.map { it.name to "spec version ${it.specVersion}" } }
-        out += listRows(
+        out += listRows(context, 
             "gpu.vk.instance.layers", s(R.string.gpu_vk_instance_layers), "vkEnumerateInstanceLayerProperties, $NATIVE",
         ) {
             r.layers.map { it.name to "spec ${GpuLogic.versionText(it.specVersion)}, implementation ${it.extra.getOrNull(0)}, ${it.extra.getOrNull(1).orEmpty()}" }
@@ -56,7 +56,7 @@ internal fun gpuVulkanFields(context: Context, result: Result<GpuVkReport>): Lis
         out += field("gpu.vk.instance.layers", s(R.string.gpu_vk_instance_layers), "vkEnumerateInstanceLayerProperties, $NATIVE") { need { } }
     }
     out += field("gpu.vk.devices", s(R.string.gpu_vk_devices), "vkEnumeratePhysicalDevices, $NATIVE") {
-        need { rep -> rep.deviceError?.let { FieldValue.Unavailable(it) } ?: entryCount(rep.devices.size) }
+        need { rep -> rep.deviceError?.let { FieldValue.Unavailable(it) } ?: entryCount(context, rep.devices.size) }
     }
     if (r != null && r.available) r.devices.forEach { out += gpuVulkanDeviceFields(context, it) }
     return out
@@ -121,7 +121,7 @@ private fun gpuVulkanDeviceFields(context: Context, d: GpuVkDevice): List<Field>
         }
     }
 
-    out += listRows(
+    out += listRows(context, 
         "$id.extensions", label(R.string.gpu_vk_dev_ext), "vkEnumerateDeviceExtensionProperties, $NATIVE",
         stability = Stability.PERMANENT_HARDWARE,
     ) { d.extensions.map { it.name to "spec version ${it.specVersion}" } }

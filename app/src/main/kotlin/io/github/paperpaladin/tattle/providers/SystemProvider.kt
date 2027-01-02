@@ -56,7 +56,7 @@ internal fun systemExec(vararg command: String): String {
     return output
 }
 
-internal fun entryCount(n: Int): String = if (n == 1) "1 entry" else "$n entries"
+internal fun entryCount(context: Context, n: Int): String = context.resources.getQuantityString(R.plurals.entry_count, n, n)
 
 // getprop leaves out a property that SELinux hides from apps, so "not set" and "hidden" look the same.
 private fun propField(id: String, label: String, key: String, props: Result<Map<String, String>>): Field =
@@ -123,7 +123,7 @@ private fun runtimeFields(context: Context): List<Field> {
     val summary = field("runtime.properties", s(R.string.sys_java_properties), "System.getProperties()") {
         val all = System.getProperties()
         properties = all.stringPropertyNames().sorted().map { it to all.getProperty(it).orEmpty() }
-        entryCount(properties.size)
+        entryCount(context, properties.size)
     }
     return listOf(summary) +
         properties.map { (key, value) ->

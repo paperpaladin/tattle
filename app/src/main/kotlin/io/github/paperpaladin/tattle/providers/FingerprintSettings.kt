@@ -152,7 +152,7 @@ private fun localeFields(context: Context): List<Field> {
         },
         // The locales the system image ships resources for. The same on every unit with this build.
         field("fp.locale.available", s(R.string.fp_locale_available), "Resources.getSystem().getAssets().getLocales()") {
-            FingerprintHash.listSummary(Resources.getSystem().assets.locales.toList())
+            FingerprintHash.listSummary(context, Resources.getSystem().assets.locales.toList())
         },
         field("fp.locale.currency", s(R.string.fp_locale_currency), "Currency.getInstance(Locale.getDefault())", stability = Stability.USER_CHANGEABLE) {
             // Throws for a region that is not a two-letter country, such as es-419 (Latin America) or en-001.

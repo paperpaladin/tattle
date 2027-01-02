@@ -41,7 +41,7 @@ fun codecFields(context: Context): List<Field> {
         "codec.fingerprint", context.getString(R.string.codec_fingerprint),
         "SHA-256 over the sorted \"name|type|profiles\" entries of MediaCodecList(ALL_CODECS), aliases included",
         stability = Stability.PERMANENT_HARDWARE,
-    ) { FingerprintHash.listSummary(codecFingerprintEntries(descs)) }
+    ) { FingerprintHash.listSummary(context, codecFingerprintEntries(descs)) }
     fields += codecRelatedRows(context, data)
     fields += codecAuditRows(context)
     for (c in data) {
