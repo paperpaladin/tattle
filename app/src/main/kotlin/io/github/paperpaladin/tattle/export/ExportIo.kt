@@ -40,6 +40,10 @@ fun exportFileName(model: String, isoTime: String, format: ExportFormat): String
     return "tattle-$slug-$date.${format.extension}"
 }
 
+/** True for a bare file name: no separator, no dot-only name, no NUL, so it cannot leave the exports directory. */
+fun isPlainFileName(name: String): Boolean =
+    name.isNotEmpty() && name != "." && name != ".." && name.none { it == '/' || it == '\\' || it == '\u0000' }
+
 /** The facts about this app and phone, with the time taken now. Reads only the package manager and Build. */
 @Suppress("DEPRECATION")
 fun currentMeta(context: Context, level: RedactionLevel): ExportMeta {
@@ -73,6 +77,7 @@ fun saveToUri(context: Context, uri: Uri, text: String): String? = try {
  * FileProvider gives it. Does file I/O: call it off the main thread. Throws on failure.
  */
 fun prepareShare(context: Context, fileName: String, text: String): Uri {
+    require(isPlainFileName(fileName)) { "unsafe export file name" }
     val dir = File(context.cacheDir, EXPORT_DIR)
     dir.mkdirs()
     dir.listFiles()?.forEach { it.delete() }

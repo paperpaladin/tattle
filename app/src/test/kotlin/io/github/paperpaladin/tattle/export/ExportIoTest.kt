@@ -26,6 +26,12 @@ class ExportIoTest {
     }
 
     @Test
+    fun onlyBareFileNamesPassTheShareCheck() {
+        assertTrue(isPlainFileName("tattle-pixel-2026-12-20.json"))
+        for (bad in listOf("", ".", "..", "../x.json", "a/b", "a\\b", "/etc/x", "a\u0000b")) assertFalse(bad, isPlainFileName(bad))
+    }
+
+    @Test
     fun fileNameNeverHoldsASeparator() {
         val n = exportFileName("a/b\\c..d", "2026-12-20T10:00:00Z", ExportFormat.JSON)
         assertFalse(n.contains('/') || n.contains('\\') || n.contains(".."))
