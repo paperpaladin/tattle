@@ -122,7 +122,8 @@ internal fun EarpieceTest(finish: Finish) {
             }
         }
     }
-    TestFrame(stringResource(R.string.hwtest_audio_earpiece_help), finish) {
+    // The route goes in the report: a refused route usually means the tone came from the loudspeaker.
+    TestFrame(stringResource(R.string.hwtest_audio_earpiece_help), finish, note = { routed }) {
         TextButton(onClick = {
             error = null
             try {
