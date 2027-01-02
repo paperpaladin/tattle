@@ -84,7 +84,8 @@ internal fun <T, R> appsParallelMap(items: List<T>, threads: Int = 4, transform:
     try {
         return items.map { item -> pool.submit(Callable { transform(item) }) }.map { it.get() }
     } finally {
-        pool.shutdown()
+        // Not shutdown(): after a failure or an interrupt the queued reads would still run to their end.
+        pool.shutdownNow()
     }
 }
 

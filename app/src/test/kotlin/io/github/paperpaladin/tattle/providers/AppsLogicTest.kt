@@ -190,4 +190,15 @@ class AppsLogicTest {
         val items = (1..50).toList()
         assertEquals(items.map { it * 2 }, appsParallelMap(items) { Thread.sleep((50 - it).toLong() % 3); it * 2 })
     }
+
+    @Test
+    fun parallelMapStopsTheQueuedReadsWhenOneFails() {
+        val ran = java.util.concurrent.atomic.AtomicInteger()
+        val failed = runCatching {
+            appsParallelMap((0..99).toList(), threads = 1) { if (it == 0) error("boom") else { ran.incrementAndGet(); Thread.sleep(20) } }
+        }.isFailure
+        Thread.sleep(300)
+        assertEquals(true, failed)
+        assertEquals(true, ran.get() <= 2)
+    }
 }
