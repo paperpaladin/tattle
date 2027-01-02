@@ -128,10 +128,10 @@ internal fun wifiSettingFields(context: Context, wm: WifiManager): List<Field> {
         g.gated(FINE_LOCATION) { WifiManager::class.java.getMethod("getCountryCode").invoke(wm) ?: FieldValue.Unavailable(context.getString(R.string.net_none)) }
     }
     // System features
-    rows += g.row("feature_wifi", R.string.wifi_feature_wifi, "PackageManager.hasSystemFeature(FEATURE_WIFI)", stability = Stability.PERMANENT_HARDWARE) { pm.hasSystemFeature("android.hardware.wifi") }
-    rows += g.row("feature_direct", R.string.wifi_feature_direct, "PackageManager.hasSystemFeature(FEATURE_WIFI_DIRECT)", stability = Stability.PERMANENT_HARDWARE) { pm.hasSystemFeature("android.hardware.wifi.direct") }
-    rows += g.row("feature_aware", R.string.wifi_feature_aware, "PackageManager.hasSystemFeature(FEATURE_WIFI_AWARE)", stability = Stability.PERMANENT_HARDWARE) { pm.hasSystemFeature("android.hardware.wifi.aware") }
-    rows += g.row("feature_rtt", R.string.wifi_feature_rtt, "PackageManager.hasSystemFeature(FEATURE_WIFI_RTT)", stability = Stability.PERMANENT_HARDWARE) { pm.hasSystemFeature("android.hardware.wifi.rtt") }
-    rows += g.row("feature_passpoint", R.string.wifi_feature_passpoint, "PackageManager.hasSystemFeature(FEATURE_WIFI_PASSPOINT)", stability = Stability.PERMANENT_HARDWARE) { pm.hasSystemFeature("android.hardware.wifi.passpoint") }
+    rows += g.row("feature_wifi", R.string.wifi_feature_wifi, "PackageManager.hasSystemFeature(FEATURE_WIFI)", access = Access.None, stability = Stability.PERMANENT_HARDWARE) { pm.hasSystemFeature("android.hardware.wifi") }
+    rows += g.row("feature_direct", R.string.wifi_feature_direct, "PackageManager.hasSystemFeature(FEATURE_WIFI_DIRECT)", access = Access.None, stability = Stability.PERMANENT_HARDWARE) { pm.hasSystemFeature("android.hardware.wifi.direct") }
+    rows += g.row("feature_aware", R.string.wifi_feature_aware, "PackageManager.hasSystemFeature(FEATURE_WIFI_AWARE)", access = Access.None, stability = Stability.PERMANENT_HARDWARE) { pm.hasSystemFeature("android.hardware.wifi.aware") }
+    rows += g.row("feature_rtt", R.string.wifi_feature_rtt, "PackageManager.hasSystemFeature(FEATURE_WIFI_RTT)", access = Access.None, stability = Stability.PERMANENT_HARDWARE) { pm.hasSystemFeature("android.hardware.wifi.rtt") }
+    rows += g.row("feature_passpoint", R.string.wifi_feature_passpoint, "PackageManager.hasSystemFeature(FEATURE_WIFI_PASSPOINT)", access = Access.None, stability = Stability.PERMANENT_HARDWARE) { pm.hasSystemFeature("android.hardware.wifi.passpoint") }
     return rows
 }
