@@ -29,8 +29,6 @@ private val devfreqFiles = listOf(
 // Arm Mali kbase driver files. The names differ between driver generations, so a missing one is expected.
 private val maliFiles = listOf("gpuinfo" to null, "clock" to "MHz", "utilization" to null, "power_policy" to null, "core_mask" to null)
 
-private val gpuNamePattern = Regex("mali|gpu|kgsl|g3d|pvr|sgpu|adreno|img|rgx", RegexOption.IGNORE_CASE)
-
 private fun idPart(text: String) = text.replace(Regex("[^A-Za-z0-9_-]+"), "_").trim('_')
 
 /**
@@ -67,7 +65,7 @@ internal fun gpuSysfsFields(context: Context): List<Field> {
     for ((file, unit) in kgslFiles) {
         out += sysfsRow(context, "gpu.freq.kgsl.${idPart(file)}", "$kgslRoot/$file", unit)
     }
-    val (devfreqRow, devfreq) = listing(context, "gpu.freq.devfreq", "/sys/class/devfreq", R.string.gpu_devfreq_list) { gpuNamePattern.containsMatchIn(it) }
+    val (devfreqRow, devfreq) = listing(context, "gpu.freq.devfreq", "/sys/class/devfreq", R.string.gpu_devfreq_list) { GpuLogic.isGpuClockDevfreq(it) }
     out += devfreqRow
     for (name in devfreq) {
         for ((file, unit) in devfreqFiles) {
