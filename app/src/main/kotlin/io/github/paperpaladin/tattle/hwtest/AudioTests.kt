@@ -10,6 +10,7 @@ import android.media.AudioRecord
 import android.media.AudioTrack
 import android.media.MediaRecorder
 import android.os.Build
+import android.os.SystemClock
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
@@ -37,6 +38,7 @@ import kotlinx.coroutines.withContext
 
 private const val TONE_MS = 1500
 private const val RECORD_MS = 3000
+private const val RECORD_GRACE_MS = 3000
 
 /** Owns the one AudioTrack a test is playing. Playing again, or leaving, stops and releases the last one. */
 private class TrackHolder {
@@ -252,7 +254,11 @@ private suspend fun recordAndPlay(hold: MicHolder, device: AudioDeviceInfo): Int
         // setPreferredDevice is a request: it returns false when the route cannot be made.
         check(recorder.setPreferredDevice(device)) { "setPreferredDevice returned false for ${audioDeviceTypeName(device.type)}" }
         recorder.startRecording()
+        // Another app may hold the microphone: the recorder then never starts, and read would return nothing for ever.
+        check(recorder.recordingState == AudioRecord.RECORDSTATE_RECORDING) { "the microphone did not start recording" }
+        val deadline = SystemClock.elapsedRealtime() + RECORD_MS + RECORD_GRACE_MS
         while (read < samples.size && !hold.closed) {
+            check(SystemClock.elapsedRealtime() < deadline) { "the recording stalled after $read samples" }
             val n = recorder.read(samples, read, samples.size - read)
             check(n >= 0) { "AudioRecord.read returned $n" }
             read += n
