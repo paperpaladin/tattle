@@ -23,7 +23,7 @@ internal object MonitorState {
     private val ring = RingBuffer<Sample>(CAPACITY)
     private var holders = 0
     private val main = Handler(Looper.getMainLooper())
-    private var pendingStop: Runnable? = null
+    @Volatile private var pendingStop: Runnable? = null
 
     private val sampleFlow = MutableStateFlow<List<Sample>>(emptyList())
     private val runningFlow = MutableStateFlow(false)
