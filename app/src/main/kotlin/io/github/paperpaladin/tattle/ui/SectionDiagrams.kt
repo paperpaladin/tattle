@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.ui
 
+import androidx.compose.ui.platform.LocalDensity
 import android.content.Context
 import android.media.Spatializer
 import android.media.AudioManager
@@ -122,7 +123,7 @@ internal fun DisplayDiagram() {
     val scheme = MaterialTheme.colorScheme
     DiagramColumn(R.string.diagram_display_note) {
         Text(stringResource(R.string.diagram_display_rates), style = MaterialTheme.typography.titleSmall)
-        Row(Modifier.fillMaxWidth().height(96.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
+        Row(Modifier.fillMaxWidth().height(96.dp * maxOf(1f, LocalDensity.current.fontScale)), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
             rates.forEach { hz ->
                 // Shared out evenly, but no wider than 64 dp, so one or two rates do not become slabs.
                 Column(Modifier.weight(1f, fill = false).widthIn(max = 64.dp).fillMaxHeight(), verticalArrangement = Arrangement.Bottom, horizontalAlignment = Alignment.CenterHorizontally) {
