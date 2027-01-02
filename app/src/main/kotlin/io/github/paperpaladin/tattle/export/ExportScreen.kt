@@ -77,8 +77,9 @@ fun ExportScreen(sections: List<Section>) {
     // Builds the document off the main thread, then hands it to [then], which reports its own failure as text.
     fun generate(then: suspend (text: String, fileName: String) -> String?) {
         if (working) return
+        // Set before the launch: two taps in one frame both got past the check while the coroutine waited to start.
+        working = true
         scope.launch {
-            working = true
             error = null
             error = try {
                 val meta = withContext(Dispatchers.IO) { currentMeta(context, level) }
@@ -92,7 +93,9 @@ fun ExportScreen(sections: List<Section>) {
         }
     }
 
+    var picking by remember { mutableStateOf(false) }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(format.mime)) { uri ->
+        picking = false
         if (uri != null) generate { text, _ -> withContext(Dispatchers.IO) { saveToUri(context, uri, text) } }
     }
 
@@ -130,13 +133,17 @@ fun ExportScreen(sections: List<Section>) {
         }
         Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = {
+                  if (!picking) {
                     val meta = currentMeta(context, level)
                     // A phone with no file picker (some TV and Go builds) throws ActivityNotFoundException here.
+                    picking = true
                     try {
                         picker.launch(exportFileName(meta.deviceModel, meta.exportedAt, format))
                     } catch (t: Exception) {
+                        picking = false
                         error = t.toString()
                     }
+                  }
                 },
                 enabled = !working) {
                 Text(stringResource(R.string.export_save))
