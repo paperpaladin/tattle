@@ -123,6 +123,7 @@ fun TattleApp(
     val tool = openId?.takeIf { it.startsWith("tool.") }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    var sharing by remember { mutableStateOf(false) }
     // A section that is still loading, or that no longer exists, is not the home page: Back and the arrow must
     // still leave it.
     val home = openId == null
@@ -200,7 +201,8 @@ fun TattleApp(
                         IconButton(onClick = { copySection(context, shown()) }) {
                             Icon(painterResource(R.drawable.ic_content_copy), stringResource(R.string.copy))
                         }
-                        IconButton(onClick = { scope.launch { share(context, shown()) } }) { Icon(painterResource(R.drawable.ic_ios_share), stringResource(R.string.share)) }
+                        // A second tap while the first is still building the text would open a second chooser.
+                        IconButton(onClick = { if (!sharing) { sharing = true; scope.launch { try { share(context, shown()) } finally { sharing = false } } } }) { Icon(painterResource(R.drawable.ic_ios_share), stringResource(R.string.share)) }
                     }
                 }
                 if (tool == null && searching) {
