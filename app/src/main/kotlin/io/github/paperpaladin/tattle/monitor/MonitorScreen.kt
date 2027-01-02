@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.monitor
 
+import androidx.compose.ui.semantics.heading
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.LifecycleEventObserver
@@ -174,7 +175,7 @@ private fun Metric(
     val present = values.filterNotNull()
     val range = if (present.isEmpty()) null else fixedRange ?: MonitorLogic.axisRange(values, fromZero)
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
-        Text(title, style = MaterialTheme.typography.labelLarge)
+        Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.labelLarge)
         if (range == null) {
             Text(
                 view.samples.lastOrNull()?.reasons?.get(key) ?: stringResource(R.string.monitor_reason_no_reading),
