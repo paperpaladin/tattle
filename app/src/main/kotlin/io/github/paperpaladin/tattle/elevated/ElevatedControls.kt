@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.paperpaladin.tattle.elevated
 
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.layout.heightIn
 import android.content.pm.PackageManager
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -165,8 +168,9 @@ fun ElevatedControls() {
 /** One radio button with its name and one sentence under it. */
 @Composable
 private fun ModeChoice(selected: Boolean, title: Int, text: Int, onSelect: () -> Unit) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-        RadioButton(selected = selected, onClick = onSelect)
+    // The whole row selects, so a screen reader reads the name and the sentence with the button.
+    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(selected = selected, role = Role.RadioButton, onClick = onSelect), verticalAlignment = Alignment.Top) {
+        RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(12.dp))
         Column(Modifier.padding(top = 12.dp)) {
             Text(stringResource(title), style = MaterialTheme.typography.labelLarge)
             Text(stringResource(text), style = MaterialTheme.typography.bodySmall)
