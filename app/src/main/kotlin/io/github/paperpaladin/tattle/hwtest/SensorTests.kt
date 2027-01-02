@@ -24,6 +24,7 @@ import io.github.paperpaladin.tattle.R
 import io.github.paperpaladin.tattle.monitor.LineGraph
 import io.github.paperpaladin.tattle.providers.SensorLogic
 import kotlin.math.log10
+import kotlinx.coroutines.delay
 
 /** The latest reading of one sensor. [sensor] is null when the device has none of that type. */
 private class SensorLive(val sensor: Sensor?) {
@@ -31,13 +32,24 @@ private class SensorLive(val sensor: Sensor?) {
     var accuracy by mutableIntStateOf(-1)
     var count by mutableIntStateOf(0)
     var error by mutableStateOf<String?>(null)
+
+    /** No event at all within [SENSOR_SILENT_MS] of registering. */
+    var silent by mutableStateOf(false)
 }
+
+/** A registered sensor that has sent nothing after this long is switched off, as GrapheneOS's Sensors permission does. */
+private const val SENSOR_SILENT_MS = 5000L
 
 /** Listens to the default sensor of [type] for as long as the caller is in the composition, then lets go of it. */
 @Composable
 private fun rememberSensor(type: Int): SensorLive {
     val manager = LocalContext.current.getSystemService(SensorManager::class.java)
     val live = remember(type) { SensorLive(runCatching { manager?.getDefaultSensor(type) }.getOrNull()) }
+    LaunchedEffect(live) {
+        if (live.sensor == null) return@LaunchedEffect
+        delay(SENSOR_SILENT_MS)
+        if (live.count == 0) live.silent = true
+    }
     DisposableEffect(live) {
         val listener = object : SensorEventListener {
             override fun onSensorChanged(event: SensorEvent) {
@@ -68,6 +80,7 @@ private fun WithSensor(live: SensorLive, finish: Finish, content: @Composable ()
     when {
         live.sensor == null -> UnavailableFrame(stringResource(R.string.hwtest_sensor_missing), finish)
         live.error != null -> UnavailableFrame(stringResource(R.string.hwtest_sensor_error, live.error.orEmpty()), finish)
+        live.silent && live.count == 0 -> UnavailableFrame(stringResource(R.string.hwtest_sensor_silent), finish)
         else -> content()
     }
 }

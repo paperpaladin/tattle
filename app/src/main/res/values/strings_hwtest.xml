@@ -146,6 +146,7 @@
 
     <string name="hwtest_sensor_missing">Skipped: this device has no sensor of this type.</string>
     <string name="hwtest_sensor_error">Skipped: the sensor could not be registered (%1$s).</string>
+    <string name="hwtest_sensor_silent">Blocked: the sensor sent no readings for five seconds. Sensor access may be switched off for this app in Android or GrapheneOS settings.</string>
     <string name="hwtest_sensor_waiting">Waiting for the first reading.</string>
     <string name="hwtest_hold">Within the limit for %1$d ms</string>
 
