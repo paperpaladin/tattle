@@ -265,7 +265,8 @@ private fun FieldList(sections: List<Section>, showHeaders: Boolean) {
 /** One section. A long one is split into groups that start collapsed, so 2,000 rows stay navigable. */
 @Composable
 private fun GroupedFieldList(section: Section) {
-    val groups = groupFields(section.fields)
+    // Expanding a group recomposes this; regrouping thousands of rows each time was wasted work.
+    val groups = remember(section.fields) { groupFields(section.fields) }
     if (section.fields.size <= 40 || groups.size < 2) {
         FieldList(listOf(section), showHeaders = false)
         return
