@@ -45,7 +45,7 @@ internal fun gpuFeatureFields(context: Context): List<Field> {
                     Kind.VULKAN_VERSION -> "Vulkan ${GpuLogic.vulkanFeatureVersion(v)}"
                     Kind.LEVEL -> "level $v"
                     Kind.COMPUTE -> "declared, version value $v"
-                    Kind.DEQP -> "passed dEQP of ${GpuLogic.deqpLevelText(v)}"
+                    Kind.DEQP -> "passed dEQP of ${GpuLogic.deqpLevelText(v, context.getString(R.string.gpu_not_a_date))}"
                 }
                 "$decoded (raw version ${GpuLogic.hex(v.toLong() and 0xFFFFFFFFL)})"
             }

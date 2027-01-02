@@ -175,14 +175,14 @@ internal object GpuLogic {
      * is a date: year in the high 16 bits, month in the next 8, day in the low 8 (0x07E40301 is
      * 2020-03-01). It is the date of the dEQP tests the device passed.
      */
-    fun deqpLevelText(v: Int): String {
+    fun deqpLevelText(v: Int, notADate: String): String {
         val year = v ushr 16
         val month = (v ushr 8) and 0xFF
         val day = v and 0xFF
         return if (year in 2000..2100 && month in 1..12 && day in 1..31) {
             String.format(Locale.ROOT, "%04d-%02d-%02d", year, month, day)
         } else {
-            "not a date: ${hex(v.toLong() and 0xFFFFFFFFL)}"
+            String.format(Locale.ROOT, notADate, hex(v.toLong() and 0xFFFFFFFFL))
         }
     }
 

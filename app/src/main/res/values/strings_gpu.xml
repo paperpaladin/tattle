@@ -67,4 +67,5 @@
     <string name="gpu_sysfs_n">%1$s</string>
     <string name="gpu_devfreq_list">GPU entries in /sys/class/devfreq</string>
     <string name="gpu_mali_list">Mali entries in /sys/devices/platform</string>
+    <string name="gpu_not_a_date">not a date: %1$s</string>
 </resources>

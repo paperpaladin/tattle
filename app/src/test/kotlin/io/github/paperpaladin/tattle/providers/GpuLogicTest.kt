@@ -80,8 +80,8 @@ class GpuLogicTest {
 
     @Test fun androidFeatureLevels() {
         assertEquals("3.2", GpuLogic.glEsVersionText(0x30002))
-        assertEquals("2020-03-01", GpuLogic.deqpLevelText(0x07E40301))
-        assertEquals("not a date: 0x1", GpuLogic.deqpLevelText(1))
+        assertEquals("2020-03-01", GpuLogic.deqpLevelText(0x07E40301, "not a date: %s"))
+        assertEquals("not a date: 0x1", GpuLogic.deqpLevelText(1, "not a date: %s"))
     }
 
     @Test fun glStrings() {
