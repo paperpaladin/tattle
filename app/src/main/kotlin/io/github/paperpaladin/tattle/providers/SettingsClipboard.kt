@@ -78,7 +78,7 @@ fun settingsClipboardFields(context: Context): List<Field> {
         listOf(
             TextClassifier.TYPE_URL, TextClassifier.TYPE_EMAIL, TextClassifier.TYPE_PHONE, TextClassifier.TYPE_ADDRESS,
             TextClassifier.TYPE_DATE, TextClassifier.TYPE_DATE_TIME, TextClassifier.TYPE_FLIGHT_NUMBER,
-        ).joinToString(", ") { "$it %.2f".format(d.getConfidenceScore(it)) }
+        ).joinToString(", ") { "$it ${"%.2f".format(java.util.Locale.ROOT, d.getConfidenceScore(it))}" }
     }
     // Set by the copying app, for example a password manager. A clip flagged sensitive is hidden from the preview.
     rows += field(
