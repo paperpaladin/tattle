@@ -3,6 +3,7 @@ package io.github.paperpaladin.tattle.ui
 
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.layout.heightIn
@@ -103,7 +104,7 @@ internal fun HomePage(
     lists: List<LazyListState>,
     onOpen: (String) -> Unit,
 ) {
-    val groups = menuGroups(sections)
+    val groups = remember(sections) { menuGroups(sections) }
     // Each page is picked by its tab, so the order of the tabs is only the order of TABS.
     when (TABS.getOrNull(page)) {
         R.string.tab_dashboard -> Dashboard(onOpen)
