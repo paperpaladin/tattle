@@ -162,7 +162,7 @@ fun settingsLocaleFields(context: Context): List<Field> {
     // privileged, so an ordinary app is refused. Shown as an attempt.
     rows += field(
         "locale.grammatical.system", s(R.string.settings_grammatical_system), "GrammaticalInflectionManager.getSystemGrammaticalGender()",
-        access = Access.SpecialAccess("android.permission.READ_SYSTEM_GRAMMATICAL_GENDER"),
+        access = Access.Shizuku,
         stability = Stability.USER_CHANGEABLE, sensitive = true, minSdk = 35,
     ) { settingsGrammaticalGender(context.getSystemService(GrammaticalInflectionManager::class.java).systemGrammaticalGender) }
 
